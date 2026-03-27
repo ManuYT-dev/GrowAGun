@@ -13,7 +13,6 @@ public class Bullet : MonoBehaviour
 
     void Start()
     {
-        
         // Bullet hier hinzufügen
     }
 

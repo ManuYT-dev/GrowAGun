@@ -40,9 +40,6 @@ public class PlayerMovement : MonoBehaviour
             movement = bean.transform.forward * moveX;
             movement += bean.transform.right * moveZ;
             movement *= Speed * Time.fixedDeltaTime;
-
-            Debug.Log($"unten min: {bean_col.bounds.min.y}");
-            Debug.Log($"unten max: {bean_col.bounds.max.y}");
         }
         bean.MovePosition(bean.position + movement);
     }
@@ -124,8 +121,6 @@ public class PlayerMovement : MonoBehaviour
             {
                 sneak_toggled = false;
                 float bean_min = bean_col.bounds.min.y;
-                Debug.Log(bean_min);
-                Debug.Log(bean_col.bounds.max.y);
 
                 // Change scale of Bean
                 Vector3 temp = bean.transform.localScale;
@@ -135,8 +130,6 @@ public class PlayerMovement : MonoBehaviour
                 {
                     temp.y += (temp.y - bean_min) / 2;
                 }
-                Debug.Log($"unten min: {bean_col.bounds.min.y}");
-                Debug.Log($"unten max: {bean_col.bounds.max.y}");
                 bean_col = GetComponent<CapsuleCollider>();
             }
         }
