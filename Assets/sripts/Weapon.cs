@@ -29,6 +29,7 @@ public class Weapon : MonoBehaviour
         Vector3 facing = cube_bullet_spawn.forward;
         GameObject myCube = GameObject.CreatePrimitive(PrimitiveType.Cube);
         myCube.transform.position = position_spawner + facing*3;
+        myCube.transform.rotation = cube_bullet_spawn.rotation;
         myCube.name = "TestWuerfel";
     }
 }
