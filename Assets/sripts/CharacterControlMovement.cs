@@ -1,4 +1,5 @@
 using System;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -12,7 +13,7 @@ public class CharacterControlMovement : MonoBehaviour
     private float turninput;
     private float jumpforce = 1f;
     public float speed = 5f;
-    private float gravity = 9.81f;
+    public float gravity = 9.81f;
     private float fallspeed;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -58,26 +59,16 @@ public class CharacterControlMovement : MonoBehaviour
 
         characterController.Move(move * Time.deltaTime);
     }
+
+    private float xRotation = 0f;
     public void Lookaround()
     {
         float mouseX = Input.GetAxis("Mouse X") * 400f * Time.deltaTime;
-        float mouseY = Input.GetAxis("Mouse Y") * 400f * Time.deltaTime;        
+        float mouseY = Input.GetAxis("Mouse Y") * 400f * Time.deltaTime;             
+        xRotation -= mouseY;
+        xRotation = Mathf.Clamp(xRotation, -80f, 80f);
+        fpcamera.transform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
         characterController.transform.Rotate(0f, mouseX, 0f);
-        fpcamera.transform.Rotate(-mouseY, 0f, 0f);
-        if (fpcamera.transform.rotation.x > 90)
-        {
-            Debug.Log("hallo");
-            Quaternion temp = fpcamera.transform.rotation;
-            temp.x = 90;
-            fpcamera.transform.rotation = temp;
-        }
-        else if (fpcamera.transform.rotation.x < -90f)
-        {
-            Debug.Log("hallo");
-            Quaternion temp = fpcamera.transform.rotation;
-            temp.x = -90f;
-            fpcamera.transform.rotation = temp;
-        }
     }
 
     public void VerticalMovement()
@@ -110,13 +101,13 @@ public class CharacterControlMovement : MonoBehaviour
             speed = 5f;
             fpcamera.fieldOfView = 80;
         }
-        else if (Input.GetKeyDown(KeyCode.LeftControl) && characterController.isGrounded)
+        else if (Input.GetKeyDown(KeyCode.LeftControl))
         {
             Vector3 characterHeight = characterController.transform.localScale;
             characterHeight.y /= 2f;
-            characterController.transform.localScale = characterHeight;
+            characterController.transform.localScale = characterHeight;           
         }
-        else if (Input.GetKeyUp(KeyCode.LeftControl) && characterController.isGrounded)
+        else if (Input.GetKeyUp(KeyCode.LeftControl))
         {
             Vector3 characterHeight = characterController.transform.localScale;
             characterHeight.y *= 2f;
