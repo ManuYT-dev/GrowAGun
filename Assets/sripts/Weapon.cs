@@ -20,7 +20,7 @@ public class Weapon : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetMouseButtonDown((int)MouseButton.Left) && this.GetComponent<Item>().IsEquiped())
+        if (Input.GetMouseButtonDown((int)MouseButton.Left) && this.GetComponent<Item>().isEquipped)
         {
             this.Shoot();
         }

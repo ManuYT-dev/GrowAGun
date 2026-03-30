@@ -2,45 +2,114 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
+[SelectionBase] // Verhindert, dass man versehentlich Kinder des Objekts im Editor anklickt
 public class Item : MonoBehaviour
 {
-    public float holdDuration = 1.0f;
-    [SerializeField] bool equiped = false;
+    [Header("Settings")]
+    [Range(0.1f, 5f)] public float holdDuration = 1.0f;
+
+    [Header("State")]
+    public bool isEquipped = false;
+    public bool isOnGround = true;
+
+    [Header("Visuals")]
+    [SerializeField] private Vector3 uiOffset = new Vector3(0, 1.5f, 0);
 
     private float _timer;
-    private float timer
+    private float Timer
     {
         get => _timer;
         set
         {
-            _timer = Mathf.Clamp(value, 0, this.holdDuration);
-
-            if (this.progressBar != null)
-            {
-                this.progressBar.fillAmount = _timer / this.holdDuration;
-            }
+            _timer = Mathf.Clamp(value, 0, holdDuration);
+            if (progressBar != null)
+                progressBar.fillAmount = _timer / holdDuration;
         }
     }
-    private bool playerInRange = false;
 
+    private bool playerInRange;
+    private Inventory cachedInventory;
     private GameObject canvasObj;
     private Image progressBar;
+    private Transform mainCamTransform;
 
     void Start()
     {
-        CreateUIPrompt();
+        mainCamTransform = Camera.main.transform;
+        if (isOnGround) CreateUIPrompt();
     }
+
     void Update()
     {
-        if (this.playerInRange && !this.IsEquiped())
+        if (!playerInRange || !isOnGround) return;
+
+        HandleInput();
+        UpdateUIOrientation();
+    }
+
+    private void UpdateUIOrientation()
+    {
+        if (this.canvasObj == null) return;
+        this.canvasObj.transform.rotation = mainCamTransform.rotation;
+    }
+
+    private void HandleInput()
+    {
+        if (Input.GetButton("Pickup"))
         {
-            HandleInput();
-            Transform cam = Camera.main.transform;
-            this.canvasObj.transform.LookAt(cam);
-            this.canvasObj.transform.Rotate(0, 180, 0);
+            Timer += Time.deltaTime;
+            if (Timer >= holdDuration) Pickup();
+        }
+        else
+        {
+            if (Timer > 0) Timer -= Time.deltaTime;
         }
     }
 
+    public void Pickup()
+    {
+        if (!isOnGround) return;
+
+        isOnGround = false;
+        isEquipped = true;
+
+        if (this.canvasObj != null) this.canvasObj.SetActive(false);
+
+        if (cachedInventory != null)
+        {
+            cachedInventory.AddItem(this);
+        }
+    }
+
+    public void Drop()
+    {
+        isOnGround = true;
+        isEquipped = false;
+        Timer = 0;
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            playerInRange = true;
+
+            if (cachedInventory == null)
+                cachedInventory = other.GetComponent<Inventory>();
+
+            if (this.canvasObj != null) this.canvasObj.SetActive(isOnGround);
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            playerInRange = false;
+            Timer = 0;
+            if (this.canvasObj != null) this.canvasObj.SetActive(false);
+        }
+    }
     private void CreateUIPrompt()
     {
         this.canvasObj = new GameObject("InteractionUI");
@@ -84,58 +153,5 @@ public class Item : MonoBehaviour
         this.progressBar.fillAmount = 0f;
 
         this.canvasObj.SetActive(false);
-    }
-
-    public bool IsEquiped()
-    {
-        return this.equiped;
-    }
-
-    public void Equip()
-    {
-        this.equiped = true;
-    }
-
-    public void UnEquip()
-    {
-        this.equiped = false;
-    }
-
-    private void HandleInput()
-    {
-        if (Input.GetButton("Pickup"))
-        {
-            this.timer += Time.deltaTime;
-            if (this.timer >= this.holdDuration)
-            {
-                Equip();
-            }
-        }
-        else
-        {
-            if (timer != 0f)
-            {
-                this.timer -= Time.deltaTime;
-            }
-        }
-    }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("Player"))
-        {
-            this.playerInRange = true;
-            this.canvasObj.SetActive(true);
-        }
-    }
-
-    private void OnTriggerExit(Collider other)
-    {
-        if (other.CompareTag("Player"))
-        {
-            this.playerInRange = false;
-            this.canvasObj.SetActive(false);
-            this.timer = 0f;
-        }
     }
 }
