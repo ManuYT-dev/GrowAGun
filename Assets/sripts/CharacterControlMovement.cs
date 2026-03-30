@@ -20,7 +20,7 @@ public class CharacterControlMovement : MonoBehaviour
     void Start()
     {
         characterController = GetComponent<CharacterController>();
-       
+        fpcamera.tag = "MainCamera";
     }
 
     // Update is called once per frame
