@@ -1,26 +1,23 @@
 using System;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class Weapon : MonoBehaviour
 {
-    public GameObject bullet_prefab;
-    private Transform cube_bullet_spawn { get; set;}
-    private Collider pickupCollider;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [SerializeField] GameObject bullet_prefab;
+    private Transform bullet_spawn;
+    private Collider pickupCollider;  // The collider of the Weapons pickup range.
+
     void Start()
     {
-        this.pickupCollider = GetComponent<Collider>();
-        this.cube_bullet_spawn = transform.Find("bullet_spawn");
-        if (this.cube_bullet_spawn == null)
+        this.pickupCollider = this.GetComponent<Collider>();
+        this.bullet_spawn = this.transform.Find("bullet_spawn");
+        if (this.bullet_spawn == null)
             throw new Exception("Wapons bullet_spawn is null");
     }
 
-    // Update is called once per frame
     void Update()
     {
-        if (Input.GetMouseButtonDown((int)MouseButton.Left) && this.GetComponent<Item>().isEquipped)
+        if (Input.GetButtonDown("Shoot") && this.GetComponent<Item>().isEquipped)
         {
             this.Shoot();
         }
@@ -28,9 +25,7 @@ public class Weapon : MonoBehaviour
 
     void Shoot()
     {
-        Vector3 position_spawner = cube_bullet_spawn.position;
-        Vector3 facing = cube_bullet_spawn.forward;
-        GameObject newBullet = Instantiate(bullet_prefab, position_spawner, cube_bullet_spawn.rotation);
+        GameObject newBullet = Instantiate(this.bullet_prefab, this.bullet_spawn.position, this.bullet_spawn.rotation);  // Creats a new bullet
         Bullet bullet_script = newBullet.GetComponent<Bullet>();
         bullet_script.SetParentCollider(pickupCollider);
     }

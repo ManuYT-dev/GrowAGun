@@ -16,7 +16,7 @@ public class Bullet : MonoBehaviour
 
     void Start()
     {
-        Destroy(this.gameObject, delete_after);
+        Destroy(this.gameObject, this.delete_after);
         this.GetComponent<Rigidbody>().linearVelocity = transform.forward * this.speed;
     }
 
@@ -29,10 +29,9 @@ public class Bullet : MonoBehaviour
     {
         if (other == this.parent_collider) return;
 
-        Entity entity = other.GetComponent<Entity>();
-        if (entity != null)
+        if (other.TryGetComponent<Entity>(out Entity entity))
         {
-            entity.TakeDamage(10);
+            entity.TakeDamage(this.damage);
         }
         Destroy(this.gameObject);
     }

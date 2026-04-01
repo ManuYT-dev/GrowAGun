@@ -105,13 +105,23 @@ public class CharacterControlMovement : MonoBehaviour
         {
             Vector3 characterHeight = characterController.transform.localScale;
             characterHeight.y /= 2f;
-            characterController.transform.localScale = characterHeight;           
+            characterController.transform.localScale = characterHeight;
+
+            Transform weapon_handle = characterController.transform.Find("Cube");  // Cube ist die Hand, in der der Player die Waffe hällt. 
+            Vector3 handleHeight = weapon_handle.localScale;
+            handleHeight.y *= 2f;
+            weapon_handle.localScale = handleHeight;
         }
         else if (Input.GetKeyUp(KeyCode.LeftControl))
         {
             Vector3 characterHeight = characterController.transform.localScale;
             characterHeight.y *= 2f;
             characterController.transform.localScale = characterHeight;
+
+            Transform weapon_handle = characterController.transform.Find("Cube");
+            Vector3 handleHeight = weapon_handle.localScale;
+            handleHeight.y /= 2f;
+            weapon_handle.localScale = handleHeight;
         }
     }
 

@@ -1,185 +1,80 @@
 using UnityEngine;
-using UnityEngine.UI;
-using TMPro;
+
 
 [SelectionBase] // Verhindert, dass man versehentlich Kinder des Objekts im Editor anklickt
-public class Item : MonoBehaviour
+public class Item : Interactable
 {
-    [Header("Settings")]
-    [Range(0.1f, 5f)] public float holdDuration = 1.0f;
-
     [Header("State")]
     public bool isEquipped = false;
-    public bool isOnGround = true;
-
-    [Header("Visuals")]
-    [SerializeField] private Vector3 uiOffset = new Vector3(0, 1.5f, 0);
-
-    private float _timer;
-    private float Timer
+    [SerializeField] bool _isonground = true;
+    public bool IsOnGround
     {
-        get => _timer;
+        get
+        {
+            return _isonground;
+        }
         set
         {
-            _timer = Mathf.Clamp(value, 0, holdDuration);
-            if (progressBar != null)
-                progressBar.fillAmount = _timer / holdDuration;
+            _isonground = value;
+            if (value)
+            {
+                this.ShowText();
+            }
+            else
+            {
+                this.HideText();
+            }
         }
     }
 
-    private bool playerInRange;
+    [Header("Visuals")]
     private Inventory cachedInventory;
-    private GameObject canvasObj;
-    private Image progressBar;
-    private Transform mainCamTransform;
 
-    void Start()
+    public override void Interact(Entity interacting_entity)
     {
-        mainCamTransform = Camera.main.transform;
-        if (isOnGround) CreateUIPrompt();
-    }
-
-    void Update()
-    {
-        if (!playerInRange || !isOnGround) return;
-
-        HandleInput();
-        UpdateUIOrientation();
-    }
-
-    private void UpdateUIOrientation()
-    {
-        if (this.canvasObj == null) return;
-        this.canvasObj.transform.rotation = mainCamTransform.rotation;
-    }
-
-    private void HandleInput()
-    {
-        if (Input.GetButton("Pickup"))
-        {
-            Timer += Time.deltaTime;
-            if (Timer >= holdDuration) Pickup();
-        }
-        else
-        {
-            if (Timer > 0) Timer -= Time.deltaTime;
-        }
+        this.cachedInventory = interacting_entity.gameObject.GetComponent<Inventory>();
+        this.Pickup();
     }
 
     public void Equip()
     {
-        this.Show();
         this.isEquipped = true;
-        this.isOnGround = false;
+        this.IsOnGround = false;
+        this.Show();
     }
 
     public void UnEquip()
     {
-        this.Hide();
         this.isEquipped = false;
-        this.isOnGround = false;
+        this.IsOnGround = false;
+        this.Hide();
     }
 
     public void Pickup()
     {
-        if (!isOnGround) return;
-
-        isOnGround = false;
-        isEquipped = false;
+        if (!IsOnGround) return;
 
         if (cachedInventory != null)
         {
             cachedInventory.AddItem(this);
+            this.UnEquip(); // Wir ballern es nur ins Inv nicht instant equipen
         }
-        this.Hide();
     }
 
     public void Drop()
     {
-        this.Show(true);
-        isOnGround = true;
+        IsOnGround = true;
         isEquipped = false;
-        Timer = 0;
+        this.gameObject.transform.parent = null;
     }
 
     public void Hide()
-    // Kann nur auﬂerhalb gecalled werden
     {
-        if (this.canvasObj != null) this.canvasObj.SetActive(false);
         this.gameObject.SetActive(false);
     }
 
-    public void Show(bool show_text = false)
+    public void Show()
     {
-    // Show text zeigt denn pickup text
-        if (this.canvasObj != null && show_text) this.canvasObj.SetActive(true);
         this.gameObject.SetActive(true);
-    }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("Player"))
-        {
-            playerInRange = true;
-
-            if (cachedInventory == null)
-                cachedInventory = other.GetComponent<Inventory>();
-
-            if (this.canvasObj != null) this.canvasObj.SetActive(isOnGround);
-        }
-    }
-
-    private void OnTriggerExit(Collider other)
-    {
-        if (other.CompareTag("Player"))
-        {
-            playerInRange = false;
-            Timer = 0;
-            if (this.canvasObj != null) this.canvasObj.SetActive(false);
-        }
-    }
-    private void CreateUIPrompt()
-    {
-        this.canvasObj = new GameObject("InteractionUI");
-        this.canvasObj.transform.SetParent(this.transform);
-        this.canvasObj.transform.localPosition = new Vector3(0, 1.5f, 0);
-        Canvas canvas = this.canvasObj.AddComponent<Canvas>();
-        canvas.renderMode = RenderMode.WorldSpace;
-        this.canvasObj.transform.localScale = new Vector3(0.01f, 0.01f, 0.01f);
-
-        GameObject textObj = new GameObject("PromptText");
-        textObj.transform.SetParent(this.canvasObj.transform, false);
-        TextMeshProUGUI text = textObj.AddComponent<TextMeshProUGUI>();
-        text.text = "Halte [E] zum Aufheben";
-        text.fontSize = 20;
-        text.alignment = TextAlignmentOptions.Center;
-
-        Sprite whiteSprite = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 4, 4), Vector2.one * 0.5f);
-
-        GameObject bgObj = new GameObject("BarBackground");
-        bgObj.transform.SetParent(this.canvasObj.transform, false);
-        RectTransform bgRect = bgObj.AddComponent<RectTransform>();
-        bgRect.sizeDelta = new Vector2(100, 10);
-        bgRect.anchoredPosition = new Vector3(0, -20, 0);
-
-        Image bgImage = bgObj.AddComponent<Image>();
-        bgImage.sprite = whiteSprite;
-        bgImage.color = new Color(0, 0, 0, 0.5f);
-
-        GameObject fillObj = new GameObject("BarFill");
-        fillObj.transform.SetParent(bgObj.transform, false);
-        RectTransform fillRect = fillObj.AddComponent<RectTransform>();
-        fillRect.anchorMin = Vector2.zero;
-        fillRect.anchorMax = Vector2.one;
-        fillRect.sizeDelta = Vector2.zero;
-
-        this.progressBar = fillObj.AddComponent<Image>();
-        this.progressBar.sprite = whiteSprite;
-        this.progressBar.color = Color.green;
-        this.progressBar.type = Image.Type.Filled;
-        this.progressBar.fillMethod = Image.FillMethod.Horizontal;
-        this.progressBar.fillAmount = 0f;
-
-        this.canvasObj.SetActive(false);
     }
 }

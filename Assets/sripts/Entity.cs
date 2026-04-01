@@ -27,11 +27,9 @@ public class Entity : MonoBehaviour
         if (this.currentItem != null)
         {
             Transform itemTransform = currentItem.transform;
-            itemTransform.SetParent(itemSocket);
+            itemTransform.parent = itemSocket;
 
-            itemTransform.localPosition = Vector3.zero;
-            itemTransform.localRotation = Quaternion.identity;
-
+            itemTransform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
             currentItem.Equip();
         }
     }
@@ -40,7 +38,6 @@ public class Entity : MonoBehaviour
     {
         if (this.currentItem != null)
         {
-            this.currentItem.transform.parent = null;
             this.currentItem.Drop();
         }
     }

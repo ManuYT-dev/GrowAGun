@@ -8,11 +8,11 @@ public class Inventory : MonoBehaviour
     [SerializeField] private Item[] items = new Item[8];
     [SerializeField] private Transform ItemLocation;
     [SerializeField] private Entity entity;
+    private int current_idx;
 
     public void Start()
     {
         Transform _ = this.transform.Find("Inventory").transform;
-        print(_.gameObject);
         if (_ != null)
         {
             this.ItemLocation = _;
@@ -33,7 +33,6 @@ public class Inventory : MonoBehaviour
             {
                 if (this.ItemLocation != null) newItem.transform.parent = this.ItemLocation;
                 this.items[i] = newItem;
-                Debug.Log("Item zum Inventar hinzugefügt: " + newItem.name);
                 break;
             }
         }
@@ -49,24 +48,24 @@ public class Inventory : MonoBehaviour
                 this.entity.currentItem.transform.parent = ItemLocation;
             }
             entity.HoldItem(this.items[idx]);
+            this.current_idx = idx;
         }
     }
 
     public void keyHandler()
     {
-        if (Input.GetButton("Slot1"))
+        if (Input.GetButtonDown("Slot1"))
         {
-            print("Slot1");
             this.EquipItem(0);
         }
-        if (Input.GetButton("Slot2"))
+        if (Input.GetButtonDown("Slot2"))
         {
-            print("Slot2");
             this.EquipItem(1);
         }
-        if (Input.GetButton("Drop"))
+        if (Input.GetButtonDown("Drop"))
         {
             this.entity.DropItem();
+            this.items[this.current_idx] = null;
         }
     }
 }
