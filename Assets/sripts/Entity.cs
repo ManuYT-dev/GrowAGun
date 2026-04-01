@@ -3,8 +3,8 @@ using UnityEngine;
 public class Entity : MonoBehaviour
 {
     public float health = 100;
+    public Item currentItem;
     [SerializeField] private Transform itemSocket;
-    [SerializeField] private Item currentItem;
 
     public void Init(float health)
     {
@@ -32,8 +32,7 @@ public class Entity : MonoBehaviour
             itemTransform.localPosition = Vector3.zero;
             itemTransform.localRotation = Quaternion.identity;
 
-            currentItem.isEquipped = true;
-            currentItem.isOnGround = false;
+            currentItem.Equip();
         }
     }
 
@@ -41,6 +40,7 @@ public class Entity : MonoBehaviour
     {
         if (this.currentItem != null)
         {
+            this.currentItem.transform.parent = null;
             this.currentItem.Drop();
         }
     }

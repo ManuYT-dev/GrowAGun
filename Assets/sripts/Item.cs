@@ -66,26 +66,54 @@ public class Item : MonoBehaviour
         }
     }
 
+    public void Equip()
+    {
+        this.Show();
+        this.isEquipped = true;
+        this.isOnGround = false;
+    }
+
+    public void UnEquip()
+    {
+        this.Hide();
+        this.isEquipped = false;
+        this.isOnGround = false;
+    }
+
     public void Pickup()
     {
         if (!isOnGround) return;
 
         isOnGround = false;
-        isEquipped = true;
-
-        if (this.canvasObj != null) this.canvasObj.SetActive(false);
+        isEquipped = false;
 
         if (cachedInventory != null)
         {
             cachedInventory.AddItem(this);
         }
+        this.Hide();
     }
 
     public void Drop()
     {
+        this.Show(true);
         isOnGround = true;
         isEquipped = false;
         Timer = 0;
+    }
+
+    public void Hide()
+    // Kann nur auﬂerhalb gecalled werden
+    {
+        if (this.canvasObj != null) this.canvasObj.SetActive(false);
+        this.gameObject.SetActive(false);
+    }
+
+    public void Show(bool show_text = false)
+    {
+    // Show text zeigt denn pickup text
+        if (this.canvasObj != null && show_text) this.canvasObj.SetActive(true);
+        this.gameObject.SetActive(true);
     }
 
     private void OnTriggerEnter(Collider other)
