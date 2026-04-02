@@ -200,6 +200,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
   bullet_prefab: {fileID: 31943300167801879, guid: 63beab7101c59054d892a89d01a917f3, type: 3}
+  shootInterval: 1.5
 --- !u!114 &141162836
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -214,8 +215,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Item
   holdDuration: 1
   isEquipped: 0
-  isOnGround: 1
-  uiOffset: {x: 0, y: 1.5, z: 0}
+  _isonground: 1
 --- !u!135 &141162837
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -1850,8 +1850,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
   health: 100
-  itemSocket: {fileID: 1127103601}
   currentItem: {fileID: 0}
+  itemSocket: {fileID: 1127103601}
 --- !u!114 &1769642663
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1873,6 +1873,8 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+  ItemLocation: {fileID: 0}
+  entity: {fileID: 0}
 --- !u!1 &2089401241
 GameObject:
   m_ObjectHideFlags: 0

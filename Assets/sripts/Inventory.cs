@@ -1,7 +1,4 @@
-using System;
-using System.Collections.Generic;
 using UnityEngine;
-using static UnityEditor.Progress;
 
 public class Inventory : MonoBehaviour
 {
@@ -40,15 +37,18 @@ public class Inventory : MonoBehaviour
 
     public void EquipItem(int idx)
     {
+        print("Equip called");
         if (this.TryGetComponent<Entity>(out var entity))
         {
             if (this.entity.currentItem != null)
             {
+                print("Unequiping");
                 this.entity.currentItem.UnEquip();
                 this.entity.currentItem.transform.parent = ItemLocation;
             }
             entity.HoldItem(this.items[idx]);
             this.current_idx = idx;
+            print("Equiping");
         }
     }
 

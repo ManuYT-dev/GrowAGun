@@ -39,6 +39,7 @@ public class Entity : MonoBehaviour
         if (this.currentItem != null)
         {
             this.currentItem.Drop();
+            this.currentItem = null;
         }
     }
 }

@@ -4,8 +4,10 @@ using UnityEngine;
 public class Weapon : MonoBehaviour
 {
     [SerializeField] GameObject bullet_prefab;
+    [Range(0.0001f, 5f)] [SerializeField] float shootInterval;
     private Transform bullet_spawn;
     private Collider pickupCollider;  // The collider of the Weapons pickup range.
+    private float lastShoot = float.MinValue;
 
     void Start()
     {
@@ -25,8 +27,12 @@ public class Weapon : MonoBehaviour
 
     void Shoot()
     {
-        GameObject newBullet = Instantiate(this.bullet_prefab, this.bullet_spawn.position, this.bullet_spawn.rotation);  // Creats a new bullet
-        Bullet bullet_script = newBullet.GetComponent<Bullet>();
-        bullet_script.SetParentCollider(pickupCollider);
+        if (this.lastShoot + this.shootInterval < Time.time)
+        {
+            GameObject newBullet = Instantiate(this.bullet_prefab, this.bullet_spawn.position, this.bullet_spawn.rotation);  // Creats a new bullet
+            Bullet bullet_script = newBullet.GetComponent<Bullet>();
+            bullet_script.SetParentCollider(pickupCollider);
+            lastShoot = Time.time;
+        }
     }
 }
