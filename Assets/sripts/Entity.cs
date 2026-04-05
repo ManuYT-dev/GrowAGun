@@ -2,14 +2,9 @@ using UnityEngine;
 
 public class Entity : MonoBehaviour
 {
-    public float health = 100;
-    public Item currentItem;
-    [SerializeField] private Transform itemSocket;
-
-    public void Init(float health)
-    {
-        this.health = health;
-    }
+    [SerializeField] float health = 100;
+    [SerializeField] Transform itemSocket;
+    public Item CurrentItem { get; private set; } = null;
 
     public void TakeDamage(float damage)
     {
@@ -23,23 +18,22 @@ public class Entity : MonoBehaviour
 
     public void HoldItem(Item newItem)
     {
-        this.currentItem = newItem;
-        if (this.currentItem != null)
-        {
-            Transform itemTransform = currentItem.transform;
-            itemTransform.parent = itemSocket;
+        this.CurrentItem = newItem;
+        if (this.CurrentItem == null) return;
 
-            itemTransform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
-            currentItem.Equip();
-        }
+        Transform itemTransform = this.CurrentItem.transform;
+        itemTransform.parent = itemSocket;
+
+        itemTransform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+        this.CurrentItem.Equip();
     }
 
     public void DropItem()
     {
-        if (this.currentItem != null)
+        if (this.CurrentItem != null)
         {
-            this.currentItem.Drop();
-            this.currentItem = null;
+            this.CurrentItem.Drop();
+            this.CurrentItem = null;
         }
     }
 }

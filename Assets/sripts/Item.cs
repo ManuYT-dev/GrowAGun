@@ -1,21 +1,17 @@
 using UnityEngine;
 
 
-[SelectionBase] // Verhindert, dass man versehentlich Kinder des Objekts im Editor anklickt
 public class Item : Interactable
 {
-    [Header("State")]
-    public bool isEquipped = false;
-    [SerializeField] bool _isonground = true;
     public bool IsOnGround
     {
         get
         {
-            return _isonground;
+            return _IsOnGround;
         }
         set
         {
-            _isonground = value;
+            _IsOnGround = value;
             if (value)
             {
                 this.ShowText();
@@ -27,7 +23,10 @@ public class Item : Interactable
         }
     }
 
-    [Header("Visuals")]
+    [Header("State")]
+    public bool IsEquipped = false;
+    [SerializeField] bool _IsOnGround = true;
+
     private Inventory cachedInventory;
 
     public override void Interact(Entity interacting_entity)
@@ -38,14 +37,14 @@ public class Item : Interactable
 
     public void Equip()
     {
-        this.isEquipped = true;
+        this.IsEquipped = true;
         this.IsOnGround = false;
         this.Show();
     }
 
     public void UnEquip()
     {
-        this.isEquipped = false;
+        this.IsEquipped = false;
         this.IsOnGround = false;
         this.Hide();
     }
@@ -57,14 +56,14 @@ public class Item : Interactable
         if (cachedInventory != null)
         {
             cachedInventory.AddItem(this);
-            this.UnEquip(); // Wir ballern es nur ins Inv nicht instant equipen
+            this.UnEquip(); // Nur Item in das Inventar reinlegen und nicht Equipen
         }
     }
 
     public void Drop()
     {
-        IsOnGround = true;
-        isEquipped = false;
+        this.IsOnGround = true;
+        this.IsEquipped = false;
         this.gameObject.transform.parent = null;
     }
 

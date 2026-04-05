@@ -160,7 +160,6 @@ GameObject:
   m_Component:
   - component: {fileID: 141162834}
   - component: {fileID: 141162835}
-  - component: {fileID: 141162836}
   - component: {fileID: 141162837}
   m_Layer: 0
   m_Name: Weapon
@@ -178,7 +177,7 @@ Transform:
   m_GameObject: {fileID: 141162833}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 20.70607, y: 1.0123833, z: 1.2058042}
+  m_LocalPosition: {x: 21, y: 1.0123833, z: 1.036}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -199,23 +198,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c87e9ad520bc6f643a1e190ca6481018, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
+  holdDuration: 1
+  IsEquipped: 0
+  _IsOnGround: 1
   bullet_prefab: {fileID: 31943300167801879, guid: 63beab7101c59054d892a89d01a917f3, type: 3}
   shootInterval: 1.5
---- !u!114 &141162836
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 141162833}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8225a690838b87445b4e80f4f07af260, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Item
-  holdDuration: 1
-  isEquipped: 0
-  _isonground: 1
 --- !u!135 &141162837
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -748,13 +735,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 431276962}
   serializedVersion: 2
-  m_LocalRotation: {x: 1, y: 0, z: 0, w: 0}
-  m_LocalPosition: {x: 0, y: 0, z: -0.366}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0.929}
   m_LocalScale: {x: 0.15155, y: 0.13234, z: -0.022304}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 141162834}
-  m_LocalEulerAnglesHint: {x: 180, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!23 &431276965
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -839,7 +826,7 @@ Transform:
   m_GameObject: {fileID: 773588754}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0.549}
   m_LocalScale: {x: 0.09084, y: 0.08785282, z: 0.73289}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -978,13 +965,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1127103600}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 0, y: 0, z: 0.789}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0.813}
   m_LocalScale: {x: 0.21155, y: 0.27722, z: 0.22936}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1769642660}
-  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &1127103602
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1091,7 +1078,7 @@ Transform:
   m_GameObject: {fileID: 1191316032}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5, y: 0.5, z: -0.5, w: 0.5}
-  m_LocalPosition: {x: 0, y: 0.6, z: 0.45}
+  m_LocalPosition: {x: 0, y: 0.6, z: 0.431}
   m_LocalScale: {x: 0.2, y: 0.3, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1454,7 +1441,7 @@ Transform:
   m_GameObject: {fileID: 1440874676}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.6, z: 0.25}
+  m_LocalPosition: {x: 0, y: 0.6, z: 0.178}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1850,7 +1837,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
   health: 100
-  currentItem: {fileID: 0}
   itemSocket: {fileID: 1127103601}
 --- !u!114 &1769642663
 MonoBehaviour:

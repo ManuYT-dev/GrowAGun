@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 public class Interactable : MonoBehaviour
 {
-    [Header("Settings")]
+    [Header("Interaction Settings")]
     [Range(0.1f, 5f)] public float holdDuration = 1.0f;
 
     private GameObject canvasObj;
@@ -26,12 +26,12 @@ public class Interactable : MonoBehaviour
     private bool active = true;
     private Entity player;
 
-    void Start()
+    protected virtual void Start()
     {
         this.CreateUIPrompt();
     }
 
-    void Update()
+    protected virtual void Update()
     {
         if (!playerInRange) return;
 
@@ -72,12 +72,12 @@ public class Interactable : MonoBehaviour
     {
         if (Input.GetButton("Pickup"))
         {
-            Timer += Time.deltaTime;
-            if (Timer >= holdDuration) Interact(this.player);
+            this.Timer += Time.deltaTime;
+            if (this.Timer >= holdDuration) Interact(this.player);
         }
         else
         {
-            if (Timer > 0) Timer -= Time.deltaTime;
+            if (this.Timer > 0) this.Timer -= Time.deltaTime;
         }
     }
 
@@ -96,6 +96,7 @@ public class Interactable : MonoBehaviour
     {
         if (other.CompareTag("Player") && this.active)
         {
+            this.Timer = 0;
             playerInRange = false;
             this.player = null;
 

@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class Inventory : MonoBehaviour
 {
-    [SerializeField] private Item[] items = new Item[8];
-    [SerializeField] private Transform ItemLocation;
-    [SerializeField] private Entity entity;
+    [SerializeField] Item[] items = new Item[8];
+    [SerializeField] Transform ItemLocation;
+    [SerializeField] Entity entity;
     private int current_idx;
 
     public void Start()
@@ -37,18 +37,15 @@ public class Inventory : MonoBehaviour
 
     public void EquipItem(int idx)
     {
-        print("Equip called");
         if (this.TryGetComponent<Entity>(out var entity))
         {
-            if (this.entity.currentItem != null)
+            if (this.entity.CurrentItem != null)
             {
-                print("Unequiping");
-                this.entity.currentItem.UnEquip();
-                this.entity.currentItem.transform.parent = ItemLocation;
+                this.entity.CurrentItem.UnEquip();
+                this.entity.CurrentItem.transform.parent = ItemLocation;
             }
             entity.HoldItem(this.items[idx]);
             this.current_idx = idx;
-            print("Equiping");
         }
     }
 
