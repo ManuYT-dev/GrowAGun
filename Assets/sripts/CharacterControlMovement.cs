@@ -1,31 +1,66 @@
-using UnityEngine;
 using System;
+using UnityEngine;
+using UnityEngine.InputSystem;
 
 
 public class CharacterControlMovement : MonoBehaviour
 {
-    [SerializeField] Camera fpcamera;
-    [SerializeField] float speed = 5f;
     [SerializeField] float gravity = 9.81f;
-    [SerializeField] float jumpheight = 1f;
+    [SerializeField] float default_speed;
+    [SerializeField] float jumpheight;
+    [SerializeField] float dpi;
+    [SerializeField] Camera fpcamera;
     private float fallspeed;
+    private float cur_speed;
+    private float xRotation = 0f;
     private CharacterController CharacterController;
+    private Vector2 lookInput;
+    private Vector2 moveInput;
 
+    private void Awake()
+    {
+        if (!TryGetComponent(out this.CharacterController))
+            throw new Exception("Player has no CharacterController");
+    }
 
     void Start()
     {
-        if (!TryGetComponent(out this.CharacterController)) throw new Exception("Player has no CharacterController");
+        this.cur_speed = this.default_speed;
         this.fpcamera.tag = "MainCamera";
     }
 
     void Update()
     {
-        VerticalMovement();
         Lookaround();
-        Keybindspressed();
+        VerticalMovement();
+        HorizontalMovement();
+    }
+    
+    public void Lookaround()
+    {
+        float mouseX = this.lookInput.x * this.dpi * Time.deltaTime;
+        float mouseY = this.lookInput.y * this.dpi * Time.deltaTime;             
+        this.xRotation -= mouseY;
+        this.xRotation = Mathf.Clamp(xRotation, -80f, 80f);
+        this.fpcamera.transform.localRotation = Quaternion.Euler(this.xRotation, 0f, 0f);
+        this.CharacterController.transform.Rotate(0f, mouseX, 0f);
     }
 
-    public void Movement()
+    public void VerticalMovement()
+    {
+        if (this.CharacterController.isGrounded && this.fallspeed <= 0)
+        {
+             this.fallspeed = -1f;
+        }
+        else
+        {
+            this.fallspeed -= this.gravity * Time.deltaTime;
+        }
+        Vector3 verticalMove = new(0, this.fallspeed, 0);
+        this.CharacterController.Move(verticalMove * Time.deltaTime);
+    }
+
+    private void HorizontalMovement()
     {
         Vector3 forward = transform.forward;
         Vector3 right = transform.right;
@@ -33,51 +68,45 @@ public class CharacterControlMovement : MonoBehaviour
         forward.y = 0f;
         right.y = 0f;
 
-        Vector3 move = forward * Input.GetAxis("Vertical") + right * Input.GetAxis("Horizontal");
+        Vector3 move_f = forward * this.moveInput.y;
+        Vector3 move_r = right * this.moveInput.x;
+        Vector3 move = move_f + move_r;
         move.Normalize();
-        move *= this.speed;
-
+        move *= this.cur_speed;
         this.CharacterController.Move(move * Time.deltaTime);
     }
 
-    private float xRotation = 0f;
-    public void Lookaround()
+    // KEYBINDS
+
+    private void OnLook(InputValue value) => this.lookInput = value.Get<Vector2>();
+    private void OnVe(InputValue value) => this.moveInput = value.Get<Vector2>();
+    private void OnJump()
     {
-        float mouseX = Input.GetAxis("Mouse X") * 400f * Time.deltaTime;
-        float mouseY = Input.GetAxis("Mouse Y") * 400f * Time.deltaTime;             
-        xRotation -= mouseY;
-        xRotation = Mathf.Clamp(xRotation, -80f, 80f);
-        fpcamera.transform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
-        this.CharacterController.transform.Rotate(0f, mouseX, 0f);
+        bool actuallyGrounded = this.CharacterController.isGrounded ||
+                            Physics.Raycast(transform.position, Vector3.down, 1.1f);
+        if (actuallyGrounded)
+        {
+            this.fallspeed = Mathf.Sqrt(this.jumpheight * 2f * this.gravity);
+        }
     }
 
-    public void VerticalMovement()
+    private void OnSprint(InputValue value)
     {
-        if (this.CharacterController.isGrounded)
+        if (value.isPressed)
         {
-            this.fallspeed = -1f;
-            if (Input.GetButtonDown("Jump")) this.fallspeed = Mathf.Sqrt(2 * this.jumpheight * this.gravity);
+            this.cur_speed = this.default_speed * 1.4f;
+            this.fpcamera.fieldOfView = 90;
         }
         else
         {
-            this.fallspeed -= this.gravity * Time.deltaTime;
+            this.cur_speed = this.default_speed;
+            this.fpcamera.fieldOfView = 80;
         }
-        this.CharacterController.Move(new Vector3(0, this.fallspeed * Time.deltaTime, 0));
     }
-    private void Keybindspressed()
+
+    private void OnCrouch(InputValue value)
     {
-        // Hier ifs kein else if sonst kann man nur shift oder control in einem frame man soll aber beides können
-        if (Input.GetKeyDown(KeyCode.LeftShift))
-        {
-            speed = 7f;
-            fpcamera.fieldOfView = 90;
-        }
-        if (Input.GetKeyUp(KeyCode.LeftShift))
-        {
-            speed = 5f;
-            fpcamera.fieldOfView = 80;
-        }
-        if (Input.GetKeyDown(KeyCode.LeftControl))
+        if (value.isPressed)
         {
             Vector3 characterHeight = this.CharacterController.transform.localScale;
             characterHeight.y /= 2f;
@@ -88,7 +117,7 @@ public class CharacterControlMovement : MonoBehaviour
             handleHeight.y *= 2f;
             weapon_handle.localScale = handleHeight;
         }
-        if (Input.GetKeyUp(KeyCode.LeftControl))
+        else
         {
             Vector3 characterHeight = this.CharacterController.transform.localScale;
             characterHeight.y *= 2f;
@@ -99,10 +128,5 @@ public class CharacterControlMovement : MonoBehaviour
             handleHeight.y /= 2f;
             weapon_handle.localScale = handleHeight;
         }
-        if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.S))
-        {
-            this.Movement();
-        }
     }
-
 }
