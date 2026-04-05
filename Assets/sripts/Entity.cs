@@ -4,7 +4,7 @@ public class Entity : MonoBehaviour
 {
     [SerializeField] float health = 100;
     [SerializeField] Transform itemSocket;
-    public Item CurrentItem { get; private set; } = null;
+    public Item CurrentItem;
 
     public void TakeDamage(float damage)
     {
@@ -21,11 +21,7 @@ public class Entity : MonoBehaviour
         this.CurrentItem = newItem;
         if (this.CurrentItem == null) return;
 
-        Transform itemTransform = this.CurrentItem.transform;
-        itemTransform.parent = itemSocket;
-
-        itemTransform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
-        this.CurrentItem.Equip();
+        this.CurrentItem.Equip(this.itemSocket);
     }
 
     public void DropItem()

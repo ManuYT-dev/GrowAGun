@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 
@@ -29,14 +30,23 @@ public class Item : Interactable
 
     private Inventory cachedInventory;
 
+    protected override void Start()
+    {
+        base.Start();
+        this.InteractionText = "Hold E to pickup";
+    }
+
     public override void Interact(Entity interacting_entity)
     {
         this.cachedInventory = interacting_entity.gameObject.GetComponent<Inventory>();
         this.Pickup();
     }
 
-    public void Equip()
+    public void Equip(Transform hand)
     {
+        // Hand ist der Ort wo das Item sein soll/gehalten werden soll.
+        this.transform.parent = hand;
+        this.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
         this.IsEquipped = true;
         this.IsOnGround = false;
         this.Show();

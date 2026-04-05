@@ -9,6 +9,19 @@ public class Interactable : MonoBehaviour
 
     private GameObject canvasObj;
     private Image progressBar;
+    private string _interactiontext;
+    protected string InteractionText
+    {
+        get
+        {
+            return _interactiontext;
+        }
+        set
+        {
+            _interactiontext = value;
+            this.CreateUIPrompt();
+        }
+    }
 
     private float _timer;
     private float Timer
@@ -26,13 +39,26 @@ public class Interactable : MonoBehaviour
     private bool active = true;
     private Entity player;
 
+
     protected virtual void Start()
+    // Wenn man bei einer anderen classe Start benutzen will muss man das machen:
+    // protected override void Start()
+    // {
+    //      this.InteractionText = "dein label text";
+    //      "der code in deiner start"
+    // }
     {
-        this.CreateUIPrompt();
+        this.InteractionText = ""; // Default text
     }
 
     protected virtual void Update()
     {
+    // Wenn man bei einer anderen classe Update benutzen will muss man das machen:
+    // protected override void Update()
+    // {
+    //      base.Update();
+    //      "der code in deiner update"
+    // }
         if (!playerInRange) return;
 
         this.HandleInput();
@@ -116,7 +142,7 @@ public class Interactable : MonoBehaviour
         GameObject textObj = new GameObject("PromptText");
         textObj.transform.SetParent(this.canvasObj.transform, false);
         TextMeshProUGUI text = textObj.AddComponent<TextMeshProUGUI>();
-        text.text = "Halte [E] zum Aufheben";
+        text.text = this.InteractionText;
         text.fontSize = 20;
         text.alignment = TextAlignmentOptions.Center;
 

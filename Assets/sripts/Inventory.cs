@@ -61,8 +61,10 @@ public class Inventory : MonoBehaviour
         }
         if (Input.GetButtonDown("Drop"))
         {
+            if (this.current_idx == -1) return;
             this.entity.DropItem();
             this.items[this.current_idx] = null;
+            this.current_idx = -1;
         }
     }
 }
