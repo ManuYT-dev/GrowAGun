@@ -1,39 +1,28 @@
 using UnityEngine;
+using System;
 
 
 public class CharacterControlMovement : MonoBehaviour
 {
-    private CharacterController characterController;
-    public Camera fpcamera;
-    private float moveinput;
-    private float turninput;
-    private float jumpforce = 1f;
-    public float speed = 5f;
-    public float gravity = 9.81f;
+    [SerializeField] Camera fpcamera;
+    [SerializeField] float speed = 5f;
+    [SerializeField] float gravity = 9.81f;
+    [SerializeField] float jumpheight = 1f;
     private float fallspeed;
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private CharacterController CharacterController;
+
+
     void Start()
     {
-        characterController = GetComponent<CharacterController>();
-        fpcamera.tag = "MainCamera";
+        if (!TryGetComponent(out this.CharacterController)) throw new Exception("Player has no CharacterController");
+        this.fpcamera.tag = "MainCamera";
     }
 
-    // Update is called once per frame
     void Update()
     {
-        GetInputMovement();
         VerticalMovement();
         Lookaround();
         Keybindspressed();
-        Movement();  
-    }
-
-   
-    public void GetInputMovement()
-    {
-        moveinput = Input.GetAxis("Vertical");
-        turninput = Input.GetAxis("Horizontal");
     }
 
     public void Movement()
@@ -44,16 +33,11 @@ public class CharacterControlMovement : MonoBehaviour
         forward.y = 0f;
         right.y = 0f;
 
-        forward.Normalize();
-        right.Normalize();
+        Vector3 move = forward * Input.GetAxis("Vertical") + right * Input.GetAxis("Horizontal");
+        move.Normalize();
+        move *= this.speed;
 
-        Vector3 move = forward * moveinput + right * turninput;
-
-        move.y = fallspeed;
-
-        move *= speed;
-
-        characterController.Move(move * Time.deltaTime);
+        this.CharacterController.Move(move * Time.deltaTime);
     }
 
     private float xRotation = 0f;
@@ -64,60 +48,60 @@ public class CharacterControlMovement : MonoBehaviour
         xRotation -= mouseY;
         xRotation = Mathf.Clamp(xRotation, -80f, 80f);
         fpcamera.transform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
-        characterController.transform.Rotate(0f, mouseX, 0f);
+        this.CharacterController.transform.Rotate(0f, mouseX, 0f);
     }
 
     public void VerticalMovement()
     {
-        if (characterController.isGrounded)
+        if (this.CharacterController.isGrounded)
         {
-            fallspeed = -1f;
-        }
-
-        if (characterController.isGrounded && Input.GetButtonDown("Jump"))
-        {
-            fallspeed = Mathf.Sqrt(jumpforce * 2f * gravity);
-            
+            this.fallspeed = -1f;
+            if (Input.GetButtonDown("Jump")) this.fallspeed = Mathf.Sqrt(2 * this.jumpheight * this.gravity);
         }
         else
         {
-            fallspeed -= gravity*Time.deltaTime;
+            this.fallspeed -= this.gravity * Time.deltaTime;
         }
-        
+        this.CharacterController.Move(new Vector3(0, this.fallspeed * Time.deltaTime, 0));
     }
     private void Keybindspressed()
     {
+        // Hier ifs kein else if sonst kann man nur shift oder control in einem frame man soll aber beides können
         if (Input.GetKeyDown(KeyCode.LeftShift))
         {
             speed = 7f;
             fpcamera.fieldOfView = 90;
         }
-        else if (Input.GetKeyUp(KeyCode.LeftShift))
+        if (Input.GetKeyUp(KeyCode.LeftShift))
         {
             speed = 5f;
             fpcamera.fieldOfView = 80;
         }
-        else if (Input.GetKeyDown(KeyCode.LeftControl))
+        if (Input.GetKeyDown(KeyCode.LeftControl))
         {
-            Vector3 characterHeight = characterController.transform.localScale;
+            Vector3 characterHeight = this.CharacterController.transform.localScale;
             characterHeight.y /= 2f;
-            characterController.transform.localScale = characterHeight;
+            this.CharacterController.transform.localScale = characterHeight;
 
-            Transform weapon_handle = characterController.transform.Find("Cube");  // Cube ist die Hand, in der der Player die Waffe hällt. 
+            Transform weapon_handle = this.CharacterController.transform.Find("Cube");  // Cube ist die Hand, in der der Player die Waffe hällt. 
             Vector3 handleHeight = weapon_handle.localScale;
             handleHeight.y *= 2f;
             weapon_handle.localScale = handleHeight;
         }
-        else if (Input.GetKeyUp(KeyCode.LeftControl))
+        if (Input.GetKeyUp(KeyCode.LeftControl))
         {
-            Vector3 characterHeight = characterController.transform.localScale;
+            Vector3 characterHeight = this.CharacterController.transform.localScale;
             characterHeight.y *= 2f;
-            characterController.transform.localScale = characterHeight;
+            this.CharacterController.transform.localScale = characterHeight;
 
-            Transform weapon_handle = characterController.transform.Find("Cube");
+            Transform weapon_handle = this.CharacterController.transform.Find("Cube");
             Vector3 handleHeight = weapon_handle.localScale;
             handleHeight.y /= 2f;
             weapon_handle.localScale = handleHeight;
+        }
+        if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.S))
+        {
+            this.Movement();
         }
     }
 

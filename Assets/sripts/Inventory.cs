@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Inventory : MonoBehaviour
+public class Inventory: MonoBehaviour
 {
     [SerializeField] Item[] items = new Item[8];
     [SerializeField] Transform ItemLocation;
@@ -14,12 +14,12 @@ public class Inventory : MonoBehaviour
         {
             this.ItemLocation = _;
         }
-        this.TryGetComponent<Entity>(out this.entity);
+        this.TryGetComponent(out this.entity);
     }
 
     public void Update()
     {
-        this.keyHandler();
+        this.KeyHandler();
     }
 
     public void AddItem(Item newItem)
@@ -39,17 +39,19 @@ public class Inventory : MonoBehaviour
     {
         if (this.TryGetComponent<Entity>(out var entity))
         {
-            if (this.entity.CurrentItem != null)
+            Item CurItem = this.entity.CurrentItem;
+            if (CurItem != null)
             {
-                this.entity.CurrentItem.UnEquip();
-                this.entity.CurrentItem.transform.parent = ItemLocation;
+                CurItem.UnEquip();
+                if (this.ItemLocation != null) CurItem.transform.parent = this.ItemLocation;
+                else CurItem.transform.parent = null;
             }
             entity.HoldItem(this.items[idx]);
             this.current_idx = idx;
         }
     }
 
-    public void keyHandler()
+    public void KeyHandler()
     {
         if (Input.GetButtonDown("Slot1"))
         {
