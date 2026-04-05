@@ -1838,6 +1838,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Entity
   health: 100
   itemSocket: {fileID: 1127103601}
+  CurrentItem: {fileID: 0}
 --- !u!114 &1769642663
 MonoBehaviour:
   m_ObjectHideFlags: 0
