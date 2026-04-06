@@ -16,9 +16,11 @@ public class CharacterControlMovement : MonoBehaviour
     private CharacterController CharacterController;
     private Vector2 lookInput;
     private Vector2 moveInput;
+    private InputHandler inputHandler;
 
     private void Awake()
     {
+        this.inputHandler = new();
         if (!TryGetComponent(out this.CharacterController))
             throw new Exception("Player has no CharacterController");
     }
@@ -27,6 +29,7 @@ public class CharacterControlMovement : MonoBehaviour
     {
         this.cur_speed = this.default_speed;
         this.fpcamera.tag = "MainCamera";
+        this.AddKeybinds();
     }
 
     void Update()
@@ -77,10 +80,15 @@ public class CharacterControlMovement : MonoBehaviour
     }
 
     // KEYBINDS
-
-    private void OnLook(InputValue value) => this.lookInput = value.Get<Vector2>();
-    private void OnVe(InputValue value) => this.moveInput = value.Get<Vector2>();
-    private void OnJump()
+    private void AddKeybinds()
+    {
+        this.inputHandler.Player.Look.performed += this.Look;
+        this.inputHandler.Player.Move.performed += this.Movement; // WORK IN PROGRESS
+        this.inputHandler.Player.Jump.started += this.Jump;
+    }
+    private void Look(InputAction.CallbackContext context) => this.lookInput = context.ReadValue<Vector2>();
+    private void Movement(InputAction.CallbackContext context) => this.moveInput = context.ReadValue<Vector2>();
+    private void Jump(InputAction.CallbackContext _)
     {
         bool actuallyGrounded = this.CharacterController.isGrounded ||
                             Physics.Raycast(transform.position, Vector3.down, 1.1f);
@@ -90,9 +98,9 @@ public class CharacterControlMovement : MonoBehaviour
         }
     }
 
-    private void OnSprint(InputValue value)
+    private void Sprint(InputAction.CallbackContext context)
     {
-        if (value.isPressed)
+        if (context.canceled)
         {
             this.cur_speed = this.default_speed * 1.4f;
             this.fpcamera.fieldOfView = 90;
@@ -104,9 +112,9 @@ public class CharacterControlMovement : MonoBehaviour
         }
     }
 
-    private void OnCrouch(InputValue value)
+    private void Crouch(InputAction.CallbackContext context)
     {
-        if (value.isPressed)
+        if (context.canceled)
         {
             Vector3 characterHeight = this.CharacterController.transform.localScale;
             characterHeight.y /= 2f;

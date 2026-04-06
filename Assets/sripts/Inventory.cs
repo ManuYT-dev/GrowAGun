@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Inventory: MonoBehaviour
 {
-    [SerializeField] Item[] items = new Item[8];
+    [SerializeField] Item[] Hotbar = new Item[8];
     [SerializeField] Transform ItemLocation;
     [SerializeField] Entity entity;
     private int current_idx;
@@ -24,12 +24,12 @@ public class Inventory: MonoBehaviour
 
     public void AddItem(Item newItem)
     {
-        for (int i = 0; i < this.items.Length; i++)
+        for (int i = 0; i < this.Hotbar.Length; i++)
         {
-            if (this.items[i] == null)
+            if (this.Hotbar[i] == null)
             {
                 if (this.ItemLocation != null) newItem.transform.parent = this.ItemLocation;
-                this.items[i] = newItem;
+                this.Hotbar[i] = newItem;
                 break;
             }
         }
@@ -46,7 +46,7 @@ public class Inventory: MonoBehaviour
                 if (this.ItemLocation != null) CurItem.transform.parent = this.ItemLocation;
                 else CurItem.transform.parent = null;
             }
-            entity.HoldItem(this.items[idx]);
+            entity.HoldItem(this.Hotbar[idx]);
             this.current_idx = idx;
         }
     }
@@ -65,7 +65,7 @@ public class Inventory: MonoBehaviour
         {
             if (this.current_idx == -1) return;
             this.entity.DropItem();
-            this.items[this.current_idx] = null;
+            this.Hotbar[this.current_idx] = null;
             this.current_idx = -1;
         }
     }

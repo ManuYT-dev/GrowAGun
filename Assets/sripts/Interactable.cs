@@ -36,7 +36,7 @@ public class Interactable : MonoBehaviour
     }
 
     private bool playerInRange;
-    private bool active = true;
+    private bool ToggleInteraction = true;
     private Entity player;
 
 
@@ -67,7 +67,7 @@ public class Interactable : MonoBehaviour
 
     public void ShowText()
     {
-        this.active = true;
+        this.ToggleInteraction = true;
         if (this.playerInRange && this.canvasObj != null)
         {
             this.canvasObj.SetActive(true);
@@ -76,7 +76,7 @@ public class Interactable : MonoBehaviour
 
     public void HideText()
     {
-        this.active = false;
+        this.ToggleInteraction = false;
         if (this.canvasObj != null)
         {
             this.canvasObj.SetActive(false);
@@ -114,13 +114,13 @@ public class Interactable : MonoBehaviour
             this.playerInRange = true;
             this.player = other.GetComponent<Entity>();
 
-            if (this.active && this.canvasObj != null) this.canvasObj.SetActive(true);
+            if (this.ToggleInteraction && this.canvasObj != null) this.canvasObj.SetActive(true);
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("Player") && this.active)
+        if (other.CompareTag("Player") && this.ToggleInteraction)
         {
             this.Timer = 0;
             playerInRange = false;
