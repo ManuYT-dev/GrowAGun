@@ -83,8 +83,14 @@ public class CharacterControlMovement : MonoBehaviour
     private void AddKeybinds()
     {
         this.inputHandler.Player.Look.performed += this.Look;
+        this.inputHandler.Player.Look.canceled += this.Look;
         this.inputHandler.Player.Move.performed += this.Movement; // WORK IN PROGRESS
+        this.inputHandler.Player.Move.canceled += this.Movement; // WORK IN PROGRESS
         this.inputHandler.Player.Jump.started += this.Jump;
+        this.inputHandler.Player.Crouch.performed += this.Crouch;
+        this.inputHandler.Player.Crouch.canceled += this.Crouch;
+        this.inputHandler.Player.Sprint.performed += this.Sprint;
+        this.inputHandler.Player.Sprint.canceled += this.Sprint;
     }
     private void Look(InputAction.CallbackContext context) => this.lookInput = context.ReadValue<Vector2>();
     private void Movement(InputAction.CallbackContext context) => this.moveInput = context.ReadValue<Vector2>();
@@ -100,7 +106,7 @@ public class CharacterControlMovement : MonoBehaviour
 
     private void Sprint(InputAction.CallbackContext context)
     {
-        if (context.canceled)
+        if (context.performed)
         {
             this.cur_speed = this.default_speed * 1.4f;
             this.fpcamera.fieldOfView = 90;
@@ -114,7 +120,7 @@ public class CharacterControlMovement : MonoBehaviour
 
     private void Crouch(InputAction.CallbackContext context)
     {
-        if (context.canceled)
+        if (context.performed)
         {
             Vector3 characterHeight = this.CharacterController.transform.localScale;
             characterHeight.y /= 2f;

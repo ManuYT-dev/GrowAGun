@@ -1,5 +1,3 @@
-using UnityEngine;
-
 public class TODO
 {
     // Waffe soll nicht durch wände gehen

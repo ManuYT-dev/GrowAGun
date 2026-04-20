@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 
 public class Item : Interactable
@@ -32,7 +33,11 @@ public class Item : Interactable
     protected override void Start()
     {
         base.Start();
-        this.InteractionText = "Hold E to pickup";
+        string keyboardKey = this.inputHandler.Player.Interact.GetBindingDisplayString(
+        0,
+        "Keyboard&Mouse"
+        );
+        this.InteractionText = $"{keyboardKey} to pickup";
     }
 
     public override void Interact(Entity interacting_entity)

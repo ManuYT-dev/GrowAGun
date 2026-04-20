@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class Interactable : MonoBehaviour
@@ -9,6 +10,7 @@ public class Interactable : MonoBehaviour
 
     private GameObject canvasObj;
     private Image progressBar;
+    protected InputHandler inputHandler;
     private string _interactiontext;
     protected string InteractionText
     {
@@ -48,6 +50,7 @@ public class Interactable : MonoBehaviour
     //      "der code in deiner start"
     // }
     {
+        this.inputHandler = new();
         this.InteractionText = ""; // Default text
     }
 
@@ -96,7 +99,7 @@ public class Interactable : MonoBehaviour
 
     private void HandleInput()
     {
-        if (Input.GetButton("Pickup"))
+        if (this.inputHandler.Player.Interact.IsPressed())
         {
             this.Timer += Time.deltaTime;
             if (this.Timer >= holdDuration) Interact(this.player);
