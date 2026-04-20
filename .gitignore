@@ -1,0 +1,15 @@
+Library/
+Logs/
+Temp/
+obj/
+Build/
+
+.vs/
+*.csproj
+*.sln
+*.user
+*.vsconfig
+
+.plastic/
+
+UserSettings/
