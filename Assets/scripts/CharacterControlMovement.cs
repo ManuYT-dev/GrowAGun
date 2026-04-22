@@ -14,13 +14,10 @@ public class CharacterControlMovement : MonoBehaviour
     private float cur_speed;
     private float xRotation = 0f;
     private CharacterController CharacterController;
-    private Vector2 lookInput;
     private Vector2 moveInput;
-    private InputHandler inputHandler;
 
     private void Awake()
     {
-        this.inputHandler = new();
         if (!TryGetComponent(out this.CharacterController))
             throw new Exception("Player has no CharacterController");
     }
@@ -34,15 +31,14 @@ public class CharacterControlMovement : MonoBehaviour
 
     void Update()
     {
-        Lookaround();
         VerticalMovement();
-        HorizontalMovement();
+        this.HorizontalMovement();
     }
     
-    public void Lookaround()
+    public void Lookaround(Vector2 lookInput)
     {
-        float mouseX = this.lookInput.x * this.dpi * Time.deltaTime;
-        float mouseY = this.lookInput.y * this.dpi * Time.deltaTime;             
+        float mouseX = lookInput.x * this.dpi * Time.deltaTime;
+        float mouseY = lookInput.y * this.dpi * Time.deltaTime;             
         this.xRotation -= mouseY;
         this.xRotation = Mathf.Clamp(xRotation, -80f, 80f);
         this.fpcamera.transform.localRotation = Quaternion.Euler(this.xRotation, 0f, 0f);
@@ -82,17 +78,17 @@ public class CharacterControlMovement : MonoBehaviour
     // KEYBINDS
     private void AddKeybinds()
     {
-        this.inputHandler.Player.Look.performed += this.Look;
-        this.inputHandler.Player.Look.canceled += this.Look;
-        this.inputHandler.Player.Move.performed += this.Movement; // WORK IN PROGRESS
-        this.inputHandler.Player.Move.canceled += this.Movement; // WORK IN PROGRESS
-        this.inputHandler.Player.Jump.started += this.Jump;
-        this.inputHandler.Player.Crouch.performed += this.Crouch;
-        this.inputHandler.Player.Crouch.canceled += this.Crouch;
-        this.inputHandler.Player.Sprint.performed += this.Sprint;
-        this.inputHandler.Player.Sprint.canceled += this.Sprint;
+        InputHandler.Player.Look.performed += this.Look;
+        InputHandler.Player.Look.canceled += this.Look;
+        InputHandler.Player.Move.performed += this.Movement;
+        InputHandler.Player.Move.canceled += this.Movement;
+        InputHandler.Player.Jump.started += this.Jump;
+        InputHandler.Player.Crouch.performed += this.Crouch;
+        InputHandler.Player.Crouch.canceled += this.Crouch;
+        InputHandler.Player.Sprint.performed += this.Sprint;
+        InputHandler.Player.Sprint.canceled += this.Sprint;
     }
-    private void Look(InputAction.CallbackContext context) => this.lookInput = context.ReadValue<Vector2>();
+    private void Look(InputAction.CallbackContext context) => this.Lookaround(context.ReadValue<Vector2>());
     private void Movement(InputAction.CallbackContext context) => this.moveInput = context.ReadValue<Vector2>();
     private void Jump(InputAction.CallbackContext _)
     {

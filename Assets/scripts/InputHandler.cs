@@ -1,25 +1,25 @@
-public class InputHandler
+public static class InputHandler
 {
-    public InputSystem_Actions Controls;
-    public InputSystem_Actions.PlayerActions Player;
-    public InputSystem_Actions.UIActions UIActions;
+    public static InputSystem_Actions Controls;
+    public static InputSystem_Actions.PlayerActions Player;
+    public static InputSystem_Actions.UIActions UIActions;
 
-    public InputHandler()
+    public static void init()
     {
-        this.Controls = new();
-        this.Player = this.Controls.Player;
-        this.UIActions = this.Controls.UI;
+        InputHandler.Controls = new();
+        InputHandler.Player = InputHandler.Controls.Player;
+        InputHandler.UIActions = InputHandler.Controls.UI;
 
-        this.Enable();
+        InputHandler.Enable();
     }
 
-    public void Enable()
+    public static void Enable()
     {
-        this.Controls.Enable();
+        InputHandler.Controls.Enable();
     }
 
-    public void Disable()
+    public static void Disable()
     {
-        this.Controls.Disable();
+        InputHandler.Controls.Disable();
     }
 }

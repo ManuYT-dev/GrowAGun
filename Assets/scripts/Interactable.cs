@@ -10,7 +10,6 @@ public class Interactable : MonoBehaviour
 
     private GameObject canvasObj;
     private Image progressBar;
-    protected InputHandler inputHandler;
     private string _interactiontext;
     protected string InteractionText
     {
@@ -50,7 +49,6 @@ public class Interactable : MonoBehaviour
     //      "der code in deiner start"
     // }
     {
-        this.inputHandler = new();
         this.InteractionText = ""; // Default text
     }
 
@@ -99,7 +97,7 @@ public class Interactable : MonoBehaviour
 
     private void HandleInput()
     {
-        if (this.inputHandler.Player.Interact.IsPressed())
+        if (InputHandler.Player.Interact.IsPressed())
         {
             this.Timer += Time.deltaTime;
             if (this.Timer >= holdDuration) Interact(this.player);

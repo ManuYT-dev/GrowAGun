@@ -9,11 +9,9 @@ public class Weapon : Item
 
     private Transform bullet_spawn;
     private float lastShoot = float.MinValue;
-    private InputHandler inputHandler;
 
     protected override void Start()
     {
-        this.inputHandler = new();
         base.Start();  // Parents start callen
 
         this.bullet_spawn = this.transform.Find("bullet_spawn");
@@ -25,7 +23,7 @@ public class Weapon : Item
     {
         base.Update();  // Parents update callen
         
-        if (this.inputHandler.Player.Attack.triggered && this.IsEquipped)
+        if (InputHandler.Player.Attack.triggered && this.IsEquipped)
         {
             this.Shoot();
         }
