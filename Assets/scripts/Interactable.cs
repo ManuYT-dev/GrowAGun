@@ -49,7 +49,7 @@ public class Interactable : MonoBehaviour
     //      "der code in deiner start"
     // }
     {
-        this.InteractionText = ""; // Default text
+        this.InteractionText = "Default"; // Default text
     }
 
     protected virtual void Update()
@@ -64,6 +64,10 @@ public class Interactable : MonoBehaviour
 
         this.HandleInput();
         this.UpdateUIOrientation();
+    }
+    protected virtual void Interact(Entity interacting_entity)
+    {
+        throw new System.Exception("Implement your own interaction for the object");
     }
 
     public void ShowText()
@@ -90,17 +94,16 @@ public class Interactable : MonoBehaviour
         this.canvasObj.transform.rotation = Camera.main.transform.rotation;
     }
 
-    public virtual void Interact(Entity interacting_entity)
-    {
-        throw new System.Exception("Implement your own interaction for the object");
-    }
-
     private void HandleInput()
     {
         if (InputHandler.Player.Interact.IsPressed())
         {
             this.Timer += Time.deltaTime;
-            if (this.Timer >= holdDuration) Interact(this.player);
+            if (this.Timer >= holdDuration)
+            {
+                this.Interact(this.player);
+                this.Timer = 0;
+            }
         }
         else
         {
@@ -133,6 +136,9 @@ public class Interactable : MonoBehaviour
 
     private void CreateUIPrompt()
     {
+        Transform window = this.transform.Find("InteractionUI");
+        if (window != null) DestroyImmediate(window.gameObject);
+
         this.canvasObj = new GameObject("InteractionUI");
         this.canvasObj.transform.SetParent(this.transform);
         this.canvasObj.transform.localPosition = new Vector3(0, 0.5f, 0);

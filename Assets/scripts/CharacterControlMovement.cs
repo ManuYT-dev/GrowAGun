@@ -6,10 +6,11 @@ using UnityEngine.InputSystem;
 public class CharacterControlMovement : MonoBehaviour
 {
     [SerializeField] float gravity = 9.81f;
-    [SerializeField] float default_speed;
-    [SerializeField] float jumpheight;
-    [SerializeField] float dpi;
+    [SerializeField] float default_speed = 5;
+    [SerializeField] float jumpheight = 3;
+    [SerializeField] float dpi = 15;
     [SerializeField] Camera fpcamera;
+
     private float fallspeed;
     private float cur_speed;
     private float xRotation = 0f;
@@ -31,8 +32,8 @@ public class CharacterControlMovement : MonoBehaviour
 
     void Update()
     {
-        VerticalMovement();
-        this.HorizontalMovement();
+        this.JumpMovement();
+        this.GroundMovement();
     }
     
     public void Lookaround(Vector2 lookInput)
@@ -45,7 +46,7 @@ public class CharacterControlMovement : MonoBehaviour
         this.CharacterController.transform.Rotate(0f, mouseX, 0f);
     }
 
-    public void VerticalMovement()
+    public void JumpMovement()
     {
         if (this.CharacterController.isGrounded && this.fallspeed <= 0)
         {
@@ -59,7 +60,7 @@ public class CharacterControlMovement : MonoBehaviour
         this.CharacterController.Move(verticalMove * Time.deltaTime);
     }
 
-    private void HorizontalMovement()
+    private void GroundMovement()
     {
         Vector3 forward = transform.forward;
         Vector3 right = transform.right;

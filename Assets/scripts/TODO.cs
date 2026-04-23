@@ -4,4 +4,5 @@ public class TODO
     // Waffe soll immer auf screen angezeigt werden mit so krassem shit
     // Inventory aufräumen
     // Testen ob Interactable auch mit Objekten klappt
+    // Fehler die UI wird zusammengedrückt wenn das objekt nicht auf jeder seite gleich groß ist
 }

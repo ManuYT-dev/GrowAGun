@@ -32,7 +32,6 @@ public class Item : Interactable
 
     protected override void Start()
     {
-        base.Start();
         string keyboardKey = InputHandler.Player.Interact.GetBindingDisplayString(
         0,
         "Keyboard&Mouse"
@@ -40,7 +39,7 @@ public class Item : Interactable
         this.InteractionText = $"{keyboardKey} to pickup";
     }
 
-    public override void Interact(Entity interacting_entity)
+    protected override void Interact(Entity interacting_entity)
     {
         this.cachedInventory = interacting_entity.gameObject.GetComponent<Inventory>();
         this.Pickup();
