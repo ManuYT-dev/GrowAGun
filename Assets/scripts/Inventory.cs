@@ -9,7 +9,7 @@ public class Inventory: MonoBehaviour
 
     public void Start()
     {
-        Transform _ = this.transform.Find("Inventory").transform;
+        Transform _ = this.transform.Find("Inventory");
         if (_ != null)
         {
             this.ItemLocation = _;

@@ -14,13 +14,17 @@ public class CharacterControlMovement : MonoBehaviour
     private float fallspeed;
     private float cur_speed;
     private float xRotation = 0f;
-    private CharacterController CharacterController;
     private Vector2 moveInput;
+    private CharacterController CharacterController;
+    private Renderer Renderer;
+    
 
     private void Awake()
     {
         if (!TryGetComponent(out this.CharacterController))
             throw new Exception("Player has no CharacterController");
+        if (!TryGetComponent(out this.Renderer))
+            throw new Exception("Player has no Renderer");
     }
 
     void Start()
@@ -93,8 +97,9 @@ public class CharacterControlMovement : MonoBehaviour
     private void Movement(InputAction.CallbackContext context) => this.moveInput = context.ReadValue<Vector2>();
     private void Jump(InputAction.CallbackContext _)
     {
+        float down = (this.Renderer.bounds.size.y / 2) + 0.1f; // 0.1f margin
         bool actuallyGrounded = this.CharacterController.isGrounded ||
-                            Physics.Raycast(transform.position, Vector3.down, 1.1f);
+                            Physics.Raycast(transform.position, Vector3.down, down);
         if (actuallyGrounded)
         {
             this.fallspeed = Mathf.Sqrt(this.jumpheight * 2f * this.gravity);
