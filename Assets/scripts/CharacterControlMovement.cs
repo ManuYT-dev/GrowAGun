@@ -96,11 +96,8 @@ public class CharacterControlMovement : MonoBehaviour
     private void Look(InputAction.CallbackContext context) => this.Lookaround(context.ReadValue<Vector2>());
     private void Movement(InputAction.CallbackContext context) => this.moveInput = context.ReadValue<Vector2>();
     private void Jump(InputAction.CallbackContext _)
-    {
-        float down = (this.Renderer.bounds.size.y / 2) + 0.1f; // 0.1f margin
-        bool actuallyGrounded = this.CharacterController.isGrounded ||
-                            Physics.Raycast(transform.position, Vector3.down, down);
-        if (actuallyGrounded)
+    {        
+        if (this.CharacterController.isGrounded)
         {
             this.fallspeed = Mathf.Sqrt(this.jumpheight * 2f * this.gravity);
         }
