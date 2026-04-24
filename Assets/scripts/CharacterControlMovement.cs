@@ -36,36 +36,25 @@ public class CharacterControlMovement : MonoBehaviour
 
     void Update()
     {
-        this.JumpMovement();
-        this.GroundMovement();
-    }
-    
-    public void Lookaround(Vector2 lookInput)
-    {
-        float mouseX = lookInput.x * this.dpi * Time.deltaTime;
-        float mouseY = lookInput.y * this.dpi * Time.deltaTime;             
-        this.xRotation -= mouseY;
-        this.xRotation = Mathf.Clamp(xRotation, -80f, 80f);
-        this.fpcamera.transform.localRotation = Quaternion.Euler(this.xRotation, 0f, 0f);
-        this.CharacterController.transform.Rotate(0f, mouseX, 0f);
+        Debug.Log($"isGrounded: {this.CharacterController.isGrounded} | pos.y: {transform.position.y} | fallspeed: {this.fallspeed}");
+        //this.JumpMovement();
+        //this.GroundMovement();
+        this.Movement();
     }
 
-    public void JumpMovement()
+    //Beide Movements in einem, weil isGrounded machht Fehler beim berechnen wenn zweilmal pro Frame bewegt wird.
+    private void Movement()
     {
-        if (this.CharacterController.isGrounded && this.fallspeed <= 0)
+        if (this.CharacterController.isGrounded)
         {
-             this.fallspeed = -1f;
+            if (this.fallspeed <= 0)
+                this.fallspeed = -20f;
         }
         else
         {
             this.fallspeed -= this.gravity * Time.deltaTime;
         }
-        Vector3 verticalMove = new(0, this.fallspeed, 0);
-        this.CharacterController.Move(verticalMove * Time.deltaTime);
-    }
 
-    private void GroundMovement()
-    {
         Vector3 forward = transform.forward;
         Vector3 right = transform.right;
 
@@ -77,8 +66,52 @@ public class CharacterControlMovement : MonoBehaviour
         Vector3 move = move_f + move_r;
         move.Normalize();
         move *= this.cur_speed;
-        this.CharacterController.Move(move * Time.deltaTime);
+
+        move.y = this.fallspeed;
+        this.CharacterController.Move(move*Time.deltaTime);
     }
+
+    public void Lookaround(Vector2 lookInput)
+    {
+        float mouseX = lookInput.x * this.dpi * Time.deltaTime;
+        float mouseY = lookInput.y * this.dpi * Time.deltaTime;             
+        this.xRotation -= mouseY;
+        this.xRotation = Mathf.Clamp(xRotation, -80f, 80f);
+        this.fpcamera.transform.localRotation = Quaternion.Euler(this.xRotation, 0f, 0f);
+        this.CharacterController.transform.Rotate(0f, mouseX, 0f);
+    }
+
+    //public void JumpMovement()
+    //{
+
+    //    if (this.CharacterController.isGrounded)
+    //    {
+    //        if (this.fallspeed<=0) 
+    //        this.fallspeed = -20f;
+    //    }
+    //    else
+    //    {
+    //        this.fallspeed -= this.gravity * Time.deltaTime;
+    //    }
+    //    Vector3 verticalMove = new(0, this.fallspeed, 0);
+    //    this.CharacterController.Move(verticalMove * Time.deltaTime);
+    //}
+
+    //private void GroundMovement()
+    //{
+    //    Vector3 forward = transform.forward;
+    //    Vector3 right = transform.right;
+
+    //    forward.y = 0f;
+    //    right.y = 0f;
+
+    //    Vector3 move_f = forward * this.moveInput.y;
+    //    Vector3 move_r = right * this.moveInput.x;
+    //    Vector3 move = move_f + move_r;
+    //    move.Normalize();
+    //    move *= this.cur_speed;
+    //    this.CharacterController.Move(move * Time.deltaTime);
+    //}
 
     // KEYBINDS
     private void AddKeybinds()
@@ -96,7 +129,8 @@ public class CharacterControlMovement : MonoBehaviour
     private void Look(InputAction.CallbackContext context) => this.Lookaround(context.ReadValue<Vector2>());
     private void Movement(InputAction.CallbackContext context) => this.moveInput = context.ReadValue<Vector2>();
     private void Jump(InputAction.CallbackContext _)
-    {        
+    {
+        Debug.Log($"isGrounded: {this.CharacterController.isGrounded} | fallspeed: {this.fallspeed}");
         if (this.CharacterController.isGrounded)
         {
             this.fallspeed = Mathf.Sqrt(this.jumpheight * 2f * this.gravity);
