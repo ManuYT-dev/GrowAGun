@@ -8,8 +8,7 @@ public class Interactable : MonoBehaviour
 {
     [Header("Interaction Settings")]
     [Range(0.1f, 5f)] public float holdDuration = 1.0f;
-    [SerializeField] protected float heightOffset = 1f;
-    [SerializeField] protected bool centerText = false;
+    [SerializeField] protected float textHeightOffset = 1f;  // how high over the center of the object the text should be 
 
     private GameObject canvasObj;
     private Image progressBar;
@@ -95,9 +94,12 @@ public class Interactable : MonoBehaviour
     {
         if (this.canvasObj == null) return;
 
-        float heightOffset = 1.0f;
-        this.canvasObj.transform.position = this.transform.position + Vector3.up * heightOffset;
-        this.canvasObj.transform.rotation = Camera.main.transform.rotation;
+        float temp_heightOffset = this.textHeightOffset;
+
+        this.canvasObj.transform.SetPositionAndRotation(
+            position: this.transform.position + (Vector3.up * temp_heightOffset),
+            rotation: Camera.main.transform.rotation
+            );
     }
 
     private void HandleInput()
@@ -162,6 +164,17 @@ public class Interactable : MonoBehaviour
         GameObject textObj = new GameObject("PromptText");
         textObj.transform.SetParent(this.canvasObj.transform, false);
         TextMeshProUGUI text = textObj.AddComponent<TextMeshProUGUI>();
+
+        Material overlayMat = Resources.Load<Material>("Materials/UIOnTop");
+        if (overlayMat != null)
+        {
+            text.fontSharedMaterial = overlayMat;
+        }
+        else
+        {
+            Debug.LogWarning("UIOnTop material not found in Resources/Materials/!");
+        }
+
         text.text = this.InteractionText;
         text.fontSize = 20;
         text.alignment = TextAlignmentOptions.Center;

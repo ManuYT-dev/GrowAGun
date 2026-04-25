@@ -6,6 +6,7 @@ public class Door: Interactable
     protected override void Start()
     {
         this.InteractionText = "Hallo";
+        this.textHeightOffset = 0f;
     }
 
     protected override void Update()

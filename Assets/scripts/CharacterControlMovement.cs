@@ -48,7 +48,7 @@ public class CharacterControlMovement : MonoBehaviour
         if (this.CharacterController.isGrounded)
         {
             if (this.fallspeed <= 0)
-                this.fallspeed = -20f;
+                this.fallspeed = -1f;
         }
         else
         {
@@ -120,7 +120,7 @@ public class CharacterControlMovement : MonoBehaviour
         InputHandler.Player.Look.canceled += this.Look;
         InputHandler.Player.Move.performed += this.Movement;
         InputHandler.Player.Move.canceled += this.Movement;
-        InputHandler.Player.Jump.started += this.Jump;
+        InputHandler.Player.Jump.performed += this.Jump;
         InputHandler.Player.Crouch.performed += this.Crouch;
         InputHandler.Player.Crouch.canceled += this.Crouch;
         InputHandler.Player.Sprint.performed += this.Sprint;

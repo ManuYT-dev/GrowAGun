@@ -13,6 +13,7 @@ public class Weapon : Item
     protected override void Start()
     {
         base.Start();  // Parents start callen
+        this.textHeightOffset = 0f;
 
         this.bullet_spawn = this.transform.Find("bullet_spawn");
         if (this.bullet_spawn == null)
