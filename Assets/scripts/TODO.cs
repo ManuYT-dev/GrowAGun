@@ -5,4 +5,5 @@ public class TODO
     // Inventory aufräumen
     // Testen ob Interactable auch mit Objekten klappt
     // Fehler die UI wird zusammengedrückt wenn das objekt nicht auf jeder seite gleich groß ist
+    // Interactable heightOffset und centerText einbauen in der update methode 
 }

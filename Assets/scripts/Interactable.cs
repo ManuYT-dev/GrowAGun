@@ -1,4 +1,5 @@
 using TMPro;
+using UnityEditor.SpeedTree.Importer;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -7,6 +8,8 @@ public class Interactable : MonoBehaviour
 {
     [Header("Interaction Settings")]
     [Range(0.1f, 5f)] public float holdDuration = 1.0f;
+    [SerializeField] protected float heightOffset = 1f;
+    [SerializeField] protected bool centerText = false;
 
     private GameObject canvasObj;
     private Image progressBar;
@@ -91,6 +94,9 @@ public class Interactable : MonoBehaviour
     private void UpdateUIOrientation()
     {
         if (this.canvasObj == null) return;
+
+        float heightOffset = 1.0f;
+        this.canvasObj.transform.position = this.transform.position + Vector3.up * heightOffset;
         this.canvasObj.transform.rotation = Camera.main.transform.rotation;
     }
 
@@ -134,14 +140,21 @@ public class Interactable : MonoBehaviour
         }
     }
 
+    private void OnDestroy()
+    {
+        if (this.canvasObj != null) Destroy(this.canvasObj);
+    }
+
     private void CreateUIPrompt()
     {
-        Transform window = this.transform.Find("InteractionUI");
-        if (window != null) DestroyImmediate(window.gameObject);
+        if (this.canvasObj != null)
+        {
+            DestroyImmediate(this.canvasObj);
+        }
 
-        this.canvasObj = new GameObject("InteractionUI");
-        this.canvasObj.transform.SetParent(this.transform);
-        this.canvasObj.transform.localPosition = new Vector3(0, 0.5f, 0);
+        this.canvasObj = new GameObject("InteractionUI_" + gameObject.name);
+        this.canvasObj.transform.SetParent(null);
+
         Canvas canvas = this.canvasObj.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.WorldSpace;
         this.canvasObj.transform.localScale = new Vector3(0.01f, 0.01f, 0.01f);
