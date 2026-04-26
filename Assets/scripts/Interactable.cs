@@ -165,12 +165,8 @@ public class Interactable : MonoBehaviour
         textObj.transform.SetParent(this.canvasObj.transform, false);
         TextMeshProUGUI text = textObj.AddComponent<TextMeshProUGUI>();
 
-        Material overlayMat = Resources.Load<Material>("Materials/UIOnTop");
-        if (overlayMat != null)
-        {
-            text.fontSharedMaterial = overlayMat;
-        }
-        else
+        Material overlayMat = Resources.Load<Material>("Fonts & Materials/UIOnTop_Preset");
+        if (overlayMat == null)
         {
             Debug.LogWarning("UIOnTop material not found in Resources/Materials/!");
         }
@@ -190,6 +186,7 @@ public class Interactable : MonoBehaviour
         Image bgImage = bgObj.AddComponent<Image>();
         bgImage.sprite = whiteSprite;
         bgImage.color = new Color(0, 0, 0, 0.5f);
+        if (overlayMat != null) bgImage.material = overlayMat;
 
         GameObject fillObj = new GameObject("BarFill");
         fillObj.transform.SetParent(bgObj.transform, false);
@@ -204,6 +201,7 @@ public class Interactable : MonoBehaviour
         this.progressBar.type = Image.Type.Filled;
         this.progressBar.fillMethod = Image.FillMethod.Horizontal;
         this.progressBar.fillAmount = 0f;
+        if (overlayMat != null) this.progressBar.material = overlayMat;
 
         this.canvasObj.SetActive(false);
     }

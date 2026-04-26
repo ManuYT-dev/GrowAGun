@@ -16,15 +16,12 @@ public class CharacterControlMovement : MonoBehaviour
     private float xRotation = 0f;
     private Vector2 moveInput;
     private CharacterController CharacterController;
-    private Renderer Renderer;
     
 
     private void Awake()
     {
         if (!TryGetComponent(out this.CharacterController))
             throw new Exception("Player has no CharacterController");
-        if (!TryGetComponent(out this.Renderer))
-            throw new Exception("Player has no Renderer");
     }
 
     void Start()
