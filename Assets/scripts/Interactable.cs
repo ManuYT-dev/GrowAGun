@@ -165,10 +165,18 @@ public class Interactable : MonoBehaviour
         textObj.transform.SetParent(this.canvasObj.transform, false);
         TextMeshProUGUI text = textObj.AddComponent<TextMeshProUGUI>();
 
-        Material overlayMat = Resources.Load<Material>("Fonts & Materials/UIOnTop_Preset");
-        if (overlayMat == null)
+        TMP_FontAsset overlayFont = Resources.Load<TMP_FontAsset>("Fonts & Materials/UIOnTop");
+        Material overlayMat = Resources.Load<Material>("Fonts & Materials/UIOnTop");
+
+        if (overlayFont != null && overlayMat != null)
         {
-            Debug.LogWarning("UIOnTop material not found in Resources/Materials/!");
+            text.font = overlayFont;               
+            text.fontSharedMaterial = overlayMat;
+            text.fontSharedMaterial.SetTexture(ShaderUtilities.ID_MainTex, overlayFont.atlasTexture);
+        }
+        else
+        {
+            Debug.LogWarning("UIOnTop assets not found in Resources/Fonts & Materials/!");
         }
 
         text.text = this.InteractionText;
@@ -186,6 +194,7 @@ public class Interactable : MonoBehaviour
         Image bgImage = bgObj.AddComponent<Image>();
         bgImage.sprite = whiteSprite;
         bgImage.color = new Color(0, 0, 0, 0.5f);
+
         if (overlayMat != null) bgImage.material = overlayMat;
 
         GameObject fillObj = new GameObject("BarFill");

@@ -204,6 +204,7 @@ MonoBehaviour:
   _IsOnGround: 1
   bullet_prefab: {fileID: 31943300167801879, guid: 63beab7101c59054d892a89d01a917f3, type: 3}
   shootInterval: 1.5
+  fullAuto: 1
 --- !u!135 &141162837
 SphereCollider:
   m_ObjectHideFlags: 0
