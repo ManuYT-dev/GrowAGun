@@ -11,12 +11,15 @@ public class Magazine
         }
         set
         {
-            if (_ammoleft + value > MaxAmmo)
+            if (value > MaxAmmo)
             {
                 Debug.LogWarning("Trying to add more ammo than possible");
                 _ammoleft = MaxAmmo;
             }
-            else _ammoleft = value;
+            else
+            {
+                _ammoleft = value;
+            }
         }
     }
     public bool AnyAmmoLeft
@@ -40,17 +43,19 @@ public class Magazine
     {
         if (this.AnyAmmoLeft)
         {
+            this.AmmoLeft -= 1;
             return this.AmmoPrefab;
         } 
         return null; 
     }
     
-    public bool TryTake(out GameObject value)
+    public bool TryTake(out GameObject value) // value is the Prefab of the bullet
     {
         value = this.Take();
 
         if (value != null)
         {
+            Debug.Log($"Bullets left: {this.AmmoLeft}");
             return true;
         }
         return false;

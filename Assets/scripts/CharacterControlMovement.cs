@@ -33,7 +33,7 @@ public class CharacterControlMovement : MonoBehaviour
 
     void Update()
     {
-        Debug.Log($"isGrounded: {this.CharacterController.isGrounded} | pos.y: {transform.position.y} | fallspeed: {this.fallspeed}");
+        //Debug.Log($"isGrounded: {this.CharacterController.isGrounded} | pos.y: {transform.position.y} | fallspeed: {this.fallspeed}");
         //this.JumpMovement();
         //this.GroundMovement();
         this.Movement();

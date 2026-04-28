@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 
 public class Weapon : Item
 {
@@ -9,6 +10,7 @@ public class Weapon : Item
     [Range(0.0001f, 5f)][SerializeField] float shootInterval;
     [SerializeField] bool fullAuto = true;
 
+    public int ammo;
     private Magazine magazine;
     private Transform bullet_spawn;
     private float lastShoot = float.MinValue;
@@ -29,6 +31,7 @@ public class Weapon : Item
 
     protected override void Update()
     {
+        this.ammo = magazine.AmmoLeft;
         base.Update();  // Parents update callen
 
         if (isShooting)
@@ -44,13 +47,18 @@ public class Weapon : Item
         InputHandler.Player.Attack.canceled += _ => isShooting = false;
     }
 
-    protected void Shoot()
+    private void Shoot()
     {
         if (!this.IsEquipped) return;
-        if (this.lastShoot + this.shootInterval < Time.time)
+        if (this.lastShoot + this.shootInterval > Time.time) return;
+
+        if (!this.magazine.TryTake(out GameObject bulletPrefab))
         {
-            Instantiate(this.bullet_prefab, this.bullet_spawn.position, this.bullet_spawn.rotation);  // Creats a new bullet
-            this.lastShoot = Time.time;
+            Debug.Log("Trying to shoot with no ammo left");
+            return;
         }
+
+        Instantiate(bulletPrefab, this.bullet_spawn.position, this.bullet_spawn.rotation);  // Creats a new bullet
+        this.lastShoot = Time.time;
     }
 }
