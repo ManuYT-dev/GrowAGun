@@ -1,3 +1,4 @@
+using Autodesk.Fbx;
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -9,6 +10,7 @@ public class Weapon : Item
     [SerializeField] GameObject bullet_prefab;
     [Range(0.0001f, 5f)][SerializeField] float shootInterval;
     [SerializeField] bool fullAuto = true;
+    [SerializeField] Camera fpcamera;
 
     public int ammo;
     private Magazine magazine;
@@ -57,6 +59,19 @@ public class Weapon : Item
         {
             Debug.Log("Trying to shoot with no ammo left");
             return;
+        }
+
+        Ray gunRay = new Ray(fpcamera.transform.position, fpcamera.transform.forward);
+        // QueryTriggerInteraction.Ignore ignoriert alle Collider die isTrigger an haben
+        // Physics.DefaultRaycastLayers erlaubt alle Layer kann aber verwendet werden um besser zu filtern
+        if (Physics.Raycast(gunRay, out RaycastHit hitInfo, 1000f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+        {
+            Debug.DrawLine(fpcamera.transform.position, fpcamera.transform.position + fpcamera.transform.forward * 100f, Color.black, 10f);
+            Debug.Log(hitInfo);
+            if (hitInfo.collider.gameObject.TryGetComponent(out Entity enemy))
+            {
+                enemy.TakeDamage(10);
+            }
         }
 
         Instantiate(bulletPrefab, this.bullet_spawn.position, this.bullet_spawn.rotation);  // Creats a new bullet

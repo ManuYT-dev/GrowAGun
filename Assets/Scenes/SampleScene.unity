@@ -159,8 +159,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 141162834}
-  - component: {fileID: 141162835}
   - component: {fileID: 141162837}
+  - component: {fileID: 141162838}
   m_Layer: 0
   m_Name: Weapon
   m_TagString: Untagged
@@ -186,25 +186,6 @@ Transform:
   - {fileID: 431276963}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &141162835
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 141162833}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c87e9ad520bc6f643a1e190ca6481018, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Weapon
-  holdDuration: 1
-  textHeightOffset: 1
-  IsEquipped: 0
-  _IsOnGround: 1
-  bullet_prefab: {fileID: 31943300167801879, guid: 63beab7101c59054d892a89d01a917f3, type: 3}
-  shootInterval: 1.5
-  fullAuto: 1
 --- !u!135 &141162837
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -226,6 +207,27 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 2.5
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &141162838
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 141162833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c87e9ad520bc6f643a1e190ca6481018, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Weapon
+  holdDuration: 1
+  textHeightOffset: 1
+  IsEquipped: 0
+  _IsOnGround: 1
+  bullet_prefab: {fileID: 31943300167801879, guid: 63beab7101c59054d892a89d01a917f3, type: 3}
+  shootInterval: 0.25
+  fullAuto: 1
+  fpcamera: {fileID: 1440874680}
+  ammo: 0
 --- !u!1001 &247155217
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1329,6 +1331,7 @@ GameObject:
   - component: {fileID: 1195224309}
   - component: {fileID: 1195224308}
   - component: {fileID: 1195224313}
+  - component: {fileID: 1195224314}
   m_Layer: 0
   m_Name: Cube (3)
   m_TagString: Untagged
@@ -1464,6 +1467,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Door
   holdDuration: 1
   textHeightOffset: 1
+--- !u!114 &1195224314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1195224306}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3e1614d235981248abdfb203d9c0677, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Entity
+  health: 100
+  itemSocket: {fileID: 0}
+  CurrentItem: {fileID: 0}
 --- !u!1 &1255982222
 GameObject:
   m_ObjectHideFlags: 0
