@@ -30,6 +30,14 @@ public class Magazine
         }
     }
 
+    public bool MagazineFull
+    {
+        get
+        {
+            return this.MaxAmmo == this.AmmoLeft;
+        }
+    }
+
     public GameObject AmmoPrefab { get; private set; }
 
     public Magazine(int maxAmmo, int startAmmo, GameObject ammoType)
@@ -39,7 +47,7 @@ public class Magazine
         this.AmmoPrefab = ammoType;
     }
 
-    public GameObject? Take()
+    public GameObject? TakeBullet()
     {
         if (this.AnyAmmoLeft)
         {
@@ -49,9 +57,9 @@ public class Magazine
         return null; 
     }
     
-    public bool TryTake(out GameObject value) // value is the Prefab of the bullet
+    public bool TryTakeBullet(out GameObject value) // value is the Prefab of the bullet
     {
-        value = this.Take();
+        value = this.TakeBullet();
 
         if (value != null)
         {
@@ -72,7 +80,7 @@ public class Magazine
         int reloadedAmmo = (this.AmmoLeft + ammoAmount) - this.MaxAmmo; // if it is negative more ammo is trying to be reloaded than possible
         if (reloadedAmmo <= 0)
         {
-            this.AmmoLeft += reloadedAmmo;
+            this.AmmoLeft += ammoAmount;
             return 0;
         }
 

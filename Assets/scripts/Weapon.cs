@@ -45,6 +45,7 @@ public class Weapon : Item
     {
         InputHandler.Player.Attack.performed += _ => { if (this.IsEquipped) isShooting = true; };
         InputHandler.Player.Attack.canceled += _ => isShooting = false;
+        InputHandler.Player.Reload.performed += _ => this.magazine.Refill(this.magazine.MaxAmmo, this.bullet_prefab);
     }
 
     private void Shoot()
@@ -52,7 +53,7 @@ public class Weapon : Item
         if (!this.IsEquipped) return;
         if (this.lastShoot + this.shootInterval > Time.time) return;
 
-        if (!this.magazine.TryTake(out GameObject bulletPrefab))
+        if (!this.magazine.TryTakeBullet(out GameObject bulletPrefab))
         {
             Debug.Log("Trying to shoot with no ammo left");
             return;
