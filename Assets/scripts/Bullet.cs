@@ -1,25 +1,36 @@
+using Autodesk.Fbx;
 using UnityEngine;
 
-public class Bullet : MonoBehaviour
+public class Bullet
 {
-    [SerializeField] float damage = 10;
-    [SerializeField] float speed = 10;
-    [SerializeField] float delete_after = 10;
+    public float Damage { get; private set; }
+    public float MaxDistance { get; private set; }
 
-    void Start()
+    public Bullet(float damage, float maxDistance)
     {
-        Destroy(this.gameObject, this.delete_after);
-        this.GetComponent<Rigidbody>().linearVelocity = transform.forward * this.speed;
+        this.Damage = damage;
+        this.MaxDistance = maxDistance;
     }
 
-    void OnTriggerEnter(Collider other)
+    public void Shoot(Vector3 origin, Vector3 direction,
+        int mask = Physics.IgnoreRaycastLayer, QueryTriggerInteraction query = QueryTriggerInteraction.Ignore)
     {
-        if (!other.TryGetComponent(out Renderer _)) return;  // Falls es nur einen invisible Collider trifft, soll nichts passieren.
-
-        if (other.TryGetComponent(out Entity entity))
+        // Physics.DefaultRaycastLayers erlaubt alle Layer kann aber verwendet werden um besser zu filtern
+        // z.B. kann ein Objekt einen Tag player haben und wenn man player filtert gehen rays durch ihn durch
+        // QueryTriggerInteraction.Ignore ignoriert alle Collider die isTrigger an haben
+        Ray gunRay = new(origin, direction * this.MaxDistance);
+        if (Physics.Raycast(gunRay, out RaycastHit hitInfo, this.MaxDistance, mask, query))
         {
-            entity.TakeDamage(this.damage);
+            if (hitInfo.collider.gameObject.TryGetComponent(out Entity enemy))
+            {
+                enemy.TakeDamage(this.Damage);
+            }
         }
-        Destroy(this.gameObject);
+
+        //Debuging
+        Debug.DrawRay(origin, direction * this.MaxDistance, Color.black, 10f);
+        Debug.Log("Shooting");
+        Debug.Log(origin);
+        Debug.Log(direction);
     }
 }

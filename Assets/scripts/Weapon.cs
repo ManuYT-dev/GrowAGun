@@ -1,18 +1,16 @@
-using Autodesk.Fbx;
 using System;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.Rendering;
+
 
 public class Weapon : Item
 {
     [Header("Weapon Settings")]
-    [SerializeField] GameObject bullet_prefab;
     [Range(0.0001f, 5f)][SerializeField] float shootInterval;
     [SerializeField] bool fullAuto = true;
     [SerializeField] Camera fpcamera;
 
     public int ammo;
+    private Bullet BulletType;
     private Magazine magazine;
     private Transform bullet_spawn;
     private float lastShoot = float.MinValue;
@@ -22,7 +20,8 @@ public class Weapon : Item
     {
         base.Start();  // Parents start callen
         this.textHeightOffset = 0f;
-        this.magazine = new(30, 30, bullet_prefab);
+        this.BulletType = new(10, 1000);
+        this.magazine = new(30, 30, this.BulletType);
 
         this.bullet_spawn = this.transform.Find("bullet_spawn");
         if (this.bullet_spawn == null)
@@ -47,7 +46,7 @@ public class Weapon : Item
     {
         InputHandler.Player.Attack.performed += _ => { if (this.IsEquipped) isShooting = true; };
         InputHandler.Player.Attack.canceled += _ => isShooting = false;
-        InputHandler.Player.Reload.performed += _ => this.magazine.Refill(this.magazine.MaxAmmo, this.bullet_prefab);
+        InputHandler.Player.Reload.performed += _ => this.magazine.Refill(this.magazine.MaxAmmo, this.BulletType);
     }
 
     private void Shoot()
@@ -55,26 +54,12 @@ public class Weapon : Item
         if (!this.IsEquipped) return;
         if (this.lastShoot + this.shootInterval > Time.time) return;
 
-        if (!this.magazine.TryTakeBullet(out GameObject bulletPrefab))
+        if (!this.magazine.TryTakeBullet(out Bullet bulletType))
         {
             Debug.Log("Trying to shoot with no ammo left");
             return;
         }
-
-        Ray gunRay = new Ray(fpcamera.transform.position, fpcamera.transform.forward);
-        // QueryTriggerInteraction.Ignore ignoriert alle Collider die isTrigger an haben
-        // Physics.DefaultRaycastLayers erlaubt alle Layer kann aber verwendet werden um besser zu filtern
-        if (Physics.Raycast(gunRay, out RaycastHit hitInfo, 1000f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
-        {
-            Debug.DrawLine(fpcamera.transform.position, fpcamera.transform.position + fpcamera.transform.forward * 100f, Color.black, 10f);
-            Debug.Log(hitInfo);
-            if (hitInfo.collider.gameObject.TryGetComponent(out Entity enemy))
-            {
-                enemy.TakeDamage(10);
-            }
-        }
-
-        Instantiate(bulletPrefab, this.bullet_spawn.position, this.bullet_spawn.rotation);  // Creats a new bullet
+        bulletType.Shoot(fpcamera.transform.position, fpcamera.transform.forward);
         this.lastShoot = Time.time;
     }
 }

@@ -38,26 +38,26 @@ public class Magazine
         }
     }
 
-    public GameObject AmmoPrefab { get; private set; }
+    public Bullet AmmoType { get; private set; }
 
-    public Magazine(int maxAmmo, int startAmmo, GameObject ammoType)
+    public Magazine(int maxAmmo, int startAmmo, Bullet ammoType)
     {
         this.MaxAmmo = maxAmmo;
         this.AmmoLeft = startAmmo;
-        this.AmmoPrefab = ammoType;
+        this.AmmoType = ammoType;
     }
 
-    public GameObject? TakeBullet()
+    public Bullet? TakeBullet()
     {
         if (this.AnyAmmoLeft)
         {
             this.AmmoLeft -= 1;
-            return this.AmmoPrefab;
+            return this.AmmoType;
         } 
         return null; 
     }
     
-    public bool TryTakeBullet(out GameObject value) // value is the Prefab of the bullet
+    public bool TryTakeBullet(out Bullet value) // value is the Prefab of the bullet
     {
         value = this.TakeBullet();
 
@@ -69,9 +69,9 @@ public class Magazine
         return false;
     }
 
-    public int Refill(int ammoAmount, GameObject ammoType)
+    public int Refill(int ammoAmount, Bullet ammoType)
     {
-        if (this.AmmoPrefab != ammoType)
+        if (this.AmmoType != ammoType)
         {
             Debug.LogWarning("Trying to reload the wrong Ammo type");
             return 0;
