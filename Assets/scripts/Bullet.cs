@@ -1,25 +1,35 @@
 using UnityEngine;
 
-public class Bullet : MonoBehaviour
+public class Bullet
 {
-    [SerializeField] float damage = 10;
-    [SerializeField] float speed = 10;
-    [SerializeField] float delete_after = 10;
+    public float Damage { get; private set; }
+    public float MaxDistance { get; private set; }
 
-    void Start()
+    public Bullet(float damage, float maxDistance)
     {
-        Destroy(this.gameObject, this.delete_after);
-        this.GetComponent<Rigidbody>().linearVelocity = transform.forward * this.speed;
+        this.Damage = damage;
+        this.MaxDistance = maxDistance;
     }
 
-    void OnTriggerEnter(Collider other)
+    public void Shoot(Vector3 origin, Vector3 direction,
+        int mask = Physics.DefaultRaycastLayers, QueryTriggerInteraction query = QueryTriggerInteraction.Ignore)
     {
-        if (!other.TryGetComponent(out Renderer _)) return;  // Falls es nur einen invisible Collider trifft, soll nichts passieren.
+        // Physics.DefaultRaycastLayers erlaubt alle Layer kann aber verwendet werden um besser zu filtern
+        // z.B. kann ein Objekt einen Tag player haben und wenn man player filtert gehen rays durch ihn durch
+        // QueryTriggerInteraction.Ignore ignoriert alle Collider die isTrigger an haben
 
-        if (other.TryGetComponent(out Entity entity))
+        Ray gunRay = new(origin, direction);
+        if (Physics.Raycast(gunRay, out RaycastHit hitInfo, 1000f, mask, query))
         {
-            entity.TakeDamage(this.damage);
+            // Debug.Log("Hit target");
+            if (hitInfo.collider.TryGetComponent(out Entity enemy))
+            {
+                enemy.TakeDamage(this.Damage);
+                // Debug.Log("Target is damaged");
+            }
         }
-        Destroy(this.gameObject);
+
+        // Debuging
+        // Debug.DrawRay(origin, direction, Color.black, 10f);
     }
 }
