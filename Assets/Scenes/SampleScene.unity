@@ -195,7 +195,9 @@ MonoBehaviour:
   shootInterval: 0.25
   fullAuto: 1
   fpcamera: {fileID: 1440874680}
-  ammo: 0
+  hitLayers:
+    serializedVersion: 2
+    m_Bits: 247
 --- !u!1001 &247155217
 PrefabInstance:
   m_ObjectHideFlags: 0
