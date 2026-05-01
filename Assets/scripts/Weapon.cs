@@ -8,8 +8,8 @@ public class Weapon : Item
     [Range(0.0001f, 5f)][SerializeField] float shootInterval;
     [SerializeField] bool fullAuto = true;
     [SerializeField] Camera fpcamera;
+    [SerializeField] LayerMask hitLayers;
 
-    public int ammo;
     private Bullet BulletType;
     private Magazine magazine;
     private Transform bullet_spawn;
@@ -32,7 +32,6 @@ public class Weapon : Item
 
     protected override void Update()
     {
-        this.ammo = magazine.AmmoLeft;
         base.Update();  // Parents update callen
 
         if (isShooting)
@@ -59,7 +58,7 @@ public class Weapon : Item
             Debug.Log("Trying to shoot with no ammo left");
             return;
         }
-        bulletType.Shoot(fpcamera.transform.position, fpcamera.transform.forward);
+        bulletType.Shoot(fpcamera.transform.position, fpcamera.transform.forward, this.hitLayers);
         this.lastShoot = Time.time;
     }
 }
