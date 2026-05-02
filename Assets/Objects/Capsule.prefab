@@ -226,37 +226,6 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
---- !u!1 &4436838479184512352
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2121575755218694437}
-  m_Layer: 0
-  m_Name: Inventory
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2121575755218694437
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4436838479184512352}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1457932534355177051}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4603030110438625381
 GameObject:
   m_ObjectHideFlags: 0
@@ -407,9 +376,7 @@ GameObject:
   - component: {fileID: 5922762469563389566}
   - component: {fileID: 5475518379966029359}
   - component: {fileID: 7141365045672965911}
-  - component: {fileID: 791870912754836272}
-  - component: {fileID: 8420575798086088272}
-  - component: {fileID: 7017420110335423382}
+  - component: {fileID: 1089222761281253320}
   m_Layer: 0
   m_Name: Capsule
   m_TagString: Player
@@ -433,7 +400,6 @@ Transform:
   - {fileID: 2997356956494361571}
   - {fileID: 6010436378559194870}
   - {fileID: 72353759722447963}
-  - {fileID: 2121575755218694437}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &6682502112639581031
@@ -541,7 +507,7 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &791870912754836272
+--- !u!114 &1089222761281253320
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -550,49 +516,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 8775455287046963846}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 18ff9c9ff5f14c54fa7157a752f5b122, type: 3}
+  m_Script: {fileID: 11500000, guid: d82e4d4891da82548ac343359bd03b05, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CharacterControlMovement
-  gravity: 9.81
-  default_speed: 5
-  jumpheight: 3
-  dpi: 15
-  fpcamera: {fileID: 5100502808591011011}
---- !u!114 &8420575798086088272
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8775455287046963846}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d3e1614d235981248abdfb203d9c0677, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Entity
+  m_EditorClassIdentifier: Assembly-CSharp::Player
   health: 100
-  itemSocket: {fileID: 72353759722447963}
+  itemSocket: {fileID: 0}
   CurrentItem: {fileID: 0}
---- !u!114 &7017420110335423382
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8775455287046963846}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 23ec7c13f16d00e40951e98e41dd3309, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Inventory
-  Hotbar:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  ItemLocation: {fileID: 0}
-  entity: {fileID: 0}
+  FPCamera: {fileID: 5100502808591011011}
