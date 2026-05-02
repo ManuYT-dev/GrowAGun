@@ -5,25 +5,21 @@ using UnityEngine.InputSystem;
 
 public class CharacterControlMovement : MonoBehaviour
 {
-    [SerializeField] Camera fpcamera;
+    [SerializeField] Camera FPCamera;
 
     private float fallspeed;
     private float cur_speed;
     private float xRotation = 0f;
     private Vector2 moveInput;
     private CharacterController CharacterController;
-    
-
-    private void Awake()
-    {
-        if (!TryGetComponent(out this.CharacterController))
-            throw new Exception("Player has no CharacterController");
-    }
 
     void Start()
     {
+        if (!TryGetComponent(out this.CharacterController))
+            throw new Exception("Player has no CharacterController");
+
         this.cur_speed = GlobalVariables.DefaultSpeed;
-        this.fpcamera.tag = "MainCamera";
+        this.FPCamera.tag = "MainCamera";
         this.AddKeybinds();
     }
 
@@ -33,6 +29,15 @@ public class CharacterControlMovement : MonoBehaviour
         //this.JumpMovement();
         //this.GroundMovement();
         this.Movement();
+    }
+
+    public void Instantiate(Camera camera, bool CreateCharacterController = false)
+    {
+        this.FPCamera = camera;
+        if (CreateCharacterController && !TryGetComponent(out this.CharacterController))
+        {
+            this.CharacterController = this.gameObject.AddComponent<CharacterController>();
+        }
     }
 
     //Beide Movements in einem, weil isGrounded machht Fehler beim berechnen wenn zweilmal pro Frame bewegt wird.
@@ -70,7 +75,7 @@ public class CharacterControlMovement : MonoBehaviour
         float mouseY = lookInput.y * GlobalVariables.DPI * Time.deltaTime;             
         this.xRotation -= mouseY;
         this.xRotation = Mathf.Clamp(xRotation, -80f, 80f);
-        this.fpcamera.transform.localRotation = Quaternion.Euler(this.xRotation, 0f, 0f);
+        this.FPCamera.transform.localRotation = Quaternion.Euler(this.xRotation, 0f, 0f);
         this.CharacterController.transform.Rotate(0f, mouseX, 0f);
     }
 
@@ -135,12 +140,12 @@ public class CharacterControlMovement : MonoBehaviour
         if (context.performed)
         {
             this.cur_speed = GlobalVariables.DefaultSpeed * 1.4f;
-            this.fpcamera.fieldOfView = 90;
+            this.FPCamera.fieldOfView = 90;
         }
         else
         {
             this.cur_speed = GlobalVariables.DefaultSpeed;
-            this.fpcamera.fieldOfView = 80;
+            this.FPCamera.fieldOfView = 80;
         }
     }
 

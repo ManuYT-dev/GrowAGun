@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class Inventory: MonoBehaviour
 {
-    [SerializeField] Item[] Hotbar = new Item[8];
-    [SerializeField] Transform ItemLocation;
-    [SerializeField] Entity entity;
+    private Item[] Hotbar;
+    private Transform ItemLocation;
+    private Entity entity;
     private int current_idx;
 
     public void Start()
@@ -20,6 +20,17 @@ public class Inventory: MonoBehaviour
     public void Update()
     {
         this.KeyHandler();
+    }
+
+    public void Instantiate(int HotbarSlots, bool CreateInventoryLocation = false)
+    {
+        this.Hotbar = new Item[HotbarSlots];
+        if (CreateInventoryLocation && this.gameObject.transform.Find("Inventory") == null)
+        {
+            GameObject itemlocation = new("Inventory");
+            itemlocation.transform.parent = this.gameObject.transform;
+            this.ItemLocation = itemlocation.transform;
+        }
     }
 
     public void AddItem(Item newItem)
