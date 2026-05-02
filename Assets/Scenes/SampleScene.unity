@@ -1602,6 +1602,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1089222761281253320, guid: e81fb038d8c71ca44b1395df8d8016f5, type: 3}
+      propertyPath: itemSocket
+      value: 
+      objectReference: {fileID: 2089401245}
     - target: {fileID: 1457932534355177051, guid: e81fb038d8c71ca44b1395df8d8016f5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
