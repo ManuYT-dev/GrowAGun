@@ -5,10 +5,6 @@ using UnityEngine.InputSystem;
 
 public class CharacterControlMovement : MonoBehaviour
 {
-    [SerializeField] float gravity = 9.81f;
-    [SerializeField] float default_speed = 5;
-    [SerializeField] float jumpheight = 3;
-    [SerializeField] float dpi = 15;
     [SerializeField] Camera fpcamera;
 
     private float fallspeed;
@@ -26,7 +22,7 @@ public class CharacterControlMovement : MonoBehaviour
 
     void Start()
     {
-        this.cur_speed = this.default_speed;
+        this.cur_speed = GlobalVariables.DefaultSpeed;
         this.fpcamera.tag = "MainCamera";
         this.AddKeybinds();
     }
@@ -49,7 +45,7 @@ public class CharacterControlMovement : MonoBehaviour
         }
         else
         {
-            this.fallspeed -= this.gravity * Time.deltaTime;
+            this.fallspeed -= GlobalVariables.Gravity * Time.deltaTime;
         }
 
         Vector3 forward = transform.forward;
@@ -70,8 +66,8 @@ public class CharacterControlMovement : MonoBehaviour
 
     public void Lookaround(Vector2 lookInput)
     {
-        float mouseX = lookInput.x * this.dpi * Time.deltaTime;
-        float mouseY = lookInput.y * this.dpi * Time.deltaTime;             
+        float mouseX = lookInput.x * GlobalVariables.DPI * Time.deltaTime;
+        float mouseY = lookInput.y * GlobalVariables.DPI * Time.deltaTime;             
         this.xRotation -= mouseY;
         this.xRotation = Mathf.Clamp(xRotation, -80f, 80f);
         this.fpcamera.transform.localRotation = Quaternion.Euler(this.xRotation, 0f, 0f);
@@ -130,7 +126,7 @@ public class CharacterControlMovement : MonoBehaviour
         Debug.Log($"isGrounded: {this.CharacterController.isGrounded} | fallspeed: {this.fallspeed}");
         if (this.CharacterController.isGrounded)
         {
-            this.fallspeed = Mathf.Sqrt(this.jumpheight * 2f * this.gravity);
+            this.fallspeed = Mathf.Sqrt(GlobalVariables.Jumpheight * 2f * GlobalVariables.Gravity);
         }
     }
 
@@ -138,12 +134,12 @@ public class CharacterControlMovement : MonoBehaviour
     {
         if (context.performed)
         {
-            this.cur_speed = this.default_speed * 1.4f;
+            this.cur_speed = GlobalVariables.DefaultSpeed * 1.4f;
             this.fpcamera.fieldOfView = 90;
         }
         else
         {
-            this.cur_speed = this.default_speed;
+            this.cur_speed = GlobalVariables.DefaultSpeed;
             this.fpcamera.fieldOfView = 80;
         }
     }
