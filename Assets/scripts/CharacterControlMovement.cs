@@ -6,9 +6,8 @@ using UnityEngine.InputSystem;
 public class CharacterControlMovement : MonoBehaviour
 {
     [SerializeField] Camera FPCamera;
-
     private float fallspeed;
-    private float cur_speed;
+    [SerializeField] float cur_speed;
     private float xRotation = 0f;
     private Vector2 moveInput;
     private CharacterController CharacterController;
@@ -18,7 +17,7 @@ public class CharacterControlMovement : MonoBehaviour
         if (!TryGetComponent(out this.CharacterController))
             throw new Exception("Player has no CharacterController");
 
-        this.cur_speed = GlobalVariables.DefaultSpeed;
+        this.cur_speed = GlobalVariables.CurrentSpeed;
         this.FPCamera.tag = "MainCamera";
         this.AddKeybinds();
     }
@@ -43,6 +42,7 @@ public class CharacterControlMovement : MonoBehaviour
     //Beide Movements in einem, weil isGrounded machht Fehler beim berechnen wenn zweilmal pro Frame bewegt wird.
     private void Movement()
     {
+        this.cur_speed = GlobalVariables.CurrentSpeed;
         if (this.CharacterController.isGrounded)
         {
             if (this.fallspeed <= 0)
@@ -139,12 +139,12 @@ public class CharacterControlMovement : MonoBehaviour
     {
         if (context.performed)
         {
-            this.cur_speed = GlobalVariables.DefaultSpeed * 1.4f;
+            this.cur_speed = GlobalVariables.CurrentSpeed * 1.4f;
             this.FPCamera.fieldOfView = 90;
         }
         else
         {
-            this.cur_speed = GlobalVariables.DefaultSpeed;
+            this.cur_speed = GlobalVariables.CurrentSpeed;
             this.FPCamera.fieldOfView = 80;
         }
     }

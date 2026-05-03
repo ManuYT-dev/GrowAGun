@@ -30,6 +30,7 @@ public class Skateboard: Item
     {
         base.Update();
         Movement();
+
     }
 
     private void Movement()
@@ -40,6 +41,7 @@ public class Skateboard: Item
     public void PlayerInputsUseCases()
     {
         InputHandler.Player.Attack.performed += _ => { if (IsEquipped == true) Use(); };
+        
     }
 
     public void Use()
@@ -48,10 +50,14 @@ public class Skateboard: Item
         if (this.used)
         {
             this.Equip(foot);
+            this.transform.Rotate(0f, 90f, 0f);
+            GlobalVariables.CurrentSpeed = GlobalVariables.SkateboardSpeed;
         }
         else
         {
-            this.Equip(hand);
+            this.transform.Rotate(0f, -90f, 0f);
+            this.Equip(hand);          
+            GlobalVariables.CurrentSpeed = GlobalVariables.DefaultSpeedPlayer;
         }
     }
 }

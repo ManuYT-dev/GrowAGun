@@ -2,10 +2,10 @@ using UnityEngine;
 
 public class Inventory: MonoBehaviour
 {
-    private Item[] Hotbar;
-    private Transform ItemLocation;
-    private Entity entity;
-    private int current_idx;
+    [SerializeField] Item[] Hotbar;
+    [SerializeField] Transform ItemLocation;
+    [SerializeField] Entity entity;
+    [SerializeField] int current_idx;
 
     public void Start()
     {

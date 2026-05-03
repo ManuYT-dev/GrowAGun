@@ -6,7 +6,7 @@ public static class GlobalSystem
     // Chatgpt Start:
     // Prompt: Gibt es in Unity eine möglichkeit code am anfang vom Projekt auszuführen 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-    // Chagpt ende
+    // Chatgpt ende
     private static void Initialize()
     {
         InputHandler.init();
