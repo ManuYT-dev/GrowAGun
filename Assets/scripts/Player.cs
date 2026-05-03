@@ -1,16 +1,17 @@
 using UnityEngine;
 
-public class Player : MonoBehaviour
+public class Player : Entity
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [SerializeField] Camera FPCamera;
+    private Inventory inventory;
+    private CharacterControlMovement characterControlMovement;
 
-    // Update is called once per frame
-    void Update()
+    void Awake()
     {
-        
+        this.inventory = this.gameObject.AddComponent<Inventory>();
+        this.inventory.Instantiate(8, true);
+
+        this.characterControlMovement = this.gameObject.AddComponent<CharacterControlMovement>();
+        this.characterControlMovement.Instantiate(this.FPCamera, true);
     }
 }
