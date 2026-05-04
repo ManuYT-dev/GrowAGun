@@ -3,18 +3,14 @@ using UnityEngine;
 
 public class Skateboard: Item
 {
-    [SerializeField] float gravity = 9.81f;
-    [SerializeField] float default_acceleration = 1f;
-    [SerializeField] float start_speed = 6f;
-    [SerializeField] float max_speed = 10f;
-    [SerializeField] float jumpheight = 4f;
-    [SerializeField] float dpi = 15f;
+    [SerializeField] float default_acceleration = 3f;
+    [SerializeField] float max_speed = 20f;
     [SerializeField] bool used = false;
-    [SerializeField] Camera tpscamera;
     private Entity player;
     private Transform foot;
     private Transform hand;
-    Skateboard() { }
+    private bool moving;
+    private Vector2 vector2;
 
     protected override void Start()
     {
@@ -28,28 +24,43 @@ public class Skateboard: Item
     protected override void Update()
     {
         base.Update();
-        //Movement();
-
+        Movement();
     }
 
     public override void UnEquip()
     {
         this.transform.Rotate(0f, -90f, 0f);
         GlobalVariables.CurrentSpeed = GlobalVariables.DefaultSpeedPlayer;
-        Debug.Log("Skate Rotated back");
         base.UnEquip();
-        used = false;
+        this.used = false;
     }
 
     private void Movement()
     {
-        throw new NotImplementedException();
+        if (moving)
+        {
+            if (vector2.y > 0)
+            {
+                GlobalVariables.CurrentSpeed += default_acceleration * Time.deltaTime;
+            }
+            else if (vector2.y < 0)
+            {
+                GlobalVariables.CurrentSpeed -= default_acceleration * Time.deltaTime;
+            }            
+        }
+        else if (vector2.y == 0)
+        {
+            GlobalVariables.CurrentSpeed -= 1f * Time.deltaTime;
+        }
+        GlobalVariables.CurrentSpeed = Math.Clamp(GlobalVariables.CurrentSpeed, 0, 20);
+
     }
 
     public void PlayerInputsUseCases()
     {
-        InputHandler.Player.Attack.performed += _ => { if (IsEquipped == true) Use(); };
-        
+        InputHandler.Player.Attack.performed += _ => { if (IsEquipped) Use(); };
+        InputHandler.Player.Move.performed += _ => { if (used) vector2 = _.ReadValue<Vector2>(); moving = true;};
+        InputHandler.Player.Move.canceled += _ => { if (used) vector2.y = 0; vector2.x = 0 ; moving = false; };
     }
 
     public void Use()
@@ -59,7 +70,7 @@ public class Skateboard: Item
         {
             this.Equip(foot);
             this.transform.Rotate(0f, 90f, 0f);
-            GlobalVariables.CurrentSpeed = GlobalVariables.SkateboardSpeed;
+            GlobalVariables.CurrentSpeed = GlobalVariables.DefaultSpeedSkateboard;
         }
         else
         {

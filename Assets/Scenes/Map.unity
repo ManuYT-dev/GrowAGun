@@ -8735,15 +8735,9 @@ MonoBehaviour:
   textHeightOffset: 1
   IsEquipped: 0
   _IsOnGround: 1
-  gravity: 9.81
   default_acceleration: 1
-  start_speed: 6
   max_speed: 10
-  jumpheight: 4
-  dpi: 15
-  turnanglemax: 15
   used: 0
-  tpscamera: {fileID: 0}
 --- !u!1 &430541940 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 100000, guid: b82e76f4092b7d24aaeecddf36fe8d3b, type: 3}
@@ -47998,7 +47992,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3620214733028102058, guid: 7ebc8204298bbb44ca549abed03ccf78, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 11
+      value: 16.97
       objectReference: {fileID: 0}
     - target: {fileID: 3620214733028102058, guid: 7ebc8204298bbb44ca549abed03ccf78, type: 3}
       propertyPath: m_LocalPosition.z
@@ -48101,6 +48095,7 @@ GameObject:
   - component: {fileID: 1863269156718482075}
   - component: {fileID: 3347426833748106558}
   - component: {fileID: 689197740981905908}
+  - component: {fileID: 3347426833748106559}
   m_Layer: 0
   m_Name: Curved Street A better
   m_TagString: Untagged
@@ -48130,6 +48125,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1337702961674307617}
+  m_Mesh: {fileID: -5596202524400825144, guid: 518a4632f1ee73c4391db1b64721b3d4, type: 3}
+--- !u!64 &3347426833748106559
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1337702961674307617}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -5596202524400825144, guid: 518a4632f1ee73c4391db1b64721b3d4, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
