@@ -57,6 +57,13 @@ public class Item : Interactable
 
     public void UnEquip()
     {
+        if (this.transform.tag == "Skateboard")
+        {
+            this.transform.Rotate(0f, -90f, 0f);
+            GlobalVariables.CurrentSpeed = GlobalVariables.DefaultSpeedPlayer;
+            Debug.Log("Skate Rotated back");
+        }
+            
         this.IsEquipped = false;
         this.IsOnGround = false;
         this.Hide();

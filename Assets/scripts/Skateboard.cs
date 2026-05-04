@@ -29,7 +29,7 @@ public class Skateboard: Item
     protected override void Update()
     {
         base.Update();
-        Movement();
+        //Movement();
 
     }
 
