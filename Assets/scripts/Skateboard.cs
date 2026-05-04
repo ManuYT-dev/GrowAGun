@@ -9,7 +9,6 @@ public class Skateboard: Item
     [SerializeField] float max_speed = 10f;
     [SerializeField] float jumpheight = 4f;
     [SerializeField] float dpi = 15f;
-    [SerializeField] float turnanglemax = 15f;
     [SerializeField] bool used = false;
     [SerializeField] Camera tpscamera;
     private Entity player;
@@ -31,6 +30,14 @@ public class Skateboard: Item
         base.Update();
         //Movement();
 
+    }
+
+    protected override void UnEquip()
+    {
+        this.transform.Rotate(0f, -90f, 0f);
+        GlobalVariables.CurrentSpeed = GlobalVariables.DefaultSpeedPlayer;
+        Debug.Log("Skate Rotated back");
+        base.UnEquip();
     }
 
     private void Movement()
