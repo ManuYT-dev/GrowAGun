@@ -32,12 +32,13 @@ public class Skateboard: Item
 
     }
 
-    protected override void UnEquip()
+    public override void UnEquip()
     {
         this.transform.Rotate(0f, -90f, 0f);
         GlobalVariables.CurrentSpeed = GlobalVariables.DefaultSpeedPlayer;
         Debug.Log("Skate Rotated back");
         base.UnEquip();
+        used = false;
     }
 
     private void Movement()
