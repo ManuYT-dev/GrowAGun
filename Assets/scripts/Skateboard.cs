@@ -3,9 +3,8 @@ using UnityEngine;
 
 public class Skateboard: Item
 {
-    [SerializeField] float default_acceleration = 3f;
-    [SerializeField] float max_speed = 20f;
-    [SerializeField] bool used = false;
+    [SerializeField] float default_acceleration = 6f;
+    [SerializeField] float max_speed = 25f;
     private Entity player;
     private Transform foot;
     private Transform hand;
@@ -24,6 +23,7 @@ public class Skateboard: Item
     protected override void Update()
     {
         base.Update();
+        if (GlobalVariables.SkateboardUsed) 
         Movement();
     }
 
@@ -32,7 +32,7 @@ public class Skateboard: Item
         this.transform.Rotate(0f, -90f, 0f);
         GlobalVariables.CurrentSpeed = GlobalVariables.DefaultSpeedPlayer;
         base.UnEquip();
-        this.used = false;
+        GlobalVariables.SkateboardUsed = false;
     }
 
     private void Movement()
@@ -50,7 +50,7 @@ public class Skateboard: Item
         }
         else if (vector2.y == 0)
         {
-            GlobalVariables.CurrentSpeed -= 1f * Time.deltaTime;
+            GlobalVariables.CurrentSpeed -= 2f * Time.deltaTime;
         }
         GlobalVariables.CurrentSpeed = Math.Clamp(GlobalVariables.CurrentSpeed, 0, 20);
 
@@ -59,14 +59,14 @@ public class Skateboard: Item
     public void PlayerInputsUseCases()
     {
         InputHandler.Player.Attack.performed += _ => { if (IsEquipped) Use(); };
-        InputHandler.Player.Move.performed += _ => { if (used) vector2 = _.ReadValue<Vector2>(); moving = true;};
-        InputHandler.Player.Move.canceled += _ => { if (used) vector2.y = 0; vector2.x = 0 ; moving = false; };
+        InputHandler.Player.Move.performed += _ => { if (GlobalVariables.SkateboardUsed) vector2 = _.ReadValue<Vector2>(); moving = true;};
+        InputHandler.Player.Move.canceled += _ => { if (GlobalVariables.SkateboardUsed) vector2.y = 0; vector2.x = 0 ; moving = false; };
     }
 
     public void Use()
     {
-        this.used = !this.used;
-        if (this.used)
+        GlobalVariables.SkateboardUsed = !GlobalVariables.SkateboardUsed;
+        if (GlobalVariables.SkateboardUsed)
         {
             this.Equip(foot);
             this.transform.Rotate(0f, 90f, 0f);

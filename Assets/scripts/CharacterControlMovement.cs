@@ -15,8 +15,7 @@ public class CharacterControlMovement : MonoBehaviour
     void Start()
     {
         if (!TryGetComponent(out this.CharacterController))
-            throw new Exception("Player has no CharacterController");
-
+            throw new Exception("Player has no CharacterController"); 
         this.cur_speed = GlobalVariables.CurrentSpeed;
         this.FPCamera.tag = "MainCamera";
         this.AddKeybinds();
@@ -58,8 +57,13 @@ public class CharacterControlMovement : MonoBehaviour
 
         forward.y = 0f;
         right.y = 0f;
-
-        Vector3 move_f = forward * this.moveInput.y;
+        Vector3 move_f = new Vector3();
+        if (GlobalVariables.SkateboardUsed && this.moveInput.y < 0)
+            move_f = forward * Math.Abs(this.moveInput.y);
+        else if (GlobalVariables.SkateboardUsed && this.moveInput.y == 0)
+            move_f = forward * 1f;
+        else
+            move_f = forward * this.moveInput.y;
         Vector3 move_r = right * this.moveInput.x;
         Vector3 move = move_f + move_r;
         move.Normalize();
