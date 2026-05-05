@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 public class Item : Interactable
 {
-    public bool IsOnGround
+    protected bool IsOnGround
     {
         get
         {
@@ -25,8 +25,8 @@ public class Item : Interactable
     }
 
     [Header("State")]
-    public bool IsEquipped = false;
-    [SerializeField] bool _IsOnGround = true;
+    protected bool IsEquipped = false;
+    [SerializeField] protected bool _IsOnGround = true;
 
     private Inventory cachedInventory;
 

@@ -7,7 +7,7 @@ using UnityEngine.UI;
 public class Interactable : MonoBehaviour
 {
     [Header("Interaction Settings")]
-    [Range(0.1f, 5f)] public float holdDuration = 1.0f;
+    [Range(0.1f, 5f)][SerializeField] protected float holdDuration = 1.0f;
     [SerializeField] protected float textHeightOffset = 1f;  // how high over the center of the object the text should be 
 
     private GameObject canvasObj;

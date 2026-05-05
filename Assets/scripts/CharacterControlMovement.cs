@@ -5,10 +5,9 @@ using UnityEngine.InputSystem;
 
 public class CharacterControlMovement : MonoBehaviour
 {
-    [SerializeField] Camera FPCamera;
-
+    [SerializeField] private Camera FPCamera;
     private float fallspeed;
-    private float cur_speed;
+    [SerializeField] private float cur_speed;
     private float xRotation = 0f;
     private Vector2 moveInput;
     private CharacterController CharacterController;
