@@ -46,13 +46,18 @@ public class Skateboard: Item
             else if (vector2.y < 0)
             {
                 GlobalVariables.CurrentSpeed -= default_acceleration * Time.deltaTime;
-            }            
+            }
+            else if (vector2.y == 0)
+            {
+                GlobalVariables.CurrentSpeed -= 2f * Time.deltaTime;
+            }
+            GlobalVariables.CurrentSpeed = Math.Clamp(GlobalVariables.CurrentSpeed, 0, this.max_speed);
         }
         else if (vector2.y == 0)
         {
             GlobalVariables.CurrentSpeed -= 2f * Time.deltaTime;
         }
-        GlobalVariables.CurrentSpeed = Math.Clamp(GlobalVariables.CurrentSpeed, 0, 20);
+        GlobalVariables.CurrentSpeed = Math.Clamp(GlobalVariables.CurrentSpeed, 0, this.max_speed);
 
     }
 

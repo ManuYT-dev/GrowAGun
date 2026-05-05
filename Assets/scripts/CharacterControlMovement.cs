@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -64,7 +65,15 @@ public class CharacterControlMovement : MonoBehaviour
             move_f = forward * 1f;
         else
             move_f = forward * this.moveInput.y;
-        Vector3 move_r = right * this.moveInput.x;
+        Vector3 move_r = new Vector3();
+        if (GlobalVariables.SkateboardUsed)
+        {
+            this.CharacterController.transform.Rotate(0f, moveInput.x * Time.deltaTime * 50, 0f);
+        }
+        else
+        {
+            move_r = right * this.moveInput.x;
+        }
         Vector3 move = move_f + move_r;
         move.Normalize();
         move *= this.cur_speed;
@@ -75,12 +84,17 @@ public class CharacterControlMovement : MonoBehaviour
 
     public void Lookaround(Vector2 lookInput)
     {
-        float mouseX = lookInput.x * GlobalVariables.DPI * Time.deltaTime;
-        float mouseY = lookInput.y * GlobalVariables.DPI * Time.deltaTime;             
-        this.xRotation -= mouseY;
-        this.xRotation = Mathf.Clamp(xRotation, -80f, 80f);
-        this.FPCamera.transform.localRotation = Quaternion.Euler(this.xRotation, 0f, 0f);
-        this.CharacterController.transform.Rotate(0f, mouseX, 0f);
+        if (!GlobalVariables.SkateboardUsed)
+        {
+            float mouseX = lookInput.x * GlobalVariables.DPI * Time.deltaTime;
+            float mouseY = lookInput.y * GlobalVariables.DPI * Time.deltaTime;
+            this.xRotation -= mouseY;
+            this.xRotation = Mathf.Clamp(xRotation, -80f, 80f);
+            this.FPCamera.transform.localRotation = Quaternion.Euler(this.xRotation, 0f, 0f);
+            this.CharacterController.transform.Rotate(0f, mouseX, 0f);
+        }
+        else 
+        this.FPCamera.transform.localRotation = Quaternion.Euler(10f, 0f, 0f);
     }
 
     //public void JumpMovement()
