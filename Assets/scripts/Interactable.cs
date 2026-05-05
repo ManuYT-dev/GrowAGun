@@ -1,13 +1,11 @@
 using TMPro;
-using UnityEditor.SpeedTree.Importer;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class Interactable : MonoBehaviour
 {
     [Header("Interaction Settings")]
-    [Range(0.1f, 5f)] public float holdDuration = 1.0f;
+    [Range(0.1f, 5f)][SerializeField] protected float holdDuration = 1.0f;
     [SerializeField] protected float textHeightOffset = 1f;  // how high over the center of the object the text should be 
 
     private GameObject canvasObj;
@@ -72,7 +70,7 @@ public class Interactable : MonoBehaviour
         throw new System.Exception("Implement your own interaction for the object");
     }
 
-    public void ShowText()
+    protected void ShowText()
     {
         this.ToggleInteraction = true;
         if (this.playerInRange && this.canvasObj != null)
@@ -81,7 +79,7 @@ public class Interactable : MonoBehaviour
         }
     }
 
-    public void HideText()
+    protected void HideText()
     {
         this.ToggleInteraction = false;
         if (this.canvasObj != null)

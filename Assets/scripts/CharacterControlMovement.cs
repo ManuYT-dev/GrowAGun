@@ -6,9 +6,9 @@ using UnityEngine.InputSystem;
 
 public class CharacterControlMovement : MonoBehaviour
 {
-    [SerializeField] Camera FPCamera;
+    [SerializeField] private Camera FPCamera;
     private float fallspeed;
-    [SerializeField] float cur_speed;
+    [SerializeField] private float cur_speed;
     private float xRotation = 0f;
     private Vector2 moveInput;
     private CharacterController CharacterController;
@@ -30,9 +30,9 @@ public class CharacterControlMovement : MonoBehaviour
         this.Movement();
     }
 
-    public void Instantiate(Camera camera, bool CreateCharacterController = false)
+    public void Instantiate(bool CreateCharacterController = false)
     {
-        this.FPCamera = camera;
+        this.FPCamera = GlobalVariables.TPCamera;
         if (CreateCharacterController && !TryGetComponent(out this.CharacterController))
         {
             this.CharacterController = this.gameObject.AddComponent<CharacterController>();
@@ -175,7 +175,7 @@ public class CharacterControlMovement : MonoBehaviour
             characterHeight.y /= 2f;
             this.CharacterController.transform.localScale = characterHeight;
 
-            Transform weapon_handle = this.CharacterController.transform.Find("Cube");  // Cube ist die Hand, in der der Player die Waffe hällt. 
+            Transform weapon_handle = this.CharacterController.transform.Find("Cube");  // Cube ist die Hand, in der der Player die Waffe hï¿½llt. 
             Vector3 handleHeight = weapon_handle.localScale;
             handleHeight.y *= 2f;
             weapon_handle.localScale = handleHeight;
