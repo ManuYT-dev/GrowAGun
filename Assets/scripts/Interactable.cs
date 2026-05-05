@@ -1,7 +1,5 @@
 using TMPro;
-using UnityEditor.SpeedTree.Importer;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class Interactable : MonoBehaviour
@@ -72,7 +70,7 @@ public class Interactable : MonoBehaviour
         throw new System.Exception("Implement your own interaction for the object");
     }
 
-    public void ShowText()
+    protected void ShowText()
     {
         this.ToggleInteraction = true;
         if (this.playerInRange && this.canvasObj != null)
@@ -81,7 +79,7 @@ public class Interactable : MonoBehaviour
         }
     }
 
-    public void HideText()
+    protected void HideText()
     {
         this.ToggleInteraction = false;
         if (this.canvasObj != null)

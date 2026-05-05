@@ -9,6 +9,7 @@ public static class GlobalSystem
     // Chagpt ende
     private static void Initialize()
     {
-        InputHandler.init();
+        InputHandler.Init();
+        GlobalVariables.TPCamera = Camera.current;
     }
 }

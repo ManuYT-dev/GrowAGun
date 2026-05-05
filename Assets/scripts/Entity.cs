@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class Entity : MonoBehaviour
 {
-    [SerializeField] private float health = 100;
+    public float health { get; private set; } = 100;
     [SerializeField] private Transform itemSocket;
-    public Item CurrentItem;
+    public Item CurrentItem { get; private set; }
 
     public void TakeDamage(float damage)
     {

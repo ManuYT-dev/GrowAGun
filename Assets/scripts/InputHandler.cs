@@ -1,10 +1,10 @@
 public static class InputHandler
 {
-    public static InputSystem_Actions Controls;
-    public static InputSystem_Actions.PlayerActions Player;
-    public static InputSystem_Actions.UIActions UIActions;
+    public static InputSystem_Actions Controls { get; private set; }
+    public static InputSystem_Actions.PlayerActions Player { get; private set; }
+    public static InputSystem_Actions.UIActions UIActions { get; private set; }
 
-    public static void init()
+    public static void Init()
     {
         InputHandler.Controls = new();
         InputHandler.Player = InputHandler.Controls.Player;

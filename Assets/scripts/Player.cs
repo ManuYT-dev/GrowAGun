@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class Player : Entity
 {
-    [SerializeField] Camera FPCamera;
     private Inventory inventory;
     private CharacterControlMovement characterControlMovement;
 
@@ -12,6 +11,6 @@ public class Player : Entity
         this.inventory.Instantiate(8, true);
 
         this.characterControlMovement = this.gameObject.AddComponent<CharacterControlMovement>();
-        this.characterControlMovement.Instantiate(this.FPCamera, true);
+        this.characterControlMovement.Instantiate(true);
     }
 }

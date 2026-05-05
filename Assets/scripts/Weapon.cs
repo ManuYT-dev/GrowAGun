@@ -5,8 +5,8 @@ using UnityEngine;
 public class Weapon : Item
 {
     [Header("Weapon Settings")]
-    [Range(0.0001f, 5f)][SerializeField] private float shootInterval;
-    [SerializeField] private bool fullAuto = true;
+    [Range(0.0001f, 5f)][SerializeField] protected float shootInterval;
+    [SerializeField] protected bool fullAuto = true;
     [SerializeField] private Camera fpcamera;
     [SerializeField] private LayerMask hitLayers;
 

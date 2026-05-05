@@ -9,7 +9,7 @@ public class Magazine
         {
             return _ammoleft;
         }
-        set
+        private set
         {
             if (value > MaxAmmo)
             {

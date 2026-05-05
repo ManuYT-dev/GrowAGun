@@ -80,12 +80,12 @@ public class Item : Interactable
         this.gameObject.transform.parent = null;
     }
 
-    public void Hide()
+    protected void Hide()
     {
         this.gameObject.SetActive(false);
     }
 
-    public void Show()
+    protected void Show()
     {
         this.gameObject.SetActive(true);
     }

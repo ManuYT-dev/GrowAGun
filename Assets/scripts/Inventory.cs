@@ -3,11 +3,11 @@ using UnityEngine;
 public class Inventory: MonoBehaviour
 {
     [SerializeField] private Item[] Hotbar;
-    private Transform ItemLocation;
+    [SerializeField] private Transform ItemLocation;
     private Entity entity;
     private int current_idx;
 
-    public void Start()
+    protected void Start()
     {
         Transform _ = this.transform.Find("Inventory");
         if (_ != null)
@@ -17,7 +17,7 @@ public class Inventory: MonoBehaviour
         this.TryGetComponent(out this.entity);
     }
 
-    public void Update()
+    protected void Update()
     {
         this.KeyHandler();
     }
@@ -62,7 +62,7 @@ public class Inventory: MonoBehaviour
         }
     }
 
-    public void KeyHandler()
+    private void KeyHandler()
     {
         if (Input.GetButtonDown("Slot1"))
         {

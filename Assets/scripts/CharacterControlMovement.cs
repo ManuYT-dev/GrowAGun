@@ -30,9 +30,9 @@ public class CharacterControlMovement : MonoBehaviour
         this.Movement();
     }
 
-    public void Instantiate(Camera camera, bool CreateCharacterController = false)
+    public void Instantiate(bool CreateCharacterController = false)
     {
-        this.FPCamera = camera;
+        this.FPCamera = GlobalVariables.TPCamera;
         if (CreateCharacterController && !TryGetComponent(out this.CharacterController))
         {
             this.CharacterController = this.gameObject.AddComponent<CharacterController>();
