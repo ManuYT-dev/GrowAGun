@@ -5,6 +5,7 @@ public class GlobalVariables
     static public float DefaultSpeedPlayer { get; private set; } = 11f;
     static public float Jumpheight { get; private set; } = 3;
     static public float DefaultSpeedSkateboard { get; private set; } = 10f;
+    static public float CurrentSpeed = 10f;
     static public float DPI { get; private set; } = 15f;
     static public bool SkateboardUsed = false;
     static public Camera TPCamera;

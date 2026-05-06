@@ -56,7 +56,7 @@ public class Item : Interactable
     }
 
     public virtual void UnEquip()
-    {      
+    {
         this.IsEquipped = false;
         this.IsOnGround = false;
         this.Hide();
