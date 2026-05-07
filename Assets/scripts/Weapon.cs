@@ -7,7 +7,6 @@ public class Weapon : Item
     [Header("Weapon Settings")]
     [Range(0.0001f, 5f)][SerializeField] protected float shootInterval;
     [SerializeField] protected bool fullAuto = true;
-    [SerializeField] private Camera fpcamera;
     [SerializeField] private LayerMask hitLayers;
 
     private Bullet BulletType;
@@ -58,7 +57,7 @@ public class Weapon : Item
             Debug.Log("Trying to shoot with no ammo left");
             return;
         }
-        bulletType.Shoot(fpcamera.transform.position, fpcamera.transform.forward, this.hitLayers);
+        bulletType.Shoot(GlobalVariables.TPCamera.transform.position, GlobalVariables.TPCamera.transform.forward, this.hitLayers);
         this.lastShoot = Time.time;
     }
 }
