@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 
@@ -14,6 +13,7 @@ public class Weapon : Item
     private Transform bullet_spawn;
     private float lastShoot = float.MinValue;
     private bool isShooting = false;
+    private Object Flash;
 
     protected override void Start()
     {
@@ -21,10 +21,11 @@ public class Weapon : Item
         this.textHeightOffset = 0f;
         this.BulletType = new(10, 1000);
         this.magazine = new(30, 30, this.BulletType);
+        this.Flash = Resources.Load("MuzzleFlash");
 
         this.bullet_spawn = this.transform.Find("bullet_spawn");
         if (this.bullet_spawn == null)
-            throw new Exception("Wapons bullet_spawn is null");
+            throw new System.Exception("Wapons bullet_spawn is null");
 
         this.InitiateInputs();
     }
@@ -59,5 +60,7 @@ public class Weapon : Item
         }
         bulletType.Shoot(GlobalVariables.TPCamera.transform.position, GlobalVariables.TPCamera.transform.forward, this.hitLayers);
         this.lastShoot = Time.time;
+
+        Instantiate(this.Flash, this.bullet_spawn.position, this.transform.rotation);
     }
 }
