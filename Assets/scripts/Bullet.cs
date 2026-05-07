@@ -28,7 +28,6 @@ public class Bullet
                 // Debug.Log("Target is damaged");
             }
         }
-
         // Debuging
         // Debug.DrawRay(origin, direction, Color.black, 10f);
     }
