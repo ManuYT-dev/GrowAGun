@@ -1,12 +1,10 @@
 using System;
-using System.Threading;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 
 public class CharacterControlMovement : MonoBehaviour
 {
-    [SerializeField] private Camera FPCamera;
     private float fallspeed;
     [SerializeField] private float cur_speed;
     private float xRotation = 0f;
@@ -15,10 +13,12 @@ public class CharacterControlMovement : MonoBehaviour
 
     void Start()
     {
+        if (GlobalVariables.TPCamera == null)
+            GlobalVariables.TPCamera = Camera.main;
+
         if (!TryGetComponent(out this.CharacterController))
             throw new Exception("Player has no CharacterController"); 
         this.cur_speed = GlobalVariables.CurrentSpeed;
-        this.FPCamera.tag = "MainCamera";
         this.AddKeybinds();
     }
 
@@ -32,7 +32,6 @@ public class CharacterControlMovement : MonoBehaviour
 
     public void Instantiate(bool CreateCharacterController = false)
     {
-        this.FPCamera = GlobalVariables.TPCamera;
         if (CreateCharacterController && !TryGetComponent(out this.CharacterController))
         {
             this.CharacterController = this.gameObject.AddComponent<CharacterController>();
@@ -90,11 +89,11 @@ public class CharacterControlMovement : MonoBehaviour
             float mouseY = lookInput.y * GlobalVariables.DPI * Time.deltaTime;
             this.xRotation -= mouseY;
             this.xRotation = Mathf.Clamp(xRotation, -80f, 80f);
-            this.FPCamera.transform.localRotation = Quaternion.Euler(this.xRotation, 0f, 0f);
+            GlobalVariables.TPCamera.transform.localRotation = Quaternion.Euler(this.xRotation, 0f, 0f);
             this.CharacterController.transform.Rotate(0f, mouseX, 0f);
         }
-        else 
-        this.FPCamera.transform.localRotation = Quaternion.Euler(10f, 0f, 0f);
+        else
+            GlobalVariables.TPCamera.transform.localRotation = Quaternion.Euler(10f, 0f, 0f);
     }
 
     //public void JumpMovement()
@@ -158,12 +157,12 @@ public class CharacterControlMovement : MonoBehaviour
         if (context.performed)
         {
             this.cur_speed = GlobalVariables.CurrentSpeed * 1.4f;
-            this.FPCamera.fieldOfView = 90;
+            GlobalVariables.TPCamera.fieldOfView = 90;
         }
         else
         {
             this.cur_speed = GlobalVariables.CurrentSpeed;
-            this.FPCamera.fieldOfView = 80;
+            GlobalVariables.TPCamera.fieldOfView = 80;
         }
     }
 
@@ -175,7 +174,7 @@ public class CharacterControlMovement : MonoBehaviour
             characterHeight.y /= 2f;
             this.CharacterController.transform.localScale = characterHeight;
 
-            Transform weapon_handle = this.CharacterController.transform.Find("Cube");  // Cube ist die Hand, in der der Player die Waffe h�llt. 
+            Transform weapon_handle = this.CharacterController.transform.Find("Hand");  // Cube ist die Hand, in der der Player die Waffe h�llt. 
             Vector3 handleHeight = weapon_handle.localScale;
             handleHeight.y *= 2f;
             weapon_handle.localScale = handleHeight;
@@ -186,7 +185,7 @@ public class CharacterControlMovement : MonoBehaviour
             characterHeight.y *= 2f;
             this.CharacterController.transform.localScale = characterHeight;
 
-            Transform weapon_handle = this.CharacterController.transform.Find("Cube");
+            Transform weapon_handle = this.CharacterController.transform.Find("Hand");
             Vector3 handleHeight = weapon_handle.localScale;
             handleHeight.y /= 2f;
             weapon_handle.localScale = handleHeight;

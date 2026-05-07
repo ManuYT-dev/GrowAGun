@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 
 public static class GlobalSystem
@@ -10,6 +11,5 @@ public static class GlobalSystem
     private static void Initialize()
     {
         InputHandler.Init();
-        GlobalVariables.TPCamera = Camera.current;
     }
 }

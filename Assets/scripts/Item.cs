@@ -32,6 +32,7 @@ public class Item : Interactable
 
     protected override void Start()
     {
+        base.Start();
         string keyboardKey = InputHandler.Player.Interact.GetBindingDisplayString(
         0,
         "Keyboard&Mouse"

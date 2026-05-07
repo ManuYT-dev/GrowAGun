@@ -1,3 +1,4 @@
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -5,6 +6,7 @@ using UnityEngine.UI;
 public class Interactable : MonoBehaviour
 {
     [Header("Interaction Settings")]
+    [SerializeField] public float defaultInteractionSize = 2.5f;
     [Range(0.1f, 5f)][SerializeField] protected float holdDuration = 1.0f;
     [SerializeField] protected float textHeightOffset = 1f;  // how high over the center of the object the text should be 
 
@@ -50,6 +52,16 @@ public class Interactable : MonoBehaviour
     // }
     {
         this.InteractionText = "Default"; // Default text
+
+        SphereCollider? collider = this.gameObject.GetComponents<SphereCollider>()?.Where(component => component.isTrigger == true).FirstOrDefault();
+        Debug.Log("asd");
+        if (collider == null)
+        {
+            collider = this.gameObject.AddComponent<SphereCollider>();
+            collider.isTrigger = true;
+            collider.radius = this.defaultInteractionSize;
+            collider.center = Vector3.zero;
+        }
     }
 
     protected virtual void Update()
