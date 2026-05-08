@@ -57,7 +57,7 @@ public class Item : Interactable
     }
 
     public virtual void UnEquip()
-    {
+    {      
         this.IsEquipped = false;
         this.IsOnGround = false;
         this.Hide();
@@ -79,6 +79,7 @@ public class Item : Interactable
         this.IsOnGround = true;
         this.IsEquipped = false;
         this.gameObject.transform.parent = null;
+        this.cachedInventory = null;
     }
 
     protected void Hide()
