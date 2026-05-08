@@ -1,7 +1,7 @@
 using UnityEngine;
 
 
-public class Weapon : Item
+public class Weapon : WorldItem
 {
     [Header("Weapon Settings")]
     [Range(0.0001f, 5f)][SerializeField] protected float shootInterval;

@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public class Skateboard: Item
+public class Skateboard: WorldItem
 {
     [SerializeField] float default_acceleration = 6f;
     [SerializeField] float max_speed = 25f;

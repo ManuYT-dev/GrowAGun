@@ -5,7 +5,7 @@ public class Entity : MonoBehaviour
     public float health { get; private set; } = 100;
     [SerializeField] private Transform itemSocket;
     public Transform Foot;
-    public Item CurrentItem { get; private set; }
+    public WorldItem CurrentItem { get; private set; }
 
     public void TakeDamage(float damage)
     {
@@ -17,7 +17,7 @@ public class Entity : MonoBehaviour
         }
     }
 
-    public void HoldItem(Item newItem)
+    public void HoldItem(WorldItem newItem)
     {
         this.CurrentItem = newItem;
         if (this.CurrentItem == null) return;

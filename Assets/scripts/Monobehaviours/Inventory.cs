@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Inventory: MonoBehaviour
 {
-    [SerializeField] private Item[] Hotbar;
+    [SerializeField] private WorldItem[] Hotbar;
     [SerializeField] private Transform ItemLocation;
     [SerializeField] Entity entity;
     [SerializeField] int current_idx;
@@ -24,7 +24,7 @@ public class Inventory: MonoBehaviour
 
     public void Instantiate(int HotbarSlots, bool CreateInventoryLocation = false)
     {
-        this.Hotbar = new Item[HotbarSlots];
+        this.Hotbar = new WorldItem[HotbarSlots];
         if (CreateInventoryLocation && this.gameObject.transform.Find("Inventory") == null)
         {
             GameObject itemlocation = new("Inventory");
@@ -33,7 +33,7 @@ public class Inventory: MonoBehaviour
         }
     }
 
-    public void AddItem(Item newItem)
+    public void AddItem(WorldItem newItem)
     {
         for (int i = 0; i < this.Hotbar.Length; i++)
         {
@@ -50,7 +50,7 @@ public class Inventory: MonoBehaviour
     {
         if (this.TryGetComponent<Entity>(out var entity))
         {
-            Item CurItem = this.entity.CurrentItem;
+            WorldItem CurItem = this.entity.CurrentItem;
             if (CurItem != null)
             {
                 CurItem.UnEquip();

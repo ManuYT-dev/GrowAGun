@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 
-public class Item : Interactable
+public class WorldItem : Interactable
 {
     protected bool IsOnGround
     {
