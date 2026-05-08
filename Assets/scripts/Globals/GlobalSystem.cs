@@ -11,5 +11,6 @@ public static class GlobalSystem
     private static void Initialize()
     {
         InputHandler.Init();
+        IDToObject.Init();
     }
 }

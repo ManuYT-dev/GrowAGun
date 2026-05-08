@@ -1,17 +1,30 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+[System.Serializable] // Keep so that values can be seen in Unity Inspector
 static public class IDToObject
 {
-    static private Dictionary<string, ItemScriptable> allWorldItems;
-    static public ItemScriptable? GetObject(string itemID)
+    static public Dictionary<itemIDs, ItemScriptable> AllWorldItems { get; private set; }
+
+    static public void Init()
+    {
+        AllWorldItems = new();
+        ItemScriptable[] itemScriptables = Resources.LoadAll<ItemScriptable>("Scriptables");
+
+        foreach (ItemScriptable item in itemScriptables)
+        {
+            AllWorldItems.Add(item.itemID, item);
+        }
+    }
+
+    static public ItemScriptable? GetObject(itemIDs itemID)
     {
         if (!IDExists(itemID))
             return null;
-        return allWorldItems[itemID];
+        return AllWorldItems[itemID];
     }
 
-    static public bool TryGetObject(string itemID, out ItemScriptable? item)
+    static public bool TryGetObject(itemIDs itemID, out ItemScriptable? item)
     {
         item = GetObject(itemID);
         if (item == null)
@@ -19,9 +32,9 @@ static public class IDToObject
         return true;
     }
 
-    static private bool IDExists(string itemID)
+    static private bool IDExists(itemIDs itemID)
     {
-        if (allWorldItems.ContainsKey(itemID))
+        if (AllWorldItems.ContainsKey(itemID))
             return true;
         return false;
     }
