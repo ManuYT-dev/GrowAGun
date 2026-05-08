@@ -13,9 +13,7 @@ public class CharacterControlMovement : MonoBehaviour
 
     void Start()
     {
-        if (GlobalVariables.TPCamera == null)
-            GlobalVariables.TPCamera = Camera.main;
-
+        GlobalVariables.CurrentCamera = GlobalVariables.FPCamera;
         if (!TryGetComponent(out this.CharacterController))
             throw new Exception("Player has no CharacterController"); 
         this.cur_speed = GlobalVariables.CurrentSpeed;
@@ -27,7 +25,9 @@ public class CharacterControlMovement : MonoBehaviour
         //Debug.Log($"isGrounded: {this.CharacterController.isGrounded} | pos.y: {transform.position.y} | fallspeed: {this.fallspeed}");
         //this.JumpMovement();
         //this.GroundMovement();
+        Debug.Log("AWDASD");
         this.Movement();
+        this.CamManager();
     }
 
     public void Instantiate(bool CreateCharacterController = false)
@@ -89,11 +89,11 @@ public class CharacterControlMovement : MonoBehaviour
             float mouseY = lookInput.y * GlobalVariables.DPI * Time.deltaTime;
             this.xRotation -= mouseY;
             this.xRotation = Mathf.Clamp(xRotation, -80f, 80f);
-            GlobalVariables.TPCamera.transform.localRotation = Quaternion.Euler(this.xRotation, 0f, 0f);
+            GlobalVariables.CurrentCamera.transform.localRotation = Quaternion.Euler(this.xRotation, 0f, 0f);
             this.CharacterController.transform.Rotate(0f, mouseX, 0f);
         }
         else
-            GlobalVariables.TPCamera.transform.localRotation = Quaternion.Euler(10f, 0f, 0f);
+            GlobalVariables.CurrentCamera.transform.localRotation = Quaternion.Euler(10f, 0f, 0f);
     }
 
     //public void JumpMovement()
@@ -157,12 +157,12 @@ public class CharacterControlMovement : MonoBehaviour
         if (context.performed)
         {
             this.cur_speed = GlobalVariables.CurrentSpeed * 1.4f;
-            GlobalVariables.TPCamera.fieldOfView = 90;
+            GlobalVariables.CurrentCamera.fieldOfView = 90;
         }
         else
         {
             this.cur_speed = GlobalVariables.CurrentSpeed;
-            GlobalVariables.TPCamera.fieldOfView = 80;
+            GlobalVariables.CurrentCamera.fieldOfView = 80;
         }
     }
 
@@ -189,6 +189,21 @@ public class CharacterControlMovement : MonoBehaviour
             Vector3 handleHeight = weapon_handle.localScale;
             handleHeight.y /= 2f;
             weapon_handle.localScale = handleHeight;
+        }
+    }
+    private void CamManager()
+    {
+        if(GlobalVariables.FPCamera.enabled && GlobalVariables.SkateboardUsed)
+        {
+            GlobalVariables.FPCamera.enabled = false;
+            GlobalVariables.TPCamera.enabled = true;
+            GlobalVariables.CurrentCamera = GlobalVariables.TPCamera;
+        }
+        else
+        {
+            GlobalVariables.FPCamera.enabled = true;
+            GlobalVariables.TPCamera.enabled = false;
+            GlobalVariables.CurrentCamera = GlobalVariables.FPCamera;
         }
     }
 }
