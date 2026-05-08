@@ -3,15 +3,15 @@ using UnityEngine;
 
 static public class IDToObject
 {
-    static private Dictionary<string, WorldItem> allWorldItems;
-    static public WorldItem? GetObject(string itemID)
+    static private Dictionary<string, ItemScriptable> allWorldItems;
+    static public ItemScriptable? GetObject(string itemID)
     {
         if (!IDExists(itemID))
             return null;
         return allWorldItems[itemID];
     }
 
-    static public bool TryGetObject(string itemID, out WorldItem? item)
+    static public bool TryGetObject(string itemID, out ItemScriptable? item)
     {
         item = GetObject(itemID);
         if (item == null)
