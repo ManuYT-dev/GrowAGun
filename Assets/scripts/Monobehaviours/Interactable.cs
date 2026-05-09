@@ -108,7 +108,7 @@ public class Interactable : MonoBehaviour
 
         this.canvasObj.transform.SetPositionAndRotation(
             position: this.transform.position + (Vector3.up * temp_heightOffset),
-            rotation: Camera.main.transform.rotation
+            rotation: GlobalVariables.CurrentCamera.transform.rotation
             );
     }
 

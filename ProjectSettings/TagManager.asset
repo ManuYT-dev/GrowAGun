@@ -6,6 +6,8 @@ TagManager:
   tags:
   - Ground
   - Skateboard
+  - TPC
+  - FPC
   layers:
   - Default
   - TransparentFX
