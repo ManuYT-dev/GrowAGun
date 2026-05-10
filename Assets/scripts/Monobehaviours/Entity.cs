@@ -2,16 +2,22 @@ using UnityEngine;
 
 public class Entity : MonoBehaviour
 {
-    public float health { get; private set; } = 100;
+    [SerializeField] private float _health;
+    public float Health
+    {
+        get { return _health; }
+        set { _health = value; }
+    }
+
     [SerializeField] private Transform itemSocket;
     public Transform Foot;
     public WorldItem CurrentItem { get; private set; }
 
     public void TakeDamage(float damage)
     {
-        this.health -= damage;
+        this.Health -= damage;
 
-        if (this.health <= 0)
+        if (this.Health <= 0)
         {
             Destroy(this.gameObject);
         }
