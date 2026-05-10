@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -25,10 +26,15 @@ public class WorldItem : Interactable
     }
 
     [Header("State")]
-    protected bool IsEquipped = false;
+    [SerializeField] protected bool IsEquipped = false;
     [SerializeField] protected bool _IsOnGround = true;
 
-    private Inventory cachedInventory;
+    public Action EventUpdate;
+    public Action<Entity> EventInteract;
+    public Action<Transform> EventEquip;
+    public Action EventUnEquip;
+    public Action EventPickup;
+    public Action EventDrop;
 
     protected override void Start()
     {
@@ -40,10 +46,18 @@ public class WorldItem : Interactable
         this.InteractionText = $"{keyboardKey} to pickup";
     }
 
-    protected override void Interact(Entity interacting_entity)
+    protected virtual void Update()
     {
-        this.cachedInventory = interacting_entity.gameObject.GetComponent<Inventory>();
-        this.Pickup();
+        base.Update();
+
+        this.EventUpdate?.Invoke();
+    }
+
+    protected override void Interact(Entity interactingEntity)
+    {
+         this.Pickup();
+
+        this.EventInteract?.Invoke(interactingEntity);
     }
 
     public void Equip(Transform hand)
@@ -54,6 +68,8 @@ public class WorldItem : Interactable
         this.IsEquipped = true;
         this.IsOnGround = false;
         this.Show();
+
+        this.EventEquip?.Invoke(hand);
     }
 
     public virtual void UnEquip()
@@ -61,17 +77,16 @@ public class WorldItem : Interactable
         this.IsEquipped = false;
         this.IsOnGround = false;
         this.Hide();
+
+        this.EventUnEquip?.Invoke();
     }
 
     public void Pickup()
     {
         if (!IsOnGround) return;
+        this.UnEquip(); // Nur Item in das Inventar reinlegen und nicht Equipen
 
-        if (cachedInventory != null)
-        {
-            cachedInventory.AddItem(this);
-            this.UnEquip(); // Nur Item in das Inventar reinlegen und nicht Equipen
-        }
+        this.EventPickup?.Invoke();
     }
 
     public void Drop()
@@ -79,7 +94,8 @@ public class WorldItem : Interactable
         this.IsOnGround = true;
         this.IsEquipped = false;
         this.gameObject.transform.parent = null;
-        this.cachedInventory = null;
+
+        this.EventDrop?.Invoke();
     }
 
     protected void Hide()
