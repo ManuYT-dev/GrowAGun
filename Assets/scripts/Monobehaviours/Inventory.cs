@@ -1,8 +1,10 @@
+using System;
+using System.Linq;
 using UnityEngine;
 
 public class Inventory: MonoBehaviour
 {
-    [SerializeField] private WorldItem[] Hotbar;
+    [SerializeField] private Item[] Hotbar;
     [SerializeField] private Transform ItemLocation;
     [SerializeField] Entity entity;
     [SerializeField] int current_idx;
@@ -24,7 +26,9 @@ public class Inventory: MonoBehaviour
 
     public void Instantiate(int HotbarSlots, bool CreateInventoryLocation = false)
     {
-        this.Hotbar = new WorldItem[HotbarSlots];
+        this.Hotbar = new Item[HotbarSlots];
+        Array.Clear(this.Hotbar, 0, this.Hotbar.Length); // Gemini prompt: How can i set a array to null at start
+
         if (CreateInventoryLocation && this.gameObject.transform.Find("Inventory") == null)
         {
             GameObject itemlocation = new("Inventory");
@@ -33,13 +37,13 @@ public class Inventory: MonoBehaviour
         }
     }
 
-    public void AddItem(WorldItem newItem)
+    public void AddItem(Item newItem)
     {
         for (int i = 0; i < this.Hotbar.Length; i++)
         {
             if (this.Hotbar[i] == null)
             {
-                if (this.ItemLocation != null) newItem.transform.parent = this.ItemLocation;
+                if (this.ItemLocation != null) newItem.Object.transform.parent = this.ItemLocation;
                 this.Hotbar[i] = newItem;
                 break;
             }
@@ -57,7 +61,7 @@ public class Inventory: MonoBehaviour
                 if (this.ItemLocation != null) CurItem.transform.parent = this.ItemLocation;
                 else CurItem.transform.parent = null;
             }
-            entity.HoldItem(this.Hotbar[idx]);
+            entity.HoldItem(this.Hotbar[idx].Object);
             this.current_idx = idx;
         }
     }

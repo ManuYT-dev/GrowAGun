@@ -7,6 +7,8 @@ public class Player : Entity
 
     void Awake()
     {
+        this.Health = 100;
+
         this.inventory = this.gameObject.AddComponent<Inventory>();
         this.inventory.Instantiate(8, true);
 
