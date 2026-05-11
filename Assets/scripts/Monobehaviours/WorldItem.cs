@@ -46,7 +46,6 @@ public class WorldItem : Interactable
         "Keyboard&Mouse"
         );
         this.InteractionText = $"{keyboardKey} to pickup";
-        Initialize(new());
     }
 
     protected virtual void Update()
@@ -59,12 +58,12 @@ public class WorldItem : Interactable
     public void Initialize(Item itemData)
     {
         this.ItemData = itemData;
-        this.ItemData.Object = this;
+        this.ItemData.ItemObject = this;
     }
 
     protected override void Interact(Entity interactingEntity)
     {
-        this.ItemData.inventory = interactingEntity.gameObject.GetComponent<Inventory>();
+        this.ItemData.ItemInventory = interactingEntity.gameObject.GetComponent<Inventory>();
         this.Pickup();
 
         this.EventInteract?.Invoke(interactingEntity);
@@ -94,9 +93,9 @@ public class WorldItem : Interactable
     public void Pickup()
     {
         if (!IsOnGround) return;
-        if (this.ItemData.inventory != null)
+        if (this.ItemData.ItemInventory != null)
         {
-            this.ItemData.inventory.AddItem(this.ItemData);
+            this.ItemData.ItemInventory.AddItem(this.ItemData);
             this.UnEquip(); // Nur Item in das Inventar reinlegen und nicht Equipen
         }
 
@@ -108,7 +107,7 @@ public class WorldItem : Interactable
         this.IsOnGround = true;
         this.IsEquipped = false;
         this.gameObject.transform.parent = null;
-        this.ItemData.inventory = null;
+        this.ItemData.ItemInventory = null;
 
         this.EventDrop?.Invoke();
     }

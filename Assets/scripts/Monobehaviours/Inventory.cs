@@ -43,7 +43,7 @@ public class Inventory: MonoBehaviour
         {
             if (this.Hotbar[i] == null)
             {
-                if (this.ItemLocation != null) newItem.Object.transform.parent = this.ItemLocation;
+                if (this.ItemLocation != null) newItem.ItemObject.transform.parent = this.ItemLocation;
                 this.Hotbar[i] = newItem;
                 break;
             }
@@ -61,7 +61,7 @@ public class Inventory: MonoBehaviour
                 if (this.ItemLocation != null) CurItem.transform.parent = this.ItemLocation;
                 else CurItem.transform.parent = null;
             }
-            entity.HoldItem(this.Hotbar[idx].Object);
+            entity.HoldItem(this.Hotbar[idx].ItemObject);
             this.current_idx = idx;
         }
     }

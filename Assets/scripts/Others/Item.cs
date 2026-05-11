@@ -3,6 +3,50 @@ using UnityEngine;
 [System.Serializable]
 public class Item
 {
-    public Inventory inventory;
-    public WorldItem Object;
+    public itemIDs itemID;
+    public string ItemName;
+    public Sprite ItemIcon;
+
+    public GameObject ItemPrefab;
+
+    public int MaxStackSize;
+    public int Price;
+    public bool CanBeDropped;
+    public bool IsStackable;
+
+    public int Amount = 1;
+    public Inventory ItemInventory;
+    public WorldItem ItemObject;
+
+    public Item(ItemScriptable itemScriptable)
+    {
+        this.SetValues(itemScriptable);
+        this.CreateWorldObject();
+        this.ItemObject.EventUpdate += OnUpdate;
+    }
+
+    public void CreateWorldObject()
+    {
+        if (this.ItemPrefab != null)
+        {
+            
+        }
+    }
+
+    protected virtual void OnUpdate()
+    {
+
+    }
+
+    private void SetValues(ItemScriptable itemScriptable)
+    {
+        this.itemID = itemScriptable.itemID;
+        this.ItemName = itemScriptable.itemName;
+        this.ItemIcon = itemScriptable.itemIcon;
+        this.ItemPrefab = itemScriptable.itemPrefab;
+        this.MaxStackSize = itemScriptable.maxStackSize;
+        this.Price = itemScriptable.Price;
+        this.IsStackable = itemScriptable.isStackable;
+        this.CanBeDropped = itemScriptable.canBeDropped;
+    }
 }
