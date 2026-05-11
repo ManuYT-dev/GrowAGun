@@ -29,7 +29,12 @@ public class Item
     {
         if (this.ItemPrefab != null)
         {
-            
+            this.ItemPrefab = Object.Instantiate(ItemPrefab);
+            if (!this.ItemPrefab.TryGetComponent(out this.ItemObject))
+            {
+                throw new System.Exception("Object doesn´t have WorldItem component");
+            }
+            this.ItemObject.Initialize(this);
         }
     }
 

@@ -2,6 +2,15 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+// Source - https://stackoverflow.com/a/64749403
+// Posted by Kinin Roza, modified by community. See post 'Timeline' for change history
+// Retrieved 2026-05-11, License - CC BY-SA 4.0
+
+namespace System.Runtime.CompilerServices
+{
+    internal static class IsExternalInit { }
+}
+
 
 public class WorldItem : Interactable
 {
@@ -28,6 +37,7 @@ public class WorldItem : Interactable
     [Header("State")]
     [SerializeField] protected bool IsEquipped = false;
     [SerializeField] protected bool _IsOnGround = true;
+    [SerializeField] private itemIDs _itemID;
 
     public Action EventUpdate;
     public Action<Entity> EventInteract;
@@ -37,6 +47,11 @@ public class WorldItem : Interactable
     public Action EventDrop;
 
     public Item ItemData { get; private set; }
+    public itemIDs ItemID
+    {
+        get { return _itemID; }
+        init { _itemID = value; }
+    }
 
     protected override void Start()
     {
@@ -46,6 +61,13 @@ public class WorldItem : Interactable
         "Keyboard&Mouse"
         );
         this.InteractionText = $"{keyboardKey} to pickup";
+
+        if (this.ItemData == null)
+        {
+            if (this.ItemID == itemIDs.Null) throw new Exception("No Item or ItemID defined");
+            if (IDToScriptable.TryGetObject(this.ItemID, out ItemScriptable itemScriptable))
+                this.ItemData = new(itemScriptable);
+        }
     }
 
     protected virtual void Update()
