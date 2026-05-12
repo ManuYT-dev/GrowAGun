@@ -2,6 +2,15 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+// Source - https://stackoverflow.com/a/64749403
+// Posted by Kinin Roza, modified by community. See post 'Timeline' for change history
+// Retrieved 2026-05-11, License - CC BY-SA 4.0
+
+namespace System.Runtime.CompilerServices
+{
+    internal static class IsExternalInit { }
+}
+
 
 public class WorldItem : Interactable
 {
@@ -28,6 +37,7 @@ public class WorldItem : Interactable
     [Header("State")]
     [SerializeField] protected bool IsEquipped = false;
     [SerializeField] protected bool _IsOnGround = true;
+    [SerializeField] private itemIDs _itemID;
 
     public Action EventUpdate;
     public Action<Entity> EventInteract;
@@ -36,7 +46,17 @@ public class WorldItem : Interactable
     public Action EventPickup;
     public Action EventDrop;
 
-    public Item ItemData { get; private set; }
+    [SerializeReference] private Item _itemData;
+    public Item ItemData
+    {
+        get { return _itemData; }
+        private set { _itemData = value; }
+    }
+    public itemIDs ItemID
+    {
+        get { return _itemID; }
+        init { _itemID = value; }
+    }
 
     protected override void Start()
     {
@@ -46,7 +66,14 @@ public class WorldItem : Interactable
         "Keyboard&Mouse"
         );
         this.InteractionText = $"{keyboardKey} to pickup";
-        Initialize(new());
+
+        if (this.ItemData == null)
+        {
+            if (this.ItemID == itemIDs.Null) throw new Exception("No Item or ItemID defined");
+
+            if (IDToScriptable.TryGetObject(this.ItemID, out ItemScriptable itemScriptable))
+                this.ItemData = new(itemScriptable, this);
+        }
     }
 
     protected virtual void Update()
@@ -59,12 +86,12 @@ public class WorldItem : Interactable
     public void Initialize(Item itemData)
     {
         this.ItemData = itemData;
-        this.ItemData.Object = this;
+        this.ItemData.worldItem = this;
     }
 
     protected override void Interact(Entity interactingEntity)
     {
-        this.ItemData.inventory = interactingEntity.gameObject.GetComponent<Inventory>();
+        this.ItemData.ItemInventory = interactingEntity.gameObject.GetComponent<Inventory>();
         this.Pickup();
 
         this.EventInteract?.Invoke(interactingEntity);
@@ -94,9 +121,9 @@ public class WorldItem : Interactable
     public void Pickup()
     {
         if (!IsOnGround) return;
-        if (this.ItemData.inventory != null)
+        if (this.ItemData.ItemInventory != null)
         {
-            this.ItemData.inventory.AddItem(this.ItemData);
+            this.ItemData.ItemInventory.AddItem(this.ItemData);
             this.UnEquip(); // Nur Item in das Inventar reinlegen und nicht Equipen
         }
 
@@ -108,7 +135,7 @@ public class WorldItem : Interactable
         this.IsOnGround = true;
         this.IsEquipped = false;
         this.gameObject.transform.parent = null;
-        this.ItemData.inventory = null;
+        this.ItemData.ItemInventory = null;
 
         this.EventDrop?.Invoke();
     }

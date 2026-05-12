@@ -4,13 +4,21 @@ using UnityEngine;
 
 public class Inventory: MonoBehaviour
 {
-    [SerializeField] private Item[] Hotbar;
+    [SerializeField] public int HotbarSlots = 8;
+    [SerializeField] public bool CreateInventoryLocation = false;
+    [SerializeReference] private Item[] Hotbar;
     [SerializeField] private Transform ItemLocation;
-    [SerializeField] Entity entity;
-    [SerializeField] int current_idx;
+    [SerializeField] private Entity entity;
+    [SerializeField] private int currentIdx;
 
+    private bool Instantiated = false;
     protected void Start()
     {
+        if (!this.Instantiated)
+        {
+            this.Instantiate(this.HotbarSlots, this.CreateInventoryLocation);
+        }
+
         Transform _ = this.transform.Find("Inventory");
         if (_ != null)
         {
@@ -27,7 +35,7 @@ public class Inventory: MonoBehaviour
     public void Instantiate(int HotbarSlots, bool CreateInventoryLocation = false)
     {
         this.Hotbar = new Item[HotbarSlots];
-        Array.Clear(this.Hotbar, 0, this.Hotbar.Length); // Gemini prompt: How can i set a array to null at start
+        Array.Clear(this.Hotbar, 0, this.HotbarSlots);
 
         if (CreateInventoryLocation && this.gameObject.transform.Find("Inventory") == null)
         {
@@ -35,6 +43,8 @@ public class Inventory: MonoBehaviour
             itemlocation.transform.parent = this.gameObject.transform;
             this.ItemLocation = itemlocation.transform;
         }
+
+        this.Instantiated = true;
     }
 
     public void AddItem(Item newItem)
@@ -43,8 +53,10 @@ public class Inventory: MonoBehaviour
         {
             if (this.Hotbar[i] == null)
             {
-                if (this.ItemLocation != null) newItem.Object.transform.parent = this.ItemLocation;
+                if (this.ItemLocation != null)
+                    newItem.worldItem.transform.parent = this.ItemLocation;
                 this.Hotbar[i] = newItem;
+                newItem.worldItem.UnEquip();
                 break;
             }
         }
@@ -52,7 +64,7 @@ public class Inventory: MonoBehaviour
 
     public void EquipItem(int idx)
     {
-        if (this.TryGetComponent<Entity>(out var entity))
+        if (this.TryGetComponent(out Entity entity))
         {
             WorldItem CurItem = this.entity.CurrentItem;
             if (CurItem != null)
@@ -61,8 +73,9 @@ public class Inventory: MonoBehaviour
                 if (this.ItemLocation != null) CurItem.transform.parent = this.ItemLocation;
                 else CurItem.transform.parent = null;
             }
-            entity.HoldItem(this.Hotbar[idx].Object);
-            this.current_idx = idx;
+            if (this.Hotbar[idx] == null) return;
+            entity.HoldItem(this.Hotbar[idx].worldItem);
+            this.currentIdx = idx;
         }
     }
 
@@ -78,10 +91,10 @@ public class Inventory: MonoBehaviour
         }
         if (Input.GetButtonDown("Drop"))
         {
-            if (this.current_idx == -1) return;
+            if (this.currentIdx == -1) return;
             this.entity.DropItem();
-            this.Hotbar[this.current_idx] = null;
-            this.current_idx = -1;
+            this.Hotbar[this.currentIdx] = null;
+            this.currentIdx = -1;
         }
     }
 }

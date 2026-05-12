@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [System.Serializable] // Keep so that values can be seen in Unity Inspector
-static public class IDToObject
+static public class IDToScriptable
 {
     static public Dictionary<itemIDs, ItemScriptable> AllWorldItems { get; private set; }
 
