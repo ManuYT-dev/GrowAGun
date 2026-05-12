@@ -1,5 +1,3 @@
-using UnityEngine;
-
 public enum itemIDs
 {
     Null = -1,

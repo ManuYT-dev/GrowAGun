@@ -46,7 +46,12 @@ public class WorldItem : Interactable
     public Action EventPickup;
     public Action EventDrop;
 
-    public Item ItemData { get; private set; }
+    [SerializeField] Item _itemData;
+    public Item ItemData
+    {
+        get { return _itemData; }
+        private set { _itemData = value; }
+    }
     public itemIDs ItemID
     {
         get { return _itemID; }
@@ -65,6 +70,7 @@ public class WorldItem : Interactable
         if (this.ItemData == null)
         {
             if (this.ItemID == itemIDs.Null) throw new Exception("No Item or ItemID defined");
+
             if (IDToScriptable.TryGetObject(this.ItemID, out ItemScriptable itemScriptable))
                 this.ItemData = new(itemScriptable);
         }

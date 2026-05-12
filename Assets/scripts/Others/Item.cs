@@ -5,16 +5,18 @@ public class Item
 {
     public itemIDs itemID;
     public string ItemName;
-    public Sprite ItemIcon;
-
-    public GameObject ItemPrefab;
 
     public int MaxStackSize;
     public int Price;
     public bool CanBeDropped;
     public bool IsStackable;
-
     public int Amount = 1;
+
+    public SerializableVector3 savedPosition;
+    public SerializableQuaternion savedRotation;
+
+    public Sprite ItemIcon;
+    public GameObject ItemPrefab;
     public Inventory ItemInventory;
     public WorldItem ItemObject;
 

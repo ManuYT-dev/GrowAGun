@@ -17,6 +17,7 @@ public class Inventory: MonoBehaviour
             this.ItemLocation = _;
         }
         this.TryGetComponent(out this.entity);
+        this.AddItem(new(IDToScriptable.GetObject(itemIDs.Skateboard)));
     }
 
     protected void Update()
@@ -52,7 +53,7 @@ public class Inventory: MonoBehaviour
 
     public void EquipItem(int idx)
     {
-        if (this.TryGetComponent<Entity>(out var entity))
+        if (this.TryGetComponent(out Entity entity))
         {
             WorldItem CurItem = this.entity.CurrentItem;
             if (CurItem != null)
@@ -61,6 +62,7 @@ public class Inventory: MonoBehaviour
                 if (this.ItemLocation != null) CurItem.transform.parent = this.ItemLocation;
                 else CurItem.transform.parent = null;
             }
+            if (this.Hotbar[idx] == null) return;
             entity.HoldItem(this.Hotbar[idx].ItemObject);
             this.current_idx = idx;
         }
