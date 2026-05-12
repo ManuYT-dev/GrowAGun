@@ -46,7 +46,7 @@ public class WorldItem : Interactable
     public Action EventPickup;
     public Action EventDrop;
 
-    [SerializeField] Item _itemData;
+    [SerializeReference] private Item _itemData;
     public Item ItemData
     {
         get { return _itemData; }
@@ -72,7 +72,7 @@ public class WorldItem : Interactable
             if (this.ItemID == itemIDs.Null) throw new Exception("No Item or ItemID defined");
 
             if (IDToScriptable.TryGetObject(this.ItemID, out ItemScriptable itemScriptable))
-                this.ItemData = new(itemScriptable);
+                this.ItemData = new(itemScriptable, this);
         }
     }
 
@@ -86,7 +86,7 @@ public class WorldItem : Interactable
     public void Initialize(Item itemData)
     {
         this.ItemData = itemData;
-        this.ItemData.ItemObject = this;
+        this.ItemData.worldItem = this;
     }
 
     protected override void Interact(Entity interactingEntity)

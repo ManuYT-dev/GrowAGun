@@ -18,13 +18,20 @@ public class Item
     public Sprite ItemIcon;
     public GameObject ItemPrefab;
     public Inventory ItemInventory;
-    public WorldItem ItemObject;
+    public WorldItem worldItem;
 
     public Item(ItemScriptable itemScriptable)
     {
         this.SetValues(itemScriptable);
         this.CreateWorldObject();
-        this.ItemObject.EventUpdate += OnUpdate;
+        this.worldItem.EventUpdate += OnUpdate;
+    }
+
+    public Item(ItemScriptable itemScriptable, WorldItem worldItem)
+    {
+        this.SetValues(itemScriptable);
+        this.worldItem = worldItem;
+        this.worldItem.EventUpdate += OnUpdate;
     }
 
     public void CreateWorldObject()
@@ -32,11 +39,11 @@ public class Item
         if (this.ItemPrefab != null)
         {
             this.ItemPrefab = Object.Instantiate(ItemPrefab);
-            if (!this.ItemPrefab.TryGetComponent(out this.ItemObject))
+            if (!this.ItemPrefab.TryGetComponent(out this.worldItem))
             {
                 throw new System.Exception("Object doesn´t have WorldItem component");
             }
-            this.ItemObject.Initialize(this);
+            this.worldItem.Initialize(this);
         }
     }
 
