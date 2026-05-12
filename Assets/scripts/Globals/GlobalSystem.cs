@@ -12,5 +12,6 @@ public static class GlobalSystem
     {
         InputHandler.Init();
         IDToObject.Init();
+        FileLogger.Init();
     }
 }
