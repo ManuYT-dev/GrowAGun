@@ -25,7 +25,6 @@ public class CharacterControlMovement : MonoBehaviour
         //Debug.Log($"isGrounded: {this.CharacterController.isGrounded} | pos.y: {transform.position.y} | fallspeed: {this.fallspeed}");
         //this.JumpMovement();
         //this.GroundMovement();
-        Debug.Log("AWDASD");
         this.Movement();
         this.CamManager();
     }
