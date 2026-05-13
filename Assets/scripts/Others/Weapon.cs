@@ -21,6 +21,16 @@ public class Weapon: Item
 
     public Weapon(): base(IDToScriptable.GetObject(itemIDs.Weapon))
     {
+        this.Setup();
+    }
+
+    public Weapon(WorldItem worldItem): base(IDToScriptable.GetObject(itemIDs.Weapon), worldItem)
+    {
+        this.Setup();
+    }
+
+    private void Setup()
+    {
         this.BulletType = new(10, 1000);
         this.magazine = new(30, 30, this.BulletType);
         this.Flash = Resources.Load("MuzzleFlash");

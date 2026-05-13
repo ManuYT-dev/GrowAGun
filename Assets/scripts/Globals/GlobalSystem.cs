@@ -10,8 +10,9 @@ public static class GlobalSystem
     // Chatgpt ende
     private static void Initialize()
     {
+        FileLogger.Init();
         InputHandler.Init();
         IDToScriptable.Init();
-        FileLogger.Init();
+        IDToClass.Init();
     }
 }

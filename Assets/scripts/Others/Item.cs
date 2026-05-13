@@ -20,6 +20,11 @@ public class Item
     public Inventory ItemInventory;
     public WorldItem worldItem;
 
+    protected Item()
+    {
+        // Never call this constructor its a dummy for children
+    }
+
     public Item(ItemScriptable itemScriptable): base()
     {
         this.SetValues(itemScriptable);

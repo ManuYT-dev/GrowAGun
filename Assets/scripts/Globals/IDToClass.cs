@@ -1,24 +1,34 @@
 using System;
 using System.Collections.Generic;
-using UnityEngine;
+
 
 [System.Serializable]
 static public class IDToClass
 {
-    static public Dictionary<itemIDs, Func<Item>> AllItemClasses { get; private set; }
+    static private Dictionary<itemIDs, Type> AllItemClasses;
 
     static public void Init()
     {
-        AllItemClasses = new();
-        AllItemClasses.Add(itemIDs.Weapon, () => new Weapon());
-        AllItemClasses.Add(itemIDs.Skateboard, () => new Skateboard());
+        // () => ist wie normales lambda aber das du keine werte reinballerst
+
+        AllItemClasses = new()
+        {
+            { itemIDs.Weapon, typeof(Weapon) },
+            { itemIDs.Skateboard, typeof(Skateboard) },
+        };
     }
 
-    // Gemini: wie kann ich den richtigen typ aus dictionary callen und nicht item
-    static public T CreateItemAs<T>(itemIDs id) where T : Item
+    // Gemini: wie kann ich einen type callen
+    // Antwort: Activator.CreateInstance(Type)
+    // Ende
+
+    static public Item CreateItem(itemIDs id)
     {
-        // Holt das Item und wandelt es direkt in den gewünschten Typ um
-        return (T)AllItemClasses[id]();
+        return (Item)Activator.CreateInstance(AllItemClasses[id]);
     }
-    // Gemini end
+
+    static public Item CreateItem(itemIDs id, WorldItem item)
+    {
+        return (Item)Activator.CreateInstance(AllItemClasses[id], item);
+    }
 }

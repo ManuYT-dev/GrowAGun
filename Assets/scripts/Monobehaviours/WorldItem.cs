@@ -70,9 +70,7 @@ public class WorldItem : Interactable
         if (this.ItemData == null)
         {
             if (this.ItemID == itemIDs.Null) throw new Exception("No Item or ItemID defined");
-
-            if (IDToScriptable.TryGetObject(this.ItemID, out ItemScriptable itemScriptable))
-                this.ItemData = new(itemScriptable, this);
+            this.ItemData = IDToClass.CreateItem(this.ItemID, this);
         }
     }
 
