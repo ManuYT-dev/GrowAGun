@@ -1,39 +1,39 @@
+using UnityEditor.UIElements;
 using UnityEngine;
 
 
-public class Weapon : WorldItem
+[System.Serializable]
+public class Weapon: Item
 {
     [Header("Weapon Settings")]
-    [Range(0.0001f, 5f)][SerializeField] protected float shootInterval;
+    [Range(0.0001f, 5f)][SerializeField] protected float shootInterval = 1f;
     [SerializeField] protected bool fullAuto = true;
-    [SerializeField] private LayerMask hitLayers;
+    // Gemini Start: Wie kann ich nach bestimmten hitLayern filtern
+    [SerializeField] private LayerMask hitLayers = ~LayerMask.GetMask("BulletsIgnore", "Player");
+    // Gemini ende
 
-    private Bullet BulletType;
-    private Magazine magazine;
-    private Transform bullet_spawn;
+    [SerializeReference] private Bullet BulletType;
+    [SerializeReference] private Magazine magazine;
+    [SerializeReference] private Transform bulletSpawn;
     private float lastShoot = float.MinValue;
     private bool isShooting = false;
     private Object Flash;
 
-    protected override void Start()
+    public Weapon(): base(IDToScriptable.GetObject(itemIDs.Weapon))
     {
-        base.Start();  // Parents start callen
-        this.textHeightOffset = 0f;
         this.BulletType = new(10, 1000);
         this.magazine = new(30, 30, this.BulletType);
         this.Flash = Resources.Load("MuzzleFlash");
 
-        this.bullet_spawn = this.transform.Find("bullet_spawn");
-        if (this.bullet_spawn == null)
+        this.bulletSpawn = this.worldItem.transform.Find("bullet_spawn");
+        if (this.bulletSpawn == null)
             throw new System.Exception("Wapons bullet_spawn is null");
 
         this.InitiateInputs();
     }
 
-    protected override void Update()
+    protected override void OnUpdate()
     {
-        base.Update();  // Parents update callen
-
         if (isShooting)
         {
             this.Shoot();
@@ -43,14 +43,14 @@ public class Weapon : WorldItem
 
     private void InitiateInputs()
     {
-        InputHandler.Player.Attack.performed += _ => { if (this.IsEquipped) isShooting = true; };
+        InputHandler.Player.Attack.performed += _ => { if (this.worldItem.IsEquipped) isShooting = true; };
         InputHandler.Player.Attack.canceled += _ => isShooting = false;
         InputHandler.Player.Reload.performed += _ => this.magazine.Refill(this.magazine.MaxAmmo, this.BulletType);
     }
 
     private void Shoot()
     {
-        if (!this.IsEquipped) return;
+        if (!this.worldItem.IsEquipped) return;
         if (this.lastShoot + this.shootInterval > Time.time) return;
 
         if (!this.magazine.TryTakeBullet(out Bullet bulletType))
@@ -61,6 +61,6 @@ public class Weapon : WorldItem
         bulletType.Shoot(GlobalVariables.TPCamera.transform.position, GlobalVariables.TPCamera.transform.forward, this.hitLayers);
         this.lastShoot = Time.time;
 
-        Instantiate(this.Flash, this.bullet_spawn.position, this.transform.rotation);
+        Object.Instantiate(this.Flash, this.bulletSpawn.position, this.worldItem.transform.rotation);
     }
 }

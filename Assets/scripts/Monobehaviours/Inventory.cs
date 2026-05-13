@@ -25,6 +25,7 @@ public class Inventory: MonoBehaviour
             this.ItemLocation = _;
         }
         this.TryGetComponent(out this.entity);
+        this.AddItem(new Weapon());
     }
 
     protected void Update()

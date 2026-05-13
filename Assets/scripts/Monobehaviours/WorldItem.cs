@@ -35,7 +35,7 @@ public class WorldItem : Interactable
     }
 
     [Header("State")]
-    [SerializeField] protected bool IsEquipped = false;
+    public bool IsEquipped { get; private set; } = false;
     [SerializeField] protected bool _IsOnGround = true;
     [SerializeField] private itemIDs _itemID;
 
@@ -76,10 +76,9 @@ public class WorldItem : Interactable
         }
     }
 
-    protected virtual void Update()
+    protected override void Update()
     {
         base.Update();
-
         this.EventUpdate?.Invoke();
     }
 

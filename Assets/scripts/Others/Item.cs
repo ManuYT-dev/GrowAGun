@@ -20,7 +20,7 @@ public class Item
     public Inventory ItemInventory;
     public WorldItem worldItem;
 
-    public Item(ItemScriptable itemScriptable)
+    public Item(ItemScriptable itemScriptable): base()
     {
         this.SetValues(itemScriptable);
         this.CreateWorldObject();

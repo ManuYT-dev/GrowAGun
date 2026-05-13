@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public class Skateboard: WorldItem
+public class Skateboard: Item
 {
     [SerializeField] float default_acceleration = 6f;
     [SerializeField] float max_speed = 25f;
@@ -11,6 +11,7 @@ public class Skateboard: WorldItem
     private bool moving;
     private Vector2 vector2;
 
+    public Skateboard() { }
     protected override void Start()
     {
         base.Start();
