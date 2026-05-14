@@ -11,7 +11,6 @@ namespace System.Runtime.CompilerServices
     internal static class IsExternalInit { }
 }
 
-
 public class WorldItem : Interactable
 {
     protected bool IsOnGround
@@ -35,7 +34,7 @@ public class WorldItem : Interactable
     }
 
     [Header("State")]
-    [SerializeField] protected bool IsEquipped = false;
+    public bool IsEquipped { get; private set; } = false;
     [SerializeField] protected bool _IsOnGround = true;
     [SerializeField] private itemIDs _itemID;
 
@@ -69,17 +68,15 @@ public class WorldItem : Interactable
 
         if (this.ItemData == null)
         {
-            if (this.ItemID == itemIDs.Null) throw new Exception("No Item or ItemID defined");
-
-            if (IDToScriptable.TryGetObject(this.ItemID, out ItemScriptable itemScriptable))
-                this.ItemData = new(itemScriptable, this);
+            if (this.ItemID == itemIDs.Null)
+                throw new Exception("No Item or ItemID defined");
+            this.ItemData = IDToClass.CreateItem(this.ItemID, this);
         }
     }
 
-    protected virtual void Update()
+    protected override void Update()
     {
         base.Update();
-
         this.EventUpdate?.Invoke();
     }
 

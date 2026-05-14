@@ -20,7 +20,13 @@ public class Item
     public Inventory ItemInventory;
     public WorldItem worldItem;
 
-    public Item(ItemScriptable itemScriptable)
+    protected Item()
+    {
+        // Never call this constructor its a dummy for children
+        throw new System.Exception("Never call this constructor its a dummy for children");
+    }
+
+    public Item(ItemScriptable itemScriptable): base()
     {
         this.SetValues(itemScriptable);
         this.CreateWorldObject();

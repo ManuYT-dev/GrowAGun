@@ -29,6 +29,6 @@ public class Bullet
             }
         }
         // Debuging
-        // Debug.DrawRay(origin, direction, Color.black, 10f);
+        Debug.DrawRay(origin, direction, Color.black, 10f);
     }
 }

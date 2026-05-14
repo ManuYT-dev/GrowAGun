@@ -15,7 +15,7 @@ MonoBehaviour:
   itemID: 0
   itemName: Weapon
   itemIcon: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
-  itemPrefab: {fileID: 2982420565993130272, guid: 388c9af1839fdf04ea50532e61cb8a50, type: 3}
+  itemPrefab: {fileID: 7729174244569801363, guid: 410085e32a6ae10479f5123b7e2d89b5, type: 3}
   maxStackSize: 1
   Price: 100
   isStackable: 0
