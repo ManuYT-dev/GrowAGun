@@ -11,7 +11,6 @@ namespace System.Runtime.CompilerServices
     internal static class IsExternalInit { }
 }
 
-
 public class WorldItem : Interactable
 {
     protected bool IsOnGround
@@ -69,7 +68,8 @@ public class WorldItem : Interactable
 
         if (this.ItemData == null)
         {
-            if (this.ItemID == itemIDs.Null) throw new Exception("No Item or ItemID defined");
+            if (this.ItemID == itemIDs.Null)
+                throw new Exception("No Item or ItemID defined");
             this.ItemData = IDToClass.CreateItem(this.ItemID, this);
         }
     }

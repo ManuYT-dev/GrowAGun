@@ -23,6 +23,7 @@ public class Item
     protected Item()
     {
         // Never call this constructor its a dummy for children
+        throw new System.Exception("Never call this constructor its a dummy for children");
     }
 
     public Item(ItemScriptable itemScriptable): base()
