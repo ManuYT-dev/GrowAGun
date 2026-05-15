@@ -1,11 +1,14 @@
+using System.Linq;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class Interactable : MonoBehaviour
 {
     [Header("Interaction Settings")]
     [SerializeField] protected float textHeightOffset = 1f;  // how high over the center of the object the text should be 
+    [SerializeField] public float defaultInteractionSize = 0.5f;
 
     private GameObject canvasObj;
     private Image progressBar;
@@ -23,7 +26,7 @@ public class Interactable : MonoBehaviour
         }
     }
 
-    private bool ToggleInteraction = true;
+    [SerializeField] private bool ToggleInteraction = false;
     private Entity interactor;
 
 
@@ -36,8 +39,18 @@ public class Interactable : MonoBehaviour
     // }
     {
         this.InteractionText = "Default"; // Default text
-        LayerMask sfgn = LayerMask.NameToLayer("Interactable");
-        this.gameObject.layer = sfgn;
+        this.gameObject.layer = LayerMask.NameToLayer("Interactable");
+
+        SphereCollider? collider = this.gameObject.GetComponents<SphereCollider>()?.FirstOrDefault();
+        if (collider == null)
+        {
+            collider = this.gameObject.AddComponent<SphereCollider>();
+            collider.isTrigger = true;
+            collider.radius = this.defaultInteractionSize;
+            collider.center = Vector3.zero;
+        }
+
+        InputHandler.Player.Interact.started += this.HandleInput;
     }
 
     protected virtual void Update()
@@ -50,7 +63,6 @@ public class Interactable : MonoBehaviour
     // }
         if (!this.ToggleInteraction) return;
 
-        this.HandleInput();
         this.UpdateUIOrientation();
     }
     protected virtual void Interact(Entity interactingEntity)
@@ -58,7 +70,7 @@ public class Interactable : MonoBehaviour
         throw new System.Exception("Implement your own interaction for the object");
     }
 
-    public void ShowText(Entity interactor)
+    public virtual void ShowText(Entity interactor)
     {
         this.ToggleInteraction = true;
         if (this.canvasObj != null)
@@ -90,9 +102,9 @@ public class Interactable : MonoBehaviour
             );
     }
 
-    private void HandleInput()
+    private void HandleInput(InputAction.CallbackContext _)
     {
-        if (InputHandler.Player.Interact.IsPressed())
+        if (this.ToggleInteraction && this.interactor != null)
         {
             this.Interact(this.interactor);
         }

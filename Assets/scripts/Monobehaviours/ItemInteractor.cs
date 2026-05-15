@@ -7,11 +7,11 @@ public class ItemInteractor : MonoBehaviour
     public LayerMask interactableLayer;
 
     private Entity currentEntity;
-    private WorldItem _currentItem;
-    public WorldItem currentItem
+    private Interactable _currentItem;
+    public Interactable CurrentItem
     {
         get { return _currentItem; }
-        set
+        private set
         {
             if (_currentItem == value) return;
 
@@ -42,15 +42,15 @@ public class ItemInteractor : MonoBehaviour
     private void LookForItems()
     {
         Ray ray = new(GlobalVariables.CurrentCamera.transform.position, GlobalVariables.CurrentCamera.transform.forward);
-        if (Physics.Raycast(ray, out RaycastHit hit, this.interactRange * 100000, this.interactableLayer))
+        if (Physics.Raycast(ray, out RaycastHit hit, this.interactRange, this.interactableLayer))
         {
-            Debug.LogWarning("Found item");
-            WorldItem hitItem = hit.collider.GetComponent<WorldItem>();
-            this.currentItem = hitItem;
+            Debug.Log("Found item");
+            Interactable hitItem = hit.collider.GetComponent<Interactable>();
+            this.CurrentItem = hitItem;
         }
         else
         {
-            this.currentItem = null;
+            this.CurrentItem = null;
         }
     }
 }
