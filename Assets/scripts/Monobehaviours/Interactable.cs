@@ -1,14 +1,14 @@
 using System.Linq;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class Interactable : MonoBehaviour
 {
     [Header("Interaction Settings")]
-    [SerializeField] public float defaultInteractionSize = 2.5f;
-    [Range(0.1f, 5f)][SerializeField] public float holdDuration = 1.0f;
     [SerializeField] protected float textHeightOffset = 1f;  // how high over the center of the object the text should be 
+    [SerializeField] public float defaultInteractionSize = 0.5f;
 
     private GameObject canvasObj;
     private Image progressBar;
@@ -26,21 +26,8 @@ public class Interactable : MonoBehaviour
         }
     }
 
-    private float _timer;
-    private float Timer
-    {
-        get => _timer;
-        set
-        {
-            _timer = Mathf.Clamp(value, 0, holdDuration);
-            if (progressBar != null)
-                progressBar.fillAmount = _timer / holdDuration;
-        }
-    }
-
-    private bool playerInRange;
-    private bool ToggleInteraction = true;
-    private Entity player;
+    [SerializeField] private bool ToggleInteraction = false;
+    private Entity interactor;
 
 
     protected virtual void Start()
@@ -52,9 +39,9 @@ public class Interactable : MonoBehaviour
     // }
     {
         this.InteractionText = "Default"; // Default text
+        this.gameObject.layer = LayerMask.NameToLayer("Interactable");
 
-        SphereCollider? collider = this.gameObject.GetComponents<SphereCollider>()?.Where(component => component.isTrigger == true).FirstOrDefault();
-        Debug.Log("asd");
+        SphereCollider? collider = this.gameObject.GetComponents<SphereCollider>()?.FirstOrDefault();
         if (collider == null)
         {
             collider = this.gameObject.AddComponent<SphereCollider>();
@@ -62,6 +49,8 @@ public class Interactable : MonoBehaviour
             collider.radius = this.defaultInteractionSize;
             collider.center = Vector3.zero;
         }
+
+        InputHandler.Player.Interact.started += this.HandleInput;
     }
 
     protected virtual void Update()
@@ -72,32 +61,33 @@ public class Interactable : MonoBehaviour
     //      base.Update();
     //      "der code in deiner update"
     // }
-        if (!playerInRange) return;
+        if (!this.ToggleInteraction) return;
 
-        this.HandleInput();
         this.UpdateUIOrientation();
     }
-    protected virtual void Interact(Entity interacting_entity)
+    protected virtual void Interact(Entity interactingEntity)
     {
         throw new System.Exception("Implement your own interaction for the object");
     }
 
-    protected void ShowText()
+    public virtual void ShowText(Entity interactor)
     {
         this.ToggleInteraction = true;
-        if (this.playerInRange && this.canvasObj != null)
+        if (this.canvasObj != null)
         {
             this.canvasObj.SetActive(true);
         }
+        this.interactor = interactor;
     }
 
-    protected void HideText()
+    public void HideText()
     {
         this.ToggleInteraction = false;
         if (this.canvasObj != null)
         {
             this.canvasObj.SetActive(false);
         }
+        this.interactor = null;
     }
 
     private void UpdateUIOrientation()
@@ -112,43 +102,11 @@ public class Interactable : MonoBehaviour
             );
     }
 
-    private void HandleInput()
+    private void HandleInput(InputAction.CallbackContext _)
     {
-        if (InputHandler.Player.Interact.IsPressed())
+        if (this.ToggleInteraction && this.interactor != null)
         {
-            this.Timer += Time.deltaTime;
-            if (this.Timer >= holdDuration)
-            {
-                this.Interact(this.player);
-                this.Timer = 0;
-            }
-        }
-        else
-        {
-            if (this.Timer > 0) this.Timer -= Time.deltaTime;
-        }
-    }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("Player"))
-        {
-            this.playerInRange = true;
-            this.player = other.GetComponent<Entity>();
-
-            if (this.ToggleInteraction && this.canvasObj != null) this.canvasObj.SetActive(true);
-        }
-    }
-
-    private void OnTriggerExit(Collider other)
-    {
-        if (other.CompareTag("Player") && this.ToggleInteraction)
-        {
-            this.Timer = 0;
-            playerInRange = false;
-            this.player = null;
-
-            if (this.canvasObj != null) this.canvasObj.SetActive(false);
+            this.Interact(this.interactor);
         }
     }
 

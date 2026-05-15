@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[System.Serializable]
 public class Bullet
 {
     public float Damage { get; private set; }

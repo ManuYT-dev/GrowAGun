@@ -8,9 +8,9 @@ public class Door: Interactable
     [SerializeField] private float rotated;
     protected override void Start()
     {
+        base.Start();
         this.InteractionText = "Open Door";
         this.textHeightOffset = 0f;
-        this.holdDuration = 0.0001f;
     }
     protected override void Update()
     {

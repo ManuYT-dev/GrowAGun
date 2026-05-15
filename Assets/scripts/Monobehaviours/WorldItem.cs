@@ -24,7 +24,7 @@ public class WorldItem : Interactable
             _IsOnGround = value;
             if (value)
             {
-                this.ShowText();
+                this.ShowText(this.itemOwner);
             }
             else
             {
@@ -56,15 +56,18 @@ public class WorldItem : Interactable
         get { return _itemID; }
         init { _itemID = value; }
     }
+    [SerializeField] private Entity itemOwner;
 
     protected override void Start()
     {
         base.Start();
+        // Gemini start: how can i get the key that needs to be pressed to interact with items
         string keyboardKey = InputHandler.Player.Interact.GetBindingDisplayString(
         0,
         "Keyboard&Mouse"
         );
         this.InteractionText = $"{keyboardKey} to pickup";
+        // Gemini end
 
         if (this.ItemData == null)
         {
@@ -88,6 +91,7 @@ public class WorldItem : Interactable
 
     protected override void Interact(Entity interactingEntity)
     {
+        this.itemOwner = interactingEntity;
         this.ItemData.ItemInventory = interactingEntity.gameObject.GetComponent<Inventory>();
         this.Pickup();
 
@@ -129,6 +133,7 @@ public class WorldItem : Interactable
 
     public void Drop()
     {
+        this.itemOwner = null;
         this.IsOnGround = true;
         this.IsEquipped = false;
         this.gameObject.transform.parent = null;
@@ -145,5 +150,11 @@ public class WorldItem : Interactable
     protected void Show()
     {
         this.gameObject.SetActive(true);
+    }
+
+    public override void ShowText(Entity entity)
+    {
+        if (!this.IsOnGround) return;
+        base.ShowText(entity);
     }
 }
