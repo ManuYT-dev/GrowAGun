@@ -22,14 +22,6 @@ public class WorldItem : Interactable
         set
         {
             _IsOnGround = value;
-            if (value)
-            {
-                this.ShowText();
-            }
-            else
-            {
-                this.HideText();
-            }
         }
     }
 

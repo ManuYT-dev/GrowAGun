@@ -14,5 +14,7 @@ public class Player : Entity
 
         this.characterControlMovement = this.gameObject.AddComponent<CharacterControlMovement>();
         this.characterControlMovement.Instantiate(true);
+
+        this.gameObject.AddComponent<ItemInteractor>();
     }
 }
