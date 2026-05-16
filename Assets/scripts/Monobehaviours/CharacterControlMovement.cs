@@ -192,7 +192,7 @@ public class CharacterControlMovement : MonoBehaviour
     }
     private void CamManager()
     {
-        if(GlobalVariables.FPCamera.enabled && GlobalVariables.SkateboardUsed)
+        if(GlobalVariables.SkateboardUsed)
         {
             GlobalVariables.FPCamera.enabled = false;
             GlobalVariables.TPCamera.enabled = true;
