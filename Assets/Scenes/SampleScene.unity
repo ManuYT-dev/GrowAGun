@@ -992,6 +992,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Door
   textHeightOffset: 1
   defaultInteractionSize: 2.5
+  ToggleInteraction: 0
   rotated: 0
 --- !u!114 &1195224314
 MonoBehaviour:

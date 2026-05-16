@@ -31,6 +31,12 @@ public class Entity : MonoBehaviour
         this.CurrentItem.Equip(this.itemSocket);
     }
 
+    public void UnEquipItem()
+    {
+        this.CurrentItem.UnEquip();
+        this.CurrentItem = null;
+    }
+
     public void DropItem()
     {
         if (this.CurrentItem != null)
