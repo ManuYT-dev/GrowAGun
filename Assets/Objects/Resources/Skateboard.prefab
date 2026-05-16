@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &9057630387273614973
+--- !u!1 &8132859108486822140
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,12 +8,12 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 8999693378345980031}
-  - component: {fileID: 1386626769731845127}
-  - component: {fileID: 1977473958588506543}
-  - component: {fileID: 8598023724636668460}
-  - component: {fileID: 7280081199175091152}
-  - component: {fileID: 1255218100032947925}
+  - component: {fileID: 3992092132327854598}
+  - component: {fileID: 3389525634204934494}
+  - component: {fileID: 1598552344893659778}
+  - component: {fileID: 2281314873596268080}
+  - component: {fileID: 779914701234462363}
+  - component: {fileID: 322781480375596491}
   m_Layer: 0
   m_Name: Skateboard
   m_TagString: Untagged
@@ -21,36 +21,36 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &8999693378345980031
+--- !u!4 &3992092132327854598
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9057630387273614973}
+  m_GameObject: {fileID: 8132859108486822140}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 230.41554, y: 12.3, z: 90.30715}
+  m_LocalPosition: {x: 204.36, y: 12.3, z: 90.30715}
   m_LocalScale: {x: 0.7, y: 1, z: 0.3}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &1386626769731845127
+--- !u!33 &3389525634204934494
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9057630387273614973}
+  m_GameObject: {fileID: 8132859108486822140}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
---- !u!23 &1977473958588506543
+--- !u!23 &1598552344893659778
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9057630387273614973}
+  m_GameObject: {fileID: 8132859108486822140}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -93,13 +93,13 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &8598023724636668460
+--- !u!64 &2281314873596268080
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9057630387273614973}
+  m_GameObject: {fileID: 8132859108486822140}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -115,30 +115,13 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
---- !u!114 &7280081199175091152
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9057630387273614973}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5df99a6887727c845b1664e788b0ea0b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Skateboard
-  holdDuration: 1
-  textHeightOffset: 1
-  _IsOnGround: 1
-  default_acceleration: 6
-  max_speed: 25
---- !u!135 &1255218100032947925
+--- !u!135 &779914701234462363
 SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9057630387273614973}
+  m_GameObject: {fileID: 8132859108486822140}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -153,3 +136,28 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 5
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &322781480375596491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8132859108486822140}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8225a690838b87445b4e80f4f07af260, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorldItem
+  textHeightOffset: 1
+  defaultInteractionSize: 0.5
+  ToggleInteraction: 0
+  _IsOnGround: 1
+  _itemID: 1
+  _itemData:
+    rid: -2
+  itemOwner: {fileID: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
