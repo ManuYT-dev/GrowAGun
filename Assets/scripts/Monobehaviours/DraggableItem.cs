@@ -1,0 +1,33 @@
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.EventSystems;
+
+// https://www.youtube.com/watch?v=kWRyZ3hb1Vc
+public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+{
+    public Image image;
+    [HideInInspector] public Transform parentAfterDrag;
+    [HideInInspector] public DropItem sourceSlot;
+
+    public void OnBeginDrag(PointerEventData eventData)
+    {
+        this.parentAfterDrag = this.transform.parent;
+        this.sourceSlot = this.GetComponentInParent<DropItem>();
+
+        Transform canvasTransform = this.GetComponentInParent<Canvas>().rootCanvas.transform;
+        this.transform.SetParent(canvasTransform);
+        this.transform.SetAsLastSibling();
+        this.image.raycastTarget = false;
+    }
+
+    public void OnDrag(PointerEventData eventData)
+    {
+        this.transform.position = Input.mousePosition;
+    }
+
+    public void OnEndDrag(PointerEventData eventData)
+    {
+        this.transform.SetParent(this.parentAfterDrag);
+        this.image.raycastTarget = true;
+    }
+}
