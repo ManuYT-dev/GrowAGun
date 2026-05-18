@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5474857182070724108}
   - component: {fileID: 4019315707792244945}
   - component: {fileID: 5910483794468991736}
+  - component: {fileID: 7770237575730072091}
   m_Layer: 5
   m_Name: Slot
   m_TagString: Untagged
@@ -101,6 +102,18 @@ MonoBehaviour:
   m_Spacing: {x: 0, y: 0}
   m_Constraint: 0
   m_ConstraintCount: 2
+--- !u!114 &7770237575730072091
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8097750565105868674}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 947151c158ec42d47ba7d878c714362c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DropItem
 --- !u!1001 &3244425458930384072
 PrefabInstance:
   m_ObjectHideFlags: 0

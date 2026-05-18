@@ -2,8 +2,10 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
-public class InventoryItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+// https://www.youtube.com/watch?v=kWRyZ3hb1Vc
+public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
+    public Image image;
     [HideInInspector] public Transform parentAfterDrag;
     
     public void OnBeginDrag(PointerEventData eventData)
@@ -12,6 +14,7 @@ public class InventoryItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
         Transform canvasTransform = GetComponentInParent<Canvas>().rootCanvas.transform;
         transform.SetParent(canvasTransform);
         transform.SetAsLastSibling();
+        image.raycastTarget = false;
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -22,5 +25,6 @@ public class InventoryItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
     public void OnEndDrag(PointerEventData eventData)
     {
         transform.SetParent(this.parentAfterDrag);
+        image.raycastTarget = true;
     }
 }
