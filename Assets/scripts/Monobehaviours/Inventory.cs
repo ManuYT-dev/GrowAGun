@@ -1,16 +1,24 @@
 using System;
-using System.Linq;
-using System.Xml.Schema;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Rendering;
-using static UnityEngine.Rendering.VolumeComponent;
 
 public class Inventory: MonoBehaviour
 {
+    [Header("Inventory Settings")]
     [SerializeField] public int HotbarSlots = 10;
     [SerializeField] public int ItemSlots = 30;
     [SerializeField] public bool CreateInventoryLocation = false;
+
+    [Header("UI Generation")]
+    public GameObject SlotPrefab;
+    public Transform HotbarUIParent;
+    public Transform MainInvUIParent;
+    public GameObject DraggableItemPrefab;
+
+    [HideInInspector] public DropItem[] HotbarUISlots;
+    [HideInInspector] public DropItem[] MainInvUISlots;
+
+    [Header("Backend Data")]
     [SerializeReference] private Item[] Hotbar;
     [SerializeReference] private Item[] MainInventory;
     [SerializeField] private Transform ItemLocation;
@@ -43,7 +51,7 @@ public class Inventory: MonoBehaviour
     {
         if (!this.Instantiated)
         {
-            this.Instantiate(this.HotbarSlots, this.ItemSlots, this.CreateInventoryLocation);
+            throw new Exception("INITIALIZE INVENTORY!!!");
         }
 
         Transform _ = this.transform.Find("Inventory");
@@ -60,10 +68,17 @@ public class Inventory: MonoBehaviour
     {
     }
 
-    public void Instantiate(int HotbarSlots, int ItemSlots, bool CreateInventoryLocation = false)
+    public void Instantiate(int HotbarSlots, int ItemSlots, GameObject slotPrefab, Transform hotbarParent, Transform mainInvParent, GameObject itemPrefab, bool CreateInventoryLocation = false)
     {
+        this.SlotPrefab = slotPrefab;
+        this.HotbarUIParent = hotbarParent;
+        this.MainInvUIParent = mainInvParent;
+        this.DraggableItemPrefab = itemPrefab;
+
         this.Hotbar = new Item[HotbarSlots];
         this.MainInventory = new Item[ItemSlots];
+        this.HotbarUISlots = new DropItem[HotbarSlots];
+        this.MainInvUISlots = new DropItem[ItemSlots];
 
         if (CreateInventoryLocation && this.gameObject.transform.Find("Inventory") == null)
         {
@@ -72,8 +87,58 @@ public class Inventory: MonoBehaviour
             this.ItemLocation = itemlocation.transform;
         }
 
+        this.GenerateUI();
         this.Instantiated = true;
     }
+
+    // Gemini prompt: How can i procedurally generate my inventory
+    private void GenerateUI()
+    {
+        if (this.SlotPrefab == null)
+        {
+            Debug.LogWarning("Slot Prefab is missing! Cannot generate UI.");
+            return;
+        }
+
+        if (this.HotbarUIParent != null)
+        {
+            for (int i = 0; i < this.HotbarSlots; i++)
+            {
+                GameObject newSlot = Instantiate(this.SlotPrefab, this.HotbarUIParent);
+                newSlot.name = $"HotbarSlot_{i}";
+
+                DropItem slotScript = newSlot.GetComponent<DropItem>();
+                slotScript.slotIndex = i;
+                slotScript.isHotbar = true;
+                slotScript.inventoryBackend = this;
+
+                this.HotbarUISlots[i] = slotScript;
+            }
+        }
+
+        if (this.MainInvUIParent != null)
+        {
+            for (int i = 0; i < this.ItemSlots; i++)
+            {
+                GameObject newSlot = Instantiate(this.SlotPrefab, this.MainInvUIParent);
+                newSlot.name = $"MainInvSlot_{i}";
+
+                DropItem slotScript = newSlot.GetComponent<DropItem>();
+                slotScript.slotIndex = i;
+                slotScript.isHotbar = false;
+                slotScript.inventoryBackend = this;
+
+                this.MainInvUISlots[i] = slotScript;
+            }
+        }
+    }
+
+    public void MoveOrSwapItem(DropItem sourceUI, DropItem targetUI)
+    {
+        this.SwapItems(sourceUI.isHotbar, sourceUI.slotIndex, targetUI.isHotbar, targetUI.slotIndex);
+    }
+
+    // Gemini end
 
     public void AddItem(Item newItem)
     {
@@ -85,26 +150,42 @@ public class Inventory: MonoBehaviour
                     newItem.worldItem.transform.parent = this.ItemLocation;
                 this.Hotbar[i] = newItem;
                 newItem.worldItem.UnEquip();
+
+                if (this.DraggableItemPrefab != null && this.HotbarUISlots[i] != null)
+                {
+                    GameObject uiItem = Instantiate(this.DraggableItemPrefab, this.HotbarUISlots[i].transform);
+                    if (uiItem.TryGetComponent(out DraggableItem dragScript))
+                    {
+                        dragScript.image.sprite = newItem.ItemIcon;
+                    }
+                }
                 break;
             }
         }
     }
 
-    public void SwapItems(int hotbarSlot, int mainInvSlot)
+    public void SwapItems(bool IsHotbar1, int Slot1, bool IsHotbar2, int Slot2)
     {
-        if (hotbarSlot < 0 || hotbarSlot >= this.Hotbar.Length || mainInvSlot < 0 || hotbarSlot >= this.MainInventory.Length)
-        {
-            Debug.LogWarning("Swap error");
-            return;
-        }
+        if (Slot1 < 0 || Slot2 < 0) return;
 
-        if (this.currentIDX == hotbarSlot)
-        {
-            this.UnEquip();
-        }
+        // Prompt: How can i do python x = 10 if t <= 9 else 20 in c#
+        // Answer: int x = t <= 9 ? 10 : 20;
 
-        // https://tearth.dev/posts/performance-of-the-different-ways-to-swap-two-values/ und Unity Array.TrySwap funktion
-        (this.Hotbar[hotbarSlot], this.MainInventory[mainInvSlot]) = (this.MainInventory[mainInvSlot], this.Hotbar[hotbarSlot]);
+        Item Slot1Item = IsHotbar1 ? this.Hotbar[Slot1] : this.MainInventory[Slot1];
+        Item Slot2Item = IsHotbar2 ? this.Hotbar[Slot2] : this.MainInventory[Slot2];
+
+        if (IsHotbar1)
+            this.Hotbar[Slot1] = Slot2Item;
+        else
+            this.MainInventory[Slot1] = Slot2Item;
+
+        if (IsHotbar2)
+            this.Hotbar[Slot2] = Slot1Item;
+        else
+            this.MainInventory[Slot2] = Slot1Item;
+        
+        if ((IsHotbar1 && this.currentIDX == Slot1) || (IsHotbar2 && this.currentIDX == Slot2))
+            this.EquipCurrentIDX();
     }
 
     public void EquipCurrentIDX()

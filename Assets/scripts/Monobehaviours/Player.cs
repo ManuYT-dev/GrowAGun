@@ -2,6 +2,12 @@ using UnityEngine;
 
 public class Player : Entity
 {
+    [Header("Inventory UI")]
+    public GameObject slotPrefab;
+    public Transform hotbarUIParent;
+    public Transform mainInvUIParent;
+    public GameObject draggableItemPrefab;
+
     private Inventory inventory;
     private CharacterControlMovement characterControlMovement;
 
@@ -10,7 +16,7 @@ public class Player : Entity
         this.Health = 100;
 
         this.inventory = this.gameObject.AddComponent<Inventory>();
-        this.inventory.Instantiate(10, 30, true);
+        this.inventory.Instantiate(10, 30, this.slotPrefab, this.hotbarUIParent, this.mainInvUIParent, this.draggableItemPrefab, true);
 
         this.characterControlMovement = this.gameObject.AddComponent<CharacterControlMovement>();
         this.characterControlMovement.Instantiate(true);

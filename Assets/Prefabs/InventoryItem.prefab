@@ -66,7 +66,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 3f65802f2a170a145bd30ab3801b8d80, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -88,4 +88,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91a4f96d7b8d6a047ab18db676d04f8a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryItem
-  image: {fileID: 0}
+  image: {fileID: 5373842160078764812}
+  parentAfterDrag: {fileID: 0}
+  sourceSlot: {fileID: 0}
