@@ -12,5 +12,6 @@ public class GlobalVariables
     static public Camera FPCamera = GameObject.FindGameObjectWithTag("FPC").GetComponent<Camera>();
     static public Camera ScopeCamera;
     static public Camera CurrentCamera;
+    static public float Money = 100f;
     static public float DefaultSpeed { get; private set; } = 5;
 }
