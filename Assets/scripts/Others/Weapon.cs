@@ -5,10 +5,10 @@ using UnityEngine;
 public class Weapon: Item
 {
     [Header("Weapon Settings")]
-    [Range(0.0001f, 5f)][SerializeField] protected float shootInterval = 1f;
-    [SerializeField] protected bool fullAuto = true;
+    [Range(0.0001f, 5f)][SerializeField] protected float shootInterval;
+    [SerializeField] protected bool fullAuto;
     // Gemini Start: Wie kann ich nach bestimmten hitLayern filtern
-    [SerializeField] private LayerMask hitLayers = ~LayerMask.GetMask("BulletsIgnore", "Player");
+    [SerializeField] private LayerMask hitLayers;
     // Gemini ende
 
     [SerializeReference] private Bullet BulletType;
@@ -17,6 +17,7 @@ public class Weapon: Item
     private float lastShoot = float.MinValue;
     private bool isShooting = false;
     private Object Flash;
+    private WeaponScriptable weaponScriptable;
 
     public Weapon(): base(IDToScriptable.GetObject(itemIDs.Weapon))
     {
@@ -30,13 +31,21 @@ public class Weapon: Item
 
     private void Setup()
     {
-        this.BulletType = new(10, 1000);
-        this.magazine = new(30, 30, this.BulletType);
+        this.weaponScriptable = (WeaponScriptable)this.worldItem.ObjectSpecificScriptable;
+        if (weaponScriptable != null)
+        {
+            this.fullAuto = this.weaponScriptable.fullAuto;
+            this.shootInterval = this.weaponScriptable.shootInterval;
+            this.BulletType = this.weaponScriptable.bullet;
+            this.hitLayers = this.weaponScriptable.hitLayers;
+            this.magazine = this.weaponScriptable.magazine;
+        }
+
         this.Flash = Resources.Load("MuzzleFlash");
 
         this.bulletSpawn = this.worldItem.transform.Find("bullet_spawn");
         if (this.bulletSpawn == null)
-            throw new System.Exception("Wapons bullet_spawn is null");
+            throw new System.Exception("Weapons bullet_spawn is null");
 
         this.InitiateInputs();
     }

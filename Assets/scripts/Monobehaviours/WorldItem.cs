@@ -56,6 +56,7 @@ public class WorldItem : Interactable
         get { return _itemID; }
         init { _itemID = value; }
     }
+    public ScriptableObject? ObjectSpecificScriptable;
     [SerializeField] private Entity itemOwner;
 
     protected override void Start()

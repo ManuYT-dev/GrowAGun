@@ -625,6 +625,10 @@ PrefabInstance:
       propertyPath: defaultInteractionSize
       value: 0.5
       objectReference: {fileID: 0}
+    - target: {fileID: 1831748873268555425, guid: 410085e32a6ae10479f5123b7e2d89b5, type: 3}
+      propertyPath: ObjectSpecificScriptable
+      value: 
+      objectReference: {fileID: 11400000, guid: e0a1e464b75b8df4e859bb1df79da21d, type: 2}
     - target: {fileID: 7729174244569801363, guid: 410085e32a6ae10479f5123b7e2d89b5, type: 3}
       propertyPath: m_Name
       value: Weapon (1)

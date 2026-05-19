@@ -1,9 +1,10 @@
 using UnityEngine;
 
+[System.Serializable]
 public class Magazine
 {
     public int MaxAmmo { get; private set; }
-    private int _ammoleft;
+    [SerializeReference] private int _ammoleft;
     public int AmmoLeft { 
         get
         {
