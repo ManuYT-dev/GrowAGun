@@ -1,0 +1,82 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+
+public class MerchantClass : Interactable
+{
+    protected List<List<Item>> buyables;
+    protected Item selectedbuyable;
+    protected int selectedsection;
+    protected GameObject UIPage;
+    private Inventory? inventory;
+    private float timeGoneBy;
+    
+    public void SelectSection(int section)
+    {
+        this.selectedsection = section;
+    }
+    public void SelectItem(int itemslot) 
+    {
+        this.selectedbuyable = this.buyables[this.selectedsection][itemslot];
+    }
+    public void TryBuyItem()
+    {
+        if (selectedbuyable != null && selectedbuyable.Price <= GlobalVariables.Money)
+        {
+            GlobalVariables.Money -= selectedbuyable.Price;
+            inventory.AddItem(selectedbuyable);
+        }
+        else if (selectedbuyable != null && selectedbuyable.Price > GlobalVariables.Money) 
+        {
+            showInsufficientFunds();
+        }
+         
+    }
+
+    protected override void Update()
+    {
+        base.Update();
+        if (UIPage.transform.Find("InsufficientFunds").gameObject.activeSelf)
+        {
+            timeGoneBy += 1 * Time.deltaTime;
+            if (timeGoneBy >= 3)
+            {
+                timeGoneBy = 0;
+                UIPage.transform.Find("InsufficientFunds").gameObject.SetActive(false);
+            }
+        } 
+    }
+    protected override void Start()
+    {
+        base.Start();
+        // copied from Item
+        string keyboardKey = InputHandler.Player.Interact.GetBindingDisplayString(
+        0,
+        "Keyboard&Mouse"
+        );
+        //
+        this.InteractionText = $"press {keyboardKey} to open shop";
+        
+    }
+    protected override void Interact(Entity interactingEntity)
+    {
+        this.inventory = interactingEntity.gameObject.GetComponent<Inventory>();
+        showUI();
+    }
+    private void showUI()
+    {
+        InputHandler.Player.MenuClose.performed += _ => hideUI();
+        UIPage.SetActive(true);
+    }
+    private void hideUI()
+    {
+        InputHandler.Player.MenuClose.performed -= _ => hideUI();
+        UIPage.SetActive(false);
+    }
+    private void showInsufficientFunds()
+    {
+        Transform insufficientfundstext = UIPage.transform.Find("InsufficientFunds");
+        insufficientfundstext.gameObject.SetActive(true);
+    }
+}
