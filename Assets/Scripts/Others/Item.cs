@@ -31,6 +31,7 @@ public class Item
         this.SetValues(itemScriptable);
         this.CreateWorldObject();
         this.worldItem.EventUpdate += OnUpdate;
+        Debug.Log("[i] New item created");
     }
 
     public Item(ItemScriptable itemScriptable, WorldItem worldItem)
@@ -38,6 +39,7 @@ public class Item
         this.SetValues(itemScriptable);
         this.worldItem = worldItem;
         this.worldItem.EventUpdate += OnUpdate;
+        Debug.Log("[i] New item created");
     }
 
     public void CreateWorldObject()
@@ -50,6 +52,7 @@ public class Item
                 throw new System.Exception("Object doesn´t have WorldItem component");
             }
             this.worldItem.Initialize(this);
+            Debug.Log("[i] New Object created");
         }
     }
 
@@ -68,5 +71,6 @@ public class Item
         this.Price = itemScriptable.Price;
         this.IsStackable = itemScriptable.isStackable;
         this.CanBeDropped = itemScriptable.canBeDropped;
+        Debug.Log("[i] Item values set");
     }
 }

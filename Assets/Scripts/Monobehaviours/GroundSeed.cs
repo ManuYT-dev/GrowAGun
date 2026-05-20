@@ -22,10 +22,12 @@ public class GroundSeed : MonoBehaviour
         }
 
         this.changePosition();
+        Debug.Log("[i] GroundSeed initialized");
     }
 
     private void OnTriggerEnter(Collider other)
     {
+        Debug.Log("[i] Object went into range");
         if (other.gameObject.TryGetComponent(out Player _))
         {
             this.putFlagUp();
@@ -43,6 +45,7 @@ public class GroundSeed : MonoBehaviour
     {
         this.gameObject.SetActive(true);
         // Später wenn wir spawn Areas haben hier die respawn funktion hinzufügen
+        Debug.Log("[i] Ground seed position changed");
     }
 
     // https://docs.unity3d.com/ScriptReference/Coroutine.html

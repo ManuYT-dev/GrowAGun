@@ -19,6 +19,7 @@ public class Skateboard: Item
         this.player = GameObject.FindWithTag("Player")?.GetComponent<Entity>();
         this.foot = player.GetComponent<Entity>().transform.Find("Foot");
         this.hand = player.GetComponent<Entity>().transform.Find("Hand");
+        Debug.Log("[i] New skateboard created");
     }
 
     public Skateboard(WorldItem worldItem) : base(IDToScriptable.GetObject(itemIDs.Skateboard), worldItem)
@@ -29,6 +30,7 @@ public class Skateboard: Item
         this.foot = player.GetComponent<Entity>().transform.Find("Foot");
         this.hand = player.GetComponent<Entity>().transform.Find("Hand");
         this.worldItem.EventUnEquip += this.UnEquip;
+        Debug.Log("[i] New skateboard created");
     }
 
     protected override void OnUpdate()
@@ -44,7 +46,8 @@ public class Skateboard: Item
             this.worldItem.transform.Rotate(0f, -90f, 0f);
             GlobalVariables.Instance.CurrentCamera = GlobalVariables.Instance.CurrentCamera;
             GlobalVariables.Instance.SkateboardUsed = false;
-        }     
+        }
+        Debug.Log("[i] Skateboard unequiped");
     }
 
     private void Movement()
@@ -75,9 +78,10 @@ public class Skateboard: Item
 
     public void PlayerInputsUseCases()
     {
-        InputHandler.Player.Attack.performed += _ => { if (worldItem.IsEquipped) Use(); Debug.Log("clicked"); };
+        InputHandler.Player.Attack.performed += _ => { if (worldItem.IsEquipped) Use(); };
         InputHandler.Player.Move.performed += _ => { if (GlobalVariables.Instance.CurrentCamera) vector2 = _.ReadValue<Vector2>(); moving = true; };
         InputHandler.Player.Move.canceled += _ => { if (GlobalVariables.Instance.CurrentCamera) vector2.y = 0; vector2.x = 0; moving = false; };
+        Debug.Log("[i] Skateboard inputs initiated");
     }
 
     public void Use()
@@ -88,12 +92,14 @@ public class Skateboard: Item
             worldItem.Equip(foot);
             worldItem.transform.Rotate(0f, 90f, 0f);
             GlobalVariables.Instance.CurrentSpeed = GlobalVariables.Instance.DefaultSpeedPlayer;
+            Debug.Log("[i] Skateboard using");
         }
         else
         {
             worldItem.transform.Rotate(0f, -90f, 0f);
             worldItem.Equip(hand);
             GlobalVariables.Instance.CurrentSpeed = GlobalVariables.Instance.DefaultSpeedPlayer;
+            Debug.Log("[i] Skateboard unusing");
         }
     }
 }

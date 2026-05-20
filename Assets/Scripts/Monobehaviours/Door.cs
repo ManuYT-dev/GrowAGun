@@ -10,13 +10,13 @@ public class Door: Interactable
         base.Start();
         this.InteractionText = "Open Door";
         this.textHeightOffset = 0f;
+        Debug.Log("[i] Door initialized");
     }
     protected override void Update()
     {
         base.Update();
         if (this.rotating)
             UpdateDoorState();
-        
     }
 
     protected override void Interact(Entity interacting_entity)

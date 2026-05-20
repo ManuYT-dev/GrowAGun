@@ -32,5 +32,6 @@ public class DropItem : MonoBehaviour, IDropHandler
         {
             this.inventoryBackend.MoveOrSwapItem(draggingItem.sourceSlot, this);
         }
+        Debug.Log("[i] Inventory item slot changed");
     }
 }

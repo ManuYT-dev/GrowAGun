@@ -11,6 +11,7 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
 
     public void OnBeginDrag(PointerEventData eventData)
     {
+        Debug.Log("[i] Draging inventory item");
         this.parentAfterDrag = this.transform.parent;
         this.sourceSlot = this.GetComponentInParent<DropItem>();
 
@@ -27,6 +28,7 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
 
     public void OnEndDrag(PointerEventData eventData)
     {
+        Debug.Log("[i] Stoped draging inventory item");
         this.transform.SetParent(this.parentAfterDrag);
         this.image.raycastTarget = true;
     }

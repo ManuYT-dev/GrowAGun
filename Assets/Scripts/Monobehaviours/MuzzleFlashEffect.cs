@@ -16,9 +16,10 @@ public class MuzzleFlashEffect : MonoBehaviour
 
     void Awake()
     {
-        if (muzzleLight == null)
-            muzzleLight = GetComponent<Light>();
-        baseIntensity = muzzleLight.intensity;
+        Debug.Log("[i] Muzzleflash created");
+        if (this.muzzleLight == null)
+            this.muzzleLight = GetComponent<Light>();
+        this.baseIntensity = this.muzzleLight.intensity;
         StartCoroutine(FadeFlash());
     }
 
@@ -31,10 +32,11 @@ public class MuzzleFlashEffect : MonoBehaviour
             elapsed += Time.deltaTime;
             float normalizedTime = elapsed / flashDuration;
 
-            muzzleLight.intensity = baseIntensity * intensityCurve.Evaluate(normalizedTime);
+            this.muzzleLight.intensity = this.baseIntensity * this.intensityCurve.Evaluate(normalizedTime);
             yield return null;
         }
         Destroy(this.gameObject);
+        Debug.Log("Muzzle flash finished");
     }
 }
 // gemini end

@@ -26,7 +26,29 @@ public class GlobalVariables : MonoBehaviour
     public Camera CurrentCamera;
 
     [Header("Items")]
-    public bool SkateboardUsed = false;
+    [SerializeField] private bool skateboardUsed = false;
+    public bool SkateboardUsed {
+        get
+        {
+            return skateboardUsed;
+        }
+        set
+        {
+            skateboardUsed = value;
+            if (value)
+            {
+                this.FPCamera.enabled = false;
+                this.TPCamera.enabled = true;
+                this.CurrentCamera = this.TPCamera;
+            }
+            else
+            {
+                this.FPCamera.enabled = true;
+                this.TPCamera.enabled = false;
+                this.CurrentCamera = this.FPCamera;
+            }
+        }
+    }
 
     private void Awake()
     {
@@ -38,14 +60,19 @@ public class GlobalVariables : MonoBehaviour
         {
             Instance = this;
         }
+        Debug.Log("[i] GlobalVariables initialized");
     }
 
     private void Start()
     {
         if (this.TPCamera == null)
             this.TPCamera = GameObject.FindGameObjectWithTag("TPC").GetComponent<Camera>();
+        else
+            Debug.LogWarning("[w] TPCamera could not be found");
 
         if (this.FPCamera == null)
             this.FPCamera = GameObject.FindGameObjectWithTag("FPC").GetComponent<Camera>();
+        else
+            Debug.LogWarning("[w] FPCamera could not be found");
     }
 }

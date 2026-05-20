@@ -46,6 +46,7 @@ public class Magazine
         this.MaxAmmo = maxAmmo;
         this.AmmoLeft = startAmmo;
         this.AmmoType = ammoType;
+        Debug.Log("[i] New item created");
     }
 
     public Bullet? TakeBullet()
@@ -77,7 +78,7 @@ public class Magazine
             Debug.LogWarning("Trying to reload the wrong Ammo type");
             return 0;
         }
-
+        Debug.Log("[i] Ammo reloaded");
         int reloadedAmmo = (this.AmmoLeft + ammoAmount) - this.MaxAmmo; // if it is negative more ammo is trying to be reloaded than possible
         if (reloadedAmmo <= 0)
         {

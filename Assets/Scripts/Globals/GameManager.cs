@@ -6,5 +6,6 @@ public class GameManager : MonoBehaviour
     {
         this.gameObject.AddComponent<GlobalVariables>();
         GlobalVariables.Instance.gameManager = this;
+        Debug.Log("[i] GameManager initialized");
     }
 }
