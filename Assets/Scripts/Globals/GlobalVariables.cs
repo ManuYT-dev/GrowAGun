@@ -26,8 +26,9 @@ public class GlobalVariables : MonoBehaviour
     public Camera CurrentCamera;
 
     [Header("Items")]
-    [SerializeField] private bool skateboardUsed = false;
-    public bool SkateboardUsed {
+    [SerializeField] private bool skateboardUsed;
+    public bool SkateboardUsed
+    {
         get
         {
             return skateboardUsed;
@@ -74,5 +75,6 @@ public class GlobalVariables : MonoBehaviour
             this.FPCamera = GameObject.FindGameObjectWithTag("FPC").GetComponent<Camera>();
         else
             Debug.LogWarning("[w] FPCamera could not be found");
+        this.SkateboardUsed = false;
     }
 }
