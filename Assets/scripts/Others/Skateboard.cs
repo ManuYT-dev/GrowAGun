@@ -33,13 +33,13 @@ public class Skateboard: Item
 
     protected override void OnUpdate()
     {
-        if (GlobalVariables.Instance.CurrentCamera) 
+        if (GlobalVariables.Instance.SkateboardUsed) 
             Movement();
     }
 
     public void UnEquip()
     {
-        if (GlobalVariables.Instance.CurrentCamera)
+        if (GlobalVariables.Instance.SkateboardUsed)
         {
             this.worldItem.transform.Rotate(0f, -90f, 0f);
             GlobalVariables.Instance.CurrentCamera = GlobalVariables.Instance.CurrentCamera;
@@ -76,8 +76,8 @@ public class Skateboard: Item
     public void PlayerInputsUseCases()
     {
         InputHandler.Player.Attack.performed += _ => { if (worldItem.IsEquipped) Use(); Debug.Log("clicked"); };
-        InputHandler.Player.Move.performed += _ => { if (GlobalVariables.Instance.CurrentCamera) vector2 = _.ReadValue<Vector2>(); moving = true; };
-        InputHandler.Player.Move.canceled += _ => { if (GlobalVariables.Instance.CurrentCamera) vector2.y = 0; vector2.x = 0; moving = false; };
+        InputHandler.Player.Move.performed += _ => { if (GlobalVariables.Instance.SkateboardUsed) vector2 = _.ReadValue<Vector2>(); moving = true; };
+        InputHandler.Player.Move.canceled += _ => { if (GlobalVariables.Instance.SkateboardUsed) vector2.y = 0; vector2.x = 0; moving = false; };
     }
 
     public void Use()

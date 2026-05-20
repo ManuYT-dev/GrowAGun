@@ -4,12 +4,19 @@ public class Door: Interactable
 {
     private bool opened = false;
     private bool rotating = false;
+    [SerializeField] private float time = 1f;
     [SerializeField] private float rotated;
+    private Vector3 DoorSize;
+    private Vector3 DoorPosition;
+    private Vector3 RotationPoint;
     protected override void Start()
     {
         base.Start();
         this.InteractionText = "Open Door";
         this.textHeightOffset = 0f;
+        this.DoorSize = this.transform.localScale;
+        this.DoorPosition = this.transform.position;
+        this.RotationPoint = new Vector3(DoorPosition.x - DoorSize.x / 2, DoorPosition.y, DoorPosition.z);
     }
     protected override void Update()
     {
@@ -30,25 +37,35 @@ public class Door: Interactable
 
     private void UpdateDoorState()
     {
-        if (this.opened) 
-            if (!(this.rotated >= 90f))
+        if (this.opened)
+        {
+            if (this.rotated < 90f)
             {
-                Vector3 vector3 = new Vector3(180f, 0f, 0f);
-                this.transform.Rotate(vector3*Time.deltaTime);
-                this.rotated += 180f * Time.deltaTime;
+                float angleOnFrame = 90f * Time.deltaTime / this.time;
+                float angleclamped = Mathf.Min(angleOnFrame, 90f - this.rotated);
+                this.transform.RotateAround(RotationPoint, Vector3.up, angleclamped);
+                this.rotated += angleclamped;
             }
             else
             {
+                this.rotated = 90f;
                 rotating = false;
             }
-        if (!this.opened)
-            if (!(this.rotated <= 0f))
+        }
+        else
+        {
+            if (this.rotated > 0f)
             {
-                Vector3 vector3 = new Vector3(-180f, 0f, 0f);
-                this.transform.Rotate(vector3 * Time.deltaTime);
-                this.rotated -= 180f * Time.deltaTime;
+                float angleOnFrame = 90f * Time.deltaTime / this.time;
+                float angleclamped = Mathf.Min(angleOnFrame, this.rotated);
+                this.transform.RotateAround(RotationPoint, Vector3.up, -angleclamped);
+                this.rotated -= angleclamped;
             }
             else
+            {
+                this.rotated = 0f;
                 rotating = false;
+            }
+        }
     }
 }

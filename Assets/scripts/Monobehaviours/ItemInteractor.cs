@@ -43,7 +43,7 @@ public class ItemInteractor : MonoBehaviour
         Ray ray = new(GlobalVariables.Instance.CurrentCamera.transform.position, GlobalVariables.Instance.CurrentCamera.transform.forward);
         if (Physics.Raycast(ray, out RaycastHit hit, this.interactRange, this.interactableLayer))
         {
-            Debug.Log("Found item");
+            //Debug.Log("Found item");
             Interactable hitItem = hit.collider.GetComponent<Interactable>();
             this.CurrentItem = hitItem;
         }
