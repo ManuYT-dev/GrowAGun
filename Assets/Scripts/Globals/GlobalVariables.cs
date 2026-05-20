@@ -38,14 +38,19 @@ public class GlobalVariables : MonoBehaviour
         {
             Instance = this;
         }
+        Debug.Log("[i] GlobalVariables initialized");
     }
 
     private void Start()
     {
         if (this.TPCamera == null)
             this.TPCamera = GameObject.FindGameObjectWithTag("TPC").GetComponent<Camera>();
+        else
+            Debug.LogWarning("[w] TPCamera could not be found");
 
         if (this.FPCamera == null)
             this.FPCamera = GameObject.FindGameObjectWithTag("FPC").GetComponent<Camera>();
+        else
+            Debug.LogWarning("[w] FPCamera could not be found");
     }
 }

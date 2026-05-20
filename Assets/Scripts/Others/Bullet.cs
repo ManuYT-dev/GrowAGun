@@ -10,11 +10,14 @@ public class Bullet
     {
         this.Damage = damage;
         this.MaxDistance = maxDistance;
+        Debug.Log("[i] New bullet created");
     }
 
     public void Shoot(Vector3 origin, Vector3 direction,
         int mask = Physics.DefaultRaycastLayers, QueryTriggerInteraction query = QueryTriggerInteraction.Ignore)
     {
+        Debug.Log("[i] Bullet was shoot");
+
         // Physics.DefaultRaycastLayers erlaubt alle Layer kann aber verwendet werden um besser zu filtern
         // z.B. kann ein Objekt einen Tag player haben und wenn man player filtert gehen rays durch ihn durch
         // QueryTriggerInteraction.Ignore ignoriert alle Collider die isTrigger an haben
@@ -22,14 +25,12 @@ public class Bullet
         Ray gunRay = new(origin, direction);
         if (Physics.Raycast(gunRay, out RaycastHit hitInfo, 1000f, mask, query))
         {
-            // Debug.Log("Hit target");
             if (hitInfo.collider.TryGetComponent(out Entity enemy))
             {
                 enemy.TakeDamage(this.Damage);
-                // Debug.Log("Target is damaged");
+                Debug.Log("[i] Bullet damaged target");
             }
         }
-        // Debuging
         Debug.DrawRay(origin, direction, Color.black, 10f);
     }
 }

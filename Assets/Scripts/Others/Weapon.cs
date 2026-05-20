@@ -48,6 +48,7 @@ public class Weapon: Item
             throw new System.Exception("Weapons bullet_spawn is null");
 
         this.InitiateInputs();
+        Debug.Log("[i] New weapon created");
     }
 
     protected override void OnUpdate()
@@ -64,6 +65,7 @@ public class Weapon: Item
         InputHandler.Player.Attack.performed += _ => { if (this.worldItem.IsEquipped) isShooting = true; };
         InputHandler.Player.Attack.canceled += _ => isShooting = false;
         InputHandler.Player.Reload.performed += _ => this.magazine.Refill(this.magazine.MaxAmmo, this.BulletType);
+        Debug.Log("[i] Weapon inputs initiated");
     }
 
     private void Shoot()
@@ -80,5 +82,6 @@ public class Weapon: Item
         this.lastShoot = Time.time;
 
         Object.Instantiate(this.Flash, this.bulletSpawn.position, this.worldItem.transform.rotation);
+        Debug.Log("[i] Bullet shot from gun");
     }
 }

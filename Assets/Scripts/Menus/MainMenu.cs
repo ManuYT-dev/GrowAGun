@@ -7,8 +7,8 @@ public class MainMenu : MonoBehaviour
     public string settingsSceneName = "Settings";
     public void NewGame()
     {
-        Debug.Log("Game scene loading");
-        SceneManager.LoadScene(this.gameSceneName);
+        SceneManager.LoadSceneAsync(this.gameSceneName);
+        Debug.Log("Loading game scene");
     }
 
     public void Load()
@@ -18,8 +18,8 @@ public class MainMenu : MonoBehaviour
 
     public void Settings()
     {
-        Debug.Log("Opening Settings menu");
-        SceneManager.LoadScene(this.settingsSceneName);
+        SceneManager.LoadSceneAsync(this.settingsSceneName);
+        Debug.Log("Opening settings menu");
     }
 
     public void Quit()

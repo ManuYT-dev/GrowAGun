@@ -15,6 +15,7 @@ static public class IDToScriptable
         {
             AllWorldItems.Add(item.itemID, item);
         }
+        Debug.Log("[i] IDToScriptable initialized");
     }
 
     static public ItemScriptable? GetObject(itemIDs itemID)
