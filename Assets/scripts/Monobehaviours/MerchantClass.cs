@@ -8,7 +8,7 @@ public class MerchantClass : Interactable
     protected List<List<Item>> buyables;
     protected Item selectedbuyable;
     protected int selectedsection;
-    protected GameObject UIPage;
+    [SerializeField] protected GameObject UIPage;
     private Inventory? inventory;
     private float timeGoneBy;
     
