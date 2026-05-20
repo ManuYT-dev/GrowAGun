@@ -1,17 +1,51 @@
+using System.Collections.Generic;
 using UnityEngine;
-public class GlobalVariables
+
+// Gemini: Rework my GlobalVariables so that they show up in the inspector
+public class GlobalVariables : MonoBehaviour
 {
-    static public float Gravity { get; private set; } = 9.81f;
-    static public float DefaultSpeedPlayer { get; private set; } = 11f;
-    static public float Jumpheight { get; private set; } = 3;
-    static public float DefaultSpeedSkateboard { get; private set; } = 10f;
-    static public float CurrentSpeed = 10f;
-    static public float DPI { get; private set; } = 15f;
-    static public bool SkateboardUsed = false;
-    static public Camera TPCamera = GameObject.FindGameObjectWithTag("TPC").GetComponent<Camera>();
-    static public Camera FPCamera = GameObject.FindGameObjectWithTag("FPC").GetComponent<Camera>();
-    static public Camera ScopeCamera;
-    static public Camera CurrentCamera;
-    static public float Money = 100f;
-    static public float DefaultSpeed { get; private set; } = 5;
+    public static GlobalVariables Instance { get; private set; }
+
+    [Header("General")]
+    public float Gravity = 9.81f;
+    public float DPI = 15f;
+    public float Money = 100f;
+    public List<GroundSeed> GroundSeeds = new List<GroundSeed>();
+    public GameManager gameManager;
+
+    [Header("Player")]
+    public float DefaultSpeedPlayer = 11f;
+    public float DefaultSpeedSkateboard = 10f;
+    public float JumpHeight = 3f;
+    public float CurrentSpeed = 10f;
+
+    [Header("Cameras")]
+    public Camera TPCamera;
+    public Camera FPCamera;
+    public Camera ScopeCamera;
+    public Camera CurrentCamera;
+
+    [Header("Items")]
+    public bool SkateboardUsed = false;
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(this);
+        }
+        else
+        {
+            Instance = this;
+        }
+    }
+
+    private void Start()
+    {
+        if (this.TPCamera == null)
+            this.TPCamera = GameObject.FindGameObjectWithTag("TPC").GetComponent<Camera>();
+
+        if (this.FPCamera == null)
+            this.FPCamera = GameObject.FindGameObjectWithTag("FPC").GetComponent<Camera>();
+    }
 }

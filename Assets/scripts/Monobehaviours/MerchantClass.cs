@@ -22,12 +22,12 @@ public class MerchantClass : Interactable
     }
     public void TryBuyItem()
     {
-        if (selectedbuyable != null && selectedbuyable.Price <= GlobalVariables.Money)
+        if (selectedbuyable != null && selectedbuyable.Price <= GlobalVariables.Instance.CurrentSpeed)
         {
-            GlobalVariables.Money -= selectedbuyable.Price;
+            GlobalVariables.Instance.Money -= selectedbuyable.Price;
             inventory.AddItem(selectedbuyable);
         }
-        else if (selectedbuyable != null && selectedbuyable.Price > GlobalVariables.Money) 
+        else if (selectedbuyable != null && selectedbuyable.Price > GlobalVariables.Instance.CurrentSpeed) 
         {
             showInsufficientFunds();
         }

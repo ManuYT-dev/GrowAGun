@@ -33,17 +33,17 @@ public class Skateboard: Item
 
     protected override void OnUpdate()
     {
-        if (GlobalVariables.SkateboardUsed) 
+        if (GlobalVariables.Instance.CurrentCamera) 
             Movement();
     }
 
     public void UnEquip()
     {
-        if (GlobalVariables.SkateboardUsed)
+        if (GlobalVariables.Instance.CurrentCamera)
         {
             this.worldItem.transform.Rotate(0f, -90f, 0f);
-            GlobalVariables.CurrentSpeed = GlobalVariables.DefaultSpeedPlayer;
-            GlobalVariables.SkateboardUsed = false;
+            GlobalVariables.Instance.CurrentCamera = GlobalVariables.Instance.CurrentCamera;
+            GlobalVariables.Instance.SkateboardUsed = false;
         }     
     }
 
@@ -53,47 +53,47 @@ public class Skateboard: Item
         {
             if (vector2.y > 0)
             {
-                GlobalVariables.CurrentSpeed += default_acceleration * Time.deltaTime;
+                GlobalVariables.Instance.CurrentSpeed += default_acceleration * Time.deltaTime;
             }
             else if (vector2.y < 0)
             {
-                GlobalVariables.CurrentSpeed -= default_acceleration * Time.deltaTime;
+                GlobalVariables.Instance.CurrentSpeed -= default_acceleration * Time.deltaTime;
             }
             else if (vector2.y == 0)
             {
-                GlobalVariables.CurrentSpeed -= 2f * Time.deltaTime;
+                GlobalVariables.Instance.CurrentSpeed -= 2f * Time.deltaTime;
             }
-            GlobalVariables.CurrentSpeed = Math.Clamp(GlobalVariables.CurrentSpeed, 0, this.max_speed);
+            GlobalVariables.Instance.CurrentSpeed = Math.Clamp(GlobalVariables.Instance.CurrentSpeed, 0, this.max_speed);
         }
         else if (vector2.y == 0)
         {
-            GlobalVariables.CurrentSpeed -= 2f * Time.deltaTime;
+            GlobalVariables.Instance.CurrentSpeed -= 2f * Time.deltaTime;
         }
-        GlobalVariables.CurrentSpeed = Math.Clamp(GlobalVariables.CurrentSpeed, 0, this.max_speed);
+        GlobalVariables.Instance.CurrentSpeed = Math.Clamp(GlobalVariables.Instance.CurrentSpeed, 0, this.max_speed);
 
     }
 
     public void PlayerInputsUseCases()
     {
         InputHandler.Player.Attack.performed += _ => { if (worldItem.IsEquipped) Use(); Debug.Log("clicked"); };
-        InputHandler.Player.Move.performed += _ => { if (GlobalVariables.SkateboardUsed) vector2 = _.ReadValue<Vector2>(); moving = true; };
-        InputHandler.Player.Move.canceled += _ => { if (GlobalVariables.SkateboardUsed) vector2.y = 0; vector2.x = 0; moving = false; };
+        InputHandler.Player.Move.performed += _ => { if (GlobalVariables.Instance.CurrentCamera) vector2 = _.ReadValue<Vector2>(); moving = true; };
+        InputHandler.Player.Move.canceled += _ => { if (GlobalVariables.Instance.CurrentCamera) vector2.y = 0; vector2.x = 0; moving = false; };
     }
 
     public void Use()
     {
-        GlobalVariables.SkateboardUsed = !GlobalVariables.SkateboardUsed;
-        if (GlobalVariables.SkateboardUsed)
+        GlobalVariables.Instance.SkateboardUsed = !GlobalVariables.Instance.SkateboardUsed;
+        if (GlobalVariables.Instance.SkateboardUsed)
         {
             worldItem.Equip(foot);
             worldItem.transform.Rotate(0f, 90f, 0f);
-            GlobalVariables.CurrentSpeed = GlobalVariables.DefaultSpeedSkateboard;
+            GlobalVariables.Instance.CurrentSpeed = GlobalVariables.Instance.DefaultSpeedPlayer;
         }
         else
         {
             worldItem.transform.Rotate(0f, -90f, 0f);
             worldItem.Equip(hand);
-            GlobalVariables.CurrentSpeed = GlobalVariables.DefaultSpeedPlayer;
+            GlobalVariables.Instance.CurrentSpeed = GlobalVariables.Instance.DefaultSpeedPlayer;
         }
     }
 }

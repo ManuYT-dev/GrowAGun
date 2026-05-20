@@ -76,7 +76,7 @@ public class Weapon: Item
             Debug.Log("Trying to shoot with no ammo left");
             return;
         }
-        bulletType.Shoot(GlobalVariables.TPCamera.transform.position, GlobalVariables.TPCamera.transform.forward, this.hitLayers);
+        bulletType.Shoot(GlobalVariables.Instance.TPCamera.transform.position, GlobalVariables.Instance.TPCamera.transform.forward, this.hitLayers);
         this.lastShoot = Time.time;
 
         Object.Instantiate(this.Flash, this.bulletSpawn.position, this.worldItem.transform.rotation);

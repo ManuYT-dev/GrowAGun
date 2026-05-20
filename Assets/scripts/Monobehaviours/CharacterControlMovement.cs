@@ -13,10 +13,10 @@ public class CharacterControlMovement : MonoBehaviour
 
     void Start()
     {
-        GlobalVariables.CurrentCamera = GlobalVariables.FPCamera;
+        GlobalVariables.Instance.CurrentCamera = GlobalVariables.Instance.FPCamera;
         if (!TryGetComponent(out this.CharacterController))
             throw new Exception("Player has no CharacterController"); 
-        this.cur_speed = GlobalVariables.CurrentSpeed;
+        this.cur_speed = GlobalVariables.Instance.CurrentSpeed;
         this.AddKeybinds();
     }
 
@@ -40,7 +40,7 @@ public class CharacterControlMovement : MonoBehaviour
     //Beide Movements in einem, weil isGrounded machht Fehler beim berechnen wenn zweilmal pro Frame bewegt wird.
     private void Movement()
     {
-        this.cur_speed = GlobalVariables.CurrentSpeed;
+        this.cur_speed = GlobalVariables.Instance.CurrentSpeed;
         if (this.CharacterController.isGrounded)
         {
             if (this.fallspeed <= 0)
@@ -48,7 +48,7 @@ public class CharacterControlMovement : MonoBehaviour
         }
         else
         {
-            this.fallspeed -= GlobalVariables.Gravity * Time.deltaTime;
+            this.fallspeed -= GlobalVariables.Instance.Gravity * Time.deltaTime;
         }
 
         Vector3 forward = transform.forward;
@@ -57,14 +57,14 @@ public class CharacterControlMovement : MonoBehaviour
         forward.y = 0f;
         right.y = 0f;
         Vector3 move_f = new Vector3();
-        if (GlobalVariables.SkateboardUsed && this.moveInput.y < 0)
+        if (GlobalVariables.Instance.SkateboardUsed && this.moveInput.y < 0)
             move_f = forward * Math.Abs(this.moveInput.y);
-        else if (GlobalVariables.SkateboardUsed && this.moveInput.y == 0)
+        else if (GlobalVariables.Instance.SkateboardUsed && this.moveInput.y == 0)
             move_f = forward * 1f;
         else
             move_f = forward * this.moveInput.y;
         Vector3 move_r = new Vector3();
-        if (GlobalVariables.SkateboardUsed)
+        if (GlobalVariables.Instance.SkateboardUsed)
         {
             this.CharacterController.transform.Rotate(0f, moveInput.x * Time.deltaTime * 50, 0f);
         }
@@ -82,17 +82,17 @@ public class CharacterControlMovement : MonoBehaviour
 
     public void Lookaround(Vector2 lookInput)
     {
-        if (!GlobalVariables.SkateboardUsed)
+        if (!GlobalVariables.Instance.SkateboardUsed)
         {
-            float mouseX = lookInput.x * GlobalVariables.DPI * Time.deltaTime;
-            float mouseY = lookInput.y * GlobalVariables.DPI * Time.deltaTime;
+            float mouseX = lookInput.x * GlobalVariables.Instance.DPI * Time.deltaTime;
+            float mouseY = lookInput.y * GlobalVariables.Instance.DPI * Time.deltaTime;
             this.xRotation -= mouseY;
             this.xRotation = Mathf.Clamp(xRotation, -80f, 80f);
-            GlobalVariables.CurrentCamera.transform.localRotation = Quaternion.Euler(this.xRotation, 0f, 0f);
+            GlobalVariables.Instance.CurrentCamera.transform.localRotation = Quaternion.Euler(this.xRotation, 0f, 0f);
             this.CharacterController.transform.Rotate(0f, mouseX, 0f);
         }
         else
-            GlobalVariables.CurrentCamera.transform.localRotation = Quaternion.Euler(10f, 0f, 0f);
+            GlobalVariables.Instance.CurrentCamera.transform.localRotation = Quaternion.Euler(10f, 0f, 0f);
     }
 
     //public void JumpMovement()
@@ -147,7 +147,7 @@ public class CharacterControlMovement : MonoBehaviour
         Debug.Log($"isGrounded: {this.CharacterController.isGrounded} | fallspeed: {this.fallspeed}");
         if (this.CharacterController.isGrounded)
         {
-            this.fallspeed = Mathf.Sqrt(GlobalVariables.Jumpheight * 2f * GlobalVariables.Gravity);
+            this.fallspeed = Mathf.Sqrt(GlobalVariables.Instance.JumpHeight * 2f * GlobalVariables.Instance.Gravity);
         }
     }
 
@@ -155,13 +155,13 @@ public class CharacterControlMovement : MonoBehaviour
     {
         if (context.performed)
         {
-            this.cur_speed = GlobalVariables.CurrentSpeed * 1.4f;
-            GlobalVariables.CurrentCamera.fieldOfView = 90;
+            this.cur_speed = GlobalVariables.Instance.CurrentSpeed * 1.4f;
+            GlobalVariables.Instance.CurrentCamera.fieldOfView = 90;
         }
         else
         {
-            this.cur_speed = GlobalVariables.CurrentSpeed;
-            GlobalVariables.CurrentCamera.fieldOfView = 80;
+            this.cur_speed = GlobalVariables.Instance.CurrentSpeed;
+            GlobalVariables.Instance.CurrentCamera.fieldOfView = 80;
         }
     }
 
@@ -192,17 +192,17 @@ public class CharacterControlMovement : MonoBehaviour
     }
     private void CamManager()
     {
-        if(GlobalVariables.SkateboardUsed)
+        if(GlobalVariables.Instance.SkateboardUsed)
         {
-            GlobalVariables.FPCamera.enabled = false;
-            GlobalVariables.TPCamera.enabled = true;
-            GlobalVariables.CurrentCamera = GlobalVariables.TPCamera;
+            GlobalVariables.Instance.FPCamera.enabled = false;
+            GlobalVariables.Instance.TPCamera.enabled = true;
+            GlobalVariables.Instance.CurrentCamera = GlobalVariables.Instance.TPCamera;
         }
         else
         {
-            GlobalVariables.FPCamera.enabled = true;
-            GlobalVariables.TPCamera.enabled = false;
-            GlobalVariables.CurrentCamera = GlobalVariables.FPCamera;
+            GlobalVariables.Instance.FPCamera.enabled = true;
+            GlobalVariables.Instance.TPCamera.enabled = false;
+            GlobalVariables.Instance.CurrentCamera = GlobalVariables.Instance.FPCamera;
         }
     }
 }
