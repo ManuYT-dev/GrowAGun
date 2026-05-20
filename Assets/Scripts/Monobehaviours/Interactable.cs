@@ -11,7 +11,6 @@ public class Interactable : MonoBehaviour
     [SerializeField] public float defaultInteractionSize = 0.5f;
 
     private GameObject canvasObj;
-    private Image progressBar;
     private string _interactiontext;
     protected string InteractionText
     {
@@ -51,6 +50,7 @@ public class Interactable : MonoBehaviour
         }
 
         InputHandler.Player.Interact.started += this.HandleInput;
+        Debug.Log("[i] Interactable initialized");
     }
 
     protected virtual void Update()
@@ -78,6 +78,7 @@ public class Interactable : MonoBehaviour
             this.canvasObj.SetActive(true);
         }
         this.interactor = interactor;
+        Debug.Log("[i] WorldItem text shown");
     }
 
     public void HideText()
@@ -88,6 +89,7 @@ public class Interactable : MonoBehaviour
             this.canvasObj.SetActive(false);
         }
         this.interactor = null;
+        Debug.Log("[i] WorldItem text hidden");
     }
 
     private void UpdateUIOrientation()
@@ -106,6 +108,7 @@ public class Interactable : MonoBehaviour
     {
         if (this.ToggleInteraction && this.interactor != null)
         {
+            Debug.Log("[i] Interacting");
             this.Interact(this.interactor);
         }
     }
@@ -115,6 +118,7 @@ public class Interactable : MonoBehaviour
         if (this.canvasObj != null) Destroy(this.canvasObj);
     }
 
+    // Gemini prompt: How can i create ui in my code
     private void CreateUIPrompt()
     {
         if (this.canvasObj != null)
@@ -151,35 +155,7 @@ public class Interactable : MonoBehaviour
         text.fontSize = 20;
         text.alignment = TextAlignmentOptions.Center;
 
-        Sprite whiteSprite = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 4, 4), Vector2.one * 0.5f);
-
-        GameObject bgObj = new GameObject("BarBackground");
-        bgObj.transform.SetParent(this.canvasObj.transform, false);
-        RectTransform bgRect = bgObj.AddComponent<RectTransform>();
-        bgRect.sizeDelta = new Vector2(100, 10);
-        bgRect.anchoredPosition = new Vector3(0, -20, 0);
-
-        Image bgImage = bgObj.AddComponent<Image>();
-        bgImage.sprite = whiteSprite;
-        bgImage.color = new Color(0, 0, 0, 0.5f);
-
-        if (overlayMat != null) bgImage.material = overlayMat;
-
-        GameObject fillObj = new GameObject("BarFill");
-        fillObj.transform.SetParent(bgObj.transform, false);
-        RectTransform fillRect = fillObj.AddComponent<RectTransform>();
-        fillRect.anchorMin = Vector2.zero;
-        fillRect.anchorMax = Vector2.one;
-        fillRect.sizeDelta = Vector2.zero;
-
-        this.progressBar = fillObj.AddComponent<Image>();
-        this.progressBar.sprite = whiteSprite;
-        this.progressBar.color = Color.green;
-        this.progressBar.type = Image.Type.Filled;
-        this.progressBar.fillMethod = Image.FillMethod.Horizontal;
-        this.progressBar.fillAmount = 0f;
-        if (overlayMat != null) this.progressBar.material = overlayMat;
-
         this.canvasObj.SetActive(false);
+        Debug.Log("[i] UI created");
     }
 }

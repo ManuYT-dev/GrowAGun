@@ -21,6 +21,7 @@ public class Entity : MonoBehaviour
         {
             Destroy(this.gameObject);
         }
+        Debug.Log("[i] Entity took damage");
     }
 
     public void HoldItem(WorldItem newItem)
@@ -29,12 +30,14 @@ public class Entity : MonoBehaviour
         if (this.CurrentItem == null) return;
        
         this.CurrentItem.Equip(this.itemSocket);
+        Debug.Log("[i] Holding item");
     }
 
     public void UnEquipItem()
     {
         this.CurrentItem.UnEquip();
         this.CurrentItem = null;
+        Debug.Log("[i] Unequiping item");
     }
 
     public void DropItem()
@@ -43,6 +46,7 @@ public class Entity : MonoBehaviour
         {
             this.CurrentItem.Drop();
             this.CurrentItem = null;
+            Debug.Log("[i] Droping item");
         }
     }
 }

@@ -62,6 +62,7 @@ public class Inventory: MonoBehaviour
         this.TryGetComponent(out this.entity);
 
         this.KeyHandler();
+        Debug.Log("[i] Inventory initialized");
     }
 
     protected void Update()
@@ -89,6 +90,7 @@ public class Inventory: MonoBehaviour
 
         this.GenerateUI();
         this.Instantiated = true;
+        Debug.Log("[i] Inventory instantiated");
     }
 
     // Gemini prompt: How can i procedurally generate my inventory
@@ -114,6 +116,11 @@ public class Inventory: MonoBehaviour
 
                 this.HotbarUISlots[i] = slotScript;
             }
+            Debug.Log("[i] Generated Hotbar");
+        }
+        else
+        {
+            Debug.LogWarning("[w] Warning no hotbar ui selected");
         }
 
         if (this.MainInvUIParent != null)
@@ -130,6 +137,11 @@ public class Inventory: MonoBehaviour
 
                 this.MainInvUISlots[i] = slotScript;
             }
+            Debug.Log("[i] Generated MainInv");
+        }
+        else
+        {
+            Debug.LogWarning("[w] Warning no MainInv ui selected");
         }
     }
 
@@ -159,9 +171,14 @@ public class Inventory: MonoBehaviour
                         dragScript.image.sprite = newItem.ItemIcon;
                     }
                 }
+
+                if (this.currentIDX == i)
+                    this.EquipCurrentIDX();
                 break;
             }
         }
+
+        Debug.Log("[i] Item added to inventory");
     }
 
     public void SwapItems(bool IsHotbar1, int Slot1, bool IsHotbar2, int Slot2)
@@ -186,6 +203,7 @@ public class Inventory: MonoBehaviour
         
         if ((IsHotbar1 && this.currentIDX == Slot1) || (IsHotbar2 && this.currentIDX == Slot2))
             this.EquipCurrentIDX();
+        Debug.Log("[i] Swapped items");
     }
 
     public void EquipCurrentIDX()
@@ -196,6 +214,7 @@ public class Inventory: MonoBehaviour
             if (this.Hotbar[this.currentIDX] == null)
                 return;
             entity.HoldItem(this.Hotbar[this.currentIDX].worldItem);
+            Debug.Log("[i] Equiped current item");
         }
     }
 
@@ -209,6 +228,7 @@ public class Inventory: MonoBehaviour
             else
                 CurItem.transform.parent = null;
             this.entity.UnEquipItem();
+            Debug.Log("[i] Unequiping Item");
         }
     }
     private void SelectSlot(InputAction.CallbackContext context)
@@ -226,6 +246,7 @@ public class Inventory: MonoBehaviour
             Slot = this.Hotbar.Length;
         this.currentIDX = Slot - 1;
         this.EquipCurrentIDX();
+        Debug.Log("[i] Selecting slot");
     }
 
     private void ScrollSlot(InputAction.CallbackContext context)
@@ -233,6 +254,7 @@ public class Inventory: MonoBehaviour
         float temp = context.ReadValue<float>();
         this.currentIDX += (int)temp;
         this.EquipCurrentIDX();
+        Debug.Log("[i] Scrolling slot");
     }
 
     private void KeyHandler()
@@ -245,5 +267,6 @@ public class Inventory: MonoBehaviour
             this.entity.DropItem();
             this.Hotbar[this.currentIDX] = null;
         };
+        Debug.Log("[i] Keyhandler initialized");
     }
 }

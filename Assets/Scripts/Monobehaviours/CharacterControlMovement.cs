@@ -22,11 +22,7 @@ public class CharacterControlMovement : MonoBehaviour
 
     void Update()
     {
-        //Debug.Log($"isGrounded: {this.CharacterController.isGrounded} | pos.y: {transform.position.y} | fallspeed: {this.fallspeed}");
-        //this.JumpMovement();
-        //this.GroundMovement();
         this.Movement();
-        this.CamManager();
     }
 
     public void Instantiate(bool CreateCharacterController = false)
@@ -95,38 +91,6 @@ public class CharacterControlMovement : MonoBehaviour
             GlobalVariables.Instance.CurrentCamera.transform.localRotation = Quaternion.Euler(10f, 0f, 0f);
     }
 
-    //public void JumpMovement()
-    //{
-
-    //    if (this.CharacterController.isGrounded)
-    //    {
-    //        if (this.fallspeed<=0) 
-    //        this.fallspeed = -20f;
-    //    }
-    //    else
-    //    {
-    //        this.fallspeed -= this.gravity * Time.deltaTime;
-    //    }
-    //    Vector3 verticalMove = new(0, this.fallspeed, 0);
-    //    this.CharacterController.Move(verticalMove * Time.deltaTime);
-    //}
-
-    //private void GroundMovement()
-    //{
-    //    Vector3 forward = transform.forward;
-    //    Vector3 right = transform.right;
-
-    //    forward.y = 0f;
-    //    right.y = 0f;
-
-    //    Vector3 move_f = forward * this.moveInput.y;
-    //    Vector3 move_r = right * this.moveInput.x;
-    //    Vector3 move = move_f + move_r;
-    //    move.Normalize();
-    //    move *= this.cur_speed;
-    //    this.CharacterController.Move(move * Time.deltaTime);
-    //}
-
     // KEYBINDS
     private void AddKeybinds()
     {
@@ -139,6 +103,7 @@ public class CharacterControlMovement : MonoBehaviour
         InputHandler.Player.Crouch.canceled += this.Crouch;
         InputHandler.Player.Sprint.performed += this.Sprint;
         InputHandler.Player.Sprint.canceled += this.Sprint;
+        Debug.Log("[i] Initiating Inputs");
     }
     private void Look(InputAction.CallbackContext context) => this.Lookaround(context.ReadValue<Vector2>());
     private void Movement(InputAction.CallbackContext context) => this.moveInput = context.ReadValue<Vector2>();
@@ -188,21 +153,6 @@ public class CharacterControlMovement : MonoBehaviour
             Vector3 handleHeight = weapon_handle.localScale;
             handleHeight.y /= 2f;
             weapon_handle.localScale = handleHeight;
-        }
-    }
-    private void CamManager()
-    {
-        if(GlobalVariables.Instance.SkateboardUsed)
-        {
-            GlobalVariables.Instance.FPCamera.enabled = false;
-            GlobalVariables.Instance.TPCamera.enabled = true;
-            GlobalVariables.Instance.CurrentCamera = GlobalVariables.Instance.TPCamera;
-        }
-        else
-        {
-            GlobalVariables.Instance.FPCamera.enabled = true;
-            GlobalVariables.Instance.TPCamera.enabled = false;
-            GlobalVariables.Instance.CurrentCamera = GlobalVariables.Instance.FPCamera;
         }
     }
 }

@@ -76,6 +76,7 @@ public class WorldItem : Interactable
                 throw new Exception("No Item or ItemID defined");
             this.ItemData = IDToClass.CreateItem(this.ItemID, this);
         }
+        Debug.Log("[i] WorldItem started");
     }
 
     protected override void Update()
@@ -88,6 +89,7 @@ public class WorldItem : Interactable
     {
         this.ItemData = itemData;
         this.ItemData.worldItem = this;
+        Debug.Log("[i] WorldItem initialized");
     }
 
     protected override void Interact(Entity interactingEntity)
@@ -97,6 +99,7 @@ public class WorldItem : Interactable
         this.Pickup();
 
         this.EventInteract?.Invoke(interactingEntity);
+        Debug.Log("[i] WorldItem interacted");
     }
 
     public void Equip(Transform hand)
@@ -109,6 +112,7 @@ public class WorldItem : Interactable
         this.Show();
 
         this.EventEquip?.Invoke(hand);
+        Debug.Log("[i] WorldItem equiped");
     }
 
     public virtual void UnEquip()
@@ -118,6 +122,7 @@ public class WorldItem : Interactable
         this.Hide();
 
         this.EventUnEquip?.Invoke();
+        Debug.Log("[i] WorldItem unequiped");
     }
 
     public void Pickup()
@@ -130,6 +135,7 @@ public class WorldItem : Interactable
         }
 
         this.EventPickup?.Invoke();
+        Debug.Log("[i] WorldItem picked up");
     }
 
     public void Drop()
@@ -141,15 +147,18 @@ public class WorldItem : Interactable
         this.ItemData.ItemInventory = null;
 
         this.EventDrop?.Invoke();
+        Debug.Log("[i] WorldItem droped");
     }
 
     protected void Hide()
     {
+        Debug.Log("[i] WorldItem hidden");
         this.gameObject.SetActive(false);
     }
 
     protected void Show()
     {
+        Debug.Log("[i] WorldItem enabled");
         this.gameObject.SetActive(true);
     }
 

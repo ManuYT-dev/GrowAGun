@@ -63,20 +63,24 @@ public class MerchantClass : Interactable
     {
         this.inventory = interactingEntity.gameObject.GetComponent<Inventory>();
         showUI();
+        Debug.Log("[i] Interacting with Merchant");
     }
     private void showUI()
     {
         InputHandler.Player.MenuClose.performed += _ => hideUI();
         UIPage.SetActive(true);
+        Debug.Log("[i] Showing UI");
     }
     private void hideUI()
     {
         InputHandler.Player.MenuClose.performed -= _ => hideUI();
         UIPage.SetActive(false);
+        Debug.Log("[i] Hiding UI");
     }
     private void showInsufficientFunds()
     {
         Transform insufficientfundstext = UIPage.transform.Find("InsufficientFunds");
         insufficientfundstext.gameObject.SetActive(true);
+        Debug.Log("[i] Showing InsufficientFunds");
     }
 }

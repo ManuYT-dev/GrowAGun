@@ -31,6 +31,7 @@ public class ItemInteractor : MonoBehaviour
         this.interactRange = 3f;
         this.interactableLayer = LayerMask.GetMask("Interactable");
         this.currentEntity = this.gameObject.GetComponent<Entity>();
+        Debug.Log("[i] ItemInteractor started");
     }
 
     void Update()

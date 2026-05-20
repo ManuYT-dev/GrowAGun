@@ -22,5 +22,6 @@ public class Player : Entity
         this.characterControlMovement.Instantiate(true);
 
         this.gameObject.AddComponent<ItemInteractor>();
+        Debug.Log("[i] Player initialized");
     }
 }
