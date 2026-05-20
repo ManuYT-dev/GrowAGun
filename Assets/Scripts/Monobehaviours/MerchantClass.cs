@@ -37,15 +37,15 @@ public class MerchantClass : Interactable
     protected override void Update()
     {
         base.Update();
-        if (UIPage.transform.Find("InsufficientFunds").gameObject.activeSelf)
-        {
-            timeGoneBy += 1 * Time.deltaTime;
-            if (timeGoneBy >= 3)
-            {
-                timeGoneBy = 0;
-                UIPage.transform.Find("InsufficientFunds").gameObject.SetActive(false);
-            }
-        } 
+        //if (UIPage.transform.Find("InsufficientFunds").gameObject.activeSelf)
+        //{
+        //    timeGoneBy += 1 * Time.deltaTime;
+        //    if (timeGoneBy >= 3)
+        //    {
+        //        timeGoneBy = 0;
+        //        UIPage.transform.Find("InsufficientFunds").gameObject.SetActive(false);
+        //    }
+        //} 
     }
     protected override void Start()
     {
