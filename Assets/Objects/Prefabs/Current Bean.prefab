@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5696830823148666509}
   - component: {fileID: 8889601428920431692}
   - component: {fileID: 3713619357474098187}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Foot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -127,8 +127,7 @@ GameObject:
   - component: {fileID: 5044728689738096799}
   - component: {fileID: 6097796293027509330}
   - component: {fileID: 1377711022085561668}
-  - component: {fileID: 2553938598206759431}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Current Bean
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -145,7 +144,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 234.3636, y: 12.999104, z: 71.74056}
-  m_LocalScale: {x: 3, y: 3, z: 3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1136218570268751584}
@@ -272,21 +271,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d82e4d4891da82548ac343359bd03b05, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
+  _health: 100
   itemSocket: {fileID: 903571192924931111}
   Foot: {fileID: 4378095552249910580}
---- !u!114 &2553938598206759431
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1559922891678004629}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 18ff9c9ff5f14c54fa7157a752f5b122, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CharacterControlMovement
-  cur_speed: 6
+  slotPrefab: {fileID: 8097750565105868674, guid: 5110d07890b36574685111e2a0e95c3d, type: 3}
+  hotbarUIParent: {fileID: 0}
+  mainInvUIParent: {fileID: 0}
+  draggableItemPrefab: {fileID: 6678441461800007496, guid: 03ed27c52bbfe7e49b5ba151a019ac8b, type: 3}
 --- !u!1 &4131859318208709593
 GameObject:
   m_ObjectHideFlags: 0
@@ -299,7 +290,7 @@ GameObject:
   - component: {fileID: 2722685064626589135}
   - component: {fileID: 682707343768674583}
   - component: {fileID: 2600467752382545116}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Capsule
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -413,9 +404,9 @@ GameObject:
   - component: {fileID: 1966227623733803611}
   - component: {fileID: 2170381630536302221}
   - component: {fileID: 6031255430067838612}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: TPCamera
-  m_TagString: MainCamera
+  m_TagString: FPC
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -493,7 +484,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5466124147934433329}
-  m_Enabled: 1
+  m_Enabled: 0
 --- !u!114 &6031255430067838612
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -550,7 +541,7 @@ GameObject:
   - component: {fileID: 4536082457030242829}
   - component: {fileID: 9148258692127434506}
   - component: {fileID: 4378525911688036561}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Hand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -662,9 +653,9 @@ GameObject:
   - component: {fileID: 7198139300747712904}
   - component: {fileID: 8811752789834452587}
   - component: {fileID: 211602852198420128}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: FPCamera
-  m_TagString: Untagged
+  m_TagString: TPC
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
