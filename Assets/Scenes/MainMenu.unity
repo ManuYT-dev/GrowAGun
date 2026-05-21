@@ -293,7 +293,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5646608ba4c351e45a0f21bf4b8ce058, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
-  gameSceneName: SampleScene
+  gameSceneName: Map
+  settingsSceneName: Settings
 --- !u!1 &988412378
 GameObject:
   m_ObjectHideFlags: 0
