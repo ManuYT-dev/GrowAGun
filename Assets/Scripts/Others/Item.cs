@@ -20,14 +20,15 @@ public class Item
     public Inventory ItemInventory;
     public WorldItem worldItem;
 
+    private bool isProperlyInitialized;
+
     protected Item()
     {
-        // Never call this constructor its a dummy for children
-        throw new System.Exception("Never call this constructor its a dummy for children");
     }
 
-    public Item(ItemScriptable itemScriptable): base()
+    public Item(ItemScriptable itemScriptable)
     {
+        this.isProperlyInitialized = true;
         this.SetValues(itemScriptable);
         this.CreateWorldObject();
         this.worldItem.EventUpdate += OnUpdate;
@@ -36,6 +37,7 @@ public class Item
 
     public Item(ItemScriptable itemScriptable, WorldItem worldItem)
     {
+        this.isProperlyInitialized = true;
         this.SetValues(itemScriptable);
         this.worldItem = worldItem;
         this.worldItem.EventUpdate += OnUpdate;
@@ -44,6 +46,11 @@ public class Item
 
     public void CreateWorldObject()
     {
+        if (!this.isProperlyInitialized)
+        {
+            throw new System.Exception("CRITICAL: A child class forgot to call base(ItemScriptable)!");
+        }
+
         if (this.ItemPrefab != null)
         {
             this.ItemPrefab = Object.Instantiate(ItemPrefab);
@@ -63,6 +70,11 @@ public class Item
 
     private void SetValues(ItemScriptable itemScriptable)
     {
+        if (!this.isProperlyInitialized)
+        {
+            throw new System.Exception("CRITICAL: A child class forgot to call base(ItemScriptable)!");
+        }
+
         this.itemID = itemScriptable.itemID;
         this.ItemName = itemScriptable.itemName;
         this.ItemIcon = itemScriptable.itemIcon;
