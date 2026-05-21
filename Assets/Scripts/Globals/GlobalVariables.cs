@@ -1,3 +1,4 @@
+using Newtonsoft.Json;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -27,6 +28,13 @@ public class GlobalVariables : MonoBehaviour
 
     [Header("Items")]
     [SerializeField] private bool skateboardUsed;
+
+    public JsonSerializerSettings Settings { get; private set; } = new()
+    {
+        TypeNameHandling = TypeNameHandling.Auto,
+        Formatting = Formatting.Indented
+    };
+
     public bool SkateboardUsed
     {
         get
@@ -35,6 +43,7 @@ public class GlobalVariables : MonoBehaviour
         }
         set
         {
+            if (!this.didStart) return;
             skateboardUsed = value;
             if (value)
             {
@@ -76,5 +85,7 @@ public class GlobalVariables : MonoBehaviour
         else
             Debug.LogWarning("[w] FPCamera could not be found");
         this.SkateboardUsed = false;
+
+        Serializer.LoadGlobalVariables();
     }
 }

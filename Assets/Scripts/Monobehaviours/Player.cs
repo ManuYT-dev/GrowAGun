@@ -10,6 +10,7 @@ public class Player : Entity
 
     private Inventory inventory;
     private CharacterControlMovement characterControlMovement;
+    public string TESTVAR;
 
     void Awake()
     {
