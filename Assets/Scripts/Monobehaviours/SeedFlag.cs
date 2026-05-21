@@ -27,7 +27,8 @@ public class SeedFlag : Interactable
     {
         if (interactingEntity.gameObject.TryGetComponent(out Inventory inventory))
         {
-            inventory.AddItem(new Weapon()); // Needs chaning when seed is finished
+            Debug.LogError("Seed item not finished yet implement it here when finished");
+            // inventory.AddItem(...);
         }
         else
             Debug.LogWarning("Interacting Entity has no inventory");
