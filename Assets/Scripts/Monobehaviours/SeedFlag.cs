@@ -1,0 +1,53 @@
+using UnityEngine;
+
+public class SeedFlag : Interactable
+{
+    [SerializeReference] private GroundSeed groundSeed;
+    private bool initialized;
+
+    public void Initialize(GroundSeed seed)
+    {
+        this.groundSeed = seed;
+        this.initialized = true;
+    }
+
+    protected virtual void Awake()
+    {
+        this.Hide();
+    }
+
+    protected override void Start()
+    {
+        base.Start();
+        if (!this.initialized)
+            throw new System.Exception("SeedFlag wasn´t initialized");
+    }
+
+    protected override void Interact(Entity interactingEntity)
+    {
+        if (interactingEntity.gameObject.TryGetComponent(out Inventory inventory))
+        {
+            Debug.LogError("Seed item not finished yet implement it here when finished");
+            // inventory.AddItem(...);
+        }
+        else
+            Debug.LogWarning("Interacting Entity has no inventory");
+        this.groundSeed.FlagUp = false;
+        this.Hide();
+    }
+
+    public void UpdatePosition(Vector3 position)
+    {
+        this.transform.position = position;
+    }
+
+    public void Hide()
+    {
+        this.gameObject.SetActive(false);
+    }
+
+    public void Show()
+    {
+        this.gameObject.SetActive(true);
+    }
+}

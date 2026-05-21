@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Linq;
 using TMPro;
 using UnityEngine;
@@ -69,6 +70,8 @@ public class Interactable : MonoBehaviour
     {
         throw new System.Exception("Implement your own interaction for the object");
     }
+
+
 
     public virtual void ShowText(Entity interactor)
     {
