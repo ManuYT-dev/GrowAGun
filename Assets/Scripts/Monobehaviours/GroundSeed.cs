@@ -24,11 +24,6 @@ public class GroundSeed : MonoBehaviour
                 this.Hide();
                 this.seedFlag.Show();
             }
-            else
-            {
-                this.Show();
-                this.seedFlag.Hide();
-            }
 
             if (!value && !this.positionChanging)
                 GlobalVariables.Instance.gameManager.StartCoroutine(this.changePosition(3f));
@@ -64,23 +59,22 @@ public class GroundSeed : MonoBehaviour
         if (other.gameObject.TryGetComponent(out Player _))
         {
             this.putFlagUp();
-            this.gameObject.SetActive(false);
         }
     }
 
     private void putFlagUp()
     {
         Debug.Log("Flag put up");
-        this.FlagUp = true;
         this.seedFlag.UpdatePosition(this.transform.position);
-        this.seedFlag.Show();
+        this.FlagUp = true;
     }
 
     private void changePosition()
     {
         this.positionChanging = true;
-        this.gameObject.SetActive(true);
 
+        this.seedFlag.Hide();
+        this.Show();
         // Später wenn wir spawn Areas haben hier die respawn funktion hinzufügen
 
         Debug.Log("[i] Ground seed position changed");
@@ -91,6 +85,7 @@ public class GroundSeed : MonoBehaviour
     private IEnumerator changePosition(float waitTime)
     {
         this.positionChanging = true;
+        this.seedFlag.Hide();
         yield return new WaitForSeconds(waitTime);
         this.changePosition();
     }

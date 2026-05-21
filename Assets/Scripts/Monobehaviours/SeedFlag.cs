@@ -11,12 +11,16 @@ public class SeedFlag : Interactable
         this.initialized = true;
     }
 
+    protected virtual void Awake()
+    {
+        this.Hide();
+    }
+
     protected override void Start()
     {
         base.Start();
         if (!this.initialized)
             throw new System.Exception("SeedFlag wasn´t initialized");
-        this.Hide();
     }
 
     protected override void Interact(Entity interactingEntity)
@@ -28,6 +32,7 @@ public class SeedFlag : Interactable
         else
             Debug.LogWarning("Interacting Entity has no inventory");
         this.groundSeed.FlagUp = false;
+        this.Hide();
     }
 
     public void UpdatePosition(Vector3 position)
