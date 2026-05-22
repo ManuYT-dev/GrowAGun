@@ -24,7 +24,6 @@ public static class GlobalSystem
         Application.quitting -= Exit;
         Debug.Log("[i] Application is quitting... Executing GlobalSystem cleanup.");
 
-        Serializer.SaveGlobalVariables();
-        EntitySerialize.SaveAllEntities();
+        Serializer.Save();
     }
 }

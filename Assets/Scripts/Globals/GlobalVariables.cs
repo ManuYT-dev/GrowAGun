@@ -86,6 +86,6 @@ public class GlobalVariables : MonoBehaviour
             Debug.LogWarning("[w] FPCamera could not be found");
         this.SkateboardUsed = false;
 
-        Serializer.LoadGlobalVariables();
+        Serializer.Load();
     }
 }
