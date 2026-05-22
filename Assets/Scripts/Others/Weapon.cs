@@ -1,3 +1,4 @@
+using Newtonsoft.Json;
 using UnityEngine;
 
 
@@ -5,15 +6,27 @@ using UnityEngine;
 public class Weapon: Item
 {
     [Header("Weapon Settings")]
-    [Range(0.0001f, 5f)][SerializeField] protected float shootInterval;
+    [SerializeField] protected float shootInterval;
     [SerializeField] protected bool fullAuto;
-    // Gemini Start: Wie kann ich nach bestimmten hitLayern filtern
-    [SerializeField] private LayerMask hitLayers;
-    // Gemini ende
+    [SerializeField] private LayerMask hitLayers; // Gemini Start: Wie kann ich nach bestimmten hitLayern filtern
 
     [SerializeReference] private Bullet BulletType;
     [SerializeReference] private Magazine magazine;
     [SerializeReference] private Transform bulletSpawn;
+
+    private int AmmoCount = -1;
+    [JsonProperty] private int currentAmmoCount
+    {
+        get
+        {
+            return this.magazine != null ? this.magazine.AmmoLeft : -1;
+        }
+        set
+        {
+            AmmoCount = value;
+        }
+    }
+
     private float lastShoot = float.MinValue;
     private bool isShooting = false;
     private Object Flash;
@@ -46,6 +59,11 @@ public class Weapon: Item
         this.bulletSpawn = this.worldItem.transform.Find("bullet_spawn");
         if (this.bulletSpawn == null)
             throw new System.Exception("Weapons bullet_spawn is null");
+
+        if (this.currentAmmoCount != -1 && this.magazine != null)
+        {
+            this.magazine = new(this.magazine.MaxAmmo, this.AmmoCount, this.magazine.AmmoType);
+        }
 
         this.InitiateInputs();
         Debug.Log("[i] New weapon created");

@@ -6,4 +6,5 @@ public class SaveDataPackage
 {
     public GlobalVariablesSerialize SavedGlobalVariables;
     public SaveDataEntities SavedEntities;
+    public SaveDataItems SavedItems;
 }

@@ -1,8 +1,10 @@
 using UnityEngine;
+using Newtonsoft.Json;
 
 [System.Serializable]
 public class Item
 {
+    [Header("Item Settings")]
     public itemIDs itemID;
     public string ItemName;
 
@@ -15,10 +17,10 @@ public class Item
     public SerializableVector3 savedPosition;
     public SerializableQuaternion savedRotation;
 
-    public Sprite ItemIcon;
-    public GameObject ItemPrefab;
-    public Inventory ItemInventory;
-    public WorldItem worldItem;
+    [JsonIgnore] public Sprite ItemIcon;
+    [JsonIgnore] public GameObject ItemPrefab;
+    [JsonIgnore] public Inventory ItemInventory;
+    [JsonIgnore] public WorldItem worldItem;
 
     private bool isProperlyInitialized;
 
@@ -31,7 +33,8 @@ public class Item
         this.isProperlyInitialized = true;
         this.SetValues(itemScriptable);
         this.CreateWorldObject();
-        this.worldItem.EventUpdate += OnUpdate;
+        if (this.worldItem != null)
+            this.worldItem.EventUpdate += OnUpdate;
         Debug.Log("[i] New item created");
     }
 

@@ -26,6 +26,9 @@ public static class Serializer
         savePackage.SavedEntities = new();
         savePackage.SavedEntities.GatherSceneEntities();
 
+        savePackage.SavedItems = new();
+        savePackage.SavedItems.Save();
+
         string json = JsonConvert.SerializeObject(savePackage, GlobalVariables.Instance.Settings);
         File.WriteAllText(Path.Combine(Serializer.saveDirectory, fileName), json);
 
@@ -46,5 +49,6 @@ public static class Serializer
         
         savePackage.SavedGlobalVariables.UpdateValues();
         savePackage.SavedEntities.Load();
+        savePackage.SavedItems.Load();
     }
 }

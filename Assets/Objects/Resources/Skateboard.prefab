@@ -152,9 +152,10 @@ MonoBehaviour:
   defaultInteractionSize: 0.5
   ToggleInteraction: 0
   _IsOnGround: 1
-  _itemID: 1
+  _itemID: 2
   _itemData:
     rid: -2
+  ObjectSpecificScriptable: {fileID: 0}
   itemOwner: {fileID: 0}
   references:
     version: 2

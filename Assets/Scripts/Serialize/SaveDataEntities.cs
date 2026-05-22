@@ -5,7 +5,7 @@ using UnityEngine;
 [System.Serializable]
 public class SaveDataEntities
 {
-    public List<EntitySerialize> SerializeEntities = new List<EntitySerialize>();
+    public List<EntitySerialize> SerializeEntities = new();
 
     public SaveDataEntities() { }
 

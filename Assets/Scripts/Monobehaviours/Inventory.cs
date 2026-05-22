@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -19,7 +20,7 @@ public class Inventory: MonoBehaviour
     [HideInInspector] public DropItem[] MainInvUISlots;
 
     [Header("Backend Data")]
-    [SerializeReference] private Item[] Hotbar;
+    [SerializeReference] public Item[] Hotbar; // DEBUG CHANGE TO PRIVATE LATER
     [SerializeReference] private Item[] MainInventory;
     [SerializeField] private Transform ItemLocation;
     [SerializeField] private Entity entity;
@@ -154,14 +155,23 @@ public class Inventory: MonoBehaviour
 
     public void AddItem(Item newItem)
     {
+        if (newItem == null)
+        {
+            Debug.LogWarning("[w] Null was tried to add to the inventory");
+            return;
+        }
+
         for (int i = 0; i < this.Hotbar.Length; i++)
         {
             if (this.Hotbar[i] == null)
             {
-                if (this.ItemLocation != null)
+                if (this.ItemLocation != null && newItem.worldItem != null)
                     newItem.worldItem.transform.parent = this.ItemLocation;
+
+                if (newItem.worldItem != null)
+                    newItem.worldItem.UnEquip();
+
                 this.Hotbar[i] = newItem;
-                newItem.worldItem.UnEquip();
 
                 if (this.DraggableItemPrefab != null && this.HotbarUISlots[i] != null)
                 {
