@@ -64,6 +64,10 @@ public class Item
             this.worldItem.Initialize(this);
             Debug.Log("[i] New Object created");
         }
+        else
+        {
+            Debug.LogError("Error: The provided ItemScriptable has no Item prefab");
+        }
     }
 
     protected virtual void OnUpdate()

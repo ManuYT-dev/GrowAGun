@@ -8,9 +8,8 @@ public class Player : Entity
     public Transform mainInvUIParent;
     public GameObject draggableItemPrefab;
 
-    private Inventory inventory;
+    public Inventory inventory;
     private CharacterControlMovement characterControlMovement;
-    public string TESTVAR;
 
     void Awake()
     {

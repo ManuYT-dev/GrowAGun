@@ -60,7 +60,7 @@ public class Weapon: Item
         if (this.bulletSpawn == null)
             throw new System.Exception("Weapons bullet_spawn is null");
 
-        if (this.currentAmmoCount != -1 && this.magazine != null)
+        if (this.AmmoCount != -1 && this.magazine != null)
         {
             this.magazine = new(this.magazine.MaxAmmo, this.AmmoCount, this.magazine.AmmoType);
         }

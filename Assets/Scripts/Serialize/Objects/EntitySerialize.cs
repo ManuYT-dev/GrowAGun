@@ -9,7 +9,6 @@ public class EntitySerialize
     public float Health;
     public SerializableVector3 Position;
     public SerializableQuaternion Rotation;
-    private static string fileName = "EntitySaves.json";
 
 
     // Wird gebraucht weil der JSON serializer es will
@@ -25,7 +24,6 @@ public class EntitySerialize
     public virtual void UpdateValues(Entity entity)
     {
         entity.Health = this.Health;
-
         entity.transform.SetPositionAndRotation(this.Position.ToVector3(), this.Rotation.ToQuaternion());
     }
 }

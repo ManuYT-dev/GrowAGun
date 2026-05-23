@@ -15,7 +15,6 @@ public class Skateboard: Item
     public Skateboard(): base(IDToScriptable.GetObject(itemIDs.Skateboard))
     {
         PlayerInputsUseCases();
-        this.worldItem.EventUpdate += this.OnUpdate;
         this.player = GameObject.FindWithTag("Player")?.GetComponent<Entity>();
         this.foot = player.GetComponent<Entity>().transform.Find("Foot");
         this.hand = player.GetComponent<Entity>().transform.Find("Hand");
@@ -25,7 +24,6 @@ public class Skateboard: Item
     public Skateboard(WorldItem worldItem) : base(IDToScriptable.GetObject(itemIDs.Skateboard), worldItem)
     {
         PlayerInputsUseCases();
-        this.worldItem.EventUpdate += this.OnUpdate;
         this.player = GameObject.FindWithTag("Player")?.GetComponent<Entity>();
         this.foot = player.GetComponent<Entity>().transform.Find("Foot");
         this.hand = player.GetComponent<Entity>().transform.Find("Hand");
