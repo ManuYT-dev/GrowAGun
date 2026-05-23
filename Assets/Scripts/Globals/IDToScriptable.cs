@@ -29,7 +29,11 @@ static public class IDToScriptable
     {
         item = GetObject(itemID);
         if (item == null)
+        {
+            Debug.LogWarning($"[w] There is no object with the ID {itemID.ToString()}");
             return false;
+        }
+
         return true;
     }
 

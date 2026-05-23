@@ -5,7 +5,7 @@ public class ItemScriptable : ScriptableObject
 {
     [Header("Static Info")]
     public itemIDs itemID;
-    public string itemName;
+    public string itemName = "";
     public Sprite itemIcon;
 
     [Header("World Info")]

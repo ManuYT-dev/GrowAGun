@@ -2,14 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// Source - https://stackoverflow.com/a/64749403
-// Posted by Kinin Roza, modified by community. See post 'Timeline' for change history
-// Retrieved 2026-05-11, License - CC BY-SA 4.0
 
-namespace System.Runtime.CompilerServices
-{
-    internal static class IsExternalInit { }
-}
 
 public class WorldItem : Interactable
 {
@@ -54,7 +47,7 @@ public class WorldItem : Interactable
     public itemIDs ItemID
     {
         get { return _itemID; }
-        init { _itemID = value; }
+        private set { _itemID = value; }
     }
     public ScriptableObject? ObjectSpecificScriptable;
     [SerializeField] private Entity itemOwner;
@@ -83,6 +76,18 @@ public class WorldItem : Interactable
     {
         base.Update();
         this.EventUpdate?.Invoke();
+    }
+
+    public void Load(WorldItemSerialize worldItemSerialize)
+    {
+        this.ItemID = worldItemSerialize.ItemID;
+        this.ObjectSpecificScriptable = worldItemSerialize.ObjectSpecificScriptable;
+
+        this.transform.SetPositionAndRotation(
+            worldItemSerialize.Positon.ToVector3(),
+            worldItemSerialize.Rotation.ToQuaternion()
+            );
+        Debug.Log("[i] WorldItem loaded");
     }
 
     public void Initialize(Item itemData)

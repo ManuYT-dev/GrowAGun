@@ -341,6 +341,11 @@ public class Inventory: MonoBehaviour
             if (this.currentIDX == -1) return;
             this.entity.DropItem();
             this.Hotbar[this.currentIDX] = null;
+
+            foreach (Transform child in this.HotbarUISlots[this.currentIDX].transform)
+            {
+                Destroy(child.gameObject);
+            }
         };
         Debug.Log("[i] Keyhandler initialized");
     }

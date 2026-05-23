@@ -14,9 +14,6 @@ public class Item
     public bool IsStackable;
     public int Amount = 1;
 
-    public SerializableVector3 savedPosition;
-    public SerializableQuaternion savedRotation;
-
     [JsonIgnore] public Sprite ItemIcon;
     [JsonIgnore] public GameObject ItemPrefab;
     [JsonIgnore] public Inventory ItemInventory;
