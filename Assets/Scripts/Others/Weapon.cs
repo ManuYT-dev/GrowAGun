@@ -52,9 +52,8 @@ public class Weapon: Item
             this.BulletType = this.weaponScriptable.bullet;
             this.hitLayers = this.weaponScriptable.hitLayers;
             this.magazine = this.weaponScriptable.magazine;
+            this.Flash = this.weaponScriptable.Flash;
         }
-
-        this.Flash = Resources.Load("MuzzleFlash");
 
         this.bulletSpawn = this.worldItem.transform.Find("bullet_spawn");
         if (this.bulletSpawn == null)

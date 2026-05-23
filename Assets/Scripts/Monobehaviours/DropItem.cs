@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 
 // https://www.youtube.com/watch?v=kWRyZ3hb1Vc
-public class DropItem : MonoBehaviour, IDropHandler
+public class DropItem : BaseBehaviour, IDropHandler
 {
     public int slotIndex;
     public bool isHotbar;

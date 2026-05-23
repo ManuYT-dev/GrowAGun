@@ -140,6 +140,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a83709532785fa4ead9573593ae0ab0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MuzzleFlashEffect
+  prefabID: 2
   muzzleLight: {fileID: 4327355760735446307}
   flashDuration: 0.1
   intensityCurve:

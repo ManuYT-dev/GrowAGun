@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // Gemini: Rework my GlobalVariables so that they show up in the inspector
-public class GlobalVariables : MonoBehaviour
+public class GlobalVariables : BaseBehaviour
 {
     public static GlobalVariables Instance { get; private set; }
 

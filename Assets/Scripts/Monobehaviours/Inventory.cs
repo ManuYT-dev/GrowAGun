@@ -4,7 +4,7 @@ using UnityEditorInternal.Profiling.Memory.Experimental;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class Inventory: MonoBehaviour
+public class Inventory: BaseBehaviour
 {
     [Header("Inventory Settings")]
     [SerializeField] public int HotbarSlots = 10;

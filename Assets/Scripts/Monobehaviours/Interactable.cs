@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-public class Interactable : MonoBehaviour
+public class Interactable : BaseBehaviour
 {
     [Header("Interaction Settings")]
     [SerializeField] protected float textHeightOffset = 1f;  // how high over the center of the object the text should be 

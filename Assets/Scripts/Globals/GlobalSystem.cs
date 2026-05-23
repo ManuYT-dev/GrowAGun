@@ -14,6 +14,7 @@ public static class GlobalSystem
         InputHandler.Init();
         IDToScriptable.Init();
         IDToClass.Init();
+        IDToPrefab.Init();
 
         Application.quitting += Exit;
         Debug.Log("[i] GlobalSystem initialized and Exit listener registered.");

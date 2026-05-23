@@ -46,7 +46,7 @@ public static class Serializer
 
         string json = File.ReadAllText(path);
         savePackage = JsonConvert.DeserializeObject<SaveDataPackage>(json, GlobalVariables.Instance.Settings);
-        
+
         savePackage.SavedGlobalVariables.UpdateValues();
         savePackage.SavedEntities.Load();
         savePackage.SavedWorldItems.Load();

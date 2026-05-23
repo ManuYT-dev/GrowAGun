@@ -43,8 +43,7 @@ public class SaveDataEntities
                 continue;
             }
 
-            // GameObject prefabTemplate = IDToClass.GetPrefabByID(entityData.PrefabID);
-            GameObject prefabTemplate = Resources.Load<GameObject>("Cube (3)");
+            GameObject prefabTemplate = IDToPrefab.GetPrefab(entityData.prefabID);
 
             if (prefabTemplate != null)
             {

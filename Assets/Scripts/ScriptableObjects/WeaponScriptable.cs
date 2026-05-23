@@ -11,6 +11,7 @@ public class WeaponScriptable : ScriptableObject
     public int MagazineCapacity = 30;
     public int MagazineBullets = 30;
     public LayerMask hitLayers;
+    public GameObject Flash;
 
     // Created on script start
     public Bullet bullet;

@@ -4,7 +4,7 @@ using System.Threading;
 using System.Collections;
 using UnityEngine;
 
-public class GroundSeed : MonoBehaviour
+public class GroundSeed : BaseBehaviour
 {
     public float defaultInteractionSize { get; private set; } = 2;
     public Vector3 Position { get; private set; }

@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 
-public class CharacterControlMovement : MonoBehaviour
+public class CharacterControlMovement : BaseBehaviour
 {
     private float fallspeed;
     [SerializeField] private float cur_speed;
