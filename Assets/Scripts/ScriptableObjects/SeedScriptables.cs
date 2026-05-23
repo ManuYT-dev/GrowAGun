@@ -4,6 +4,6 @@ using UnityEngine;
 public class SeedScriptables : ScriptableObject
 {
     [Header("SeedScriptable Settings")]
-    public Weapon Weapon;
+    public GameObject Weapon;
     public float Growthtime;
 }
