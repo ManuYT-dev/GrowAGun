@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "WeaponScriptable", menuName = "Scriptable Objects/WeaponScriptable")]
+[CreateAssetMenu(fileName = "WeaponScriptable", menuName = "Inventory/WeaponScriptable")]
 public class WeaponScriptable : ItemScriptable
 {
     [Header("WeaponScriptable Settings")]
@@ -11,6 +11,7 @@ public class WeaponScriptable : ItemScriptable
     public int MagazineCapacity = 30;
     public int MagazineBullets = 30;
     public LayerMask hitLayers;
+    public GameObject Flash;
 
     // Created on script start
     public Bullet bullet;

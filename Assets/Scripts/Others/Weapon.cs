@@ -1,37 +1,59 @@
+using Newtonsoft.Json;
 using UnityEngine;
+using System.Runtime.Serialization;
 
 
 [System.Serializable]
-public class Weapon: Item
+public class Weapon : Item
 {
     [Header("Weapon Settings")]
-    [Range(0.0001f, 5f)][SerializeField] protected float shootInterval;
-    [SerializeField] protected bool fullAuto;
-    // Gemini Start: Wie kann ich nach bestimmten hitLayern filtern
-    [SerializeField] private LayerMask hitLayers;
-    // Gemini ende
+    [JsonIgnore] [SerializeField] protected float shootInterval;
+    [JsonIgnore] [SerializeField] protected bool fullAuto;
+    [JsonIgnore] [SerializeField] private LayerMask hitLayers; // Gemini Start: Wie kann ich nach bestimmten hitLayern filtern
 
-    [SerializeReference] private Bullet BulletType;
-    [SerializeReference] private Magazine magazine;
-    [SerializeReference] private Transform bulletSpawn;
-    private float lastShoot = float.MinValue;
-    private bool isShooting = false;
-    private Object Flash;
-    private WeaponScriptable weaponScriptable;
+    [JsonIgnore] [SerializeReference] private Bullet BulletType;
+    [JsonIgnore] [SerializeReference] private Magazine magazine;
+    [JsonIgnore] [SerializeReference] private Transform bulletSpawn;
 
-    public Weapon(): base(IDToScriptable.GetObject(itemIDs.Weapon))
+    private int AmmoCount = -1;
+    [JsonProperty] private int currentAmmoCount
     {
-        this.Setup();
+        get
+        {
+            return this.magazine != null ? this.magazine.AmmoLeft : -1;
+        }
+        set
+        {
+            AmmoCount = value;
+
+            if (this.magazine != null && value != -1)
+            {
+                this.magazine = new Magazine(this.magazine.MaxAmmo, value, this.magazine.AmmoType);
+            }
+        }
     }
 
-    public Weapon(WorldItem worldItem): base(IDToScriptable.GetObject(itemIDs.Weapon), worldItem)
+    [JsonIgnore] private float lastShoot = float.MinValue;
+    [JsonIgnore] private bool isShooting = false;
+    [JsonIgnore] private Object Flash;
+    [JsonIgnore] private WeaponScriptable weaponScriptable;
+
+    protected Weapon(): base() { }
+
+    public Weapon(ItemScriptable itemScriptable): base(itemScriptable)
     {
-        this.Setup();
+        this.Setup(itemScriptable);
     }
 
-    private void Setup()
+    public Weapon(ItemScriptable itemScriptable, WorldItem worldItem): base(itemScriptable, worldItem)
     {
-        this.weaponScriptable = (WeaponScriptable)this.worldItem.ObjectSpecificScriptable;
+        this.Setup(itemScriptable);
+    }
+
+    private void Setup(ItemScriptable itemScriptable)
+    {
+        this.weaponScriptable = itemScriptable as WeaponScriptable;
+
         if (weaponScriptable != null)
         {
             this.fullAuto = this.weaponScriptable.fullAuto;
@@ -39,13 +61,17 @@ public class Weapon: Item
             this.BulletType = this.weaponScriptable.bullet;
             this.hitLayers = this.weaponScriptable.hitLayers;
             this.magazine = this.weaponScriptable.magazine;
+            this.Flash = this.weaponScriptable.Flash;
         }
-
-        this.Flash = Resources.Load("MuzzleFlash");
 
         this.bulletSpawn = this.worldItem.transform.Find("bullet_spawn");
         if (this.bulletSpawn == null)
             throw new System.Exception("Weapons bullet_spawn is null");
+
+        if (this.AmmoCount != -1 && this.magazine != null)
+        {
+            this.magazine = new(this.magazine.MaxAmmo, this.AmmoCount, this.magazine.AmmoType);
+        }
 
         this.InitiateInputs();
         Debug.Log("[i] New weapon created");

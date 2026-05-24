@@ -4,18 +4,19 @@ using UnityEngine;
 public class ItemScriptable : ScriptableObject
 {
     [Header("Static Info")]
-    public itemIDs itemID;
-    public string itemName;
+    public scriptableIDs ScriptableID = scriptableIDs.Null;
+    public ItemType itemType;
+    public string itemName = "";
     public Sprite itemIcon;
 
     [Header("World Info")]
     public GameObject itemPrefab;
 
     [Header("Inventory Info")]
-    public int maxStackSize;
+    public int maxStackSize = 1;
     public int Price;
-    public bool isStackable;
-    public bool canBeDropped;
+    public bool isStackable = false;
+    public bool canBeDropped = true;
 
 }
 

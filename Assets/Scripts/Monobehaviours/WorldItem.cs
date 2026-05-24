@@ -2,14 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// Source - https://stackoverflow.com/a/64749403
-// Posted by Kinin Roza, modified by community. See post 'Timeline' for change history
-// Retrieved 2026-05-11, License - CC BY-SA 4.0
 
-namespace System.Runtime.CompilerServices
-{
-    internal static class IsExternalInit { }
-}
 
 public class WorldItem : Interactable
 {
@@ -36,7 +29,7 @@ public class WorldItem : Interactable
     [Header("State")]
     public bool IsEquipped { get; private set; } = false;
     [SerializeField] protected bool _IsOnGround = true;
-    [SerializeField] private itemIDs _itemID;
+    [SerializeField] private scriptableIDs _scriptableID;
 
     public Action EventUpdate;
     public Action<Entity> EventInteract;
@@ -51,12 +44,11 @@ public class WorldItem : Interactable
         get { return _itemData; }
         private set { _itemData = value; }
     }
-    public itemIDs ItemID
+    public scriptableIDs ScriptableID
     {
-        get { return _itemID; }
-        init { _itemID = value; }
+        get { return _scriptableID; }
+        private set { _scriptableID = value; }
     }
-    public ScriptableObject? ObjectSpecificScriptable;
     [SerializeField] private Entity itemOwner;
 
     protected override void Start()
@@ -72,9 +64,9 @@ public class WorldItem : Interactable
 
         if (this.ItemData == null)
         {
-            if (this.ItemID == itemIDs.Null)
+            if (this.ScriptableID == scriptableIDs.Null)
                 throw new Exception("No Item or ItemID defined");
-            this.ItemData = IDToClass.CreateItem(this.ItemID, this);
+            this.ItemData = IDToClass.CreateItem(this.ScriptableID, this);
         }
         Debug.Log("[i] WorldItem started");
     }
@@ -83,6 +75,17 @@ public class WorldItem : Interactable
     {
         base.Update();
         this.EventUpdate?.Invoke();
+    }
+
+    public void Load(WorldItemSerialize worldItemSerialize)
+    {
+        this.ScriptableID = worldItemSerialize.ScriptableID;
+
+        this.transform.SetPositionAndRotation(
+            worldItemSerialize.Positon.ToVector3(),
+            worldItemSerialize.Rotation.ToQuaternion()
+            );
+        Debug.Log("[i] WorldItem loaded");
     }
 
     public void Initialize(Item itemData)

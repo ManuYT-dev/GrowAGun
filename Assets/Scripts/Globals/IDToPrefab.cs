@@ -1,0 +1,53 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class IDToPrefab
+{
+    static public Dictionary<PrefabID, GameObject> AllPrefabs { get; private set; }
+    static public void Init()
+    {
+        AllPrefabs = new();
+        GameObject[] gameObjects = Resources.LoadAll<GameObject>("Prefabs");
+
+        foreach (GameObject prefab in gameObjects)
+        {
+            if (prefab.TryGetComponent(out BaseBehaviour baseScript))
+            {
+                if (baseScript.prefabID == PrefabID.Null)
+                {
+                    Debug.LogWarning($"PrefabID of {prefab.name} not set");
+                    continue;
+                }
+
+                AllPrefabs.Add(baseScript.prefabID, prefab);
+            }
+        }
+        Debug.Log("[i] IDToPrefab initialized");
+    }
+
+    static public GameObject? GetPrefab(PrefabID itemID)
+    {
+        if (!IDExists(itemID))
+            return null;
+        return AllPrefabs[itemID];
+    }
+
+    static public bool TryGetPrefab(PrefabID itemID, out GameObject? item)
+    {
+        item = GetPrefab(itemID);
+        if (item == null)
+        {
+            Debug.LogWarning($"[w] There is no object with the ID {itemID.ToString()}");
+            return false;
+        }
+
+        return true;
+    }
+
+    static private bool IDExists(PrefabID itemID)
+    {
+        if (AllPrefabs.ContainsKey(itemID))
+            return true;
+        return false;
+    }
+}

@@ -281,7 +281,7 @@ GameObject:
   - component: {fileID: 1596395930100633736}
   - component: {fileID: 1831748873268555425}
   m_Layer: 0
-  m_Name: Weapon
+  m_Name: Weapon 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -317,14 +317,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8225a690838b87445b4e80f4f07af260, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldItem
+  prefabID: 4
   textHeightOffset: 1
   defaultInteractionSize: 2.5
   ToggleInteraction: 0
   _IsOnGround: 1
-  _itemID: 0
+  _scriptableID: 1
   _itemData:
     rid: -2
-  ObjectSpecificScriptable: {fileID: 11400000, guid: 9fda5cbd69260c14484e493d6b85671e, type: 2}
   itemOwner: {fileID: 0}
   references:
     version: 2

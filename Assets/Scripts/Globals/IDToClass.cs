@@ -1,32 +1,38 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using static UnityEditor.Progress;
 
 [System.Serializable]
 static public class IDToClass
 {
-    static private Dictionary<itemIDs, Type> AllItemClasses;
+    static private Dictionary<ItemType, Type> AllItemClasses;
 
     static public void Init()
     {
         AllItemClasses = new()
         {
-            { itemIDs.Weapon, typeof(Weapon) },
-            { itemIDs.Skateboard, typeof(Skateboard) },
+            { ItemType.Weapon, typeof(Weapon) },
+            { ItemType.Skateboard, typeof(Skateboard) },
         };
         Debug.Log("[i] IDToClass initialized");
     }
 
-    static public Item CreateItem(itemIDs id)
+    static public Item CreateItem(scriptableIDs id)
     {
-        return (Item)Activator.CreateInstance(AllItemClasses[id]);
+        ItemScriptable scriptable = IDToScriptable.GetObject(id);
+        if (scriptable == null) return null;
+
+        Type classType = AllItemClasses[scriptable.itemType];
+        return (Item)Activator.CreateInstance(classType, new object[] { scriptable});
     }
 
-    static public Item CreateItem(itemIDs id, WorldItem item)
+    static public Item CreateItem(scriptableIDs id, WorldItem item)
     {
-        // Source - https://stackoverflow.com/a/731637
-        // Posted by meandmycode, modified by community. See post 'Timeline' for change history
-        // Retrieved 2026-05-14, License - CC BY-SA 3.0
-        return (Item)Activator.CreateInstance(AllItemClasses[id], new object[] { item });
+        ItemScriptable scriptable = IDToScriptable.GetObject(id);
+        if (scriptable == null) return null;
+
+        Type classType = AllItemClasses[scriptable.itemType];
+        return (Item)Activator.CreateInstance(classType, new object[] { scriptable, item });
     }
 }

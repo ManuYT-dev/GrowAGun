@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Entity : MonoBehaviour
+public class Entity : BaseBehaviour
 {
     [SerializeField] private float _health;
     public float Health

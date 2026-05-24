@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class ItemInteractor : MonoBehaviour
+public class ItemInteractor : BaseBehaviour
 {
     public float interactRange;
     public LayerMask interactableLayer;

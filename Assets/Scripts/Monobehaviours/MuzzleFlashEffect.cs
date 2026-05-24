@@ -3,7 +3,7 @@ using System.Collections;
 
 // Gemini Start: 
 // Prompt: give me the full class for the script where it creates the muzzle and deletes after flashduration and also has the fancy fading
-public class MuzzleFlashEffect : MonoBehaviour
+public class MuzzleFlashEffect : BaseBehaviour
 {
     [Header("Components")]
     public Light muzzleLight;

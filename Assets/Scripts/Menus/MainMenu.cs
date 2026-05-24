@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class MainMenu : MonoBehaviour
+public class MainMenu : BaseBehaviour
 {
     public string gameSceneName = "Map";
     public string settingsSceneName = "Settings";

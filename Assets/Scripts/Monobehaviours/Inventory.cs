@@ -1,8 +1,10 @@
 using System;
+using System.Collections.Generic;
+using UnityEditorInternal.Profiling.Memory.Experimental;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class Inventory: MonoBehaviour
+public class Inventory: BaseBehaviour
 {
     [Header("Inventory Settings")]
     [SerializeField] public int HotbarSlots = 10;
@@ -19,11 +21,25 @@ public class Inventory: MonoBehaviour
     [HideInInspector] public DropItem[] MainInvUISlots;
 
     [Header("Backend Data")]
-    [SerializeReference] private Item[] Hotbar;
-    [SerializeReference] private Item[] MainInventory;
+    [SerializeReference] private Item[] _hotbar;
+    [SerializeReference] private Item[] _mainInventory;
     [SerializeField] private Transform ItemLocation;
     [SerializeField] private Entity entity;
     [SerializeField] private int _currentIDX;
+
+    // Property
+    public Item[] Hotbar
+    {
+        get => _hotbar;
+        private set => _hotbar = value;
+    }
+
+    public Item[] MainInventory
+    {
+        get => _mainInventory;
+        private set => _mainInventory = value;
+    }
+
     private int currentIDX
     {
         get
@@ -154,31 +170,90 @@ public class Inventory: MonoBehaviour
 
     public void AddItem(Item newItem)
     {
-        for (int i = 0; i < this.Hotbar.Length; i++)
+        // Gemini prompt: How can i get the index of the first empty slot in a array
+        int hotbarIdx = Array.IndexOf(this.Hotbar, null);
+        int mainInvIdx = (hotbarIdx == -1) ? Array.IndexOf(this.MainInventory, null) : -1;
+        // gemini end
+
+        if (hotbarIdx == -1 && mainInvIdx == -1)
         {
-            if (this.Hotbar[i] == null)
-            {
-                if (this.ItemLocation != null)
-                    newItem.worldItem.transform.parent = this.ItemLocation;
-                this.Hotbar[i] = newItem;
-                newItem.worldItem.UnEquip();
-
-                if (this.DraggableItemPrefab != null && this.HotbarUISlots[i] != null)
-                {
-                    GameObject uiItem = Instantiate(this.DraggableItemPrefab, this.HotbarUISlots[i].transform);
-                    if (uiItem.TryGetComponent(out DraggableItem dragScript))
-                    {
-                        dragScript.image.sprite = newItem.ItemIcon;
-                    }
-                }
-
-                if (this.currentIDX == i)
-                    this.EquipCurrentIDX();
-                break;
-            }
+            Debug.LogWarning("[w] Inventory is completely full!");
+            return;
         }
 
+        if (hotbarIdx != -1)
+        {
+            this.TryAddHotbar(newItem, hotbarIdx);
+        }
+        else
+        {
+            this.TryAddMainInv(newItem, mainInvIdx);
+        }
+        
         Debug.Log("[i] Item added to inventory");
+    }
+
+    public bool TryAddHotbar(Item newItem, int slotIDX, bool dontEquip = false)
+    {
+        try
+        {
+            if (newItem == null)
+            {
+                Debug.LogWarning("[w] Null was tried to add to the inventory");
+                return false;
+            }
+
+            if (this.Hotbar[slotIDX] != null)
+                throw new Exception("Error: Slot is not empty");
+
+            this.SetItemLocation(newItem);
+
+            this.Hotbar[slotIDX] = newItem;
+
+            if (this.currentIDX == slotIDX && !dontEquip)
+                this.EquipCurrentIDX();
+
+            if (this.HotbarUISlots[slotIDX] != null)
+            {
+                SpawnItemUI(this.HotbarUISlots[slotIDX].transform, newItem);
+            }
+            return true;
+        }
+        catch
+        {
+            Debug.LogError("[e] Selected slot is out of bounds");
+            return false;
+        }
+    }
+
+    public bool TryAddMainInv(Item newItem, int slotIDX)
+    {
+        try
+        {
+            if (newItem == null)
+            {
+                Debug.LogWarning("[w] Null was tried to add to the inventory");
+                return false;
+            }
+
+            if (this.MainInventory[slotIDX] != null)
+                throw new Exception("Error: Slot is not empty");
+
+            this.SetItemLocation(newItem);
+
+            this.MainInventory[slotIDX] = newItem;
+
+            if (this.MainInvUISlots[slotIDX] != null)
+            {
+                SpawnItemUI(this.MainInvUISlots[slotIDX].transform, newItem);
+            }
+            return true;
+        }
+        catch
+        {
+            Debug.LogError("[e] Selected slot is out of bounds");
+            return false;
+        }
     }
 
     public void SwapItems(bool IsHotbar1, int Slot1, bool IsHotbar2, int Slot2)
@@ -210,15 +285,16 @@ public class Inventory: MonoBehaviour
     {
         if (this.TryGetComponent(out Entity entity))
         {
-            this.UnEquip();
+            this.UnEquipCurrentIDX();
             if (this.Hotbar[this.currentIDX] == null)
                 return;
+
             entity.HoldItem(this.Hotbar[this.currentIDX].worldItem);
             Debug.Log("[i] Equiped current item");
         }
     }
 
-    private void UnEquip()
+    public void UnEquipCurrentIDX()
     {
         WorldItem CurItem = this.entity.CurrentItem;
         if (CurItem != null)
@@ -231,6 +307,7 @@ public class Inventory: MonoBehaviour
             Debug.Log("[i] Unequiping Item");
         }
     }
+
     private void SelectSlot(InputAction.CallbackContext context)
     {
         // Gemini prompt: Wie kann ich herausfinden ob eine taste gerade gedrückt oder losgelassen wird
@@ -266,7 +343,34 @@ public class Inventory: MonoBehaviour
             if (this.currentIDX == -1) return;
             this.entity.DropItem();
             this.Hotbar[this.currentIDX] = null;
+
+            foreach (Transform child in this.HotbarUISlots[this.currentIDX].transform)
+            {
+                Destroy(child.gameObject);
+            }
         };
         Debug.Log("[i] Keyhandler initialized");
+    }
+
+    private void SpawnItemUI(Transform slotParent, Item item)
+    {
+        if (this.DraggableItemPrefab == null) return;
+
+        GameObject uiItem = Instantiate(this.DraggableItemPrefab, slotParent);
+        if (uiItem.TryGetComponent(out DraggableItem dragScript))
+        {
+            dragScript.image.sprite = item.ItemIcon;
+        }
+    }
+
+    private void SetItemLocation(Item newItem)
+    {
+        if (newItem.worldItem != null)
+        {
+            if (this.ItemLocation != null)
+                newItem.worldItem.transform.parent = this.ItemLocation;
+
+            newItem.worldItem.UnEquip();
+        }
     }
 }

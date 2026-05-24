@@ -1,9 +1,11 @@
 using UnityEngine;
+using Newtonsoft.Json;
 
 [System.Serializable]
 public class Item
 {
-    public itemIDs itemID;
+    [Header("Item Settings")]
+    public scriptableIDs ScriptableID;
     public string ItemName;
 
     public int MaxStackSize;
@@ -12,13 +14,10 @@ public class Item
     public bool IsStackable;
     public int Amount = 1;
 
-    public SerializableVector3 savedPosition;
-    public SerializableQuaternion savedRotation;
-
-    public Sprite ItemIcon;
-    public GameObject ItemPrefab;
-    public Inventory ItemInventory;
-    public WorldItem worldItem;
+    [JsonIgnore] public Sprite ItemIcon;
+    [JsonIgnore] public GameObject ItemPrefab;
+    [JsonIgnore] public Inventory ItemInventory;
+    [JsonIgnore] public WorldItem worldItem;
 
     private bool isProperlyInitialized;
 
@@ -31,7 +30,8 @@ public class Item
         this.isProperlyInitialized = true;
         this.SetValues(itemScriptable);
         this.CreateWorldObject();
-        this.worldItem.EventUpdate += OnUpdate;
+        if (this.worldItem != null)
+            this.worldItem.EventUpdate += OnUpdate;
         Debug.Log("[i] New item created");
     }
 
@@ -61,6 +61,10 @@ public class Item
             this.worldItem.Initialize(this);
             Debug.Log("[i] New Object created");
         }
+        else
+        {
+            Debug.LogError("Error: The provided ItemScriptable has no Item prefab");
+        }
     }
 
     protected virtual void OnUpdate()
@@ -75,7 +79,7 @@ public class Item
             throw new System.Exception("CRITICAL: A child class forgot to call base(ItemScriptable)!");
         }
 
-        this.itemID = itemScriptable.itemID;
+        this.ScriptableID = itemScriptable.ScriptableID;
         this.ItemName = itemScriptable.itemName;
         this.ItemIcon = itemScriptable.itemIcon;
         this.ItemPrefab = itemScriptable.itemPrefab;

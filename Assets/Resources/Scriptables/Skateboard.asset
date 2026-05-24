@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40f98a32538c43944808ecd06fde76eb, type: 3}
   m_Name: Skateboard
   m_EditorClassIdentifier: Assembly-CSharp::ItemScriptable
-  itemID: 1
+  ScriptableID: 2
+  itemType: 2
   itemName: Skateboard
   itemIcon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
-  itemPrefab: {fileID: 9057630387273614973, guid: 9d32721f10382714589c32c4327fdfd9, type: 3}
+  itemPrefab: {fileID: 8132859108486822140, guid: 18889206df9289d43aa34156f7dbe4a3, type: 3}
   maxStackSize: 1
   Price: 200
   isStackable: 0
