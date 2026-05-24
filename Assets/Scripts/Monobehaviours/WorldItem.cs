@@ -29,7 +29,7 @@ public class WorldItem : Interactable
     [Header("State")]
     public bool IsEquipped { get; private set; } = false;
     [SerializeField] protected bool _IsOnGround = true;
-    [SerializeField] private itemIDs _itemID;
+    [SerializeField] private scriptableIDs _scriptableID;
 
     public Action EventUpdate;
     public Action<Entity> EventInteract;
@@ -44,12 +44,11 @@ public class WorldItem : Interactable
         get { return _itemData; }
         private set { _itemData = value; }
     }
-    public itemIDs ItemID
+    public scriptableIDs ScriptableID
     {
-        get { return _itemID; }
-        private set { _itemID = value; }
+        get { return _scriptableID; }
+        private set { _scriptableID = value; }
     }
-    public ScriptableObject? ObjectSpecificScriptable;
     [SerializeField] private Entity itemOwner;
 
     protected override void Start()
@@ -65,9 +64,9 @@ public class WorldItem : Interactable
 
         if (this.ItemData == null)
         {
-            if (this.ItemID == itemIDs.Null)
+            if (this.ScriptableID == scriptableIDs.Null)
                 throw new Exception("No Item or ItemID defined");
-            this.ItemData = IDToClass.CreateItem(this.ItemID, this);
+            this.ItemData = IDToClass.CreateItem(this.ScriptableID, this);
         }
         Debug.Log("[i] WorldItem started");
     }
@@ -80,7 +79,7 @@ public class WorldItem : Interactable
 
     public void Load(WorldItemSerialize worldItemSerialize)
     {
-        this.ItemID = worldItemSerialize.ItemID;
+        this.ScriptableID = worldItemSerialize.ScriptableID;
 
         this.transform.SetPositionAndRotation(
             worldItemSerialize.Positon.ToVector3(),

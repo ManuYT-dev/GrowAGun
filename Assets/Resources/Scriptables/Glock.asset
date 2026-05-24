@@ -12,6 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e0c1122cfae1324697d14cf967b92e3, type: 3}
   m_Name: Glock
   m_EditorClassIdentifier: Assembly-CSharp::WeaponScriptable
+  ScriptableID: 1
+  itemType: 1
+  itemName: Glock
+  itemIcon: {fileID: 10917, guid: 0000000000000000f000000000000000, type: 0}
+  itemPrefab: {fileID: 7729174244569801363, guid: f8e62ace9525b394495bc54266fad038, type: 3}
+  maxStackSize: 1
+  Price: 123
+  isStackable: 0
+  canBeDropped: 1
   shootInterval: 0.5
   fullAuto: 0
   bulletDamage: 10
@@ -23,4 +32,4 @@ MonoBehaviour:
     m_Bits: 1271
   Flash: {fileID: 2716833788867710846, guid: 421e0f7ba7d0f9245b3e115e6cc3a82c, type: 3}
   magazine:
-    _ammoleft: 2
+    _ammoleft: 6

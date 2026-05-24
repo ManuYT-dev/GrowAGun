@@ -25,6 +25,11 @@ public class Weapon : Item
         set
         {
             AmmoCount = value;
+
+            if (this.magazine != null && value != -1)
+            {
+                this.magazine = new Magazine(this.magazine.MaxAmmo, value, this.magazine.AmmoType);
+            }
         }
     }
 
@@ -37,17 +42,18 @@ public class Weapon : Item
 
     public Weapon(ItemScriptable itemScriptable): base(itemScriptable)
     {
-        this.Setup();
+        this.Setup(itemScriptable);
     }
 
     public Weapon(ItemScriptable itemScriptable, WorldItem worldItem): base(itemScriptable, worldItem)
     {
-        this.Setup();
+        this.Setup(itemScriptable);
     }
 
-    private void Setup()
+    private void Setup(ItemScriptable itemScriptable)
     {
-        this.weaponScriptable = (WeaponScriptable)this.worldItem.ObjectSpecificScriptable;
+        this.weaponScriptable = itemScriptable as WeaponScriptable;
+
         if (weaponScriptable != null)
         {
             this.fullAuto = this.weaponScriptable.fullAuto;

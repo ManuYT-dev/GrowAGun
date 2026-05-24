@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using UnityEngine;
 
 public class SaveDataInventory
 {
@@ -13,6 +12,7 @@ public class SaveDataInventory
     {
         this.HotbarItems = inventory.Hotbar;
         this.MainInventoryItems = inventory.MainInventory;
+        inventory.UnEquipCurrentIDX();
     }
 
     public void WriteItems(Inventory inventory)

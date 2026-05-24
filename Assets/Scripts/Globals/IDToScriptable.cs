@@ -4,7 +4,7 @@ using UnityEngine;
 [System.Serializable] // Keep so that values can be seen in Unity Inspector
 static public class IDToScriptable
 {
-    static public Dictionary<itemIDs, ItemScriptable> AllWorldItems { get; private set; }
+    static public Dictionary<scriptableIDs, ItemScriptable> AllWorldItems { get; private set; }
 
     static public void Init()
     {
@@ -15,7 +15,7 @@ static public class IDToScriptable
         {
             try
             {
-                AllWorldItems.Add(item.itemID, item);
+                AllWorldItems.Add(item.ScriptableID, item);
             }
             catch
             {
@@ -26,14 +26,14 @@ static public class IDToScriptable
         Debug.Log("[i] IDToScriptable initialized");
     }
 
-    static public ItemScriptable? GetObject(itemIDs itemID)
+    static public ItemScriptable? GetObject(scriptableIDs itemID)
     {
         if (!IDExists(itemID))
             return null;
         return AllWorldItems[itemID];
     }
 
-    static public bool TryGetObject(itemIDs itemID, out ItemScriptable? item)
+    static public bool TryGetObject(scriptableIDs itemID, out ItemScriptable? item)
     {
         item = GetObject(itemID);
         if (item == null)
@@ -45,7 +45,7 @@ static public class IDToScriptable
         return true;
     }
 
-    static private bool IDExists(itemIDs itemID)
+    static private bool IDExists(scriptableIDs itemID)
     {
         if (AllWorldItems.ContainsKey(itemID))
             return true;

@@ -5,7 +5,7 @@ using Newtonsoft.Json;
 public class Item
 {
     [Header("Item Settings")]
-    public itemIDs itemID;
+    public scriptableIDs ScriptableID;
     public string ItemName;
 
     public int MaxStackSize;
@@ -79,7 +79,7 @@ public class Item
             throw new System.Exception("CRITICAL: A child class forgot to call base(ItemScriptable)!");
         }
 
-        this.itemID = itemScriptable.itemID;
+        this.ScriptableID = itemScriptable.ScriptableID;
         this.ItemName = itemScriptable.itemName;
         this.ItemIcon = itemScriptable.itemIcon;
         this.ItemPrefab = itemScriptable.itemPrefab;

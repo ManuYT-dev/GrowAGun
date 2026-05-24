@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40f98a32538c43944808ecd06fde76eb, type: 3}
   m_Name: Skateboard
   m_EditorClassIdentifier: Assembly-CSharp::ItemScriptable
-  itemID: 2
+  ScriptableID: 2
+  itemType: 2
   itemName: Skateboard
   itemIcon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   itemPrefab: {fileID: 8132859108486822140, guid: 18889206df9289d43aa34156f7dbe4a3, type: 3}

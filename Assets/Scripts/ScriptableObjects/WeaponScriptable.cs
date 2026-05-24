@@ -1,7 +1,7 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "WeaponScriptable", menuName = "Scriptable Objects/WeaponScriptable")]
-public class WeaponScriptable : ScriptableObject
+[CreateAssetMenu(fileName = "WeaponScriptable", menuName = "Inventory/WeaponScriptable")]
+public class WeaponScriptable : ItemScriptable
 {
     [Header("WeaponScriptable Settings")]
     public float shootInterval = 0.1f;

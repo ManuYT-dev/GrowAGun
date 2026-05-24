@@ -1,6 +1,8 @@
 using System;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using Unity;
+using UnityEngine;
 
 // Gemini start: How can i make my own custom save and load json class
 public class GlobalItemConverter : JsonConverter
@@ -24,12 +26,19 @@ public class GlobalItemConverter : JsonConverter
     {
         if (reader.TokenType == JsonToken.Null)
         {
+            Debug.LogWarning("[w] Given Token is null");
             return null;
         }
 
         JObject jsonObject = JObject.Load(reader);
-        itemIDs id = jsonObject["itemID"].ToObject<itemIDs>();
+        JToken TokenID = jsonObject.GetValue("ScriptableID");
+        if (TokenID == null)
+        {
+            Debug.LogWarning("[w] Given TokenID has no ScriptableID");
+            return null;
+        }
 
+        scriptableIDs id = TokenID.ToObject<scriptableIDs>();
         Item freshItem = IDToClass.CreateItem(id);
 
         JsonSerializer localSerializer = new JsonSerializer();

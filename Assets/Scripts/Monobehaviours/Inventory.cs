@@ -294,7 +294,7 @@ public class Inventory: BaseBehaviour
         }
     }
 
-    private void UnEquipCurrentIDX()
+    public void UnEquipCurrentIDX()
     {
         WorldItem CurItem = this.entity.CurrentItem;
         if (CurItem != null)

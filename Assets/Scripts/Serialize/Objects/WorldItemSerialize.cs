@@ -3,7 +3,7 @@ using UnityEngine;
 [System.Serializable]
 public class WorldItemSerialize
 {
-    public itemIDs ItemID;
+    public scriptableIDs ScriptableID;
     public SerializableVector3 Positon;
     public SerializableQuaternion Rotation;
 
@@ -16,14 +16,14 @@ public class WorldItemSerialize
 
     public void Save(WorldItem worldItem)
     {
-        this.ItemID = worldItem.ItemID;
+        this.ScriptableID = worldItem.ScriptableID;
         this.Positon = new(worldItem.transform.position);
         this.Rotation = new(worldItem.transform.rotation);
     }
 
     public void Load()
     {
-        if (!IDToScriptable.TryGetObject(this.ItemID, out ItemScriptable itemScriptable))
+        if (!IDToScriptable.TryGetObject(this.ScriptableID, out ItemScriptable itemScriptable))
         {
             return;
         }

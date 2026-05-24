@@ -2,10 +2,9 @@ using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 
 [JsonConverter(typeof(StringEnumConverter))]
-public enum itemIDs
+public enum ItemType
 {
     Null,
     Weapon,
-    Skateboard,
-    SeedDetektor,
+    Skateboard
 }
