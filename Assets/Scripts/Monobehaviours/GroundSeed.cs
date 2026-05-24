@@ -7,7 +7,6 @@ using UnityEngine;
 public class GroundSeed : BaseBehaviour
 {
     public float defaultInteractionSize { get; private set; } = 2;
-    public Vector3 Position { get; private set; }
     public GameObject seedFlagPrefab;
     [SerializeReference] private SeedFlag seedFlag;
     private bool positionChanging = false;

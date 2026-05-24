@@ -29,7 +29,10 @@ static public class IDToScriptable
     static public ItemScriptable? GetObject(scriptableIDs itemID)
     {
         if (!IDExists(itemID))
+        {
+            Debug.LogWarning($"[w] There is no object with the ID {itemID.ToString()}");
             return null;
+        }
         return AllWorldItems[itemID];
     }
 

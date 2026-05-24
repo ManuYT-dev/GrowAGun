@@ -14,20 +14,20 @@ public class Skateboard: Item
  
     public Skateboard(ItemScriptable itemScriptable) : base(itemScriptable)
     {
-        PlayerInputsUseCases();
-        this.player = GameObject.FindWithTag("Player")?.GetComponent<Entity>();
-        this.foot = player.GetComponent<Entity>().transform.Find("Foot");
-        this.hand = player.GetComponent<Entity>().transform.Find("Hand");
-        Debug.Log("[i] New skateboard created");
+        this.Setup();
     }
 
     public Skateboard(ItemScriptable itemScriptable, WorldItem worldItem) : base(itemScriptable, worldItem)
+    {
+        this.Setup();
+    }
+
+    private void Setup()
     {
         PlayerInputsUseCases();
         this.player = GameObject.FindWithTag("Player")?.GetComponent<Entity>();
         this.foot = player.GetComponent<Entity>().transform.Find("Foot");
         this.hand = player.GetComponent<Entity>().transform.Find("Hand");
-        this.worldItem.EventUnEquip += this.UnEquip;
         Debug.Log("[i] New skateboard created");
     }
 
