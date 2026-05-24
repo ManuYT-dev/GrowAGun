@@ -12,6 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e0c1122cfae1324697d14cf967b92e3, type: 3}
   m_Name: MP5
   m_EditorClassIdentifier: Assembly-CSharp::WeaponScriptable
+  itemID: 3
+  itemName: 
+  itemIcon: {fileID: 0}
+  itemPrefab: {fileID: 0}
+  maxStackSize: 0
+  Price: 0
+  isStackable: 0
+  canBeDropped: 0
   shootInterval: 0.1
   fullAuto: 1
   bulletDamage: 10
