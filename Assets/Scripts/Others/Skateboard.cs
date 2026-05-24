@@ -12,7 +12,7 @@ public class Skateboard: Item
     private bool moving;
     private Vector2 vector2;
  
-    public Skateboard(): base(IDToScriptable.GetObject(itemIDs.Skateboard))
+    public Skateboard(ItemScriptable itemScriptable) : base(itemScriptable)
     {
         PlayerInputsUseCases();
         this.player = GameObject.FindWithTag("Player")?.GetComponent<Entity>();
@@ -21,7 +21,7 @@ public class Skateboard: Item
         Debug.Log("[i] New skateboard created");
     }
 
-    public Skateboard(WorldItem worldItem) : base(IDToScriptable.GetObject(itemIDs.Skateboard), worldItem)
+    public Skateboard(ItemScriptable itemScriptable, WorldItem worldItem) : base(itemScriptable, worldItem)
     {
         PlayerInputsUseCases();
         this.player = GameObject.FindWithTag("Player")?.GetComponent<Entity>();

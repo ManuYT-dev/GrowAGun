@@ -13,7 +13,15 @@ static public class IDToScriptable
 
         foreach (ItemScriptable item in itemScriptables)
         {
-            AllWorldItems.Add(item.itemID, item);
+            try
+            {
+                AllWorldItems.Add(item.itemID, item);
+            }
+            catch
+            {
+                Debug.LogWarning("[w] ItemID is already added to ItemScriptable list");
+                continue;
+            }
         }
         Debug.Log("[i] IDToScriptable initialized");
     }

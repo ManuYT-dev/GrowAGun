@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using static UnityEditor.Progress;
 
 [System.Serializable]
 static public class IDToClass
@@ -19,7 +20,7 @@ static public class IDToClass
 
     static public Item CreateItem(itemIDs id)
     {
-        return (Item)Activator.CreateInstance(AllItemClasses[id]);
+        return (Item)Activator.CreateInstance(AllItemClasses[id], new object[] { IDToScriptable.GetObject(id)});
     }
 
     static public Item CreateItem(itemIDs id, WorldItem item)
@@ -27,6 +28,6 @@ static public class IDToClass
         // Source - https://stackoverflow.com/a/731637
         // Posted by meandmycode, modified by community. See post 'Timeline' for change history
         // Retrieved 2026-05-14, License - CC BY-SA 3.0
-        return (Item)Activator.CreateInstance(AllItemClasses[id], new object[] { item });
+        return (Item)Activator.CreateInstance(AllItemClasses[id], new object[] { IDToScriptable.GetObject(id), item });
     }
 }

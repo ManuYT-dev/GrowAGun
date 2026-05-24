@@ -193,7 +193,7 @@ public class Inventory: BaseBehaviour
         Debug.Log("[i] Item added to inventory");
     }
 
-    public bool TryAddHotbar(Item newItem, int slotIDX)
+    public bool TryAddHotbar(Item newItem, int slotIDX, bool dontEquip = false)
     {
         try
         {
@@ -210,7 +210,7 @@ public class Inventory: BaseBehaviour
 
             this.Hotbar[slotIDX] = newItem;
 
-            if (this.currentIDX == slotIDX)
+            if (this.currentIDX == slotIDX && !dontEquip)
                 this.EquipCurrentIDX();
 
             if (this.HotbarUISlots[slotIDX] != null)
@@ -285,15 +285,16 @@ public class Inventory: BaseBehaviour
     {
         if (this.TryGetComponent(out Entity entity))
         {
-            this.UnEquip();
+            this.UnEquipCurrentIDX();
             if (this.Hotbar[this.currentIDX] == null)
                 return;
+
             entity.HoldItem(this.Hotbar[this.currentIDX].worldItem);
             Debug.Log("[i] Equiped current item");
         }
     }
 
-    private void UnEquip()
+    private void UnEquipCurrentIDX()
     {
         WorldItem CurItem = this.entity.CurrentItem;
         if (CurItem != null)
@@ -306,6 +307,7 @@ public class Inventory: BaseBehaviour
             Debug.Log("[i] Unequiping Item");
         }
     }
+
     private void SelectSlot(InputAction.CallbackContext context)
     {
         // Gemini prompt: Wie kann ich herausfinden ob eine taste gerade gedrückt oder losgelassen wird

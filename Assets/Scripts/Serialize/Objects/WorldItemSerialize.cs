@@ -4,7 +4,6 @@ using UnityEngine;
 public class WorldItemSerialize
 {
     public itemIDs ItemID;
-    public ScriptableObject? ObjectSpecificScriptable;
     public SerializableVector3 Positon;
     public SerializableQuaternion Rotation;
 
@@ -18,7 +17,6 @@ public class WorldItemSerialize
     public void Save(WorldItem worldItem)
     {
         this.ItemID = worldItem.ItemID;
-        this.ObjectSpecificScriptable = worldItem.ObjectSpecificScriptable;
         this.Positon = new(worldItem.transform.position);
         this.Rotation = new(worldItem.transform.rotation);
     }

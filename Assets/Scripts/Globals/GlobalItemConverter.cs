@@ -1,0 +1,45 @@
+using System;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+
+// Gemini start: How can i make my own custom save and load json class
+public class GlobalItemConverter : JsonConverter
+{
+    public override bool CanConvert(Type objectType)
+    {
+        return typeof(Item).IsAssignableFrom(objectType);
+    }
+
+    public override void WriteJson(JsonWriter writer, object value, JsonSerializer serializer)
+    {
+        Item item = (Item)value;
+
+        JsonSerializer localSerializer = new JsonSerializer();
+
+        JObject jo = JObject.FromObject(item, localSerializer);
+        jo.WriteTo(writer);
+    }
+
+    public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
+    {
+        if (reader.TokenType == JsonToken.Null)
+        {
+            return null;
+        }
+
+        JObject jsonObject = JObject.Load(reader);
+        itemIDs id = jsonObject["itemID"].ToObject<itemIDs>();
+
+        Item freshItem = IDToClass.CreateItem(id);
+
+        JsonSerializer localSerializer = new JsonSerializer();
+        using (JsonReader subReader = jsonObject.CreateReader())
+        {
+            localSerializer.Populate(subReader, freshItem);
+        }
+
+        return freshItem;
+    }
+}
+
+// gemini end

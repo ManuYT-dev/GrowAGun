@@ -21,7 +21,7 @@ public class SaveDataInventory
         {
             for (int i = 0; i < inventory.Hotbar.Length; i++)
             {
-                inventory.TryAddHotbar(this.HotbarItems.ElementAtOrDefault(i), i);
+                inventory.TryAddHotbar(this.HotbarItems.ElementAtOrDefault(i), i, true);
             }
         }
 

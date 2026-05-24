@@ -81,7 +81,6 @@ public class WorldItem : Interactable
     public void Load(WorldItemSerialize worldItemSerialize)
     {
         this.ItemID = worldItemSerialize.ItemID;
-        this.ObjectSpecificScriptable = worldItemSerialize.ObjectSpecificScriptable;
 
         this.transform.SetPositionAndRotation(
             worldItemSerialize.Positon.ToVector3(),

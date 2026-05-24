@@ -1,18 +1,19 @@
 using Newtonsoft.Json;
 using UnityEngine;
+using System.Runtime.Serialization;
 
 
 [System.Serializable]
-public class Weapon: Item
+public class Weapon : Item
 {
     [Header("Weapon Settings")]
-    [SerializeField] protected float shootInterval;
-    [SerializeField] protected bool fullAuto;
-    [SerializeField] private LayerMask hitLayers; // Gemini Start: Wie kann ich nach bestimmten hitLayern filtern
+    [JsonIgnore] [SerializeField] protected float shootInterval;
+    [JsonIgnore] [SerializeField] protected bool fullAuto;
+    [JsonIgnore] [SerializeField] private LayerMask hitLayers; // Gemini Start: Wie kann ich nach bestimmten hitLayern filtern
 
-    [SerializeReference] private Bullet BulletType;
-    [SerializeReference] private Magazine magazine;
-    [SerializeReference] private Transform bulletSpawn;
+    [JsonIgnore] [SerializeReference] private Bullet BulletType;
+    [JsonIgnore] [SerializeReference] private Magazine magazine;
+    [JsonIgnore] [SerializeReference] private Transform bulletSpawn;
 
     private int AmmoCount = -1;
     [JsonProperty] private int currentAmmoCount
@@ -27,17 +28,19 @@ public class Weapon: Item
         }
     }
 
-    private float lastShoot = float.MinValue;
-    private bool isShooting = false;
-    private Object Flash;
-    private WeaponScriptable weaponScriptable;
+    [JsonIgnore] private float lastShoot = float.MinValue;
+    [JsonIgnore] private bool isShooting = false;
+    [JsonIgnore] private Object Flash;
+    [JsonIgnore] private WeaponScriptable weaponScriptable;
 
-    public Weapon(): base(IDToScriptable.GetObject(itemIDs.Weapon))
+    protected Weapon(): base() { }
+
+    public Weapon(ItemScriptable itemScriptable): base(itemScriptable)
     {
         this.Setup();
     }
 
-    public Weapon(WorldItem worldItem): base(IDToScriptable.GetObject(itemIDs.Weapon), worldItem)
+    public Weapon(ItemScriptable itemScriptable, WorldItem worldItem): base(itemScriptable, worldItem)
     {
         this.Setup();
     }

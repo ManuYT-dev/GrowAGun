@@ -32,7 +32,8 @@ public class GlobalVariables : BaseBehaviour
     public JsonSerializerSettings Settings { get; private set; } = new()
     {
         TypeNameHandling = TypeNameHandling.Auto,
-        Formatting = Formatting.Indented
+        Formatting = Formatting.Indented,
+        Converters = new List<JsonConverter> { new GlobalItemConverter() }
     };
 
     public bool SkateboardUsed
