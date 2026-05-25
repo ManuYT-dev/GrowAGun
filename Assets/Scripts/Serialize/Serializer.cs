@@ -30,7 +30,7 @@ public static class Serializer
         savePackage.SavedWorldItems.GatherSceneWorldItems();
 
         string json = JsonConvert.SerializeObject(savePackage, GlobalVariables.Instance.Settings);
-        File.WriteAllText(Path.Combine(Serializer.saveDirectory, fileName), json);
+        //File.WriteAllText(Path.Combine(Serializer.saveDirectory, fileName), json);
 
         Debug.Log("[i] Successfully saved global world state package.");
     }

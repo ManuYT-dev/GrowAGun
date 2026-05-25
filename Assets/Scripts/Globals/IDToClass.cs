@@ -14,6 +14,7 @@ static public class IDToClass
         {
             { ItemType.Weapon, typeof(Weapon) },
             { ItemType.Skateboard, typeof(Skateboard) },
+            { ItemType.Pot, typeof(Pot) }
         };
         Debug.Log("[i] IDToClass initialized");
     }

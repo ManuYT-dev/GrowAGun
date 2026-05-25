@@ -9,4 +9,7 @@ public enum scriptableIDs
     Skateboard,
     SeedDetektor,
     MP5,
+    Pot_gold,
+    Pot_red,
+    Pot_blue
 }

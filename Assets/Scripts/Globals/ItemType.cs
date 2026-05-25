@@ -6,5 +6,6 @@ public enum ItemType
 {
     Null,
     Weapon,
-    Skateboard
+    Skateboard,
+    Pot
 }

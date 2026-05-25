@@ -11,6 +11,8 @@ public class Skateboard: Item
     private Transform hand;
     private bool moving;
     private Vector2 vector2;
+
+    protected Skateboard() : base() {}
  
     public Skateboard(ItemScriptable itemScriptable) : base(itemScriptable)
     {
