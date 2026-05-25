@@ -1,6 +1,4 @@
-using System;
 using System.Linq;
-using System.Threading;
 using System.Collections;
 using UnityEngine;
 
@@ -28,6 +26,7 @@ public class GroundSeed : BaseBehaviour
                 GlobalVariables.Instance.gameManager.StartCoroutine(this.changePosition(3f));
         }
     }
+    private Player player;
 
     private void Awake()
     {
@@ -36,9 +35,8 @@ public class GroundSeed : BaseBehaviour
         this.seedFlag.Initialize(this);
     }
 
-    void Start()
+    private void Start()
     {
-        GlobalVariables.Instance.GroundSeeds.Add(this);
         SphereCollider? collider = this.gameObject.GetComponents<SphereCollider>()?.FirstOrDefault();
         if (collider == null)
         {
@@ -52,13 +50,26 @@ public class GroundSeed : BaseBehaviour
         Debug.Log("[i] GroundSeed initialized");
     }
 
-    private void OnTriggerEnter(Collider other)
+    private void Update()
     {
-        Debug.Log("[i] Object went into range");
-        if (other.gameObject.TryGetComponent(out Player _))
+        if (this.player != null && this.player.CurrentItem != null && this.player.CurrentItem.ItemData is SeedDetektor)
         {
             this.putFlagUp();
         }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        Debug.Log("[i] Object went into range");
+        if (other.gameObject.TryGetComponent(out this.player) && this.player.CurrentItem != null && this.player.CurrentItem.ItemData is SeedDetektor)
+        {
+            this.putFlagUp();
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        this.player = null;
     }
 
     private void putFlagUp()
@@ -92,10 +103,12 @@ public class GroundSeed : BaseBehaviour
     public void Hide()
     {
         this.gameObject.SetActive(false);
+        GlobalVariables.Instance.GroundSeeds.Remove(this);
     }
 
     public void Show()
     {
         this.gameObject.SetActive(true);
+        GlobalVariables.Instance.GroundSeeds.Add(this);
     }
 }

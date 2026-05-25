@@ -11,7 +11,7 @@ public class GlobalVariables : BaseBehaviour
     public float Gravity = 9.81f;
     public float DPI = 15f;
     public float Money = 100f;
-    public List<GroundSeed> GroundSeeds = new List<GroundSeed>();
+    public HashSet<GroundSeed> GroundSeeds = new();
     public GameManager gameManager;
 
     [Header("Player")]
