@@ -44,7 +44,6 @@ static public class IDToScriptable
             Debug.LogWarning($"[w] There is no object with the ID {itemID.ToString()}");
             return false;
         }
-
         return true;
     }
 

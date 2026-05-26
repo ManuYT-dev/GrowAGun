@@ -15,7 +15,7 @@ public class IDToPrefab
             {
                 if (baseScript.prefabID == PrefabID.Null)
                 {
-                    Debug.LogWarning($"PrefabID of {prefab.name} not set");
+                    Debug.LogWarning($"[w] PrefabID of \"{prefab.name}\" not set");
                     continue;
                 }
 
@@ -28,7 +28,10 @@ public class IDToPrefab
     static public GameObject? GetPrefab(PrefabID itemID)
     {
         if (!IDExists(itemID))
+        {
+            Debug.LogWarning($"[w] Prefab of PrefabID: \"{itemID.ToString()}\" not set");
             return null;
+        }           
         return AllPrefabs[itemID];
     }
 
@@ -36,8 +39,7 @@ public class IDToPrefab
     {
         item = GetPrefab(itemID);
         if (item == null)
-        {
-            Debug.LogWarning($"[w] There is no object with the ID {itemID.ToString()}");
+        {            
             return false;
         }
 
