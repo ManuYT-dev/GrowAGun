@@ -9,7 +9,7 @@ public class Interactable : BaseBehaviour
 {
     [Header("Interaction Settings")]
     [SerializeField] protected float textHeightOffset = 1f;  // how high over the center of the object the text should be 
-    [SerializeField] public float defaultInteractionSize = 0.5f;
+    [SerializeField] public float defaultInteractionSize = 2f;
 
     private GameObject canvasObj;
     private string _interactiontext;

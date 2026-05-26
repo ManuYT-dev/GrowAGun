@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "SeedScriptables", menuName = "Scriptable Objects/SeedScriptables")]
+[CreateAssetMenu(fileName = "SeedScriptables", menuName = "Inventory/SeedScriptables")]
 public class SeedScriptables : ScriptableObject
 {
     [Header("SeedScriptable Settings")]

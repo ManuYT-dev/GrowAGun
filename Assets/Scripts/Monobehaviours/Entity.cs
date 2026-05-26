@@ -11,7 +11,12 @@ public class Entity : BaseBehaviour
 
     [SerializeField] private Transform itemSocket;
     public Transform Foot;
-    public WorldItem CurrentItem { get; private set; }
+    [SerializeReference] private WorldItem _currentItem;
+    public WorldItem CurrentItem
+    {
+        get => _currentItem;
+        set => _currentItem = value;
+    }
 
     public void TakeDamage(float damage)
     {

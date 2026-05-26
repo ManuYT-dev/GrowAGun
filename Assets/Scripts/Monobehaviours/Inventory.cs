@@ -206,6 +206,9 @@ public class Inventory: BaseBehaviour
             if (this.Hotbar[slotIDX] != null)
                 throw new Exception("Error: Slot is not empty");
 
+            if (newItem.ItemInventory == null)
+                newItem.ItemInventory = this;
+
             this.SetItemLocation(newItem);
 
             this.Hotbar[slotIDX] = newItem;
@@ -238,6 +241,9 @@ public class Inventory: BaseBehaviour
 
             if (this.MainInventory[slotIDX] != null)
                 throw new Exception("Error: Slot is not empty");
+
+            if (newItem.ItemInventory == null)
+                newItem.ItemInventory = this;
 
             this.SetItemLocation(newItem);
 
@@ -338,18 +344,22 @@ public class Inventory: BaseBehaviour
     {
         InputHandler.Player.ScrollSlots.performed += this.ScrollSlot;
         InputHandler.Player.SelectSlot.performed += this.SelectSlot;
-        InputHandler.Player.Drop.started += _ =>
-        {
-            if (this.currentIDX == -1) return;
-            this.entity.DropItem();
-            this.Hotbar[this.currentIDX] = null;
-
-            foreach (Transform child in this.HotbarUISlots[this.currentIDX].transform)
-            {
-                Destroy(child.gameObject);
-            }
-        };
+        InputHandler.Player.Drop.started += RemoveItem;
         Debug.Log("[i] Keyhandler initialized");
+    }
+
+    private void RemoveItem(InputAction.CallbackContext callbackContext)
+    {
+        if (this.currentIDX == -1)
+            return;
+
+        this.entity.DropItem();
+        this.Hotbar[this.currentIDX] = null;
+
+        foreach (Transform child in this.HotbarUISlots[this.currentIDX].transform)
+        {
+            Destroy(child.gameObject);
+        }
     }
 
     private void SpawnItemUI(Transform slotParent, Item item)

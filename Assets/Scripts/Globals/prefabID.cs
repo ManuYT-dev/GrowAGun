@@ -9,5 +9,6 @@ public enum PrefabID
     MuzzleFlash,
     Skateboard,
     Pistol_Gun,
-    MP5_Gun
+    MP5_Gun,
+    SeedDetektor,
 }
