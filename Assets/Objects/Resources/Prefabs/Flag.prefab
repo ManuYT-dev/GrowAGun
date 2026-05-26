@@ -127,6 +127,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8579f11a1231a7e4fb979fab56b01d25, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SeedFlag
+  prefabID: 0
   textHeightOffset: 1
   defaultInteractionSize: 0.5
   ToggleInteraction: 0

@@ -8,7 +8,10 @@ public class Pot: Placables
     public bool HasSeed;
     public bool Placed;
     protected bool Placeable;
+
     [JsonIgnore] protected PotScriptable potScriptable;
+
+    protected SeedClass seed;
 
     protected Pot() : base() { }
 
@@ -30,22 +33,17 @@ public class Pot: Placables
             return;
         }
 
-        Transform potHologramTransform = worldItem.transform.Find("Pot_Hologram");
-
-        if (potHologramTransform == null)
+        if(!IDToPrefab.TryGetPrefab(PrefabID.Pot_hologram, out GameObject HologramPrefab))
         {
-            Debug.LogWarning("[w] pot_hologram component cant be found");
+            Debug.LogWarning("[w] pot_hologram is null");
             return;
         }
-        this.HologramObject = potHologramTransform.gameObject;
 
-        // ChatGPT: nein wie erstelle ich ein Material im code
-        // new Material(Shader.Find("Standard"))
-        this.redMaterial = new Material(Shader.Find("Universal Render Pipeline/Lit"));
-        this.greenMaterial = new Material(Shader.Find("Universal Render Pipeline/Lit"));
-        this.redMaterial.color = Color.red;
-        this.greenMaterial.color = Color.green;
-        // ChatGPT Ende
+        this.HologramObject = Object.Instantiate(HologramPrefab);
+        this.HologramObject.transform.SetParent(this.worldItem.transform);
+
+        this.originalscale = new Vector3(30f, 30f, 30f);
+
         this.potScriptable = itemScriptable as PotScriptable;
         this.placeableAreas = this.potScriptable.mask;
     }

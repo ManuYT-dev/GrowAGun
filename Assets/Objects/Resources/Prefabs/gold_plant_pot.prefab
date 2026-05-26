@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8969051280498876792}
   - component: {fileID: 3571300888343622561}
   - component: {fileID: 4341777693748645662}
+  - component: {fileID: -6977739582305125070}
   m_Layer: 0
   m_Name: gold_plant_pot
   m_TagString: Untagged
@@ -118,3 +119,25 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+--- !u!64 &-6977739582305125070
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2634349745532263828}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 3081530237100437367, guid: 309538109042ec3438d4863b9c008fc5, type: 3}

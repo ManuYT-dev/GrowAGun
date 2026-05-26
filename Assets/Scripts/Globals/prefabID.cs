@@ -11,5 +11,6 @@ public enum PrefabID
     Pistol_Gun,
     MP5_Gun,
     red_plant_pot,
-    gold_plant_pot
+    gold_plant_pot,
+    Pot_hologram
 }
