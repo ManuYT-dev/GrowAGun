@@ -14,7 +14,7 @@ static public class IDToClass
         {
             { ItemType.Weapon, typeof(Weapon) },
             { ItemType.Skateboard, typeof(Skateboard) },
-            { ItemType.Pot, typeof(Pot) }
+            { ItemType.Pot, typeof(Pot) },
             { ItemType.SeedDetector, typeof(SeedDetektor) }
         };
         Debug.Log("[i] IDToClass initialized");
@@ -23,18 +23,20 @@ static public class IDToClass
     static public Item CreateItem(scriptableIDs id)
     {
         ItemScriptable scriptable = IDToScriptable.GetObject(id);
-        if (scriptable == null) return null;
+        if (scriptable == null) { Debug.LogWarning("[w] Item has not ScriptableID"); return null; }
 
         Type classType = AllItemClasses[scriptable.itemType];
+        Debug.Log("[i] Item created");
         return (Item)Activator.CreateInstance(classType, new object[] { scriptable});
     }
 
     static public Item CreateItem(scriptableIDs id, WorldItem item)
     {
         ItemScriptable scriptable = IDToScriptable.GetObject(id);
-        if (scriptable == null) return null;
+        if (scriptable == null) { Debug.LogWarning("[w] Item has not ScriptableID"); return null; }
 
         Type classType = AllItemClasses[scriptable.itemType];
+        Debug.Log("[i] Item created with WorldItem");
         return (Item)Activator.CreateInstance(classType, new object[] { scriptable, item });
     }
 }

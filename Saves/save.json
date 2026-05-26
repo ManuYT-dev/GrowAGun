@@ -11,17 +11,7 @@
         "$type": "PlayerSerialize, Assembly-CSharp",
         "dataInventory": {
           "HotbarItems": [
-            {
-              "HasSeed": false,
-              "Placed": false,
-              "ScriptableID": "Pot_gold",
-              "ItemName": "Pot",
-              "MaxStackSize": 1,
-              "Price": 100,
-              "CanBeDropped": true,
-              "IsStackable": false,
-              "Amount": 1
-            },
+            null,
             null,
             null,
             null,
@@ -67,15 +57,15 @@
         },
         "Health": 100.0,
         "Position": {
-          "x": 226.841354,
-          "y": 11.079093,
-          "z": 80.71506
+          "x": 227.789841,
+          "y": 11.079092,
+          "z": 80.9001846
         },
         "Rotation": {
           "x": 0.0,
-          "y": -0.7988077,
+          "y": -0.9891318,
           "z": 0.0,
-          "w": -0.6015865
+          "w": 0.147031933
         },
         "prefabID": "Null"
       }
@@ -95,6 +85,20 @@
           "y": 0.0,
           "z": 0.0,
           "w": 1.0
+        }
+      },
+      {
+        "ScriptableID": "Pot_gold",
+        "Positon": {
+          "x": 228.977661,
+          "y": 10.249,
+          "z": 75.6558
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": -0.9908869,
+          "z": 0.0,
+          "w": 0.134696439
         }
       }
     ]
