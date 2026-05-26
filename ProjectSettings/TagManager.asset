@@ -8,6 +8,7 @@ TagManager:
   - Skateboard
   - TPC
   - FPC
+  - MainCanvas
   layers:
   - Default
   - TransparentFX

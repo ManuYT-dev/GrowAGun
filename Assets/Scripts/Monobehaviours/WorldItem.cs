@@ -134,7 +134,6 @@ public class WorldItem : Interactable
         if (this.ItemData.ItemInventory != null)
         {
             this.ItemData.ItemInventory.AddItem(this.ItemData);
-            this.UnEquip(); // Nur Item in das Inventar reinlegen und nicht Equipen
         }
 
         this.EventPickup?.Invoke();

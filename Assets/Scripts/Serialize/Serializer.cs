@@ -21,34 +21,34 @@ public static class Serializer
 
     public static void Save()
     {
-        //savePackage.SavedGlobalVariables = new();
+        savePackage.SavedGlobalVariables = new();
 
-        //savePackage.SavedEntities = new();
-        //savePackage.SavedEntities.GatherSceneEntities();
+        savePackage.SavedEntities = new();
+        savePackage.SavedEntities.GatherSceneEntities();
 
-        //savePackage.SavedWorldItems = new();
-        //savePackage.SavedWorldItems.GatherSceneWorldItems();
+        savePackage.SavedWorldItems = new();
+        savePackage.SavedWorldItems.GatherSceneWorldItems();
 
-        //string json = JsonConvert.SerializeObject(savePackage, GlobalVariables.Instance.Settings);
-        //File.WriteAllText(Path.Combine(Serializer.saveDirectory, fileName), json);
+        string json = JsonConvert.SerializeObject(savePackage, GlobalVariables.Instance.Settings);
+        File.WriteAllText(Path.Combine(Serializer.saveDirectory, fileName), json);
 
-        //Debug.Log("[i] Successfully saved global world state package.");
+        Debug.Log("[i] Successfully saved global world state package.");
     }
 
     public static void Load()
     {
-        //string path = Path.Combine(Serializer.saveDirectory, fileName);
-        //if (!File.Exists(path))
-        //{
-        //    Debug.LogWarning("[w] Error Loading: World save file does not exist at " + path);
-        //    return;
-        //}
+        string path = Path.Combine(Serializer.saveDirectory, fileName);
+        if (!File.Exists(path))
+        {
+            Debug.LogWarning("[w] Error Loading: World save file does not exist at " + path);
+            return;
+        }
 
-        //string json = File.ReadAllText(path);
-        //savePackage = JsonConvert.DeserializeObject<SaveDataPackage>(json, GlobalVariables.Instance.Settings);
+        string json = File.ReadAllText(path);
+        savePackage = JsonConvert.DeserializeObject<SaveDataPackage>(json, GlobalVariables.Instance.Settings);
 
-        //savePackage.SavedGlobalVariables.UpdateValues();
-        //savePackage.SavedEntities.Load();
-        //savePackage.SavedWorldItems.Load();
+        savePackage.SavedGlobalVariables.UpdateValues();
+        savePackage.SavedEntities.Load();
+        savePackage.SavedWorldItems.Load();
     }
 }

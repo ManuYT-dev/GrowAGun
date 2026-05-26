@@ -345,9 +345,6 @@ public class Inventory: BaseBehaviour
         InputHandler.Player.ScrollSlots.performed += this.ScrollSlot;
         InputHandler.Player.SelectSlot.performed += this.SelectSlot;
         InputHandler.Player.Drop.started += RemoveItem;
-        {
-
-        };
         Debug.Log("[i] Keyhandler initialized");
     }
 

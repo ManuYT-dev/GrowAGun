@@ -77,6 +77,7 @@ public class GroundSeed : BaseBehaviour
         Debug.Log("Flag put up");
         this.seedFlag.UpdatePosition(this.transform.position);
         this.FlagUp = true;
+        this.player = null;
     }
 
     private void changePosition()

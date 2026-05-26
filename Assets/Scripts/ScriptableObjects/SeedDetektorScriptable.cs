@@ -9,11 +9,25 @@ public class SeedDetektorScriptable : ItemScriptable
     public Sprite circleEnabled;
     public Sprite circleDisabled;
 
+    [HideInInspector]
+    public GameObject activeUIInstance;
+
+    // Default configuration
+    private string canvasName = "Active_SeedDetectorUI";
+
     public void CreateUI()
     {
-        if (GameObject.Find("Active_SeedDetectorUI") != null)
+        // Gemini start: How can i find the current main canvas or create one if one doesnt exist
+        if (this.activeUIInstance != null)
         {
-            Debug.Log("UI already exists.");
+            Debug.Log("UI already exists in cache.");
+            return;
+        }
+
+        GameObject existingUI = GameObject.Find(this.canvasName);
+        if (existingUI != null)
+        {
+            this.activeUIInstance = existingUI;
             return;
         }
 
@@ -21,31 +35,58 @@ public class SeedDetektorScriptable : ItemScriptable
         if (canvasObj == null)
         {
             Canvas canvas = FindFirstObjectByType<Canvas>();
-            if (canvas != null) canvasObj = canvas.gameObject;
+            if (canvas != null)
+                canvasObj = canvas.gameObject;
         }
+        // Gemini end
 
-        if (canvasObj == null) return;
+        if (canvasObj == null)
+            return;
 
-        GameObject uiInstance = Instantiate(uiPrefab, canvasObj.transform);
-        uiInstance.name = "Active_SeedDetectorUI";
+        this.activeUIInstance = Instantiate(uiPrefab, canvasObj.transform);
+        this.activeUIInstance.name = this.canvasName;
 
-        UpdateDotDesigns(uiInstance, false);
+        this.UpdateDotDesigns(0);
+        this.SetUIVisibility(false);
     }
 
-    public void UpdateDotDesigns(GameObject uiInstance, bool useDesignEnable)
+    public void UpdateDotDesigns(int activeDotCount)
     {
-        if (uiInstance == null) return;
+        if (this.activeUIInstance == null)
+            return;
 
-        Sprite selectedSprite = useDesignEnable ? this.circleEnabled : this.circleDisabled;
+        activeDotCount = Mathf.Clamp(activeDotCount, 0, 5);
+        int currentDotIndex = 0;
 
-        Image[] dots = uiInstance.GetComponentsInChildren<Image>();
-
-        foreach (Image dot in dots)
+        foreach (Transform child in this.activeUIInstance.transform)
         {
-            if (dot.gameObject.name.Contains("Dot"))
+            Image dotImage = child.GetComponent<Image>();
+
+            if (dotImage != null && child.name.Contains("Dot"))
             {
-                dot.sprite = selectedSprite;
+                if (currentDotIndex < activeDotCount)
+                {
+                    dotImage.sprite = this.circleEnabled;
+                }
+                else
+                {
+                    dotImage.sprite = this.circleDisabled;
+                }
+
+                currentDotIndex++;
             }
+        }
+    }
+
+    public void SetUIVisibility(bool showUI)
+    {
+        if (this.activeUIInstance != null)
+        {
+            this.activeUIInstance.SetActive(showUI);
+        }
+        else
+        {
+            Debug.LogWarning($"[w] activeUIInstance is null. Could not hide/show.");
         }
     }
 }

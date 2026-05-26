@@ -9,6 +9,7 @@ public class SeedDetektor: Item
     [SerializeField] private float Distance;
     [SerializeReference] private Vector3 CurrentSeedLocation;
     [SerializeReference] private GroundSeed NearestSeed;
+    [SerializeReference] private SeedDetektorScriptable seedDetektorScriptable;
     private int _totalStages = 5; // hardcoded
 
     private int CurrentStage
@@ -17,7 +18,7 @@ public class SeedDetektor: Item
         {
             float dist = Mathf.Clamp(this.Distance, 0, stageIncrease * this._totalStages);
             int stage = this._totalStages - Mathf.FloorToInt(dist / this.stageIncrease);
-            return this.Distance < 100 ? stage : 0;
+            return this.Distance > 100 || this.Distance == -1 ? 0 : stage;
         }
     }
 
@@ -35,13 +36,33 @@ public class SeedDetektor: Item
 
     private void Setup(ItemScriptable itemScriptable)
     {
-        
+        if (this.ScriptableID == scriptableIDs.Null)
+        {
+            Debug.LogWarning("[w] ScriptableID for SeedDetektor was never set");
+            return;
+        }
+
+        this.seedDetektorScriptable = itemScriptable as SeedDetektorScriptable;
+
+        if (this.seedDetektorScriptable == null)
+        {
+            Debug.LogWarning("[w] SeedDetektorScriptable is null");
+            return;
+        }
+
+        this.seedDetektorScriptable.CreateUI();
+
+        this.worldItem.EventEquip += _ => this.seedDetektorScriptable.SetUIVisibility(true);
+        this.worldItem.EventUnEquip += () => this.seedDetektorScriptable.SetUIVisibility(false);
+        this.worldItem.EventDrop += () => this.seedDetektorScriptable.SetUIVisibility(false);
     }
 
     protected override void OnUpdate()
     {
         base.OnUpdate();
         this.FindNewSeed();
+        if (this.seedDetektorScriptable != null)
+            this.seedDetektorScriptable.UpdateDotDesigns(this.CurrentStage);
         Debug.Log(this.CurrentStage);
     }
 
