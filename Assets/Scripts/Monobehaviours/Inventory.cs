@@ -316,7 +316,7 @@ public class Inventory: BaseBehaviour
 
     private void SelectSlot(InputAction.CallbackContext context)
     {
-        // Gemini prompt: Wie kann ich herausfinden ob eine taste gerade gedrückt oder losgelassen wird
+        // Gemini prompt: Wie kann ich herausfinden ob eine taste gerade gedrï¿½ckt oder losgelassen wird
         if (!context.ReadValueAsButton())
             return;
         // gemini end
@@ -344,11 +344,11 @@ public class Inventory: BaseBehaviour
     {
         InputHandler.Player.ScrollSlots.performed += this.ScrollSlot;
         InputHandler.Player.SelectSlot.performed += this.SelectSlot;
-        InputHandler.Player.Drop.started += RemoveItem;
+        InputHandler.Player.Drop.started += _ => RemoveItem();
         Debug.Log("[i] Keyhandler initialized");
     }
 
-    private void RemoveItem(InputAction.CallbackContext callbackContext)
+    public void RemoveItem()
     {
         if (this.currentIDX == -1)
             return;

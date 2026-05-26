@@ -1,0 +1,50 @@
+using Newtonsoft.Json;
+using UnityEngine;
+
+public class Pot: Placables
+{
+
+    [Header("Pot Settigns")]
+    public bool HasSeed;
+    public bool Placed;
+    protected bool Placeable;
+
+    [JsonIgnore] protected PotScriptable potScriptable;
+
+    protected SeedClass seed;
+
+    protected Pot() : base() { }
+
+    public Pot(ItemScriptable itemScriptable) : base(itemScriptable)
+    {
+        this.Setup(this.worldItem, itemScriptable);
+    }
+
+    public Pot(ItemScriptable itemScriptable, WorldItem worldItem) : base(itemScriptable, worldItem)
+    {
+        this.Setup(worldItem, itemScriptable);
+    }
+
+    private void Setup(WorldItem worldItem, ItemScriptable itemScriptable) 
+    {
+        if (worldItem == null)
+        {
+            Debug.LogWarning("[w] pot_worlditem is null");
+            return;
+        }
+
+        if(!IDToPrefab.TryGetPrefab(PrefabID.Pot_hologram, out GameObject HologramPrefab))
+        {
+            Debug.LogWarning("[w] pot_hologram is null");
+            return;
+        }
+
+        this.HologramObject = Object.Instantiate(HologramPrefab);
+        this.HologramObject.transform.SetParent(this.worldItem.transform);
+
+        this.originalscale = new Vector3(30f, 30f, 30f);
+
+        this.potScriptable = itemScriptable as PotScriptable;
+        this.placeableAreas = this.potScriptable.mask;
+    }
+}

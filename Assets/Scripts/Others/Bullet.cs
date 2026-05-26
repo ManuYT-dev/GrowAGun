@@ -23,7 +23,7 @@ public class Bullet
         // QueryTriggerInteraction.Ignore ignoriert alle Collider die isTrigger an haben
 
         Ray gunRay = new(origin, direction);
-        if (Physics.Raycast(gunRay, out RaycastHit hitInfo, 1000f, mask, query))
+        if (Physics.Raycast(gunRay, out RaycastHit hitInfo, this.MaxDistance, mask, query))
         {
             if (hitInfo.collider.TryGetComponent(out Entity enemy))
             {

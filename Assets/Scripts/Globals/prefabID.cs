@@ -10,5 +10,8 @@ public enum PrefabID
     Skateboard,
     Pistol_Gun,
     MP5_Gun,
-    SeedDetektor,
+    red_plant_pot,
+    gold_plant_pot,
+    Pot_hologram,
+    SeedDetektor
 }
