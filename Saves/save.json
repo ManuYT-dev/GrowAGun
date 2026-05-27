@@ -2,7 +2,7 @@
   "SavedGlobalVariables": {
     "DPI": 15.0,
     "Money": 100.0,
-    "CurrentSpeed": 10.0,
+    "CurrentSpeed": 11.0,
     "SkateboardUsed": false
   },
   "SavedEntities": {
@@ -11,7 +11,15 @@
         "$type": "PlayerSerialize, Assembly-CSharp",
         "dataInventory": {
           "HotbarItems": [
-            null,
+            {
+              "ScriptableID": "Skateboard",
+              "ItemName": "Skateboard",
+              "MaxStackSize": 1,
+              "Price": 200,
+              "CanBeDropped": true,
+              "IsStackable": false,
+              "Amount": 1
+            },
             null,
             null,
             null,
@@ -57,15 +65,15 @@
         },
         "Health": 100.0,
         "Position": {
-          "x": 227.789841,
-          "y": 11.079092,
-          "z": 80.9001846
+          "x": 259.207336,
+          "y": 11.51853,
+          "z": 101.248093
         },
         "Rotation": {
           "x": 0.0,
-          "y": -0.9891318,
+          "y": 0.616010249,
           "z": 0.0,
-          "w": 0.147031933
+          "w": 0.7877382
         },
         "prefabID": "Null"
       }
@@ -74,31 +82,17 @@
   "SavedWorldItems": {
     "SerializeWorldItems": [
       {
-        "ScriptableID": "Skateboard",
+        "ScriptableID": "Pot_gold",
         "Positon": {
-          "x": 226.86322,
-          "y": 12.79,
-          "z": 85.52984
+          "x": 237.723,
+          "y": 11.93,
+          "z": 80.21289
         },
         "Rotation": {
-          "x": 0.0,
+          "x": -3.774895E-08,
           "y": 0.0,
           "z": 0.0,
           "w": 1.0
-        }
-      },
-      {
-        "ScriptableID": "Pot_gold",
-        "Positon": {
-          "x": 228.977661,
-          "y": 10.249,
-          "z": 75.6558
-        },
-        "Rotation": {
-          "x": 0.0,
-          "y": -0.9908869,
-          "z": 0.0,
-          "w": 0.134696439
         }
       }
     ]
