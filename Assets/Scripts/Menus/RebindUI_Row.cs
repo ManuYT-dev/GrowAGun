@@ -18,20 +18,47 @@ public class RebindUI_Row : MonoBehaviour
     private InputAction actionToRebind;
     private InputActionRebindingExtensions.RebindingOperation rebindingOperation;
 
+    // Standard single-button actions
+    // Standard single-button actions
     public void Initialize(InputAction action)
     {
         actionToRebind = action;
         actionNameText.text = action.name;
 
-        // Index 0 is Primary, Index 1 is Secondary
-        SetupButton(0, primaryButton, primaryButtonText);
-        SetupButton(1, secondaryButton, secondaryButtonText);
+        int primaryIndex = -1;
+        int secondaryIndex = -1;
+
+        // PC FILTER: Loop through all bindings to find the first two Keyboard/Mouse slots
+        for (int i = 0; i < action.bindings.Count; i++)
+        {
+            if (action.bindings[i].isComposite) continue; // Skip the composite root
+
+            string path = action.bindings[i].path;
+            if (string.IsNullOrEmpty(path)) continue;
+
+            // ONLY accept Keyboard or Mouse bindings
+            if (path.Contains("<Keyboard>") || path.Contains("<Mouse>"))
+            {
+                if (primaryIndex == -1)
+                {
+                    primaryIndex = i;
+                }
+                else if (secondaryIndex == -1)
+                {
+                    secondaryIndex = i;
+                    break; // We found both PC bindings, stop searching
+                }
+            }
+        }
+
+        SetupButton(primaryIndex, primaryButton, primaryButtonText);
+        SetupButton(secondaryIndex, secondaryButton, secondaryButtonText);
     }
 
     private void SetupButton(int bindingIndex, Button button, TextMeshProUGUI buttonText)
     {
-        // Check if this action actually has a binding slot at this index
-        if (bindingIndex < actionToRebind.bindings.Count)
+        // Check if we found a valid index (-1 means it didn't find a PC binding)
+        if (bindingIndex != -1 && bindingIndex < actionToRebind.bindings.Count)
         {
             buttonText.text = actionToRebind.GetBindingDisplayString(bindingIndex);
 
@@ -40,23 +67,35 @@ public class RebindUI_Row : MonoBehaviour
         }
         else
         {
-            // If there is no secondary binding set up in the Input Asset, disable the button
             buttonText.text = "-";
             button.interactable = false;
         }
     }
 
+    // 4-Key Vector2 (Composite) actions
+    public void InitializeComposite(InputAction action, int bindingIndex)
+    {
+        actionToRebind = action;
+        actionNameText.text = $"{action.name} - {action.bindings[bindingIndex].name.ToUpper()}";
+
+        SetupButton(bindingIndex, primaryButton, primaryButtonText);
+
+        secondaryButtonText.text = "-";
+        secondaryButton.interactable = false;
+    }
+
     private void StartRebinding(int bindingIndex, TextMeshProUGUI buttonText)
     {
+        MasterSettingsManager.isRebinding = true;
+
         buttonText.text = "Waiting...";
         primaryButton.interactable = false;
         secondaryButton.interactable = false;
 
         actionToRebind.Disable();
 
-        // Pass the specific bindingIndex so Unity knows WHICH slot we are changing
         rebindingOperation = actionToRebind.PerformInteractiveRebinding(bindingIndex)
-            .WithControlsExcluding("Mouse") // Optional
+            .WithCancelingThrough("<Keyboard>/escape") // Tells the Input System that ESC cancels this bind
             .OnMatchWaitForAnother(0.1f)
             .OnComplete(operation => FinishRebinding(bindingIndex, buttonText))
             .OnCancel(operation => FinishRebinding(bindingIndex, buttonText))
@@ -72,10 +111,12 @@ public class RebindUI_Row : MonoBehaviour
 
         primaryButton.interactable = true;
 
-        // Only re-enable the secondary button if it actually exists in the asset
         if (actionToRebind.bindings.Count > 1)
+        {
             secondaryButton.interactable = true;
+        }
 
-        DynamicKeybindManager.Instance.SaveUserRebinds();
+        // We are done binding, tell the Master script that ESC can close the menu again
+        MasterSettingsManager.isRebinding = false;
     }
 }
