@@ -78,7 +78,7 @@ public class Skateboard: Item
     {
         InputHandler.Player.Move.performed += _ => { if (GlobalVariables.Instance.SkateboardUsed) vector2 = _.ReadValue<Vector2>(); moving = true; };
         InputHandler.Player.Move.canceled += _ => { if (GlobalVariables.Instance.SkateboardUsed) vector2.y = 0; vector2.x = 0; moving = false; };
-        InputHandler.Player.Attack.performed += _ => { if (worldItem.IsEquipped) Use(); };
+        InputHandler.Items.Primary.performed += _ => { if (worldItem.IsEquipped) Use(); };
     }
 
     public void Use()

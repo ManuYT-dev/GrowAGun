@@ -55,7 +55,7 @@ public class WorldItem : Interactable
     {
         base.Start();
         // Gemini start: how can i get the key that needs to be pressed to interact with items
-        string keyboardKey = InputHandler.Player.Interact.GetBindingDisplayString(
+        string keyboardKey = InputHandler.Items.Interact.GetBindingDisplayString(
         0,
         "Keyboard&Mouse"
         );

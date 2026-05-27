@@ -51,7 +51,7 @@ public class MerchantClass : Interactable
     {
         base.Start();
         // copied from Item
-        string keyboardKey = InputHandler.Player.Interact.GetBindingDisplayString(
+        string keyboardKey = InputHandler.Items.Interact.GetBindingDisplayString(
         0,
         "Keyboard&Mouse"
         );
@@ -67,13 +67,13 @@ public class MerchantClass : Interactable
     }
     private void showUI()
     {
-        InputHandler.Player.MenuClose.performed += _ => hideUI();
+        InputHandler.General.MenuClose.performed += _ => hideUI();
         UIPage.SetActive(true);
         Debug.Log("[i] Showing UI");
     }
     private void hideUI()
     {
-        InputHandler.Player.MenuClose.performed -= _ => hideUI();
+        InputHandler.General.MenuClose.performed -= _ => hideUI();
         UIPage.SetActive(false);
         Debug.Log("[i] Hiding UI");
     }

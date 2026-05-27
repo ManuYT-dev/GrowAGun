@@ -1,3 +1,4 @@
+using System; // Required for Actions
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -5,11 +6,12 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
+// gemini start: I created a RebindUI_Row class and all needed prefabs with that create me the manager for the settings system
+
 public class MasterSettingsManager : MonoBehaviour
 {
     public static MasterSettingsManager Instance { get; private set; }
 
-    // Traffic light to prevent ESC from closing the menu while rebinding a key
     public static bool isRebinding = false;
 
     [Header("--- UI Containers ---")]
@@ -18,6 +20,12 @@ public class MasterSettingsManager : MonoBehaviour
     [Header("--- Menu Buttons ---")]
     public Button saveButton;
     public Button backButton;
+
+    [Header("--- Duplicate Warning UI ---")]
+    public GameObject warningPanel;
+    public TextMeshProUGUI warningText;
+    public Button confirmWarningButton;
+    public Button cancelWarningButton;
 
     [Header("--- General UI Prefabs ---")]
     public GameObject sliderRowPrefab;
@@ -32,19 +40,41 @@ public class MasterSettingsManager : MonoBehaviour
     public InputActionAsset inputActions;
     public Vector2Int[] availableResolutions = new Vector2Int[]
     {
-        new Vector2Int(1920, 1080),
-        new Vector2Int(2560, 1440),
-        new Vector2Int(1280, 720)
+        new(3840, 2160),
+        new(2560, 1600),
+        new(2560, 1440),
+        new(2160, 2160),
+        new(2048, 1536),
+        new(1920, 1440),
+        new(1920, 1200),
+        new(1920, 1080),
+        new(1680, 1050),
+        new(1600, 1200),
+        new(1600, 1024),
+        new(1600, 900),
+        new(1440, 1440),
+        new(1440, 1080),
+        new(1440, 900),
+        new(1366, 768),
+        new(1360, 768),
+        new(1280, 1024),
+        new(1280, 800),
+        new(1080, 1080)
     };
 
     private const string REBINDS_KEY = "UserKeybinds";
-    private string MainSceneName = "MainMenu";
+    private const string MainSceneName = "MainMenu";
 
-    // --- Temporary Variables for Deferred Saving ---
+    private List<string> ignoredMaps { get; } = new() { "Inventory", "UI", "General" };
+    private List<string> ignoredPlayerActions { get; } = new() { "Look", };
+
     private float pendingFOV;
     private float pendingSens;
     private bool pendingFullscreen;
     private int pendingResIndex;
+
+    private Action onWarningConfirm;
+    private Action onWarningCancel;
 
     private void Awake()
     {
@@ -59,6 +89,9 @@ public class MasterSettingsManager : MonoBehaviour
         if (saveButton != null) saveButton.onClick.AddListener(ApplyAndSaveSettings);
         if (backButton != null) backButton.onClick.AddListener(GoBack);
 
+        // Hide the warning panel on start just in case it was left on in the editor
+        if (warningPanel != null) warningPanel.SetActive(false);
+
         if (ContentContainer != null)
         {
             GenerateGeneralSettings();
@@ -68,11 +101,10 @@ public class MasterSettingsManager : MonoBehaviour
 
     private void Update()
     {
-        // Listen for the ESC key using the new Input System
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
-            // Only go back if we aren't currently trying to bind a key
-            if (!isRebinding)
+            // Don't let ESC close the menu if we are rebinding OR if the warning panel is open
+            if (!isRebinding && (warningPanel == null || !warningPanel.activeSelf))
             {
                 GoBack();
             }
@@ -80,106 +112,188 @@ public class MasterSettingsManager : MonoBehaviour
     }
 
     // ==========================================
-    // 1. GENERAL SETTINGS LOGIC
+    // 1. DUPLICATE WARNING LOGIC
+    // ==========================================
+    public void ShowDuplicateWarning(string keyPath, string oldActionName, Action onConfirm, Action onCancel)
+    {
+        warningPanel.SetActive(true);
+
+        // Cleans up the path (e.g., changes "<Keyboard>/e" to just "E")
+        string cleanKeyName = InputControlPath.ToHumanReadableString(keyPath, InputControlPath.HumanReadableStringOptions.OmitDevice);
+
+        warningText.text = $"The key '{cleanKeyName}' is already bound to '{oldActionName.ToUpper()}'.\nDo you want to overwrite it?";
+
+        onWarningConfirm = onConfirm;
+        onWarningCancel = onCancel;
+
+        confirmWarningButton.onClick.RemoveAllListeners();
+        confirmWarningButton.onClick.AddListener(ConfirmWarning);
+
+        cancelWarningButton.onClick.RemoveAllListeners();
+        cancelWarningButton.onClick.AddListener(CancelWarning);
+    }
+
+    private void ConfirmWarning()
+    {
+        warningPanel.SetActive(false);
+        onWarningConfirm?.Invoke();
+    }
+
+    private void CancelWarning()
+    {
+        warningPanel.SetActive(false);
+        onWarningCancel?.Invoke();
+    }
+
+    // ==========================================
+    // 2. GENERAL SETTINGS LOGIC
     // ==========================================
     private void GenerateGeneralSettings()
     {
-        foreach (Transform child in ContentContainer) Destroy(child.gameObject);
+        foreach (Transform child in this.ContentContainer)
+            Destroy(child.gameObject);
 
-        Instantiate(headerPrefab, ContentContainer).GetComponent<TextMeshProUGUI>().text = "GENERAL";
+        Instantiate(this.headerPrefab, this.ContentContainer).GetComponent<TextMeshProUGUI>().text = "GENERAL";
 
-        pendingFOV = Camera.main != null ? Camera.main.fieldOfView : 90f;
-        pendingSens = PlayerPrefs.GetFloat("MouseSensitivity", 800f);
-        pendingFullscreen = Screen.fullScreen;
+        this.pendingFOV = pendingFOV = PlayerPrefs.GetFloat("PlayerFOV", 90f);
+        this.pendingSens = PlayerPrefs.GetFloat("MouseSensitivity", 800f);
+        this.pendingFullscreen = Screen.fullScreen;
 
-        // --- FIELD OF VIEW ---
+        // FOV
         GameObject fovRow = Instantiate(sliderRowPrefab, ContentContainer);
         fovRow.name = "Row_FOV";
         fovRow.GetComponentInChildren<TextMeshProUGUI>().text = "Field of View";
         Slider fovSlider = fovRow.GetComponentInChildren<Slider>();
-        fovSlider.minValue = 60f;
+        fovSlider.minValue = 30f;
         fovSlider.maxValue = 120f;
         fovSlider.wholeNumbers = true;
         fovSlider.value = pendingFOV;
-        fovSlider.onValueChanged.AddListener((float val) => { pendingFOV = val; });
+        fovSlider.onValueChanged.AddListener((float val) => {
+            pendingFOV = val; 
+        });
 
-        // --- SENSITIVITY ---
+        // SENSITIVITY
         GameObject sensRow = Instantiate(sliderRowPrefab, ContentContainer);
         sensRow.name = "Row_Sensitivity";
         sensRow.GetComponentInChildren<TextMeshProUGUI>().text = "Mouse Sensitivity";
         Slider sensSlider = sensRow.GetComponentInChildren<Slider>();
-        sensSlider.minValue = 100f;
-        sensSlider.maxValue = 3200f;
+        sensSlider.minValue = 1f;
+        sensSlider.maxValue = 100f;
         sensSlider.wholeNumbers = true;
         sensSlider.value = pendingSens;
-        sensSlider.onValueChanged.AddListener((float val) => { pendingSens = val; });
+        sensSlider.onValueChanged.AddListener((float val) => {
+            pendingSens = val;
+        });
 
-        // --- FULLSCREEN ---
+        // FULLSCREEN
         GameObject fsRow = Instantiate(toggleRowPrefab, ContentContainer);
         fsRow.name = "Row_Fullscreen";
         fsRow.GetComponentInChildren<TextMeshProUGUI>().text = "Fullscreen";
         Toggle fsToggle = fsRow.GetComponentInChildren<Toggle>();
         fsToggle.isOn = pendingFullscreen;
-        fsToggle.onValueChanged.AddListener((bool isFs) => { pendingFullscreen = isFs; });
+        fsToggle.onValueChanged.AddListener((bool isFs) => {
+            pendingFullscreen = isFs;
+        });
 
-        // --- RESOLUTION ---
+        // RESOLUTION
         GameObject resRow = Instantiate(dropdownRowPrefab, ContentContainer);
         resRow.name = "Row_Resolution";
         resRow.GetComponentInChildren<TextMeshProUGUI>().text = "Resolution";
         TMP_Dropdown resDropdown = resRow.GetComponentInChildren<TMP_Dropdown>();
         resDropdown.ClearOptions();
 
-        List<string> options = new List<string>();
-        pendingResIndex = 0;
+        List<string> options = new();
+        this.pendingResIndex = 0;
 
-        for (int i = 0; i < availableResolutions.Length; i++)
+        for (int i = 0; i < this.availableResolutions.Length; i++)
         {
-            options.Add($"{availableResolutions[i].x} x {availableResolutions[i].y}");
-            if (availableResolutions[i].x == Screen.width && availableResolutions[i].y == Screen.height)
-            {
-                pendingResIndex = i;
-            }
+            options.Add($"{this.availableResolutions[i].x} x {this.availableResolutions[i].y}");
+            if (this.availableResolutions[i].x == Screen.width && this.availableResolutions[i].y == Screen.height)
+                this.pendingResIndex = i;
         }
 
         resDropdown.AddOptions(options);
         resDropdown.value = pendingResIndex;
         resDropdown.RefreshShownValue();
-        resDropdown.onValueChanged.AddListener((int index) => { pendingResIndex = index; });
+        resDropdown.onValueChanged.AddListener((int index) => {
+            this.pendingResIndex = index;
+        });
     }
+
     // ==========================================
-    // 2. CONTROLS LOGIC
+    // 3. CONTROLS LOGIC
     // ==========================================
     private void GenerateControlsMenu()
     {
-        foreach (InputActionMap map in inputActions.actionMaps)
+        foreach (InputActionMap map in this.inputActions.actionMaps)
         {
-            Instantiate(headerPrefab, ContentContainer).GetComponent<TextMeshProUGUI>().text = map.name.ToUpper();
+            if (map == null || this.ignoredMaps.Contains(map.name))
+                continue;
+
+            Instantiate(this.headerPrefab, this.ContentContainer).GetComponent<TextMeshProUGUI>().text = map.name.ToUpper();
 
             foreach (InputAction action in map.actions)
             {
-                if (action.bindings.Count == 0) continue;
+                if (action.bindings.Count == 0)
+                    continue;
 
-                if (action.bindings[0].isComposite)
+                if (this.ignoredPlayerActions.Contains(action.name))
+                    continue;
+
+                bool isComposite = false;
+                for (int i = 0; i < action.bindings.Count; i++)
                 {
-                    for (int i = 1; i < action.bindings.Count; i++)
+                    if (action.bindings[i].isComposite)
                     {
-                        if (action.bindings[i].isPartOfComposite)
-                        {
-                            string path = action.bindings[i].path;
+                        isComposite = true;
+                        break;
+                    }
+                }
 
-                            // PC FILTER: Only spawn a row if it is a Keyboard or Mouse composite part
-                            if (!string.IsNullOrEmpty(path) && (path.Contains("<Keyboard>") || path.Contains("<Mouse>")))
+                if (isComposite)
+                {
+                    int pcCompositeStart = -1;
+                    for (int i = 0; i < action.bindings.Count; i++)
+                    {
+                        if (action.bindings[i].isComposite)
+                        {
+                            if (i + 1 < action.bindings.Count && action.bindings[i + 1].isPartOfComposite)
                             {
-                                GameObject rowObj = Instantiate(rebindRowPrefab, ContentContainer);
-                                rowObj.GetComponent<RebindUI_Row>().InitializeComposite(action, i);
+                                string partPath = action.bindings[i + 1].path;
+                                if (string.IsNullOrEmpty(partPath) || partPath.Contains("<Keyboard>") || partPath.Contains("<Mouse>"))
+                                {
+                                    pcCompositeStart = i;
+                                    break;
+                                }
                             }
                         }
-                        else break;
+                    }
+
+                    if (pcCompositeStart != -1)
+                    {
+                        List<string> processedParts = new();
+
+                        for (int i = pcCompositeStart + 1; i < action.bindings.Count; i++)
+                        {
+                            if (action.bindings[i].isPartOfComposite)
+                            {
+                                string partName = action.bindings[i].name;
+
+                                if (!processedParts.Contains(partName))
+                                {
+                                    processedParts.Add(partName);
+                                    GameObject rowObj = Instantiate(this.rebindRowPrefab, this.ContentContainer);
+
+                                    rowObj.GetComponent<RebindUI_Row>().InitializeComposite(action, partName);
+                                }
+                            }
+                            else break;
+                        }
                     }
                 }
                 else
                 {
-                    GameObject rowObj = Instantiate(rebindRowPrefab, ContentContainer);
+                    GameObject rowObj = Instantiate(this.rebindRowPrefab, this.ContentContainer);
                     rowObj.GetComponent<RebindUI_Row>().Initialize(action);
                 }
             }
@@ -187,16 +301,16 @@ public class MasterSettingsManager : MonoBehaviour
     }
 
     // ==========================================
-    // 3. MASTER SAVE & BACK LOGIC
+    // 4. MASTER SAVE & BACK LOGIC
     // ==========================================
     public void ApplyAndSaveSettings()
     {
-        if (Camera.main != null) Camera.main.fieldOfView = pendingFOV;
+        Vector2Int selectedRes = availableResolutions[this.pendingResIndex];
+        Screen.SetResolution(selectedRes.x, selectedRes.y, this.pendingFullscreen);
 
-        Vector2Int selectedRes = availableResolutions[pendingResIndex];
-        Screen.SetResolution(selectedRes.x, selectedRes.y, pendingFullscreen);
+        PlayerPrefs.SetFloat("PlayerFOV", this.pendingFOV);
 
-        PlayerPrefs.SetFloat("MouseSensitivity", pendingSens);
+        PlayerPrefs.SetFloat("MouseSensitivity", this.pendingSens);
         PlayerPrefs.Save();
 
         SaveUserRebinds();
@@ -206,28 +320,29 @@ public class MasterSettingsManager : MonoBehaviour
 
     public void GoBack()
     {
-        LoadUserRebinds();
-        SceneManager.UnloadSceneAsync(gameObject.scene);
+        this.LoadUserRebinds();
+        SceneManager.UnloadSceneAsync(this.gameObject.scene);
 
         if (SceneManager.sceneCount == 0)
         {
-            SceneManager.LoadSceneAsync(MainSceneName);
+            SceneManager.LoadSceneAsync(MasterSettingsManager.MainSceneName);
         }
     }
 
     public void SaveUserRebinds()
     {
-        string rebinds = inputActions.SaveBindingOverridesAsJson();
-        PlayerPrefs.SetString(REBINDS_KEY, rebinds);
+        string rebinds = this.inputActions.SaveBindingOverridesAsJson();
+        PlayerPrefs.SetString(MasterSettingsManager.REBINDS_KEY, rebinds);
         PlayerPrefs.Save();
     }
 
     private void LoadUserRebinds()
     {
-        if (PlayerPrefs.HasKey(REBINDS_KEY))
+        if (PlayerPrefs.HasKey(MasterSettingsManager.REBINDS_KEY))
         {
             string rebinds = PlayerPrefs.GetString(REBINDS_KEY);
-            inputActions.LoadBindingOverridesFromJson(rebinds);
+            this.inputActions.LoadBindingOverridesFromJson(rebinds);
         }
     }
 }
+// gemini end

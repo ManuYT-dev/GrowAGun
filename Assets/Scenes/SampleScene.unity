@@ -807,6 +807,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 9
       objectReference: {fileID: 0}
+    - target: {fileID: 1966227623733803611, guid: d34960ff38974434f8b7c7fdb11eec59, type: 3}
+      propertyPath: field of view
+      value: 13.1
+      objectReference: {fileID: 0}
     - target: {fileID: 2170381630536302221, guid: d34960ff38974434f8b7c7fdb11eec59, type: 3}
       propertyPath: m_Enabled
       value: 0

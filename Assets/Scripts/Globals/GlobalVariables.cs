@@ -8,8 +8,26 @@ public class GlobalVariables : BaseBehaviour
     public static GlobalVariables Instance { get; private set; }
 
     [Header("General")]
+    [JsonIgnore][SerializeReference] private float _dpi;
+    [JsonIgnore] public float DPI
+    {
+        get => _dpi;
+        set => _dpi = value;
+    }
+
+    [JsonIgnore] private float _fov;
+    [JsonIgnore] public float FOV
+    {
+        get => _fov;
+        set
+        {
+            _fov = Mathf.Clamp(value, 30, 120);
+            this.TPCamera.fieldOfView = _fov;
+            this.FPCamera.fieldOfView = _fov;
+        }
+    }
+
     public float Gravity = 9.81f;
-    public float DPI = 15f;
     public float Money = 100f;
     public HashSet<GroundSeed> GroundSeeds = new();
     public GameManager gameManager;
@@ -70,6 +88,7 @@ public class GlobalVariables : BaseBehaviour
         else
         {
             Instance = this;
+            this.DPI = PlayerPrefs.GetFloat("MouseSensitivity", 15);
         }
         Debug.Log("[i] GlobalVariables initialized");
     }
@@ -85,8 +104,8 @@ public class GlobalVariables : BaseBehaviour
             this.FPCamera = GameObject.FindGameObjectWithTag("FPC").GetComponent<Camera>();
         else
             Debug.LogWarning("[w] FPCamera could not be found");
-        this.SkateboardUsed = false;
 
+        this.FOV = PlayerPrefs.GetFloat("PlayerFOV", 90);
         Serializer.Load();
     }
 }
