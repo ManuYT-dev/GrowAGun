@@ -84,6 +84,15 @@ public class MasterSettingsManager : MonoBehaviour
 
     private void Start()
     {
+        if (InputHandler.Controls != null)
+        {
+            this.inputActions = InputHandler.Controls.asset;
+        }
+        else
+        {
+            Debug.LogWarning("[w] InputHandler is not initialized yet! Make sure Init() runs before Settings Manager.");
+        }
+
         LoadUserRebinds();
 
         if (saveButton != null) saveButton.onClick.AddListener(ApplyAndSaveSettings);

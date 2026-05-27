@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 public static class InputHandler
 {
     public static InputSystem_Actions Controls { get; private set; }
@@ -12,6 +13,13 @@ public static class InputHandler
     public static void Init()
     {
         InputHandler.Controls = new();
+
+        string savedRebinds = PlayerPrefs.GetString("UserKeybinds", string.Empty);
+        if (!string.IsNullOrEmpty(savedRebinds))
+        {
+            InputHandler.Controls.asset.LoadBindingOverridesFromJson(savedRebinds);
+        }
+
         InputHandler.Player = InputHandler.Controls.Player;
         InputHandler.Items = InputHandler.Controls.Items;
         InputHandler.Inventory = InputHandler.Controls.Inventory;
