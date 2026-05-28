@@ -27,7 +27,7 @@ public class Placables: Item
 
     private void Setup()
     {
-        InputHandler.Player.Attack.performed += _ => { if (this.worldItem.IsEquipped && this.placable) this.PlaceObject(); };
+        InputHandler.Items.Primary.performed += _ => { if (this.worldItem.IsEquipped && this.placable) this.PlaceObject(); };
 
         // ChatGPT: nein wie erstelle ich ein Material im code
         this.redMaterial = new Material(Shader.Find("Universal Render Pipeline/Lit"));
