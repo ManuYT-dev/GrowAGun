@@ -165,64 +165,97 @@ public class MasterSettingsManager : MonoBehaviour
         Instantiate(this.headerPrefab, this.ContentContainer).GetComponent<TextMeshProUGUI>().text = "GENERAL";
 
         this.pendingFOV = pendingFOV = PlayerPrefs.GetFloat("PlayerFOV", 90f);
-        this.pendingSens = PlayerPrefs.GetFloat("MouseSensitivity", 800f);
+        this.pendingSens = PlayerPrefs.GetFloat("MouseSensitivity", 30f);
         this.pendingFullscreen = Screen.fullScreen;
 
         // FOV
-        GameObject fovRow = Instantiate(sliderRowPrefab, ContentContainer);
+        GameObject fovRow = Instantiate(this.sliderRowPrefab, this.ContentContainer);
         fovRow.name = "Row_FOV";
         fovRow.GetComponentInChildren<TextMeshProUGUI>().text = "Field of View";
+
         Slider fovSlider = fovRow.GetComponentInChildren<Slider>();
+
+        // Find the text object we just created
+        TextMeshProUGUI fovValueText = fovSlider.transform.parent.Find("ValueText").GetComponent<TextMeshProUGUI>();
+
         fovSlider.minValue = 30f;
         fovSlider.maxValue = 120f;
         fovSlider.wholeNumbers = true;
-        fovSlider.value = pendingFOV;
+        fovSlider.value = this.pendingFOV;
+
+        // Set the text when the menu opens
+        fovValueText.text = this.pendingFOV.ToString();
+
         fovSlider.onValueChanged.AddListener((float val) => {
-            pendingFOV = val; 
+            this.pendingFOV = val;
+            fovValueText.text = val.ToString();
         });
 
-        // SENSITIVITY
-        GameObject sensRow = Instantiate(sliderRowPrefab, ContentContainer);
+        // SENSITIVITY (Do the exact same thing)
+        GameObject sensRow = Instantiate(this.sliderRowPrefab, this.ContentContainer);
         sensRow.name = "Row_Sensitivity";
         sensRow.GetComponentInChildren<TextMeshProUGUI>().text = "Mouse Sensitivity";
+
         Slider sensSlider = sensRow.GetComponentInChildren<Slider>();
+        TextMeshProUGUI sensValueText = sensSlider.transform.parent.Find("ValueText").GetComponent<TextMeshProUGUI>();
+
         sensSlider.minValue = 1f;
         sensSlider.maxValue = 100f;
         sensSlider.wholeNumbers = true;
-        sensSlider.value = pendingSens;
+        sensSlider.value = this.pendingSens;
+
+        // Set initial text
+        sensValueText.text = this.pendingSens.ToString();
+
         sensSlider.onValueChanged.AddListener((float val) => {
-            pendingSens = val;
+            this.pendingSens = val;
+            // Update live text
+            sensValueText.text = val.ToString();
         });
 
         // FULLSCREEN
-        GameObject fsRow = Instantiate(toggleRowPrefab, ContentContainer);
+        GameObject fsRow = Instantiate(this.toggleRowPrefab, this.ContentContainer);
         fsRow.name = "Row_Fullscreen";
         fsRow.GetComponentInChildren<TextMeshProUGUI>().text = "Fullscreen";
         Toggle fsToggle = fsRow.GetComponentInChildren<Toggle>();
-        fsToggle.isOn = pendingFullscreen;
+
+        Image toggleBg = fsToggle.transform.Find("Background").GetComponent<Image>();
+
+        fsToggle.isOn = this.pendingFullscreen;
+
+        toggleBg.color = this.pendingFullscreen ? Color.green : Color.red;
+
         fsToggle.onValueChanged.AddListener((bool isFs) => {
-            pendingFullscreen = isFs;
+            this.pendingFullscreen = isFs;
+            toggleBg.color = isFs ? Color.green : Color.red;
         });
 
         // RESOLUTION
-        GameObject resRow = Instantiate(dropdownRowPrefab, ContentContainer);
+        GameObject resRow = Instantiate(this.dropdownRowPrefab, this.ContentContainer);
         resRow.name = "Row_Resolution";
         resRow.GetComponentInChildren<TextMeshProUGUI>().text = "Resolution";
         TMP_Dropdown resDropdown = resRow.GetComponentInChildren<TMP_Dropdown>();
         resDropdown.ClearOptions();
 
         List<string> options = new();
-        this.pendingResIndex = 0;
+
+        // Find a fallback index just in case it's their very first time playing
+        int fallbackIndex = 0;
 
         for (int i = 0; i < this.availableResolutions.Length; i++)
         {
             options.Add($"{this.availableResolutions[i].x} x {this.availableResolutions[i].y}");
             if (this.availableResolutions[i].x == Screen.width && this.availableResolutions[i].y == Screen.height)
-                this.pendingResIndex = i;
+            {
+                fallbackIndex = i;
+            }
         }
 
+        // --- THE FIX: Load exactly what they saved last time ---
+        this.pendingResIndex = PlayerPrefs.GetInt("ResolutionIndex", fallbackIndex);
+
         resDropdown.AddOptions(options);
-        resDropdown.value = pendingResIndex;
+        resDropdown.value = this.pendingResIndex;
         resDropdown.RefreshShownValue();
         resDropdown.onValueChanged.AddListener((int index) => {
             this.pendingResIndex = index;
@@ -315,11 +348,22 @@ public class MasterSettingsManager : MonoBehaviour
     public void ApplyAndSaveSettings()
     {
         Vector2Int selectedRes = availableResolutions[this.pendingResIndex];
-        Screen.SetResolution(selectedRes.x, selectedRes.y, this.pendingFullscreen);
+        FullScreenMode mode;
+
+        if (this.pendingFullscreen)
+        {
+            mode = FullScreenMode.ExclusiveFullScreen;
+        }
+        else
+        {
+            mode = FullScreenMode.Windowed;
+        }
+
+        Screen.SetResolution(selectedRes.x, selectedRes.y, mode);
 
         PlayerPrefs.SetFloat("PlayerFOV", this.pendingFOV);
-
         PlayerPrefs.SetFloat("MouseSensitivity", this.pendingSens);
+        PlayerPrefs.SetInt("ResolutionIndex", this.pendingResIndex);
         PlayerPrefs.Save();
 
         SaveUserRebinds();
