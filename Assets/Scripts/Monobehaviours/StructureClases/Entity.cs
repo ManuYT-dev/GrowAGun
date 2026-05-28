@@ -18,7 +18,7 @@ public class Entity : BaseBehaviour
         set => _currentItem = value;
     }
 
-    public void TakeDamage(float damage)
+    public virtual void TakeDamage(float damage)
     {
         this.Health -= damage;
 

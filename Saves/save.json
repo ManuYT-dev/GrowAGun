@@ -1,8 +1,8 @@
 {
   "SavedGlobalVariables": {
-    "DPI": 15.0,
+    "DPI": 0.0,
     "Money": 100.0,
-    "CurrentSpeed": 11.0,
+    "CurrentSpeed": 10.0,
     "SkateboardUsed": false
   },
   "SavedEntities": {
@@ -11,15 +11,7 @@
         "$type": "PlayerSerialize, Assembly-CSharp",
         "dataInventory": {
           "HotbarItems": [
-            {
-              "ScriptableID": "Skateboard",
-              "ItemName": "Skateboard",
-              "MaxStackSize": 1,
-              "Price": 200,
-              "CanBeDropped": true,
-              "IsStackable": false,
-              "Amount": 1
-            },
+            null,
             null,
             null,
             null,
@@ -65,31 +57,88 @@
         },
         "Health": 100.0,
         "Position": {
-          "x": 259.207336,
-          "y": 11.51853,
-          "z": 101.248093
+          "x": -2.84217035E-16,
+          "y": 1.07999992,
+          "z": 4.768369E-09
         },
         "Rotation": {
           "x": 0.0,
-          "y": 0.616010249,
+          "y": 0.0,
           "z": 0.0,
-          "w": 0.7877382
+          "w": 1.0
         },
         "prefabID": "Null"
+      },
+      {
+        "Health": 0.0,
+        "Position": {
+          "x": -1.42772,
+          "y": 1.19,
+          "z": 4.164
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "prefabID": "Cube_Seed"
       }
     ]
   },
   "SavedWorldItems": {
     "SerializeWorldItems": [
       {
-        "ScriptableID": "Pot_gold",
+        "ScriptableID": "SeedDetektor",
         "Positon": {
-          "x": 237.723,
-          "y": 11.93,
-          "z": 80.21289
+          "x": 0.47159,
+          "y": 2.478,
+          "z": 2.008
         },
         "Rotation": {
-          "x": -3.774895E-08,
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        }
+      },
+      {
+        "ScriptableID": "MP5",
+        "Positon": {
+          "x": 1.79,
+          "y": 1.01238334,
+          "z": 1.036
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        }
+      },
+      {
+        "ScriptableID": "Skateboard",
+        "Positon": {
+          "x": 2.45,
+          "y": 1.01,
+          "z": -4.98
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        }
+      },
+      {
+        "ScriptableID": "Glock",
+        "Positon": {
+          "x": 2.48,
+          "y": 0.76,
+          "z": 2.82
+        },
+        "Rotation": {
+          "x": 0.0,
           "y": 0.0,
           "z": 0.0,
           "w": 1.0
