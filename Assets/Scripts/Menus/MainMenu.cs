@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 public class MainMenu : BaseBehaviour
 {
     public string gameSceneName = "Map";
-    public string settingsSceneName = "Settings";
+    public string settingsSceneName = "SettingsMenu";
     public void NewGame()
     {
         SceneManager.LoadSceneAsync(this.gameSceneName);
@@ -18,7 +18,7 @@ public class MainMenu : BaseBehaviour
 
     public void Settings()
     {
-        SceneManager.LoadSceneAsync(this.settingsSceneName);
+        SceneManager.LoadSceneAsync(this.settingsSceneName, LoadSceneMode.Additive);
         Debug.Log("Opening settings menu");
     }
 

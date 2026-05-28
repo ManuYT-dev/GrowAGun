@@ -2,7 +2,6 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-
 public class CharacterControlMovement : BaseBehaviour
 {
     private float fallspeed;
@@ -121,12 +120,12 @@ public class CharacterControlMovement : BaseBehaviour
         if (context.performed)
         {
             this.cur_speed = GlobalVariables.Instance.CurrentSpeed * 1.4f;
-            GlobalVariables.Instance.CurrentCamera.fieldOfView = 90;
+            GlobalVariables.Instance.CurrentCamera.fieldOfView = PlayerPrefs.GetFloat("PlayerFOV", 90) * 1.1f;
         }
         else
         {
             this.cur_speed = GlobalVariables.Instance.CurrentSpeed;
-            GlobalVariables.Instance.CurrentCamera.fieldOfView = 80;
+            GlobalVariables.Instance.CurrentCamera.fieldOfView = PlayerPrefs.GetFloat("PlayerFOV", 90);
         }
     }
 

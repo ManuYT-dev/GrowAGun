@@ -7,7 +7,7 @@ public static class GlobalSystem
     // Prompt: Gibt es in Unity eine m�glichkeit code am anfang vom Projekt auszuf�hren 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     // Chatgpt ende
-    private static void Initialize()
+    public static void Initialize()
     {
         FileLogger.Init();
         Serializer.Init();

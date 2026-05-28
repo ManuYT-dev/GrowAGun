@@ -50,7 +50,7 @@ public class Interactable : BaseBehaviour
             collider.center = Vector3.zero;
         }
 
-        InputHandler.Player.Interact.started += this.HandleInput;
+        InputHandler.Items.Interact.started += this.HandleInput;
         Debug.Log("[i] Interactable initialized");
     }
 

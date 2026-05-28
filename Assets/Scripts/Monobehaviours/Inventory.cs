@@ -1,6 +1,4 @@
 using System;
-using System.Collections.Generic;
-using UnityEditorInternal.Profiling.Memory.Experimental;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -342,9 +340,9 @@ public class Inventory: BaseBehaviour
 
     private void KeyHandler()
     {
-        InputHandler.Player.ScrollSlots.performed += this.ScrollSlot;
-        InputHandler.Player.SelectSlot.performed += this.SelectSlot;
-        InputHandler.Player.Drop.started += _ => RemoveItem();
+        InputHandler.Inventory.ScrollSlots.performed += this.ScrollSlot;
+        InputHandler.Inventory.SelectSlot.performed += this.SelectSlot;
+        InputHandler.Items.Drop.started += _ => RemoveItem();
         Debug.Log("[i] Keyhandler initialized");
     }
 

@@ -1,6 +1,5 @@
 using Newtonsoft.Json;
 using UnityEngine;
-using System.Runtime.Serialization;
 
 
 [System.Serializable]
@@ -88,9 +87,9 @@ public class Weapon : Item
 
     private void InitiateInputs()
     {
-        InputHandler.Player.Attack.performed += _ => { if (this.worldItem.IsEquipped) isShooting = true; };
-        InputHandler.Player.Attack.canceled += _ => isShooting = false;
-        InputHandler.Player.Reload.performed += _ => this.magazine.Refill(this.magazine.MaxAmmo, this.BulletType);
+        InputHandler.Items.Primary.performed += _ => { if (this.worldItem.IsEquipped) isShooting = true; };
+        InputHandler.Items.Primary.canceled += _ => isShooting = false;
+        InputHandler.Weapons.Reload.performed += _ => this.magazine.Refill(this.magazine.MaxAmmo, this.BulletType);
         Debug.Log("[i] Weapon inputs initiated");
     }
 
