@@ -11,7 +11,16 @@
         "$type": "PlayerSerialize, Assembly-CSharp",
         "dataInventory": {
           "HotbarItems": [
-            null,
+            {
+              "ScriptableID": "Glock",
+              "ItemName": "Glock",
+              "MaxStackSize": 1,
+              "Price": 123,
+              "CanBeDropped": true,
+              "IsStackable": false,
+              "Amount": 1,
+              "currentAmmoCount": 6
+            },
             null,
             null,
             null,
@@ -57,37 +66,36 @@
         },
         "Health": 100.0,
         "Position": {
-          "x": -2.84217035E-16,
-          "y": 1.07999992,
-          "z": 4.768369E-09
+          "x": 1.96156728,
+          "y": 1.0799998,
+          "z": 3.50401378
         },
         "Rotation": {
           "x": 0.0,
-          "y": 0.0,
+          "y": 0.883004963,
           "z": 0.0,
-          "w": 1.0
+          "w": 0.469363779
         },
         "prefabID": "Null"
-      },
-      {
-        "Health": 0.0,
-        "Position": {
-          "x": -1.42772,
-          "y": 1.19,
-          "z": 4.164
-        },
-        "Rotation": {
-          "x": 0.0,
-          "y": 0.0,
-          "z": 0.0,
-          "w": 1.0
-        },
-        "prefabID": "Cube_Seed"
       }
     ]
   },
   "SavedWorldItems": {
     "SerializeWorldItems": [
+      {
+        "ScriptableID": "Skateboard",
+        "Positon": {
+          "x": 2.45,
+          "y": 1.01,
+          "z": -4.98
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        }
+      },
       {
         "ScriptableID": "SeedDetektor",
         "Positon": {
@@ -108,34 +116,6 @@
           "x": 1.79,
           "y": 1.01238334,
           "z": 1.036
-        },
-        "Rotation": {
-          "x": 0.0,
-          "y": 0.0,
-          "z": 0.0,
-          "w": 1.0
-        }
-      },
-      {
-        "ScriptableID": "Skateboard",
-        "Positon": {
-          "x": 2.45,
-          "y": 1.01,
-          "z": -4.98
-        },
-        "Rotation": {
-          "x": 0.0,
-          "y": 0.0,
-          "z": 0.0,
-          "w": 1.0
-        }
-      },
-      {
-        "ScriptableID": "Glock",
-        "Positon": {
-          "x": 2.48,
-          "y": 0.76,
-          "z": 2.82
         },
         "Rotation": {
           "x": 0.0,

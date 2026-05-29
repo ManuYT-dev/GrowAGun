@@ -77,7 +77,7 @@ public class GlobalVariables : BaseBehaviour
                 this.CurrentCamera = this.FPCamera;
             }
         }
-    }
+    } 
 
     private void Awake()
     {
@@ -105,6 +105,7 @@ public class GlobalVariables : BaseBehaviour
         else
             Debug.LogWarning("[w] FPCamera could not be found");
 
+        this.SkateboardUsed = this.SkateboardUsed ? this.SkateboardUsed : false;
         this.FOV = PlayerPrefs.GetFloat("PlayerFOV", 90);
         Serializer.Load();
     }
