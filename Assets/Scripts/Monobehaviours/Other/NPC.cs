@@ -1,9 +1,16 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.AI;
 using static UnityEngine.GraphicsBuffer;
 
+// Gemini start: How can i force unity to add specific components
+[RequireComponent(typeof(NavMeshAgent))]
+[RequireComponent(typeof(Rigidbody))]
+[RequireComponent(typeof(CapsuleCollider))]
+// gemini end
 public class NPC: Entity
 {
     [Header("NPC Values")]
@@ -11,30 +18,55 @@ public class NPC: Entity
     [SerializeField] private int currentPathIDX = 0;
     [SerializeField] private List<Vector3> walkingPath;
 
-    private bool gettingShot;
-    private bool waiting;
+    private bool GettingShot;
+    private bool _waiting;
+    private bool Waiting
+    {
+        get => _waiting;
+        set
+        {
+            if (this.agent != null)
+                this.agent.isStopped = value;
+            _waiting = value;
+        }
+    }
     private bool reachedEnd
     {
-        get => walkingPath != null && walkingPath.Count - 1 == currentPathIDX;
+        get => walkingPath != null && walkingPath.Count == currentPathIDX;
     }
 
     private Coroutine damageTask;
     private Coroutine waitingTask;
 
-    private CharacterController controller;
+    private NavMeshAgent agent;
+    private Rigidbody rb;
+    private CapsuleCollider Collider;
 
-    private void Start()
+    private void Awake()
     {
-        if (!this.TryGetComponent(out this.controller))
-        {
-            this.controller = this.AddComponent<CharacterController>();
-        }
+        this.agent = this.GetComponent<NavMeshAgent>();
+        this.rb = this.GetComponent<Rigidbody>();
+        this.Collider = this.GetComponent<CapsuleCollider>();
+
+        this.rb.isKinematic = true;
+        this.rb.useGravity = false;
+
+        this.agent.obstacleAvoidanceType = ObstacleAvoidanceType.LowQualityObstacleAvoidance; // gemini prompt: how can i increase performance when using NavMeshAgent
+
         this.walkingPath = walkingPath != null ? this.walkingPath : new();
+    }
+
+    public void Start()
+    {
+        if (this.walkingPath.Count > 0)
+        {
+            this.agent.SetDestination(this.walkingPath[currentPathIDX]);
+        }
     }
 
     private void Update()
     {
-        if (this.waiting)
+        if (this.Waiting)
             return;
         this.Walk();
     }
@@ -45,17 +77,15 @@ public class NPC: Entity
         this.damageTask = GlobalVariables.Instance.gameManager.StartCoroutine(this.gettingShotTimer());
     }
 
-    public void Instantiate()
-    {
-
-    }
-
     private void Walk()
     {
-        float curSpeed = this.gettingShot ? this.walkingSpeed * 2 : this.walkingSpeed;
-        Vector3 target = this.walkingPath[this.currentPathIDX];
-        Vector3 direction = target - this.transform.position;
-        this.ReachedCheckpoint();
+        // NavMeshAgent my GOAT ♥️ he handles ALL the movement i only need to give him the end path, speed and thats it
+        this.agent.speed = this.GettingShot ? this.walkingSpeed * 2 : this.walkingSpeed; 
+
+        if (!this.agent.pathPending && this.agent.remainingDistance <= this.agent.stoppingDistance)
+        {
+            this.ReachedCheckpoint();
+        }
     }
 
     private void ReachedCheckpoint()
@@ -64,19 +94,21 @@ public class NPC: Entity
         if (this.reachedEnd)
         {
             this.Despawn();
+            return;
         }
 
-        if (this.gettingShot)
+        if (this.GettingShot)
             return;
 
+        this.agent.SetDestination(this.walkingPath[currentPathIDX]);
         this.waitingTask = GlobalVariables.Instance.gameManager.StartCoroutine(this.Wait());
     }
 
     private IEnumerator Wait(float Time = 5f)
     {
-        this.waiting = true;
+        this.Waiting = true;
         yield return new WaitForSeconds(Time);
-        this.waiting = false;
+        this.Waiting = false;
     }
     
     private IEnumerator gettingShotTimer(float Time = 3f)
@@ -93,10 +125,10 @@ public class NPC: Entity
             this.waitingTask = null;
         }
 
-        this.waiting = false;
-        this.gettingShot = true;
+        this.Waiting = false;
+        this.GettingShot = true;
         yield return new WaitForSeconds(Time);
-        this.gettingShot = false;
+        this.GettingShot = false;
     }
 
     private void Despawn()
