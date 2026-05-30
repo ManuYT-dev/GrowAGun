@@ -27,6 +27,7 @@ public class PauseMenu: BaseBehaviour
 
     public void MainMenu()
     {
+        Time.timeScale = 1f;
         InputHandler.Reset();
         SceneManager.LoadScene(this.MainMenuSceneName);         
     }

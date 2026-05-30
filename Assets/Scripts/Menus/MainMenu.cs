@@ -7,7 +7,7 @@ public class MainMenu : BaseBehaviour
     public string settingsSceneName = "SettingsMenu";
     public void NewGame()
     {
-        InputHandler.Enable();
+        InputHandler.Reset();
         SceneManager.LoadSceneAsync(this.gameSceneName);
         Debug.Log("Loading game scene");
     }
