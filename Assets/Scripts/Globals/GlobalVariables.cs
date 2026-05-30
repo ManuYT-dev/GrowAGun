@@ -32,6 +32,9 @@ public class GlobalVariables : BaseBehaviour
     public HashSet<GroundSeed> GroundSeeds = new();
     public GameManager gameManager;
 
+    public string PauseMenuName = "PauseMenu";
+    public bool InUI = false;
+
     [Header("Player")]
     public float DefaultSpeedPlayer = 11f;
     public float DefaultSpeedSkateboard = 10f;
@@ -105,6 +108,7 @@ public class GlobalVariables : BaseBehaviour
         else
             Debug.LogWarning("[w] FPCamera could not be found");
 
+        this.SkateboardUsed = this.SkateboardUsed ? this.SkateboardUsed : false;
         this.FOV = PlayerPrefs.GetFloat("PlayerFOV", 90);
         Serializer.Load();
     }
