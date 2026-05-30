@@ -294,7 +294,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
   prefabID: 0
-  gameSceneName: SampleScene
+  gameSceneName: Map
   settingsSceneName: SettingsMenu
 --- !u!1 &988412378
 GameObject:

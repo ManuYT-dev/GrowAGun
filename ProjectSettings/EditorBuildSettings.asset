@@ -17,6 +17,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SettingsMenu.unity
     guid: 737034becefc86d45a592895b2c3b05d
+  - enabled: 1
+    path: Assets/Scenes/PauseMenu.unity
+    guid: 9b95839ea2741e24396da57384081c9a
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

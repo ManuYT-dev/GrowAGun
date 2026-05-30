@@ -42,4 +42,11 @@ public static class InputHandler
         InputHandler.Controls.Disable();
         Debug.Log("[i] Controls disabled");
     }
+    public static void Reset()
+    {
+        InputHandler.Controls.Disable();
+        InputHandler.Controls.Dispose();
+        InputHandler.Init();
+        InputHandler.Controls.Enable();
+    }
 }

@@ -32,6 +32,9 @@ public class GlobalVariables : BaseBehaviour
     public HashSet<GroundSeed> GroundSeeds = new();
     public GameManager gameManager;
 
+    public string PauseMenuName = "PauseMenu";
+    public bool InUI = false;
+
     [Header("Player")]
     public float DefaultSpeedPlayer = 11f;
     public float DefaultSpeedSkateboard = 10f;
