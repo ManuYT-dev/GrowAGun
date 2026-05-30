@@ -57,15 +57,15 @@
         },
         "Health": 100.0,
         "Position": {
-          "x": 14.3472853,
-          "y": 6.5699873,
-          "z": 23.6961346
+          "x": 21.79002,
+          "y": 6.56998634,
+          "z": 19.6276855
         },
         "Rotation": {
           "x": 0.0,
-          "y": -0.213184774,
+          "y": 0.06063078,
           "z": 0.0,
-          "w": 0.9770119
+          "w": 0.9981603
         },
         "prefabID": "Null"
       }
@@ -74,11 +74,11 @@
   "SavedWorldItems": {
     "SerializeWorldItems": [
       {
-        "ScriptableID": "MP5",
+        "ScriptableID": "Glock",
         "Positon": {
-          "x": 1.79,
-          "y": 1.01238334,
-          "z": 1.036
+          "x": 2.48,
+          "y": 0.76,
+          "z": 2.82
         },
         "Rotation": {
           "x": 0.0,
@@ -102,11 +102,11 @@
         }
       },
       {
-        "ScriptableID": "Glock",
+        "ScriptableID": "MP5",
         "Positon": {
-          "x": 2.48,
-          "y": 0.76,
-          "z": 2.82
+          "x": 1.79,
+          "y": 1.01238334,
+          "z": 1.036
         },
         "Rotation": {
           "x": 0.0,
