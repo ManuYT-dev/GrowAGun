@@ -15,4 +15,6 @@ public enum PrefabID
     Pot_hologram,
     SeedDetektor,
     BaseNPC,
+    CivilianNPC,
+    HostileNPC,
 }

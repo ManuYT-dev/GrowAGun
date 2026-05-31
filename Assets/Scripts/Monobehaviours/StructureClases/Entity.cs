@@ -54,4 +54,9 @@ public class Entity : BaseBehaviour
             Debug.Log("[i] Droping item");
         }
     }
+
+    protected virtual void OnDestroy()
+    {
+        this.DropItem();
+    }
 }
