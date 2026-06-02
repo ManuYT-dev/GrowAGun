@@ -3,6 +3,7 @@ using UnityEngine;
 public class HostileNPC: BaseNPC
 {
     [Header("Hostile Settings")]
+
     [SerializeField] private float sightRange = 15f;
     [SerializeField] private float chaseSpeed = 12f;
     [SerializeField] private float waitUntilReturn = 5f;
@@ -10,6 +11,7 @@ public class HostileNPC: BaseNPC
     [SerializeField] private EnemyType enemyType;
 
     [Header("Combat Settings")]
+
     [SerializeField] private float maxSpreadDegrees = 5f;
 
     private bool returningSpawn;
@@ -31,7 +33,7 @@ public class HostileNPC: BaseNPC
         }
     }
 
-    private void Start()
+    protected void Start()
     {
         if (!this.Instantiated)
             this.Instantiate(this.transform.position, this.walkingPath);

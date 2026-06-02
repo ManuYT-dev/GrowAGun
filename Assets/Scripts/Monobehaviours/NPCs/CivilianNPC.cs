@@ -4,6 +4,7 @@ using UnityEngine;
 public class CivilianNPC: BaseNPC
 {
     [Header("Civilian Settings")]
+
     [SerializeField] private bool GettingShot;
 
     private Coroutine damageTask;
@@ -24,14 +25,6 @@ public class CivilianNPC: BaseNPC
         Debug.Log("[i] Succesfully started a new CivilianNPC");
     }
 
-    protected override void OnDestroy()
-    {
-        base.OnDestroy();
-        this.agent = null;
-        if (!this.Despawning && GlobalVariables.Instance.gameManager != null)
-            GlobalVariables.Instance.gameManager.StartCoroutine(this.Respawn(PrefabID.CivilianNPC));
-    }
-
     private void ReachedCheckpoint()
     {
         this.currentPathIDX++;
@@ -48,19 +41,6 @@ public class CivilianNPC: BaseNPC
 
         this.waitingTask = GlobalVariables.Instance.gameManager.StartCoroutine(this.Wait());
         Debug.Log("[i] New checkpoint reached");
-    }
-
-    protected override void Walk()
-    {
-        base.Walk();
-
-        if (!this.agent.pathPending)
-        {
-            if (this.agent.remainingDistance <= this.agent.stoppingDistance)
-            {
-                this.ReachedCheckpoint();
-            }
-        }
     }
 
     private IEnumerator gettingShotTimer(float Time = 10f)
@@ -84,6 +64,10 @@ public class CivilianNPC: BaseNPC
         Debug.Log("[i] Finished gettingShotTimer");
     }
 
+    // ------------------------
+    // OVERRIDES
+    // ------------------------
+
     public override void TakeDamage(float damage)
     {
         if (this.damageTask != null)
@@ -96,6 +80,19 @@ public class CivilianNPC: BaseNPC
         this.damageTask = GlobalVariables.Instance.gameManager.StartCoroutine(this.gettingShotTimer());
     }
 
+    protected override void Walk()
+    {
+        base.Walk();
+
+        if (!this.agent.pathPending)
+        {
+            if (this.agent.remainingDistance <= this.agent.stoppingDistance)
+            {
+                this.ReachedCheckpoint();
+            }
+        }
+    }
+
     protected override void Despawn()
     {
         base.Despawn();
@@ -105,5 +102,14 @@ public class CivilianNPC: BaseNPC
             GlobalVariables.Instance.gameManager.StopCoroutine(this.damageTask);
             this.damageTask = null;
         }
+    }
+
+    protected override void OnDestroy()
+    {
+        base.OnDestroy();
+
+        this.agent = null;
+        if (!this.Despawning && GlobalVariables.Instance.gameManager != null)
+            GlobalVariables.Instance.gameManager.StartCoroutine(this.Respawn(PrefabID.CivilianNPC));
     }
 }

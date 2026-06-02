@@ -13,6 +13,7 @@ using UnityEngine.AI;
 public class BaseNPC: Entity
 {
     [Header("NPC Values")]
+
     [SerializeField] protected float walkingSpeed = 6f;
     [SerializeField] protected int currentPathIDX = 0;
     [SerializeField] protected Vector3 respawnLocation;
@@ -38,6 +39,20 @@ public class BaseNPC: Entity
 
     protected NavMeshAgent agent;
     protected Rigidbody rb;
+
+    public virtual void Instantiate(Vector3 spawnPosition)
+    {
+        this.transform.position = spawnPosition != null ? spawnPosition : this.transform.position;
+        this.respawnLocation = spawnPosition;
+        this.Instantiated = true;
+        Debug.Log("[i] Succesfully instantiated a new BaseNPC");
+    }
+
+    public virtual void Instantiate(Vector3 spawnPosition, List<Vector3> paths)
+    {
+        this.Instantiate(spawnPosition);
+        this.walkingPath = paths ?? new List<Vector3>();
+    }
 
     protected virtual void Awake()
     {
@@ -76,20 +91,6 @@ public class BaseNPC: Entity
         if (this.Waiting)
             return;
         this.Walk();
-    }
-
-    public virtual void Instantiate(Vector3 spawnPosition)
-    {
-        this.transform.position = spawnPosition != null ? spawnPosition : this.transform.position;
-        this.respawnLocation = spawnPosition;
-        this.Instantiated = true;
-        Debug.Log("[i] Succesfully instantiated a new BaseNPC");
-    }
-
-    public virtual void Instantiate(Vector3 spawnPosition, List<Vector3> paths)
-    {
-        this.Instantiate(spawnPosition);
-        this.walkingPath = paths ?? new List<Vector3>();
     }
 
     protected virtual void Walk()

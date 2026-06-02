@@ -37,18 +37,18 @@ public static class Serializer
 
     public static void Load()
     {
-        //string path = Path.Combine(Serializer.saveDirectory, fileName);
-        //if (!File.Exists(path))
-        //{
-        //    Debug.LogWarning("[w] Error Loading: World save file does not exist at " + path);
-        //    return;
-        //}
+        string path = Path.Combine(Serializer.saveDirectory, fileName);
+        if (!File.Exists(path))
+        {
+            Debug.LogWarning("[w] Error Loading: World save file does not exist at " + path);
+            return;
+        }
 
-        //string json = File.ReadAllText(path);
-        //savePackage = JsonConvert.DeserializeObject<SaveDataPackage>(json, GlobalVariables.Instance.Settings);
+        string json = File.ReadAllText(path);
+        savePackage = JsonConvert.DeserializeObject<SaveDataPackage>(json, GlobalVariables.Instance.Settings);
 
-        //savePackage.SavedGlobalVariables.UpdateValues();
-        //savePackage.SavedEntities.Load();
-        //savePackage.SavedWorldItems.Load();
+        savePackage.SavedGlobalVariables.UpdateValues();
+        savePackage.SavedEntities.Load();
+        savePackage.SavedWorldItems.Load();
     }
 }
