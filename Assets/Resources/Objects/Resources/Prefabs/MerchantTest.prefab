@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 9128932547789988724}
   - component: {fileID: 6442821673231379791}
   - component: {fileID: 6717044870212659689}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: MerchantTest
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -127,6 +127,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f24b020720ca78f49b466a78cef65543, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MerchantClass
+  prefabID: 0
   textHeightOffset: 1
   defaultInteractionSize: 2
   ToggleInteraction: 0

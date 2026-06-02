@@ -4,13 +4,12 @@ using UnityEngine;
 public class WeaponScriptable : ItemScriptable
 {
     [Header("WeaponScriptable Settings")]
-    public float shootInterval = 0.1f;
     public bool fullAuto = false;
+    public float shootInterval = 0.1f;
     public float bulletDamage = 10;
     public float bulletTravelDistance = 1000;
     public int MagazineCapacity = 30;
     public int MagazineBullets = 30;
-    public LayerMask hitLayers;
     public GameObject Flash;
 
     // Created on script start

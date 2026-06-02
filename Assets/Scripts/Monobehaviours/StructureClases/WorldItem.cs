@@ -2,8 +2,6 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-
-
 public class WorldItem : Interactable
 {
     protected bool IsOnGround
@@ -51,7 +49,7 @@ public class WorldItem : Interactable
     }
     [SerializeField] private Entity itemOwner;
 
-    protected override void Start()
+    public override void Start()
     {
         base.Start();
         // Gemini start: how can i get the key that needs to be pressed to interact with items

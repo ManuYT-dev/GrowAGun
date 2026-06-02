@@ -30,7 +30,7 @@ public class GlobalVariables : BaseBehaviour
     public float Gravity = 9.81f;
     public float Money = 100f;
     public HashSet<GroundSeed> GroundSeeds = new();
-    public GameManager gameManager;
+    public GameManager? gameManager;
 
     public string PauseMenuName = "PauseMenu";
     public bool InUI = false;
