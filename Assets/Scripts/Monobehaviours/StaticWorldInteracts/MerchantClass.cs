@@ -10,11 +10,13 @@ using UnityEngine.UI;
 
 public class MerchantClass : Interactable
 {
+    [Header("MerchantClass")]
+
     protected Sections[] buyables;
-    protected int selectedsection;
-    public GameObject UIPage;
-    private Inventory? inventory;
+    protected int selectedSection;
+    public GameObject UIPage;  
     public MerchantScriptable merchantScriptable;
+    private Inventory? inventory;
     private SphereCollider capsuleCollider;
 
     public void SelectSection(int section)
@@ -25,7 +27,7 @@ public class MerchantClass : Interactable
             return;
         }
 
-        this.selectedsection = section;
+        this.selectedSection = section;
     }
 
     public void SelectItem(int itemslot) 
@@ -42,7 +44,7 @@ public class MerchantClass : Interactable
 
     public void TryBuyItem(int itemslot)
     {
-        ItemScriptable itemScriptable = this.buyables[this.selectedsection].Section[itemslot];
+        ItemScriptable itemScriptable = this.buyables[this.selectedSection].Section[itemslot];
 
         if (itemScriptable != null && itemScriptable.Price <= GlobalVariables.Instance.Money)
         {
@@ -86,14 +88,6 @@ public class MerchantClass : Interactable
         GlobalVariables.Instance.gameManager.StartCoroutine(this.ChangePosition());    
     }
 
-    private IEnumerator ChangePosition()
-    {
-        this.merchantScriptable.NewPosition();
-        this.transform.position = this.merchantScriptable.currentPosition;
-
-        yield return new WaitForSeconds(this.merchantScriptable.staytimer * 60f);      
-    }
-
     protected override void Interact(Entity interactingEntity)
     {
         GlobalVariables.Instance.InUI = true;
@@ -106,6 +100,15 @@ public class MerchantClass : Interactable
 
         Debug.Log("[i] Interacting with Merchant");
     }
+
+    private IEnumerator ChangePosition()
+    {
+        this.merchantScriptable.NewPosition();
+        this.transform.position = this.merchantScriptable.currentPosition;
+
+        yield return new WaitForSeconds(this.merchantScriptable.staytimer * 60f);
+    }
+
     private void showUI()
     {
         InputHandler.General.MenuClose.performed += OnClose;
@@ -128,6 +131,7 @@ public class MerchantClass : Interactable
 
         Debug.Log("[i] Hiding UI");
     }
+
     private IEnumerator showInsufficientFunds(float time = 3f)
     {
         Debug.Log("[i] Showing InsufficientFunds");
@@ -159,6 +163,7 @@ public class MerchantClass : Interactable
         insufficientfundsTransform.gameObject.SetActive(false);
         Debug.Log("[i] Stoped showing InsufficientFunds");
     }
+
     private void OnTriggerExit(Collider other)
     {
         SphereCollider capsuleCollider = this.gameObject.GetComponent<SphereCollider>();
