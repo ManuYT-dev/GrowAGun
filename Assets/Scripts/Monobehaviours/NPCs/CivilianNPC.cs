@@ -32,7 +32,7 @@ public class CivilianNPC: BaseNPC
         base.OnDestroy();
         this.agent = null;
         if (!this.Despawning)
-            GlobalVariables.Instance.gameManager.StartCoroutine(this.Respawn(PrefabID.CivilianNPC));
+            GlobalVariables.Instance.gameManager?.StartCoroutine(this.Respawn(PrefabID.CivilianNPC));
     }
 
     private void ReachedCheckpoint()
@@ -59,9 +59,7 @@ public class CivilianNPC: BaseNPC
 
         if (!this.agent.pathPending)
         {
-            Vector3 distanceToTarget = this.agent.destination - this.transform.position;
-
-            if (distanceToTarget.sqrMagnitude <= (this.agent.stoppingDistance * this.agent.stoppingDistance))
+            if (this.agent.remainingDistance <= this.agent.stoppingDistance)
             {
                 this.ReachedCheckpoint();
             }

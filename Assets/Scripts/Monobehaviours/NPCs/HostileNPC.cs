@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 public class HostileNPC: BaseNPC
@@ -9,8 +8,16 @@ public class HostileNPC: BaseNPC
     [SerializeField] private AIState currentState;
     [SerializeField] private EnemyType enemyType;
 
+    [Header("Combat Settings")]
+    [SerializeField] private float fireRate = 0.5f; 
+    [SerializeField] private float shootingAngle = 30f;
+
     private Transform player;
+    private float nextFireTime;
     private bool returningSpawn;
+
+    private Vector3 lastKnownPlayerPosition;
+
     private bool _hasLOS;
     private bool HasLOS
     {
@@ -21,13 +28,7 @@ public class HostileNPC: BaseNPC
 
             if (value)
             {
-                this.currentState = AIState.Chasing;
-                this.agent.speed = this.chaseSpeed;
-            }
-            else
-            {
-                this.currentState = this.currentState == AIState.Chasing ? AIState.Returning : this.currentState;
-                this.agent.speed = this.walkingSpeed;
+                this.lastKnownPlayerPosition = player.position;
             }
         }
     }
@@ -89,6 +90,10 @@ public class HostileNPC: BaseNPC
                 this.HandleChase();
                 break;
 
+            case AIState.Shooting:
+                this.HandleShooting();
+                break;
+
             case AIState.Returning:
                 this.HandleReturning();
                 break;
@@ -116,11 +121,22 @@ public class HostileNPC: BaseNPC
 
     private void HandleGuard()
     {
-        // Do nothing he is just standing there
+        if (this.HasLOS)
+        {
+            this.currentState = AIState.Chasing;
+            return;
+        }
     }
 
     private void HandlePatrol()
     {
+        this.agent.speed = this.walkingSpeed;
+        if (this.HasLOS)
+        {
+            this.currentState = AIState.Chasing;
+            return;
+        }
+
         if (this.walkingPath.Count == 0)
         {
             this.currentState = AIState.Guarding;
@@ -151,14 +167,86 @@ public class HostileNPC: BaseNPC
 
     private void HandleChase()
     {
-        if (this.player != null)
+        this.agent.speed = this.chaseSpeed;
+
+        if (this.HasLOS)
         {
+            if (this.TargetInShootingRange(this.player.position, this.sightRange))
+            {
+                this.currentState = AIState.Shooting;
+                return;
+            }
             this.agent.SetDestination(this.player.position);
+        }
+        else
+        {
+            this.agent.SetDestination(this.lastKnownPlayerPosition);
+
+            if (!this.agent.pathPending && this.agent.remainingDistance <= this.agent.stoppingDistance)
+            {
+                Debug.Log("[i] Lost the player completely. Returning to post.");
+                this.currentState = AIState.Returning;
+                this.agent.speed = this.walkingSpeed;
+            }
+        }
+    }
+
+    private void HandleShooting()
+    {
+        if (!this.HasLOS || !this.TargetInShootingRange(this.player.position, this.sightRange))
+        {
+            this.currentState = AIState.Chasing;
+            return;
+        }
+
+        Vector3 offsetToPlayer = this.player.position - this.transform.position;
+
+        this.agent.SetDestination(this.transform.position);
+
+        Vector3 directionToPlayer = offsetToPlayer.normalized;
+        directionToPlayer.y = 0;
+
+        Vector3 currentForward = this.transform.forward;
+        currentForward.y = 0;
+
+        float angleToPlayer = Vector3.Angle(currentForward, directionToPlayer);
+
+        if (angleToPlayer > this.shootingAngle)
+        {
+            Vector3 lookPos = this.player.position;
+            lookPos.y = this.transform.position.y;
+            this.transform.LookAt(lookPos);
+        }
+        else
+        {
+            if (Time.time >= this.nextFireTime)
+            {
+                Debug.Log("[!] BANG! Cop fired at the player.");
+                if (this.CurrentItem.ItemData is Weapon weapon)
+                {
+                    Vector3 shootStartPos = this.transform.position + Vector3.up;
+                    Vector3 targetPos = this.player.position + Vector3.up;
+                    Vector3 shootDirection = (targetPos - shootStartPos).normalized;
+                    if (weapon.currentAmmoCount == 0)
+                    {
+                        weapon.Reload(weapon.magazine.MaxAmmo, weapon.magazine.AmmoType);
+                    }
+                    weapon.Shoot(this.transform.position, shootDirection);
+                }
+
+                this.nextFireTime = Time.time + this.fireRate;
+            }
         }
     }
 
     private void HandleReturning()
     {
+        if (this.HasLOS)
+        {
+            this.currentState = AIState.Chasing;
+            return;
+        }
+
         if (this.returningSpawn)
             this.agent.SetDestination(this.respawnLocation);
 
@@ -168,7 +256,16 @@ public class HostileNPC: BaseNPC
         if (!this.agent.pathPending && this.agent.remainingDistance <= this.agent.stoppingDistance)
         {
             this.currentState = AIState.Patrolling;
+        }  
+    }
+
+    private bool TargetInShootingRange(Vector3 targetPosition, float targetRange)
+    {
+        Vector3 offset = targetPosition - this.transform.position;
+        if (offset.sqrMagnitude <= (targetRange * targetRange))
+        {
+            return true;
         }
-       
+        return false;
     }
 }

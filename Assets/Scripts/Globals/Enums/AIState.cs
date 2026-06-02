@@ -9,4 +9,5 @@ public enum AIState
     Chasing,
     Returning,
     Waiting,
+    Shooting,
 }

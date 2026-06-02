@@ -11,17 +11,17 @@ public class Weapon : Item
     [JsonIgnore] [SerializeField] private LayerMask hitLayers; // Gemini Start: Wie kann ich nach bestimmten hitLayern filtern
 
     [JsonIgnore] [SerializeReference] private Bullet BulletType;
-    [JsonIgnore] [SerializeReference] private Magazine magazine;
+    [JsonIgnore] [SerializeReference] public Magazine magazine;
     [JsonIgnore] [SerializeReference] private Transform bulletSpawn;
 
     private int AmmoCount = -1;
-    [JsonProperty] private int currentAmmoCount
+    [JsonProperty] public int currentAmmoCount
     {
         get
         {
             return this.magazine != null ? this.magazine.AmmoLeft : -1;
         }
-        set
+        private set
         {
             AmmoCount = value;
 
@@ -80,7 +80,9 @@ public class Weapon : Item
     {
         if (isShooting)
         {
-            this.Shoot();
+            Vector3 playerOrigin = GlobalVariables.Instance.TPCamera.transform.position;
+            Vector3 playerDirection = GlobalVariables.Instance.TPCamera.transform.forward;
+            this.Shoot(playerOrigin, playerDirection);
             if (!this.fullAuto) this.isShooting = false;
         }
     }
@@ -89,11 +91,11 @@ public class Weapon : Item
     {
         InputHandler.Items.Primary.performed += _ => { if (this.worldItem.IsEquipped) isShooting = true; };
         InputHandler.Items.Primary.canceled += _ => isShooting = false;
-        InputHandler.Weapons.Reload.performed += _ => this.magazine.Refill(this.magazine.MaxAmmo, this.BulletType);
+        InputHandler.Weapons.Reload.performed += _ => this.Reload(this.magazine.MaxAmmo, this.BulletType);
         Debug.Log("[i] Weapon inputs initiated");
     }
 
-    private void Shoot()
+    public void Shoot(Vector3 position, Vector3 direction)
     {
         if (!this.worldItem.IsEquipped) return;
         if (this.lastShoot + this.shootInterval > Time.time) return;
@@ -103,10 +105,15 @@ public class Weapon : Item
             Debug.Log("Trying to shoot with no ammo left");
             return;
         }
-        bulletType.Shoot(GlobalVariables.Instance.TPCamera.transform.position, GlobalVariables.Instance.TPCamera.transform.forward, this.hitLayers);
+        bulletType.Shoot(position, direction, this.hitLayers);
         this.lastShoot = Time.time;
 
         Object.Instantiate(this.Flash, this.bulletSpawn.position, this.worldItem.transform.rotation);
         Debug.Log("[i] Bullet shot from gun");
+    }
+
+    public void Reload(int ammoCount, Bullet bulletType)
+    {
+        this.magazine.Refill(ammoCount, bulletType);
     }
 }
