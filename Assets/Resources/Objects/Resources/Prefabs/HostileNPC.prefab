@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 7547839036856520968}
   - component: {fileID: 3836471498301871385}
   - component: {fileID: 6787180816951659679}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: HostileNPC
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -180,10 +180,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HostileNPC
   prefabID: 12
-  _health: 100
   itemSocket: {fileID: 151202114468829479}
   Foot: {fileID: 0}
+  whatToShoot:
+    serializedVersion: 2
+    m_Bits: 3831
   _currentItem: {fileID: 0}
+  _health: 100
   walkingSpeed: 6
   currentPathIDX: 0
   respawnLocation: {x: 0, y: 0, z: 0}
@@ -195,6 +198,8 @@ MonoBehaviour:
   chaseSpeed: 12
   currentState: 1
   enemyType: 1
+  fireRate: 0.5
+  shootingAngle: 30
 --- !u!1 &7411205155829394810
 GameObject:
   m_ObjectHideFlags: 0
@@ -207,7 +212,7 @@ GameObject:
   - component: {fileID: 818944575682916140}
   - component: {fileID: 7489004758962298141}
   - component: {fileID: 4277219810755988937}
-  m_Layer: 9
+  m_Layer: 12
   m_Name: Hand
   m_TagString: Untagged
   m_Icon: {fileID: 0}

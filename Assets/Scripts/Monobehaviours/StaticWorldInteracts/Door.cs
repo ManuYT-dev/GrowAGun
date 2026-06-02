@@ -9,7 +9,7 @@ public class Door: Interactable
     private Vector3 DoorSize;
     private Vector3 DoorPosition;
     private Vector3 RotationPoint;
-    protected override void Start()
+    public override void Start()
     {
         base.Start();
         this.InteractionText = "Open Door";

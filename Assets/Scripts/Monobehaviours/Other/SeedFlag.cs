@@ -16,7 +16,7 @@ public class SeedFlag : Interactable
         this.Hide();
     }
 
-    protected override void Start()
+    public override void Start()
     {
         base.Start();
         if (!this.initialized)

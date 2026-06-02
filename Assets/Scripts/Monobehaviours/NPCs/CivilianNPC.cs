@@ -7,10 +7,7 @@ public class CivilianNPC: BaseNPC
     [SerializeField] private bool GettingShot;
 
     private Coroutine damageTask;
-    private bool reachedEnd
-    {
-        get => walkingPath != null && walkingPath.Count == currentPathIDX;
-    }
+    private bool reachedEnd => walkingPath != null && walkingPath.Count == currentPathIDX;
 
     private void Start()
     {
@@ -31,8 +28,8 @@ public class CivilianNPC: BaseNPC
     {
         base.OnDestroy();
         this.agent = null;
-        if (!this.Despawning)
-            GlobalVariables.Instance.gameManager?.StartCoroutine(this.Respawn(PrefabID.CivilianNPC));
+        if (!this.Despawning && GlobalVariables.Instance.gameManager != null)
+            GlobalVariables.Instance.gameManager.StartCoroutine(this.Respawn(PrefabID.CivilianNPC));
     }
 
     private void ReachedCheckpoint()

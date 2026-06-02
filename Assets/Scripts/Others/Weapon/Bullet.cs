@@ -31,6 +31,6 @@ public class Bullet
                 Debug.Log("[i] Bullet damaged target");
             }
         }
-        Debug.DrawRay(origin, direction, Color.black, 1000f);
+        Debug.DrawRay(origin, direction * this.MaxDistance, Color.black, 2f);
     }
 }

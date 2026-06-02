@@ -29,7 +29,7 @@ MonoBehaviour:
   MagazineBullets: 6
   hitLayers:
     serializedVersion: 2
-    m_Bits: 1271
+    m_Bits: 1783
   Flash: {fileID: 2716833788867710846, guid: 421e0f7ba7d0f9245b3e115e6cc3a82c, type: 3}
   magazine:
-    _ammoleft: 6
+    _ammoleft: 12

@@ -1751,6 +1751,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 968426861}
     - target: {fileID: 1377711022085561668, guid: d34960ff38974434f8b7c7fdb11eec59, type: 3}
+      propertyPath: whatToShoot.m_Bits
+      value: 7415
+      objectReference: {fileID: 0}
+    - target: {fileID: 1377711022085561668, guid: d34960ff38974434f8b7c7fdb11eec59, type: 3}
       propertyPath: draggableItemPrefab
       value: 
       objectReference: {fileID: 6678441461800007496, guid: 03ed27c52bbfe7e49b5ba151a019ac8b, type: 3}

@@ -47,7 +47,7 @@ public class MerchantClass : Interactable
         //    }
         //} 
     }
-    protected override void Start()
+    public override void Start()
     {
         base.Start();
         // copied from Item

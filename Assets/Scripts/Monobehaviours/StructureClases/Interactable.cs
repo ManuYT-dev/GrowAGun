@@ -30,7 +30,7 @@ public class Interactable : BaseBehaviour
     private Entity interactor;
 
 
-    protected virtual void Start()
+    public virtual void Start()
     // Wenn man bei einer anderen classe Start benutzen will muss man das machen:
     // protected override void Start()
     // {

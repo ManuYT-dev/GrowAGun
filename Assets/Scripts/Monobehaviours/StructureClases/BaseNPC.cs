@@ -9,6 +9,7 @@ using UnityEngine.AI;
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(CapsuleCollider))]
 // gemini end
+
 public class BaseNPC: Entity
 {
     [Header("NPC Values")]
