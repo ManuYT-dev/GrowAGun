@@ -1,86 +1,170 @@
+using System;
+using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
+[RequireComponent(typeof(SphereCollider))]
+
 public class MerchantClass : Interactable
 {
-    protected List<List<Item>> buyables;
-    protected Item selectedbuyable;
+    protected Sections[] buyables;
     protected int selectedsection;
-    [SerializeReference] protected GameObject UIPage;
+    public GameObject UIPage;
     private Inventory? inventory;
-    private float timeGoneBy;
-    
+    public MerchantScriptable merchantScriptable;
+    private SphereCollider capsuleCollider;
+
     public void SelectSection(int section)
     {
+        if (section > this.buyables.Length)
+        {
+            Debug.LogWarning("[w] Selected a Section that doesn't exist.");
+            return;
+        }
+
         this.selectedsection = section;
     }
+
     public void SelectItem(int itemslot) 
     {
-        this.selectedbuyable = this.buyables[this.selectedsection][itemslot];
+        try
+        {
+            this.TryBuyItem(itemslot);
+        }
+        catch
+        {
+            Debug.LogWarning("[w] Tried to select an Item thats not implemented yet");
+        }
     }
-    public void TryBuyItem()
+
+    public void TryBuyItem(int itemslot)
     {
-        if (selectedbuyable != null && selectedbuyable.Price <= GlobalVariables.Instance.CurrentSpeed)
+        ItemScriptable itemScriptable = this.buyables[this.selectedsection].Section[itemslot];
+
+        if (itemScriptable != null && itemScriptable.Price <= GlobalVariables.Instance.Money)
         {
-            GlobalVariables.Instance.Money -= selectedbuyable.Price;
-            inventory.AddItem(selectedbuyable);
+            WorldItem selectedbuyable = Instantiate(itemScriptable.itemPrefab).GetComponent<WorldItem>();
+
+            // Force create ItemData so that we can use it
+            Item ItemData = IDToClass.CreateItem(selectedbuyable.ScriptableID, selectedbuyable);
+            selectedbuyable.Initialize(ItemData);
+
+            GlobalVariables.Instance.Money -= selectedbuyable.ItemData.Price;
+            this.inventory.AddItem(selectedbuyable.ItemData);
         }
-        else if (selectedbuyable != null && selectedbuyable.Price > GlobalVariables.Instance.CurrentSpeed) 
+        else
         {
-            showInsufficientFunds();
-        }
-         
+            GlobalVariables.Instance.gameManager.StartCoroutine(this.showInsufficientFunds());
+        }         
     }
 
     protected override void Update()
     {
         base.Update();
-        //if (UIPage.transform.Find("InsufficientFunds").gameObject.activeSelf)
-        //{
-        //    timeGoneBy += 1 * Time.deltaTime;
-        //    if (timeGoneBy >= 3)
-        //    {
-        //        timeGoneBy = 0;
-        //        UIPage.transform.Find("InsufficientFunds").gameObject.SetActive(false);
-        //    }
-        //} 
     }
+
     protected override void Start()
     {
         base.Start();
+
         // copied from Item
         string keyboardKey = InputHandler.Items.Interact.GetBindingDisplayString(
         0,
         "Keyboard&Mouse"
         );
         //
+        this.buyables = this.merchantScriptable.ItemsInSections;
         this.InteractionText = $"press {keyboardKey} to open shop";
-        
+
+        this.capsuleCollider = this.gameObject.GetComponent<SphereCollider>();
+        this.capsuleCollider.isTrigger = true;
+        this.capsuleCollider.radius = 4;
+
+        GlobalVariables.Instance.gameManager.StartCoroutine(this.ChangePosition());    
     }
+
+    private IEnumerator ChangePosition()
+    {
+        this.merchantScriptable.NewPosition();
+        this.transform.position = this.merchantScriptable.currentPosition;
+
+        yield return new WaitForSeconds(this.merchantScriptable.staytimer * 60f);      
+    }
+
     protected override void Interact(Entity interactingEntity)
     {
+        GlobalVariables.Instance.InUI = true;
+
         this.inventory = interactingEntity.gameObject.GetComponent<Inventory>();
-        showUI();
+        this.buyables = this.merchantScriptable.ItemsInSections;
+        this.capsuleCollider.enabled = true;
+
+        showUI();      
+
         Debug.Log("[i] Interacting with Merchant");
     }
     private void showUI()
     {
-        InputHandler.General.MenuClose.performed += _ => hideUI();
+        InputHandler.General.MenuClose.performed += OnClose;
         UIPage.SetActive(true);
+
         Debug.Log("[i] Showing UI");
     }
+
+    private void OnClose(InputAction.CallbackContext callback)
+    {       
+        hideUI();
+    }
+
     private void hideUI()
     {
-        InputHandler.General.MenuClose.performed -= _ => hideUI();
+        InputHandler.General.MenuClose.performed -= OnClose;
         UIPage.SetActive(false);
+
+        GlobalVariables.Instance.InUI = false;
+
         Debug.Log("[i] Hiding UI");
     }
-    private void showInsufficientFunds()
+    private IEnumerator showInsufficientFunds(float time = 3f)
     {
-        Transform insufficientfundstext = UIPage.transform.Find("InsufficientFunds");
-        insufficientfundstext.gameObject.SetActive(true);
         Debug.Log("[i] Showing InsufficientFunds");
+
+        Transform insufficientfundsTransform = UIPage.transform.Find("InsufficientFunds");
+        TMP_Text text = insufficientfundsTransform.GetComponent<TMP_Text>();
+        insufficientfundsTransform.gameObject.SetActive(true);
+        
+        Color color = text.color;
+        color.a = 1f;
+        text.color = color;
+
+        float timePassed = 0f;
+
+        while (timePassed < time)
+        {
+            timePassed += Time.deltaTime;
+
+            float alpha = 1f - (timePassed / time);
+            color.a = alpha;
+            text.color = color;
+
+            yield return null;
+        }
+
+        color.a = 0f;
+        text.color = color;
+
+        insufficientfundsTransform.gameObject.SetActive(false);
+        Debug.Log("[i] Stoped showing InsufficientFunds");
     }
+    private void OnTriggerExit(Collider other)
+    {
+        SphereCollider capsuleCollider = this.gameObject.GetComponent<SphereCollider>();
+        capsuleCollider.enabled = false;
+
+        hideUI();
+    }
+
 }

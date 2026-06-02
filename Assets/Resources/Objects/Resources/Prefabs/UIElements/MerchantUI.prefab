@@ -2097,7 +2097,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 0
+  m_PresetInfoIsWorld: 1
 --- !u!114 &2505210403683706875
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2132,6 +2132,7 @@ MonoBehaviour:
   defaultInteractionSize: 0.5
   ToggleInteraction: 0
   UIPage: {fileID: 0}
+  merchantScriptable: {fileID: 0}
 --- !u!1 &6187267693216038346
 GameObject:
   m_ObjectHideFlags: 0
