@@ -12,10 +12,11 @@ public class MerchantClass : Interactable
 {
     [Header("MerchantClass")]
 
-    protected Sections[] buyables;
-    protected int selectedSection;
-    public GameObject UIPage;  
+    public GameObject UIPage;
     public MerchantScriptable merchantScriptable;
+    protected Sections[] buyables;
+    protected int selectedSection;    
+    private bool showingFunds = false;
     private Inventory? inventory;
     private SphereCollider capsuleCollider;
 
@@ -59,7 +60,8 @@ public class MerchantClass : Interactable
         }
         else
         {
-            GlobalVariables.Instance.gameManager.StartCoroutine(this.showInsufficientFunds());
+            if (!this.showingFunds)
+                GlobalVariables.Instance.gameManager.StartCoroutine(this.showInsufficientFunds());
         }         
     }
 
@@ -135,6 +137,7 @@ public class MerchantClass : Interactable
     private IEnumerator showInsufficientFunds(float time = 3f)
     {
         Debug.Log("[i] Showing InsufficientFunds");
+        this.showingFunds = true;
 
         Transform insufficientfundsTransform = UIPage.transform.Find("InsufficientFunds");
         TMP_Text text = insufficientfundsTransform.GetComponent<TMP_Text>();
@@ -161,6 +164,8 @@ public class MerchantClass : Interactable
         text.color = color;
 
         insufficientfundsTransform.gameObject.SetActive(false);
+
+        this.showingFunds = false;
         Debug.Log("[i] Stoped showing InsufficientFunds");
     }
 
