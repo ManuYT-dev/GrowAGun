@@ -5,27 +5,31 @@ public class MainMenu : BaseBehaviour
 {
     public string gameSceneName = "Map";
     public string settingsSceneName = "SettingsMenu";
-    public void NewGame()
+    public bool buttonClicked = false;
+
+    public void NewGame(bool loadGame = false)
     {
+        StaticLoadData.LoadGame = loadGame;
         InputHandler.Reset();
-        SceneManager.LoadSceneAsync(this.gameSceneName);
-        Debug.Log("Loading game scene");
+
+        SceneManager.LoadScene(this.gameSceneName);
+        Debug.Log("[i] Loading game scene");
     }
 
     public void Load()
     {
-        Debug.Log("Loading save menu");
+        this.NewGame(true);
     }
 
     public void Settings()
     {
         SceneManager.LoadSceneAsync(this.settingsSceneName, LoadSceneMode.Additive);
-        Debug.Log("Opening settings menu");
+        Debug.Log("[i] Opening settings menu");
     }
 
     public void Quit()
     {
-        Debug.Log("Exiting");
+        Debug.Log("[i] Exiting");
         Application.Quit(0);
     }
 

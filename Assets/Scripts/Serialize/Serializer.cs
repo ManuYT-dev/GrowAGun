@@ -37,6 +37,9 @@ public static class Serializer
 
     public static void Load()
     {
+        if (!StaticLoadData.LoadGame)
+            return;
+
         string path = Path.Combine(Serializer.saveDirectory, fileName);
         if (!File.Exists(path))
         {
@@ -50,5 +53,6 @@ public static class Serializer
         savePackage.SavedGlobalVariables.UpdateValues();
         savePackage.SavedEntities.Load();
         savePackage.SavedWorldItems.Load();
+        Debug.LogWarning(savePackage.SavedEntities.ToString());
     }
 }

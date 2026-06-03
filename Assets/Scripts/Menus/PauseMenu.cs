@@ -10,25 +10,26 @@ public class PauseMenu: BaseBehaviour
     {
         Time.timeScale = 1f;
         SceneManager.UnloadSceneAsync(this.gameObject.scene);
-        Debug.Log("Continueing");
+        Debug.Log("[i] Continuing");
     }
 
     public void Settings()
     {
         SceneManager.LoadSceneAsync(this.settingsSceneName, LoadSceneMode.Additive);
-        Debug.Log("Opening settings menu from Pause");
+        Debug.Log("[i] Opening settings menu from Pause");
     }
 
     public void Save()
     {
         Serializer.Save();
-        Debug.Log("Opening settings menu");
+        Debug.Log("[i] Saving");
     }
 
     public void MainMenu()
     {
         Time.timeScale = 1f;
         InputHandler.Reset();
-        SceneManager.LoadScene(this.MainMenuSceneName);         
+        SceneManager.LoadScene(this.MainMenuSceneName);
+        Debug.Log("[i] Opening main menu from Pause");
     }
 }
