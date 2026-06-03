@@ -13,7 +13,7 @@ public class MainMenu : BaseBehaviour
         InputHandler.Reset();
 
         SceneManager.LoadScene(this.gameSceneName);
-        Debug.Log("Loading game scene");
+        Debug.Log("[i] Loading game scene");
     }
 
     public void Load()
@@ -24,12 +24,12 @@ public class MainMenu : BaseBehaviour
     public void Settings()
     {
         SceneManager.LoadSceneAsync(this.settingsSceneName, LoadSceneMode.Additive);
-        Debug.Log("Opening settings menu");
+        Debug.Log("[i] Opening settings menu");
     }
 
     public void Quit()
     {
-        Debug.Log("Exiting");
+        Debug.Log("[i] Exiting");
         Application.Quit(0);
     }
 

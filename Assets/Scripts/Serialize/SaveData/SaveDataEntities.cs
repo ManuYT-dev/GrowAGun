@@ -39,9 +39,7 @@ public class SaveDataEntities
         {
             if (entityData is PlayerSerialize && livePlayer != null)
             {
-                Debug.LogError(livePlayer.transform.position);
                 entityData.UpdateValues(livePlayer);
-                Debug.LogError(entityData.Position.ToVector3());
                 continue;
             }
 
