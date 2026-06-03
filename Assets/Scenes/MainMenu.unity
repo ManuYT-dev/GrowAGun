@@ -259,6 +259,7 @@ GameObject:
   m_Component:
   - component: {fileID: 630107591}
   - component: {fileID: 630107592}
+  - component: {fileID: 630107593}
   m_Layer: 0
   m_Name: ScriptHandler
   m_TagString: Untagged
@@ -296,6 +297,25 @@ MonoBehaviour:
   prefabID: 0
   gameSceneName: Map
   settingsSceneName: SettingsMenu
+  buttonClicked: 0
+--- !u!114 &630107593
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 630107590}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5998cf4e1d51f604e88767dbbc6c88f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  sounds:
+  - name: Sunlight
+    clip: {fileID: 8300000, guid: dea0cfcd4e952224aa5de8f95586680d, type: 3}
+    volumeType: 1
+    volume: 0.264
+    source: {fileID: 0}
 --- !u!1 &988412378
 GameObject:
   m_ObjectHideFlags: 0
