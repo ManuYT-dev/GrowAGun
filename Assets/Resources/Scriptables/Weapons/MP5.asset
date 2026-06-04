@@ -21,15 +21,14 @@ MonoBehaviour:
   Price: 200
   isStackable: 0
   canBeDropped: 1
-  shootInterval: 0.1
   fullAuto: 1
+  shootInterval: 0.1
   bulletDamage: 10
   bulletTravelDistance: 1000
   MagazineCapacity: 30
   MagazineBullets: 30
-  hitLayers:
-    serializedVersion: 2
-    m_Bits: 1783
   Flash: {fileID: 2716833788867710846, guid: 421e0f7ba7d0f9245b3e115e6cc3a82c, type: 3}
+  shootSound: {fileID: 11400000, guid: 08345e3fcc05a29418ab4f72d0d697c7, type: 2}
+  reloadSound: {fileID: 0}
   magazine:
-    _ammoleft: 30
+    _ammoleft: 25

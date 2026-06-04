@@ -13,10 +13,17 @@ public class Bullet
         Debug.Log("[i] New bullet created");
     }
 
-    public void Shoot(Vector3 origin, Vector3 direction,
-        int mask = Physics.DefaultRaycastLayers, QueryTriggerInteraction query = QueryTriggerInteraction.Ignore)
+    public void Shoot(
+        Vector3 origin,
+        Vector3 direction,
+        int mask = Physics.DefaultRaycastLayers,
+        QueryTriggerInteraction query = QueryTriggerInteraction.Ignore,
+        AudioDataScriptable shootSound = null)
     {
         Debug.Log("[i] Bullet was shoot");
+
+        if (AudioManager.instance != null && shootSound != null)
+            AudioManager.instance.PlaySound(shootSound);
 
         // Physics.DefaultRaycastLayers erlaubt alle Layer kann aber verwendet werden um besser zu filtern
         // z.B. kann ein Objekt einen Tag player haben und wenn man player filtert gehen rays durch ihn durch

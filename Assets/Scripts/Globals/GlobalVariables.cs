@@ -22,24 +22,28 @@ public class GlobalVariables : BaseBehaviour
         set
         {
             _fov = Mathf.Clamp(value, 30, 120);
-            this.TPCamera.fieldOfView = _fov;
-            this.FPCamera.fieldOfView = _fov;
+
+            if (this.TPCamera != null)
+                this.TPCamera.fieldOfView = _fov;
+
+            if (this.FPCamera != null)
+                this.FPCamera.fieldOfView = _fov;
         }
     }
 
+    [Header("General")]
     public float Gravity = 9.81f;
-    public float Money = 100f;
-    public HashSet<GroundSeed> GroundSeeds = new();
-    public GameManager? gameManager;
-
     public string PauseMenuName = "PauseMenu";
     public bool InUI = false;
+    public HashSet<GroundSeed> GroundSeeds = new();
+    public GameManager? gameManager;
 
     [Header("Player")]
     public float DefaultSpeedPlayer = 11f;
     public float DefaultSpeedSkateboard = 10f;
     public float JumpHeight = 3f;
     public float CurrentSpeed = 10f;
+    public float Money = 100f;
 
     [Header("Cameras")]
     public Camera TPCamera;
@@ -110,6 +114,7 @@ public class GlobalVariables : BaseBehaviour
 
         this.SkateboardUsed = this.SkateboardUsed ? this.SkateboardUsed : false;
         this.FOV = PlayerPrefs.GetFloat("PlayerFOV", 90);
+
         Serializer.Load();
     }
 }

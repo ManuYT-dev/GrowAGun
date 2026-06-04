@@ -70,6 +70,9 @@ public class MasterSettingsManager : MonoBehaviour
 
     private float pendingFOV;
     private float pendingSens;
+    private float pendingGeneral;
+    private float pendingMusic;
+    private float pendingSFX;
     private bool pendingFullscreen;
     private int pendingResIndex;
 
@@ -166,6 +169,9 @@ public class MasterSettingsManager : MonoBehaviour
 
         this.pendingFOV = pendingFOV = PlayerPrefs.GetFloat("PlayerFOV", 90f);
         this.pendingSens = PlayerPrefs.GetFloat("MouseSensitivity", 30f);
+        this.pendingGeneral = PlayerPrefs.GetFloat("General_Volume", 100f);
+        this.pendingMusic = PlayerPrefs.GetFloat("Music_Volume", 100f);
+        this.pendingSFX = PlayerPrefs.GetFloat("SFX_Volume", 100f);
         this.pendingFullscreen = Screen.fullScreen;
 
         // FOV
@@ -259,6 +265,70 @@ public class MasterSettingsManager : MonoBehaviour
         resDropdown.RefreshShownValue();
         resDropdown.onValueChanged.AddListener((int index) => {
             this.pendingResIndex = index;
+        });
+
+        // ==========================================
+        // AUDIO SETTINGS 
+        // ==========================================
+
+        // General
+        GameObject generalVolumeRow = Instantiate(this.sliderRowPrefab, this.ContentContainer);
+        generalVolumeRow.name = "General_Volume";
+        generalVolumeRow.GetComponentInChildren<TextMeshProUGUI>().text = "General Volume";
+
+        Slider generalVolumeSlider = generalVolumeRow.GetComponentInChildren<Slider>();
+        TextMeshProUGUI generalVolumeValueText = generalVolumeSlider.transform.parent.Find("ValueText").GetComponent<TextMeshProUGUI>();
+
+        generalVolumeSlider.minValue = 0f;
+        generalVolumeSlider.maxValue = 100f;
+        generalVolumeSlider.wholeNumbers = true;
+        generalVolumeSlider.value = this.pendingGeneral;
+
+        generalVolumeValueText.text = this.pendingGeneral.ToString();
+
+        generalVolumeSlider.onValueChanged.AddListener((float val) => {
+            this.pendingGeneral = val;
+            generalVolumeValueText.text = val.ToString();
+        });
+
+        // Music
+        GameObject musicVolumeRow = Instantiate(this.sliderRowPrefab, this.ContentContainer);
+        musicVolumeRow.name = "Music_Volume";
+        musicVolumeRow.GetComponentInChildren<TextMeshProUGUI>().text = "Music Volume";
+
+        Slider musicVolumeSlider = musicVolumeRow.GetComponentInChildren<Slider>();
+        TextMeshProUGUI musicVolumeValueText = musicVolumeSlider.transform.parent.Find("ValueText").GetComponent<TextMeshProUGUI>();
+
+        musicVolumeSlider.minValue = 0f;
+        musicVolumeSlider.maxValue = 100f;
+        musicVolumeSlider.wholeNumbers = true;
+        musicVolumeSlider.value = this.pendingMusic;
+
+        musicVolumeValueText.text = this.pendingMusic.ToString();
+
+        musicVolumeSlider.onValueChanged.AddListener((float val) => {
+            this.pendingMusic = val;
+            musicVolumeValueText.text = val.ToString();
+        });
+
+        // SFX
+        GameObject sfxVolumeRow = Instantiate(this.sliderRowPrefab, this.ContentContainer);
+        sfxVolumeRow.name = "SFX_Volume";
+        sfxVolumeRow.GetComponentInChildren<TextMeshProUGUI>().text = "SFX Volume";
+
+        Slider sfxVolumeSlider = sfxVolumeRow.GetComponentInChildren<Slider>();
+        TextMeshProUGUI sfxVolumeValueText = sfxVolumeSlider.transform.parent.Find("ValueText").GetComponent<TextMeshProUGUI>();
+
+        sfxVolumeSlider.minValue = 0f;
+        sfxVolumeSlider.maxValue = 100f;
+        sfxVolumeSlider.wholeNumbers = true;
+        sfxVolumeSlider.value = this.pendingSFX;
+
+        sfxVolumeValueText.text = this.pendingSFX.ToString();
+
+        sfxVolumeSlider.onValueChanged.AddListener((float val) => {
+            this.pendingSFX = val;
+            sfxVolumeValueText.text = val.ToString();
         });
     }
 
@@ -359,10 +429,19 @@ public class MasterSettingsManager : MonoBehaviour
             mode = FullScreenMode.Windowed;
         }
 
+        if (GlobalVariables.Instance != null)
+        {
+            GlobalVariables.Instance.FOV = this.pendingFOV;
+            GlobalVariables.Instance.DPI = this.pendingSens;
+        }
+
         Screen.SetResolution(selectedRes.x, selectedRes.y, mode);
 
         PlayerPrefs.SetFloat("PlayerFOV", this.pendingFOV);
         PlayerPrefs.SetFloat("MouseSensitivity", this.pendingSens);
+        PlayerPrefs.SetFloat("General_Volume", this.pendingGeneral);
+        PlayerPrefs.SetFloat("Music_Volume", this.pendingMusic);
+        PlayerPrefs.SetFloat("SFX_Volume", this.pendingSFX);
         PlayerPrefs.SetInt("ResolutionIndex", this.pendingResIndex);
         PlayerPrefs.Save();
 
@@ -387,6 +466,9 @@ public class MasterSettingsManager : MonoBehaviour
         string rebinds = this.inputActions.SaveBindingOverridesAsJson();
         PlayerPrefs.SetString(MasterSettingsManager.REBINDS_KEY, rebinds);
         PlayerPrefs.Save();
+
+        if (AudioManager.instance != null)
+            AudioManager.instance.UpdateVolumes();
     }
 
     private void LoadUserRebinds()

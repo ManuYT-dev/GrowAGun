@@ -10,6 +10,7 @@ public class Player : Entity
 
     public Inventory inventory;
     private CharacterControlMovement characterControlMovement;
+    private bool isShooting = false;
 
     void Awake()
     {
@@ -21,7 +22,32 @@ public class Player : Entity
         this.characterControlMovement = this.gameObject.AddComponent<CharacterControlMovement>();
         this.characterControlMovement.Instantiate(true);
 
+        this.InitiateInputs();
+
         this.gameObject.AddComponent<ItemInteractor>();
         Debug.Log("[i] Player initialized");
+    }
+
+    protected void Update()
+    {
+        if (InputHandler.Items.Primary.IsPressed() && this.CurrentItem.ItemData is Weapon weapon)
+        {
+            Vector3 shootOrigin = GlobalVariables.Instance.CurrentCamera.transform.position;
+            Vector3 shootDirection = GlobalVariables.Instance.CurrentCamera.transform.forward;
+            weapon.Shoot(shootOrigin, shootDirection);
+
+            if (!weapon.fullAuto)
+                this.isShooting = false;
+        }
+    }
+
+    private void InitiateInputs()
+    {
+        InputHandler.Weapons.Reload.performed += _ =>
+        {
+            if (this.CurrentItem != null && this.CurrentItem.ItemData is Weapon weapon)
+                weapon.Reload(weapon.magazine.MaxAmmo, weapon.magazine.AmmoType);
+        };
+
     }
 }

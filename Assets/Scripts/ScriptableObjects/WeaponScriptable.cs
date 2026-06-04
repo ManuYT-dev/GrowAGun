@@ -11,6 +11,8 @@ public class WeaponScriptable : ItemScriptable
     public int MagazineCapacity = 30;
     public int MagazineBullets = 30;
     public GameObject Flash;
+    public AudioDataScriptable shootSound;
+    public AudioDataScriptable reloadSound;
 
     // Created on script start
     public Bullet bullet;
