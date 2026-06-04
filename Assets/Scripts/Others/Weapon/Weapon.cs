@@ -7,13 +7,11 @@ public class Weapon : Item
 {
     [Header("Weapon Settings")]
     [JsonIgnore] [SerializeField] public LayerMask hitLayers = Physics.AllLayers; // Gemini Start: Wie kann ich nach bestimmten hitLayern filtern
-    [JsonIgnore] [SerializeField] private bool _readyToShot;
     [JsonIgnore] [SerializeField] protected float shootInterval;
-    [JsonIgnore] [SerializeField] protected bool fullAuto;
 
     [JsonIgnore] [SerializeReference] public Magazine magazine;
-    [JsonIgnore] [SerializeReference] private Bullet BulletType;
     [JsonIgnore] [SerializeReference] private Transform bulletSpawn;
+    [JsonIgnore] public bool fullAuto { get; private set; }
 
     // Class settings
 
@@ -37,7 +35,6 @@ public class Weapon : Item
 
     [JsonIgnore] public bool ReadyToShot => this.lastShoot + this.shootInterval <= Time.time;
     [JsonIgnore] private float lastShoot = float.MinValue;
-    [JsonIgnore] private bool isShooting = false;
     [JsonIgnore] private Object Flash;
     [JsonIgnore] private WeaponScriptable weaponScriptable;
 
@@ -61,7 +58,6 @@ public class Weapon : Item
         {
             this.fullAuto = this.weaponScriptable.fullAuto;
             this.shootInterval = this.weaponScriptable.shootInterval;
-            this.BulletType = this.weaponScriptable.bullet;
             this.magazine = this.weaponScriptable.magazine;
             this.Flash = this.weaponScriptable.Flash;
         }
@@ -75,30 +71,10 @@ public class Weapon : Item
             this.magazine = new(this.magazine.MaxAmmo, this.AmmoCount, this.magazine.AmmoType);
         }
 
-        this.InitiateInputs();
         Debug.Log("[i] New weapon created");
     }
 
-    protected override void OnUpdate()
-    {
-        if (isShooting)
-        {
-            Vector3 playerOrigin = GlobalVariables.Instance.TPCamera.transform.position;
-            Vector3 playerDirection = GlobalVariables.Instance.TPCamera.transform.forward;
-            this.Shoot(playerOrigin, playerDirection);
-            if (!this.fullAuto) this.isShooting = false;
-        }
-    }
-
-    private void InitiateInputs()
-    {
-        InputHandler.Items.Primary.performed += _ => { if (this.worldItem.IsEquipped) isShooting = true; };
-        InputHandler.Items.Primary.canceled += _ => isShooting = false;
-        InputHandler.Weapons.Reload.performed += _ => this.Reload(this.magazine.MaxAmmo, this.BulletType);
-        Debug.Log("[i] Weapon inputs initiated");
-    }
-
-    public void Shoot(Vector3 position, Vector3 direction)
+    public void Shoot(Vector3 startPosition, Vector3 direction)
     {
         if (!this.worldItem.IsEquipped) return;
         if (!this.ReadyToShot) return;
@@ -109,7 +85,7 @@ public class Weapon : Item
             return;
         }
 
-        bulletType.Shoot(position, direction, this.hitLayers, shootSound: this.weaponScriptable.shootSound);
+        bulletType.Shoot(startPosition, direction, this.hitLayers, shootSound: this.weaponScriptable.shootSound);
         this.lastShoot = Time.time;
 
         Object.Instantiate(this.Flash, this.bulletSpawn.position, this.worldItem.transform.rotation);
