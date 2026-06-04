@@ -77,7 +77,7 @@ public class CharacterControlMovement : BaseBehaviour
 
     public void Lookaround(Vector2 lookInput)
     {
-        if (!GlobalVariables.Instance.SkateboardUsed)
+        if (!GlobalVariables.Instance.SkateboardUsed && !GlobalVariables.Instance.InUI)
         {
             float mouseX = lookInput.x * GlobalVariables.Instance.DPI * Time.deltaTime;
             float mouseY = lookInput.y * GlobalVariables.Instance.DPI * Time.deltaTime;
@@ -87,7 +87,8 @@ public class CharacterControlMovement : BaseBehaviour
             this.CharacterController.transform.Rotate(0f, mouseX, 0f);
         }
         else
-            GlobalVariables.Instance.CurrentCamera.transform.localRotation = Quaternion.Euler(10f, 0f, 0f);
+            if (!GlobalVariables.Instance.InUI)
+                GlobalVariables.Instance.CurrentCamera.transform.localRotation = Quaternion.Euler(10f, 0f, 0f);         
     }
 
     // KEYBINDS

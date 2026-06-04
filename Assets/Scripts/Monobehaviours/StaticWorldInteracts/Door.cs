@@ -9,12 +9,13 @@ public class Door: Interactable
     private Vector3 DoorSize;
     private Vector3 DoorPosition;
     private Vector3 RotationPoint;
+    [SerializeField] private float scale = 1f;
     public override void Start()
     {
         base.Start();
         this.InteractionText = "Open Door";
         this.textHeightOffset = 0f;
-        this.DoorSize = this.transform.localScale;
+        this.DoorSize = this.transform.localScale / scale;
         this.DoorPosition = this.transform.position;
         this.RotationPoint = new Vector3(DoorPosition.x - DoorSize.x / 2, DoorPosition.y, DoorPosition.z);
         Debug.Log("[i] Door initialized");

@@ -45,7 +45,16 @@ public class MerchantClass : Interactable
 
     public void TryBuyItem(int itemslot)
     {
-        ItemScriptable itemScriptable = this.buyables[this.selectedSection].Section[itemslot];
+        ItemScriptable itemScriptable = new ItemScriptable();
+        try
+        {
+            itemScriptable = this.buyables[this.selectedSection].Section[itemslot];
+        }
+        catch
+        {
+            Debug.LogWarning("[w] Tried to select an Item thats not implemented yet");
+            return ;
+        }
 
         if (itemScriptable != null && itemScriptable.Price <= GlobalVariables.Instance.Money)
         {
