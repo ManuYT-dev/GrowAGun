@@ -1,13 +1,24 @@
-using UnityEngine;
 using System;
+using System.Collections;
 using System.Linq;
+using UnityEngine;
 
 public class AudioManager: MonoBehaviour
 {
+    private static float _songInterval = 60f;
+    public static float SongInterval
+    {
+        get => _songInterval;
+        set => _songInterval = Math.Clamp(value, 0f, float.PositiveInfinity);
+    }
     public static AudioManager instance;
-    public Sound[] sounds;
 
-    void Awake()
+    private float currentSongVolume = 1f;
+    private AudioDataScriptable[] audioDatabase;
+    private AudioSource musicSource;
+    private AudioSource sfxSource;
+
+    private void Awake()
     {
         if (AudioManager.instance == null)
         {
@@ -21,53 +32,94 @@ public class AudioManager: MonoBehaviour
 
         DontDestroyOnLoad(this.gameObject);
 
-        foreach (Sound s in this.sounds)
+        this.audioDatabase = Resources.LoadAll<AudioDataScriptable>("Audio");
+        if (audioDatabase == null)
         {
-            s.source = this.gameObject.AddComponent<AudioSource>();
-            s.source.clip = s.clip;
-            s.source.volume = s.volume;
+            Debug.LogError("[e] No AudioDataScriptable are found in the Audio folder.");
+            return;
         }
 
-        this.PlaySound(this.sounds.First().name);
+        this.musicSource = this.gameObject.AddComponent<AudioSource>();
+        this.sfxSource = this.gameObject.AddComponent<AudioSource>();
+
+        this.UpdateVolumes();
+        this.StartCoroutine(this.BackgroundMusicHandler());
     }
 
     public void PlaySound(string soundName)
     {
-        Sound s = Array.Find(this.sounds, sound => sound.name == soundName);
+        AudioDataScriptable sound = Array.Find(this.audioDatabase, s => s.name == soundName);
 
-        if (s == null)
+        if (sound == null || sound.clip == null)
         {
             Debug.LogWarning("Sound: " + soundName + " not found!");
             return;
         }
 
-        s.source.Play();
+        if (sound.VolumeType == VolumeType.Music)
+        {
+            this.musicSource.clip = sound.clip;
+            this.currentSongVolume = sound.Volume;
+
+            this.UpdateVolumes();
+            this.musicSource.Play();
+        }
+
+        else if (sound.VolumeType == VolumeType.SFX)
+        {
+            this.sfxSource.PlayOneShot(sound.clip, sound.Volume);
+        }
+
+        else
+            Debug.LogWarning("[w] Trying to load a VolumeType that isnt implemented yet.");
+    }
+
+    public void PlaySound(AudioDataScriptable sound)
+    {
+        if (sound == null)
+        {
+            Debug.LogWarning("Sound reference is null!");
+            return;
+        }
+
+        this.PlaySound(sound.name);
     }
 
     public void UpdateVolumes()
     {
         float VolumeGeneral = PlayerPrefs.GetFloat("General_Volume", 100f) / 100;
         float VolumeMusic = PlayerPrefs.GetFloat("Music_Volume", 100f) / 100;
-        float VolumeVFX = PlayerPrefs.GetFloat("VFX_Volume", 100f) / 100;
+        float VolumeSFX = PlayerPrefs.GetFloat("SFX_Volume", 100f) / 100;
 
-        float finalVolume = 0f;
+        this.musicSource.volume = VolumeMusic * VolumeGeneral * this.currentSongVolume;
+        this.sfxSource.volume = VolumeSFX * VolumeGeneral;
+    }
 
-        foreach (Sound sound in this.sounds)
+    private IEnumerator BackgroundMusicHandler()
+    {
+        AudioDataScriptable[] songs = this.audioDatabase.Where(s => s.VolumeType == VolumeType.Music).ToArray();
+
+        if (songs.Length == 0)
         {
-            switch (sound.volumeType)
-            {
-                case VolumeType.VFX:
-                    finalVolume = VolumeGeneral * VolumeVFX;
-                    break;
-                case VolumeType.Music:
-                    finalVolume = VolumeGeneral * VolumeMusic;
-                    break;
-            }
-            sound.volume = finalVolume;
+            Debug.LogWarning("No music tracks found in AudioManager!");
+            yield break;
+        }
 
-            if (sound.source != null)
+        while (true)
+        {
+            int randomIndex = UnityEngine.Random.Range(0, songs.Length);
+            AudioDataScriptable randomSong = songs[randomIndex];
+
+            this.PlaySound(randomSong);
+
+            if (randomSong.clip != null)
             {
-                sound.source.volume = finalVolume;
+                yield return new WaitForSeconds(AudioManager.SongInterval + randomSong.clip.length);
+            }
+            else
+            {
+                Debug.LogWarning("Music clip is missing on: " + randomSong.name);
+                yield return new WaitForSeconds(1f);
             }
         }
     }

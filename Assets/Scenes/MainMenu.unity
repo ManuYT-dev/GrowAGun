@@ -259,7 +259,6 @@ GameObject:
   m_Component:
   - component: {fileID: 630107591}
   - component: {fileID: 630107592}
-  - component: {fileID: 630107593}
   m_Layer: 0
   m_Name: ScriptHandler
   m_TagString: Untagged
@@ -295,27 +294,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
   prefabID: 0
-  gameSceneName: Map
+  gameSceneName: SampleScene
   settingsSceneName: SettingsMenu
   buttonClicked: 0
---- !u!114 &630107593
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 630107590}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5998cf4e1d51f604e88767dbbc6c88f6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
-  sounds:
-  - name: Sunlight
-    clip: {fileID: 8300000, guid: dea0cfcd4e952224aa5de8f95586680d, type: 3}
-    volumeType: 1
-    volume: 0.264
-    source: {fileID: 0}
 --- !u!1 &988412378
 GameObject:
   m_ObjectHideFlags: 0
@@ -895,6 +876,50 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1304293368}
   m_CullTransparentMesh: 1
+--- !u!1 &1388844685
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1388844687}
+  - component: {fileID: 1388844686}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1388844686
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1388844685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5998cf4e1d51f604e88767dbbc6c88f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+--- !u!4 &1388844687
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1388844685}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1120.3801, y: 612.68097, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1504184875
 GameObject:
   m_ObjectHideFlags: 0
@@ -1239,7 +1264,7 @@ MonoBehaviour:
       - m_Target: {fileID: 630107592}
         m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
         m_MethodName: NewGame
-        m_Mode: 1
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -1374,3 +1399,4 @@ SceneRoots:
   - {fileID: 1279030736}
   - {fileID: 1826782428}
   - {fileID: 630107591}
+  - {fileID: 1388844687}

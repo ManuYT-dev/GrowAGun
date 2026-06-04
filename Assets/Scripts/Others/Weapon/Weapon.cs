@@ -1,6 +1,5 @@
 using Newtonsoft.Json;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 
 [System.Serializable]
@@ -110,7 +109,7 @@ public class Weapon : Item
             return;
         }
 
-        bulletType.Shoot(position, direction, this.hitLayers);
+        bulletType.Shoot(position, direction, this.hitLayers, shootSound: this.weaponScriptable.shootSound);
         this.lastShoot = Time.time;
 
         Object.Instantiate(this.Flash, this.bulletSpawn.position, this.worldItem.transform.rotation);
