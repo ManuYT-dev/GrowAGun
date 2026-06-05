@@ -1,6 +1,7 @@
 using Newtonsoft.Json;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 // Gemini: Rework my GlobalVariables so that they show up in the inspector
 public class GlobalVariables : BaseBehaviour
@@ -44,6 +45,30 @@ public class GlobalVariables : BaseBehaviour
     public float JumpHeight = 1f;
     public float CurrentSpeed = 10f;
     public float Money = 100f;
+
+    [JsonIgnore] private List<Vector3> _spawnpoints;
+    [JsonIgnore] public List<Vector3> Spawnpoints { 
+        get
+        {
+            return _spawnpoints;
+        }
+        set
+        {
+            _spawnpoints = value;
+
+            if (this.SerializeSpawnpoints != null)
+                this.SerializeSpawnpoints.Clear();
+            else
+                this.SerializeSpawnpoints = new List<SerializableVector3>();
+
+            foreach (Vector3 vector3 in _spawnpoints)
+            {
+                this.SerializeSpawnpoints.Add(new(vector3));
+            }
+        }
+    } 
+    [HideInInspector] public List<SerializableVector3> SerializeSpawnpoints;
+    public int CurrentSpawnIDX = 0;
 
     [Header("Cameras")]
     public Camera TPCamera;
@@ -97,6 +122,21 @@ public class GlobalVariables : BaseBehaviour
             Instance = this;
             this.DPI = PlayerPrefs.GetFloat("MouseSensitivity", 15);
         }
+
+        if (this.SerializeSpawnpoints != null && this.SerializeSpawnpoints.Count > 0)
+        {
+            this.Spawnpoints.Clear();
+
+            foreach (SerializableVector3 serializableVector3 in this.SerializeSpawnpoints)
+            {
+                this.Spawnpoints.Add(serializableVector3.ToVector3());
+            }
+        }
+        else
+        {
+            this.Spawnpoints = new() { new (584.92f, 11.491f, 396.37f), new (487.3f, 11.01f, 141.81f) };
+        }
+
         Debug.Log("[i] GlobalVariables initialized");
     }
 

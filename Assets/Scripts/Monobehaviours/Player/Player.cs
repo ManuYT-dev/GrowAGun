@@ -1,4 +1,8 @@
+using System;
+using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using System.Collections;
 
 public class Player : Entity
 {
@@ -7,6 +11,8 @@ public class Player : Entity
     public Transform hotbarUIParent;
     public Transform mainInvUIParent;
     public GameObject draggableItemPrefab;
+
+    public GameObject DeathScreen;
 
     public Inventory inventory;
     private CharacterControlMovement characterControlMovement;
@@ -30,15 +36,16 @@ public class Player : Entity
 
     protected void Update()
     {
-        if (InputHandler.Items.Primary.IsPressed() && this.CurrentItem.ItemData is Weapon weapon)
-        {
-            Vector3 shootOrigin = GlobalVariables.Instance.CurrentCamera.transform.position;
-            Vector3 shootDirection = GlobalVariables.Instance.CurrentCamera.transform.forward;
-            weapon.Shoot(shootOrigin, shootDirection);
+        if (this.CurrentItem != null) 
+            if (InputHandler.Items.Primary.IsPressed() && this.CurrentItem.ItemData is Weapon weapon)
+            {
+                Vector3 shootOrigin = GlobalVariables.Instance.CurrentCamera.transform.position;
+                Vector3 shootDirection = GlobalVariables.Instance.CurrentCamera.transform.forward;
+                weapon.Shoot(shootOrigin, shootDirection);
 
-            if (!weapon.fullAuto)
-                this.isShooting = false;
-        }
+                if (!weapon.fullAuto)
+                    this.isShooting = false;
+            }
     }
 
     private void InitiateInputs()
@@ -48,6 +55,58 @@ public class Player : Entity
             if (this.CurrentItem != null && this.CurrentItem.ItemData is Weapon weapon)
                 weapon.Reload(weapon.magazine.MaxAmmo, weapon.magazine.AmmoType);
         };
+    }
 
+    protected override void DestroyEntity()
+    {
+        Debug.Log("[i] Player Died");
+        GlobalVariables.Instance.gameManager.StartCoroutine(this.RespawnScreen());
+    }
+
+    private IEnumerator RespawnScreen(float time = 3f)
+    {
+        InputHandler.Player.Jump.performed += Respawn;
+
+        DeathScreen.gameObject.SetActive(true);        
+
+        Transform KeyToRespawn = DeathScreen.transform.Find("Screen").Find("Key");
+        TMP_Text text = KeyToRespawn.GetComponent<TMP_Text>();
+
+        string keyboardKey = InputHandler.Player.Jump.GetBindingDisplayString(
+        0,
+        "Keyboard&Mouse"
+        );
+        text.text = $"Press {keyboardKey} to Respawn";
+
+        KeyToRespawn.gameObject.SetActive(true);
+
+        Color color = text.color;
+        color.a = 0f;
+        text.color = color;
+
+        float timePassed = 0f;
+
+        while (timePassed < time)
+        {
+            timePassed += Time.deltaTime;
+
+            float alpha = 0f + (timePassed / time);
+            color.a = alpha;
+            text.color = color;
+
+            yield return null;
+        }
+
+        color.a = 1f;
+        text.color = color;     
+    }
+
+    private void Respawn(InputAction.CallbackContext callback)
+    {
+        this.gameObject.GetComponent<CharacterController>().enabled = false;
+        this.gameObject.transform.position = GlobalVariables.Instance.Spawnpoints[GlobalVariables.Instance.CurrentSpawnIDX];
+        this.gameObject.GetComponent<CharacterController>().enabled = true;
+        DeathScreen.gameObject.SetActive(false);
+        InputHandler.Player.Jump.performed -= Respawn;
     }
 }
