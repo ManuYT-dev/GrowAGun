@@ -11,5 +11,6 @@ public enum scriptableIDs
     MP5,
     Pot_gold,
     Pot_red,
-    Pot_blue
+    Pot_blue,
+    Silencer
 }

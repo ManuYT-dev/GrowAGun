@@ -3,11 +3,13 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
 // https://www.youtube.com/watch?v=kWRyZ3hb1Vc
-public class DraggableItem : BaseBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+public class DraggableItem : BaseBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
 {
     public Image image;
     [HideInInspector] public Transform parentAfterDrag;
     [HideInInspector] public DropItem sourceSlot;
+
+    public Item itemReference;
 
     public void OnBeginDrag(PointerEventData eventData)
     {
@@ -31,5 +33,17 @@ public class DraggableItem : BaseBehaviour, IBeginDragHandler, IDragHandler, IEn
         Debug.Log("[i] Stoped draging inventory item");
         this.transform.SetParent(this.parentAfterDrag);
         this.image.raycastTarget = true;
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (eventData.button == PointerEventData.InputButton.Left)
+        {
+            if (this.itemReference is Weapon weaponData)
+            {
+                Debug.Log("[i] Clicked on a weapon!");
+                WeaponInfoPanel.Instance.DisplayInfo(weaponData);
+            }
+        }
     }
 }

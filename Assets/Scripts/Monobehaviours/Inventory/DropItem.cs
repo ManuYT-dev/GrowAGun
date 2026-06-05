@@ -24,8 +24,25 @@ public class DropItem : BaseBehaviour, IDropHandler
         }
         else
         {
-            // Add if (this.ItemScriptable is AttachmentScriptable) do something
             DraggableItem transformsItem = transform.GetComponentInChildren<DraggableItem>();
+
+            if (transformsItem == null)
+                return;
+
+            if (transformsItem.itemReference is Weapon weapon && draggingItem.itemReference is Attachment attachment)
+            {
+                weapon.EquipAttachment(attachment);
+                Destroy(draggingItem.gameObject);
+
+                if (WeaponInfoPanel.Instance != null && WeaponInfoPanel.Instance.currentWeapon == weapon)
+                {
+                    WeaponInfoPanel.Instance.DisplayInfo(weapon);
+                }
+
+                Debug.Log("[i] Attachment equipped via inventory drop");
+                return;
+            }
+
             (transformsItem.transform.parent, draggingItem.parentAfterDrag) = (draggingItem.parentAfterDrag, transform);
         }
 

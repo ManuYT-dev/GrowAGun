@@ -368,6 +368,7 @@ public class Inventory: BaseBehaviour
         if (uiItem.TryGetComponent(out DraggableItem dragScript))
         {
             dragScript.image.sprite = item.ItemIcon;
+            dragScript.itemReference = item;
         }
     }
 

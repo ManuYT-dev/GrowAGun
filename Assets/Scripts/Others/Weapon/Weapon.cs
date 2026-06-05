@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using System.Collections.Generic;
 using UnityEngine;
 
 
@@ -11,10 +12,8 @@ public class Weapon : Item
 
     [JsonIgnore] [SerializeReference] public Magazine magazine;
     [JsonIgnore] [SerializeReference] private Transform bulletSpawn;
-    [JsonIgnore] public bool fullAuto { get; private set; }
 
     // Class settings
-
     private int AmmoCount = -1;
     [JsonProperty] public int currentAmmoCount
     {
@@ -33,7 +32,9 @@ public class Weapon : Item
         }
     }
 
+    [JsonIgnore] public bool fullAuto { get; private set; }
     [JsonIgnore] public bool ReadyToShot => this.lastShoot + this.shootInterval <= Time.time;
+    [JsonIgnore] public Dictionary<AttachmentType, Attachment> equippedAttachments { get; private set; } = new();
     [JsonIgnore] private float lastShoot = float.MinValue;
     [JsonIgnore] private Object Flash;
     [JsonIgnore] private WeaponScriptable weaponScriptable;
@@ -112,5 +113,18 @@ public class Weapon : Item
     public void Reload(int ammoCount, Bullet bulletType)
     {
         this.magazine.Refill(ammoCount, bulletType);
+    }
+
+    public void EquipAttachment(Attachment attachment)
+    {
+        if (this.equippedAttachments.ContainsKey(attachment.attachmentType))
+        {
+            Debug.Log("[i] Swapping attachment of type: " + attachment.attachmentType);
+            // TODO: Add Swapping logic
+            return;
+        }
+
+        this.equippedAttachments[attachment.attachmentType] = attachment;
+        Debug.Log("[i] Equipped: " + attachment.ItemName);
     }
 }
