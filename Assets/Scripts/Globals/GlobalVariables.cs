@@ -134,7 +134,7 @@ public class GlobalVariables : BaseBehaviour
         }
         else
         {
-            this.Spawnpoints = new() { new (584.92f, 11.491f, 396.37f), new (487.3f, 11.01f, 141.81f) };
+            this.Spawnpoints = new() { new (242.976f, 10.63f, 256.943f), new (85f, 11.196f, -111.495f), new(202.5366f, 10.506f, 173.166f), new(-224.227f, 9.31f, 377.195f) };
         }
 
         Debug.Log("[i] GlobalVariables initialized");
