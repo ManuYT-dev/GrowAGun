@@ -30,7 +30,10 @@ public class Player : Entity
 
     protected void Update()
     {
-        if (!GlobalVariables.Instance.InUI && InputHandler.Items.Primary.IsPressed() && this.CurrentItem.ItemData is Weapon weapon)
+        if (GlobalVariables.Instance == null || GlobalVariables.Instance.InUI)
+            return;
+
+        if (this.isShooting && this.CurrentItem != null && this.CurrentItem.ItemData is Weapon weapon)
         {
             Vector3 shootOrigin = GlobalVariables.Instance.CurrentCamera.transform.position;
             Vector3 shootDirection = GlobalVariables.Instance.CurrentCamera.transform.forward;
@@ -49,5 +52,7 @@ public class Player : Entity
                 weapon.Reload(weapon.magazine.MaxAmmo, weapon.magazine.AmmoType);
         };
 
+        InputHandler.Items.Primary.started += _ => this.isShooting = true;
+        InputHandler.Items.Primary.canceled += _ => this.isShooting = false;
     }
 }

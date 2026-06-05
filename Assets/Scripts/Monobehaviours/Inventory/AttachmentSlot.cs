@@ -34,6 +34,15 @@ public class AttachmentSlot: MonoBehaviour, IDropHandler
         {
             currentWeapon.EquipAttachment(attachment);
             draggingItem.parentAfterDrag = this.transform;
+
+            if (draggingItem.sourceSlot != null && draggingItem.sourceSlot.inventoryBackend != null)
+            {
+                draggingItem.sourceSlot.inventoryBackend.RemoveItemFromSlot(
+                    draggingItem.sourceSlot.isHotbar,
+                    draggingItem.sourceSlot.slotIndex
+                    );
+            }
+
             Debug.Log("[i] Equiped a new item");
         }
     }

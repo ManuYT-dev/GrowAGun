@@ -127,4 +127,17 @@ public class Weapon : Item
         this.equippedAttachments[attachment.attachmentType] = attachment;
         Debug.Log("[i] Equipped: " + attachment.ItemName);
     }
+
+    public Attachment UnequipAttachment(AttachmentType type)
+    {
+        if (this.equippedAttachments.TryGetValue(type, out Attachment attachment))
+        {
+            this.equippedAttachments.Remove(type);
+            Debug.Log($"[i] Unequipped: {attachment.ItemName} from {type} slot");
+            return attachment;
+        }
+
+        Debug.LogWarning($"[w] Tried to unequip {type}, but nothing was there.");
+        return null;
+    }
 }

@@ -7,7 +7,9 @@ public class DraggableItem : BaseBehaviour, IBeginDragHandler, IDragHandler, IEn
 {
     public Image image;
     [HideInInspector] public Transform parentAfterDrag;
+
     [HideInInspector] public DropItem sourceSlot;
+    [HideInInspector] public AttachmentSlot sourceAttachmentSlot;
 
     public Item itemReference;
 
@@ -15,7 +17,9 @@ public class DraggableItem : BaseBehaviour, IBeginDragHandler, IDragHandler, IEn
     {
         Debug.Log("[i] Draging inventory item");
         this.parentAfterDrag = this.transform.parent;
+
         this.sourceSlot = this.GetComponentInParent<DropItem>();
+        this.sourceAttachmentSlot = this.GetComponentInParent<AttachmentSlot>();
 
         Transform canvasTransform = this.GetComponentInParent<Canvas>().rootCanvas.transform;
         this.transform.SetParent(canvasTransform);
@@ -39,6 +43,14 @@ public class DraggableItem : BaseBehaviour, IBeginDragHandler, IDragHandler, IEn
     {
         if (eventData.button == PointerEventData.InputButton.Left)
         {
+            if (this.itemReference == null)
+                return;
+
+            // Change current index to clicked slot if it is in hotbar ignore otherwise
+            DropItem currentSlot = this.GetComponentInParent<DropItem>();
+            if (this.itemReference.ItemInventory != null && currentSlot != null)
+                this.itemReference.ItemInventory.currentIDX = currentSlot.isHotbar ? currentSlot.slotIndex : this.itemReference.ItemInventory.currentIDX;
+
             if (this.itemReference is Weapon weaponData)
             {
                 Debug.Log("[i] Clicked on a weapon!");

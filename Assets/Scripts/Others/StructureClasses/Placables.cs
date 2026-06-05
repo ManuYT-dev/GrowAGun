@@ -103,7 +103,7 @@ public class Placables: Item
             float ySize = this.worldItem.GetComponent<Renderer>().bounds.size.y;
             point.y += ySize / 2;
 
-            this.ItemInventory.RemoveItem();
+            this.ItemInventory.RemoveCurrentItem();
 
             this.worldItem.transform.position = point;
             this.worldItem.transform.localScale = this.originalscale;

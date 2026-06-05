@@ -20,15 +20,35 @@ public class DropItem : BaseBehaviour, IDropHandler
 
         if (this.transform.childCount == 0)
         {
-            draggingItem.parentAfterDrag = transform;
+            if (draggingItem.sourceAttachmentSlot != null) // If it was in a attachment slot before
+            {
+                Weapon currentWeapon = WeaponInfoPanel.Instance.currentWeapon;
+                if (currentWeapon != null)
+                {
+                    Attachment attachment = currentWeapon.UnequipAttachment(draggingItem.sourceAttachmentSlot.acceptedType);
+
+                    if (this.inventoryBackend != null)
+                    {
+                        this.inventoryBackend.TryAddItemAt(attachment, this.isHotbar, this.slotIndex);
+                    }
+
+                    Destroy(draggingItem.gameObject);
+                    Debug.Log("[i] Moved attachment from weapon back to inventory");
+                }
+                return;
+            }
+
+            draggingItem.parentAfterDrag = this.transform;
         }
+
         else
         {
-            DraggableItem transformsItem = transform.GetComponentInChildren<DraggableItem>();
+            DraggableItem transformsItem = this.transform.GetComponentInChildren<DraggableItem>();
 
             if (transformsItem == null)
                 return;
 
+            // When we pull a attachment on a weapon
             if (transformsItem.itemReference is Weapon weapon && draggingItem.itemReference is Attachment attachment)
             {
                 weapon.EquipAttachment(attachment);
@@ -37,6 +57,14 @@ public class DropItem : BaseBehaviour, IDropHandler
                 if (WeaponInfoPanel.Instance != null && WeaponInfoPanel.Instance.currentWeapon == weapon)
                 {
                     WeaponInfoPanel.Instance.DisplayInfo(weapon);
+                }
+
+                if (draggingItem.sourceSlot != null && draggingItem.sourceSlot.inventoryBackend != null)
+                {
+                    draggingItem.sourceSlot.inventoryBackend.RemoveItemFromSlot(
+                        draggingItem.sourceSlot.isHotbar,
+                        draggingItem.sourceSlot.slotIndex
+                    );
                 }
 
                 Debug.Log("[i] Attachment equipped via inventory drop");

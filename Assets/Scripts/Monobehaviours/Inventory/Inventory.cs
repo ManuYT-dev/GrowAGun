@@ -38,25 +38,16 @@ public class Inventory: BaseBehaviour
         private set => _mainInventory = value;
     }
 
-    private int currentIDX
+    public int currentIDX
     {
         get
         {
             return _currentIDX;
         }
         set
-        {
-            if (value > this.Hotbar.Length - 1)
-            {
-                _currentIDX = 0;
-                return;
-            }
-            else if (value < 0)
-            {
-                _currentIDX = this.Hotbar.Length - 1;
-                return;
-            }
-            _currentIDX = value;
+        {   
+            _currentIDX = Mathf.Clamp(value, 0, this.Hotbar.Length - 1);
+            this.EquipCurrentIDX();
         }
     }
 
@@ -342,11 +333,11 @@ public class Inventory: BaseBehaviour
     {
         InputHandler.Inventory.ScrollSlots.performed += this.ScrollSlot;
         InputHandler.Inventory.SelectSlot.performed += this.SelectSlot;
-        InputHandler.Items.Drop.started += _ => RemoveItem();
+        InputHandler.Items.Drop.started += _ => this.RemoveCurrentItem();
         Debug.Log("[i] Keyhandler initialized");
     }
 
-    public void RemoveItem()
+    public void RemoveCurrentItem()
     {
         if (this.currentIDX == -1)
             return;
@@ -357,6 +348,32 @@ public class Inventory: BaseBehaviour
         foreach (Transform child in this.HotbarUISlots[this.currentIDX].transform)
         {
             Destroy(child.gameObject);
+        }
+    }
+
+    // Only remove from List dont destroy the item
+    public void RemoveItemFromSlot(bool isHotbar, int slotIndex)
+    {
+        if (isHotbar)
+        {
+            this.Hotbar[slotIndex] = null;
+        }
+        else
+        {
+            this.MainInventory[slotIndex] = null;
+        }
+        Debug.Log($"[i] Removed item from {(isHotbar ? "Hotbar" : "MainInv")} slot {slotIndex}");
+    }
+
+    public bool TryAddItemAt(Item item, bool isHotbar, int slotIndex)
+    {
+        if (isHotbar)
+        {
+            return this.TryAddHotbar(item, slotIndex, true);
+        }
+        else
+        {
+            return this.TryAddMainInv(item, slotIndex);
         }
     }
 
