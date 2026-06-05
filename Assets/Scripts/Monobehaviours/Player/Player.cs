@@ -36,15 +36,16 @@ public class Player : Entity
 
     protected void Update()
     {
-        if (InputHandler.Items.Primary.IsPressed() && this.CurrentItem.ItemData is Weapon weapon)
-        {
-            Vector3 shootOrigin = GlobalVariables.Instance.CurrentCamera.transform.position;
-            Vector3 shootDirection = GlobalVariables.Instance.CurrentCamera.transform.forward;
-            weapon.Shoot(shootOrigin, shootDirection);
+        if (this.CurrentItem != null) 
+            if (InputHandler.Items.Primary.IsPressed() && this.CurrentItem.ItemData is Weapon weapon)
+            {
+                Vector3 shootOrigin = GlobalVariables.Instance.CurrentCamera.transform.position;
+                Vector3 shootDirection = GlobalVariables.Instance.CurrentCamera.transform.forward;
+                weapon.Shoot(shootOrigin, shootDirection);
 
-            if (!weapon.fullAuto)
-                this.isShooting = false;
-        }
+                if (!weapon.fullAuto)
+                    this.isShooting = false;
+            }
     }
 
     private void InitiateInputs()

@@ -55,7 +55,12 @@ public class GlobalVariables : BaseBehaviour
         set
         {
             _spawnpoints = value;
-            this.SerializeSpawnpoints.Clear();
+
+            if (this.SerializeSpawnpoints != null)
+                this.SerializeSpawnpoints.Clear();
+            else
+                this.SerializeSpawnpoints = new List<SerializableVector3>();
+
             foreach (Vector3 vector3 in _spawnpoints)
             {
                 this.SerializeSpawnpoints.Add(new(vector3));
@@ -129,7 +134,7 @@ public class GlobalVariables : BaseBehaviour
         }
         else
         {
-            this.Spawnpoints = new() { new (584.92f, 11.491f, 396.37f) };
+            this.Spawnpoints = new() { new (584.92f, 11.491f, 396.37f), new (487.3f, 11.01f, 141.81f) };
         }
 
         Debug.Log("[i] GlobalVariables initialized");
