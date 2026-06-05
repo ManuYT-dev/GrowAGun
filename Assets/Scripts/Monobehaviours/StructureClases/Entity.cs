@@ -39,7 +39,7 @@ public class Entity : BaseBehaviour
 
         if (this.Health <= 0)
         {
-            Destroy(this.gameObject);
+            this.DestroyEntity();
         }
         Debug.Log("[i] Entity took damage");
     }
@@ -74,5 +74,10 @@ public class Entity : BaseBehaviour
     protected virtual void OnDestroy()
     {
         this.DropItem();
+    }
+
+    protected virtual void DestroyEntity()
+    {
+        Destroy(this.gameObject);
     }
 }
