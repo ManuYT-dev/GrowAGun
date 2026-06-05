@@ -39,9 +39,9 @@ public class GlobalVariables : BaseBehaviour
     public GameManager? gameManager;
 
     [Header("Player")]
-    public float DefaultSpeedPlayer = 11f;
-    public float DefaultSpeedSkateboard = 10f;
-    public float JumpHeight = 3f;
+    public float DefaultSpeedPlayer = 5f;
+    public float DefaultSpeedSkateboard = 7f;
+    public float JumpHeight = 1f;
     public float CurrentSpeed = 10f;
     public float Money = 100f;
 
