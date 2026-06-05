@@ -24,6 +24,7 @@ public class DropItem : BaseBehaviour, IDropHandler
         }
         else
         {
+            // Add if (this.ItemScriptable is AttachmentScriptable) do something
             DraggableItem transformsItem = transform.GetComponentInChildren<DraggableItem>();
             (transformsItem.transform.parent, draggingItem.parentAfterDrag) = (draggingItem.parentAfterDrag, transform);
         }

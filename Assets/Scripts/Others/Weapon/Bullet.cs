@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [System.Serializable]
-public class Bullet
+public class Bullet: Item
 {
     public float Damage { get; private set; }
     public float MaxDistance { get; private set; }
