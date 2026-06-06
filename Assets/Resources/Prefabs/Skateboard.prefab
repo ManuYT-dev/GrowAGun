@@ -153,7 +153,7 @@ MonoBehaviour:
   defaultInteractionSize: 2
   ToggleInteraction: 0
   _IsOnGround: 1
-  _scriptableID: 2
+  _scriptableID: 1
   _itemData:
     rid: -2
   itemOwner: {fileID: 0}

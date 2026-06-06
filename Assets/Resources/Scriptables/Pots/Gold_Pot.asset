@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5447f9c94c4299b4bbd181c30e5a4cb7, type: 3}
   m_Name: Gold_Pot
   m_EditorClassIdentifier: Assembly-CSharp::PotScriptable
-  ScriptableID: 5
+  ScriptableID: 3
   itemType: 3
   itemName: Pot
   itemIcon: {fileID: 21300000, guid: 04cbeab3073c206419c84673b4af1e9f, type: 3}
-  itemPrefab: {fileID: 2634349745532263828, guid: 5fd87baed6a10c745969a4632cb74998, type: 3}
+  itemPrefab: {fileID: 7890671280084478899, guid: 309e939e9606e0f4cb6d0af8d75d25f1, type: 3}
   maxStackSize: 1
   Price: 100
   isStackable: 0
@@ -24,3 +24,6 @@ MonoBehaviour:
   mask:
     serializedVersion: 2
     m_Bits: 2048
+  ignoreMask:
+    serializedVersion: 2
+    m_Bits: 8192

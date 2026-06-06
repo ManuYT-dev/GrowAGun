@@ -16,7 +16,7 @@ public class WeaponScriptable : ItemScriptable
 
     // Created on script start
     public Bullet bullet;
-    public Magazine magazine;
+    [SerializeReference] public Magazine magazine;
 
     private void OnEnable()
     {

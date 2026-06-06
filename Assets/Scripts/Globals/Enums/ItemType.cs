@@ -8,5 +8,6 @@ public enum ItemType
     Weapon,
     Skateboard,
     Pot,
-    SeedDetector
+    SeedDetector,
+    Seed
 }

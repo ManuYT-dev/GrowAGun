@@ -4,4 +4,5 @@ using UnityEngine;
 public class PotScriptable : ItemScriptable
 {
     [SerializeField] public LayerMask mask;
+    [SerializeField] public LayerMask ignoreMask;
 }

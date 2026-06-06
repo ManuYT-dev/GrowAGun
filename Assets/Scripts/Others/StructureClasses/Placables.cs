@@ -4,13 +4,18 @@ using UnityEngine.ProBuilder.Shapes;
 public class Placables: Item
 {
     protected LayerMask placeableAreas;
+    protected LayerMask ignoreMask;
 
     protected GameObject HologramObject;
-    private Material redMaterial;
-    private Material greenMaterial;
 
     protected bool placable;
     protected bool placed;
+
+    private Material redMaterial;
+    private Material greenMaterial;
+
+    
+
 
     protected Vector3 originalscale;
     protected Placables() : base() { }
@@ -33,8 +38,8 @@ public class Placables: Item
         this.redMaterial = new Material(Shader.Find("Universal Render Pipeline/Lit"));
         this.greenMaterial = new Material(Shader.Find("Universal Render Pipeline/Lit"));
 
-        this.redMaterial.color = Color.red;
-        this.greenMaterial.color = Color.green;
+        this.redMaterial.color = new Color32(255, 0, 0, 120);
+        this.greenMaterial.color = new Color32(0, 255, 0, 120);
         // ChatGPT Ende
     }
 
@@ -42,8 +47,8 @@ public class Placables: Item
     {
         if (this.worldItem.IsEquipped)
         {
-            HologramPreview();
             this.worldItem.GetComponent<MeshCollider>().enabled = false;
+            HologramPreview();
         }
             
     }
@@ -55,8 +60,11 @@ public class Placables: Item
         Vector3 screenCenter = new Vector3(Screen.width / 2f, Screen.height / 2f, 0f);
         Ray ray = GlobalVariables.Instance.CurrentCamera.ScreenPointToRay(screenCenter);
 
-        if (Physics.Raycast(ray, out RaycastHit hit, 10f))
+        int hitMask = ~this.ignoreMask.value;
+
+        if (Physics.Raycast(ray, out RaycastHit hit, 10f, hitMask, QueryTriggerInteraction.Ignore))
         {
+            Debug.Log("Raycast hit: " + hit.collider.name + " | Layer: " + LayerMask.LayerToName(hit.collider.gameObject.layer));
             this.worldItem.gameObject.GetComponent<MeshRenderer>().enabled = false;
             this.HologramObject.SetActive(true);
 
@@ -71,16 +79,17 @@ public class Placables: Item
             if (isInMask)
             {
                 placable = true;
-                this.HologramObject.gameObject.GetComponent<MeshRenderer>().material.color = greenMaterial.color;
+                this.HologramObject.gameObject.GetComponent<MeshRenderer>().materials[0].color = this.greenMaterial.color;
+                this.HologramObject.gameObject.GetComponent<MeshRenderer>().materials[1].color = this.greenMaterial.color;
             }
             else
             {               
                 placable = false;
-                this.HologramObject.gameObject.GetComponent<MeshRenderer>().material.color = redMaterial.color;
+                this.HologramObject.gameObject.GetComponent<MeshRenderer>().materials[0].color = this.redMaterial.color;
+                this.HologramObject.gameObject.GetComponent<MeshRenderer>().materials[1].color = this.redMaterial.color;
             }
 
             float ySize = HologramObject.GetComponent<Renderer>().bounds.size.y;
-            point.y += ySize / 2;
             HologramObject.transform.position = point;
         }
         else
@@ -95,18 +104,18 @@ public class Placables: Item
         Vector3 screenCenter = new Vector3(Screen.width / 2f, Screen.height / 2f, 0f);
         Ray ray = GlobalVariables.Instance.CurrentCamera.ScreenPointToRay(screenCenter);
 
-        if (Physics.Raycast(ray, out RaycastHit hit, 10f))
+        int hitMask = ~this.ignoreMask.value;
+
+        if (Physics.Raycast(ray, out RaycastHit hit, 10f, hitMask, QueryTriggerInteraction.Ignore))
         {
             Vector3 point = hit.point;
             GameObject hitObject = hit.collider.gameObject;  
             
-            float ySize = this.worldItem.GetComponent<Renderer>().bounds.size.y;
-            point.y += ySize / 2;
-
             this.ItemInventory.RemoveItem();
 
             this.worldItem.transform.position = point;
             this.worldItem.transform.localScale = this.originalscale;
+
             this.worldItem.gameObject.GetComponent<MeshRenderer>().enabled = true;
             this.worldItem.GetComponent<MeshCollider>().enabled = true;
 
