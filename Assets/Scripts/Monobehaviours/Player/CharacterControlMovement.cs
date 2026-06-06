@@ -137,7 +137,7 @@ public class CharacterControlMovement : BaseBehaviour
             characterHeight.y /= 2f;
             this.CharacterController.transform.localScale = characterHeight;
 
-            Transform weapon_handle = this.CharacterController.transform.Find("Hand");  // Cube ist die Hand, in der der Player die Waffe h�llt. 
+            Transform weapon_handle = this.CharacterController.transform.Find("FPCamera").Find("Hand");  // Cube ist die Hand, in der der Player die Waffe h�llt. 
             Vector3 handleHeight = weapon_handle.localScale;
             handleHeight.y *= 2f;
             weapon_handle.localScale = handleHeight;
@@ -148,7 +148,7 @@ public class CharacterControlMovement : BaseBehaviour
             characterHeight.y *= 2f;
             this.CharacterController.transform.localScale = characterHeight;
 
-            Transform weapon_handle = this.CharacterController.transform.Find("Hand");
+            Transform weapon_handle = this.CharacterController.transform.Find("FPCamera").Find("Hand");
             Vector3 handleHeight = weapon_handle.localScale;
             handleHeight.y /= 2f;
             weapon_handle.localScale = handleHeight;

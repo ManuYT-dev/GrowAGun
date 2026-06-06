@@ -9,6 +9,7 @@ public class Attachment: Item
     [JsonIgnore] public AttachmentType attachmentType => attachmentScriptable.Type;
     [JsonIgnore] public float shootIntervalMultiplier => attachmentScriptable.shootIntervalMultiplier;
     [JsonIgnore] public float damageMultiplier => attachmentScriptable.damageMultiplier;
+    private Camera sightCamera;
 
     public Attachment(AttachmentScriptable attachmentScriptable) : base(attachmentScriptable)
     {
@@ -23,5 +24,18 @@ public class Attachment: Item
     private void Instantiate(AttachmentScriptable attachmentScriptable)
     {
         this.attachmentScriptable = attachmentScriptable;
+
+        if (this.worldItem != null && this.worldItem.transform != null)
+        {
+            this.sightCamera = this.worldItem.transform.GetComponentInChildren<Camera>();
+        }
+    }
+
+    public void SetActiveCamera(bool active)
+    {
+        if (this.sightCamera != null)
+        {
+            this.sightCamera.enabled = active;
+        }
     }
 }

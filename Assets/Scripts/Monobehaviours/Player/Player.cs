@@ -1,3 +1,4 @@
+using System.IO;
 using UnityEngine;
 
 public class Player : Entity
@@ -52,7 +53,21 @@ public class Player : Entity
                 weapon.Reload(weapon.magazine.MaxAmmo, weapon.magazine.AmmoType);
         };
 
+        // Shooting
         InputHandler.Items.Primary.started += _ => this.isShooting = true;
         InputHandler.Items.Primary.canceled += _ => this.isShooting = false;
+
+        // Scoping
+        InputHandler.Items.Secondary.started += _ =>
+        {
+            if (this.CurrentItem != null && this.CurrentItem.ItemData is Weapon weapon)
+                weapon.ZoomIn();
+        };
+
+        InputHandler.Items.Secondary.canceled += _ =>
+        {
+            if (this.CurrentItem != null && this.CurrentItem.ItemData is Weapon weapon)
+                weapon.ZoomOut();
+        };
     }
 }

@@ -12,5 +12,8 @@ public enum scriptableIDs
     Pot_gold,
     Pot_red,
     Pot_blue,
-    Silencer
+    Silencer,
+    Optic_A,
+    Optic_B,
+    Optic_C,
 }

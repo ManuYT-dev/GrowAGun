@@ -5,6 +5,6 @@ public class AttachmentScriptable : ItemScriptable
 {
     [Header("Attachment Data")]
     public AttachmentType Type;
-    public float shootIntervalMultiplier = 0.5f;
+    public float shootIntervalMultiplier = 1;
     public float damageMultiplier = 1;
 }
