@@ -1,20 +1,25 @@
-using UnityEngine;
-using System.Collections;
-using UnityEngine.InputSystem;
+using Newtonsoft.Json;
+using NUnit.Framework;
 using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class SeedClass: Item
 {
-    public bool planted = false;
+    public bool planted;
     public float growthtime = 180;
-    public float planttime = 0;
+    public bool Placed;
 
-    protected GameObject Gun;
-    protected SeedScriptables seedScriptables;
+    [JsonProperty] private int stage = 0;
 
-    private float stage = 0;
-    private Pot potclass;
-    private WorldItem potworlditem;
+    [JsonIgnore] protected GameObject Gun;
+    [JsonIgnore] protected SeedScriptables seedScriptables;
+  
+    [JsonIgnore] private Pot potclass;
+    [JsonIgnore] private WorldItem potworlditem;
+    [JsonIgnore] private List<Transform> children; 
 
     protected SeedClass() : base() { }
 
@@ -41,7 +46,14 @@ public class SeedClass: Item
         this.seedScriptables = itemscriptable as SeedScriptables;
         this.growthtime = seedScriptables.Growthtime;
         this.Gun = seedScriptables.Weapon;
-        
+
+        children = new List<Transform>();
+        foreach (Transform child in this.worldItem.transform)
+        {
+            children.Add(child);
+        }
+        if (this.planted)
+            GlobalVariables.Instance.gameManager.StartCoroutine(this.GrowthTick());
     }
 
     public void TryPlant()
@@ -50,7 +62,7 @@ public class SeedClass: Item
         {
             Ray ray = new(GlobalVariables.Instance.CurrentCamera.transform.position, GlobalVariables.Instance.CurrentCamera.transform.forward);
 
-            if (Physics.Raycast(ray, out RaycastHit hit, 5f))
+            if (Physics.Raycast(ray, out RaycastHit hit, 5f, ~0, QueryTriggerInteraction.Ignore))
             {
                 if (hit.collider.gameObject.tag == "Pot")
                 {
@@ -58,7 +70,7 @@ public class SeedClass: Item
                     this.potworlditem = hit.collider.GetComponent<WorldItem>();
                     this.potclass = potworlditem.ItemData as Pot;
 
-                    if (!this.potclass.HasSeed)
+                    if (!this.potclass.HasSeed && this.potclass.Placed)
                     {
                         InputHandler.Items.Primary.performed -= GiveToPot;
                         InputHandler.Items.Primary.performed += GiveToPot;
@@ -76,25 +88,33 @@ public class SeedClass: Item
 
     private IEnumerator GrowthTick()
     {
-        for (int i = 0; i < 3; i++)
+        while (this.stage < 3)
         {
             yield return new WaitForSeconds(growthtime / 3);
             Grow();
-        }      
+        } 
     }
 
     public void Grow()
     {
-        stage ++;
+        stage++;
+        if (stage == 3)
+        {
+            Harvest();
+        }
+        else
+        {
+            children[stage - 1].transform.gameObject.SetActive(false);
+            children[stage].transform.gameObject.SetActive(true);
+        }
     }
 
     public void Harvest()
     {
-        if (planted && stage == 3)
+        if (planted)
         {
             this.planted = false;
             this.stage = 0;
-            this.planttime = 0;
 
             GameObject weapon = UnityEngine.Object.Instantiate(this.Gun);
             weapon.transform.SetPositionAndRotation(this.worldItem.transform.position, this.worldItem.transform.rotation);
@@ -104,14 +124,19 @@ public class SeedClass: Item
     }
 
     public void GiveToPot(InputAction.CallbackContext callbackContext)
-    {       
+    {
+        this.ItemInventory.RemoveItem();
+
+        this.worldItem.transform.position = new(this.potworlditem.transform.position.x, this.potworlditem.transform.position.y + 0.174003f, this.potworlditem.transform.position.z);
         this.worldItem.transform.SetParent(this.potworlditem.transform);
-        this.worldItem.transform.localPosition = new(0f, 0.2f, 0f);
 
         GlobalVariables.Instance.gameManager.StartCoroutine(this.GrowthTick());
 
         this.potclass.HasSeed = true;
         this.planted = true;
+        this.worldItem.Pickupable = false;
+        this.potworlditem.Pickupable = false;
+        this.potworlditem.HideText();
 
         InputHandler.Items.Primary.performed -= GiveToPot;
     }

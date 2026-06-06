@@ -107,8 +107,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WorldItem
   prefabID: 4
   textHeightOffset: 1
-  defaultInteractionSize: 0.2
+  defaultInteractionSize: 0.1
   ToggleInteraction: 0
+  Pickupable: 1
   _IsOnGround: 1
   _scriptableID: 3
   _itemData:

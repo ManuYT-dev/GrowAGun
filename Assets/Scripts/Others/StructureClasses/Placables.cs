@@ -1,23 +1,21 @@
+using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.ProBuilder.Shapes;
 
 public class Placables: Item
 {
-    protected LayerMask placeableAreas;
-    protected LayerMask ignoreMask;
-
-    protected GameObject HologramObject;
+    public bool Placed;
 
     protected bool placable;
-    protected bool placed;
 
-    private Material redMaterial;
-    private Material greenMaterial;
+    [JsonIgnore] protected LayerMask placeableAreas;
+    [JsonIgnore] protected LayerMask ignoreMask;
+    [JsonIgnore] protected GameObject HologramObject;
+    [JsonIgnore] protected Vector3 originalscale;
 
+    [JsonIgnore] private Material redMaterial;
+    [JsonIgnore] private Material greenMaterial;
     
-
-
-    protected Vector3 originalscale;
     protected Placables() : base() { }
 
     public Placables(ItemScriptable itemScriptable) : base(itemScriptable)
@@ -41,6 +39,9 @@ public class Placables: Item
         this.redMaterial.color = new Color32(255, 0, 0, 120);
         this.greenMaterial.color = new Color32(0, 255, 0, 120);
         // ChatGPT Ende
+
+        this.worldItem.EventDrop += () => { this.worldItem.GetComponent<MeshCollider>().enabled = true; this.HologramObject.SetActive(false); };
+        this.worldItem.EventPickup += () => { this.Placed = false; };
     }
 
     protected override void OnUpdate()
@@ -121,7 +122,7 @@ public class Placables: Item
 
             this.HologramObject.SetActive(false);
 
-            placed = true;
+            Placed = true;
         }
     }
 }

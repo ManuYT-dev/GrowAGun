@@ -189,7 +189,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7719033339307257225}
-  - component: {fileID: -4509318222277568661}
   m_Layer: 0
   m_Name: MP5_Seed
   m_TagString: Untagged
@@ -215,32 +214,6 @@ Transform:
   - {fileID: 4186018009346929592}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &-4509318222277568661
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8569436372808256482}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8225a690838b87445b4e80f4f07af260, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WorldItem
-  prefabID: 14
-  textHeightOffset: 1
-  defaultInteractionSize: 2
-  ToggleInteraction: 0
-  _IsOnGround: 1
-  _scriptableID: 9
-  _itemData:
-    rid: -2
-  itemOwner: {fileID: 0}
-  references:
-    version: 2
-    RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
 --- !u!1 &9194600223402570272
 GameObject:
   m_ObjectHideFlags: 0

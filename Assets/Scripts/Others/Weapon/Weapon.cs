@@ -56,20 +56,16 @@ public class Weapon : Item
 
         if (weaponScriptable != null)
         {
+            int startingAmmo = this.AmmoCount != -1 ? this.AmmoCount : this.weaponScriptable.MagazineBullets;
+            this.magazine = new Magazine(this.weaponScriptable.MagazineCapacity, startingAmmo, this.weaponScriptable.bullet);
             this.fullAuto = this.weaponScriptable.fullAuto;
             this.shootInterval = this.weaponScriptable.shootInterval;
-            this.magazine = this.weaponScriptable.magazine;
             this.Flash = this.weaponScriptable.Flash;
         }
 
         this.bulletSpawn = this.worldItem.transform.Find("bullet_spawn");
         if (this.bulletSpawn == null)
             throw new System.Exception("Weapons bullet_spawn is null");
-
-        if (this.AmmoCount != -1 && this.magazine != null)
-        {
-            this.magazine = new(this.magazine.MaxAmmo, this.AmmoCount, this.magazine.AmmoType);
-        }
 
         Debug.Log("[i] New weapon created");
     }

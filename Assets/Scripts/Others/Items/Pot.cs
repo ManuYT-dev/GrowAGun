@@ -5,13 +5,10 @@ public class Pot: Placables
 {
 
     [Header("Pot Settigns")]
-    public bool HasSeed;
-    public bool Placed;
+    public bool HasSeed;    
     protected bool Placeable;
 
     [JsonIgnore] protected PotScriptable potScriptable;
-
-    protected SeedClass seed;
 
     protected Pot() : base() { }
 
