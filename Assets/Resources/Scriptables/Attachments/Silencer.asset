@@ -22,3 +22,5 @@ MonoBehaviour:
   isStackable: 0
   canBeDropped: 1
   Type: 1
+  shootIntervalMultiplier: 0.5
+  damageMultiplier: 2

@@ -11,7 +11,8 @@ public class Weapon : Item
     [JsonIgnore] [SerializeField] protected float shootInterval;
 
     [JsonIgnore] [SerializeReference] public Magazine magazine;
-    [JsonIgnore] [SerializeReference] private Transform bulletSpawn;
+    [JsonIgnore] [SerializeReference] private Transform muzzleLocation;
+    [JsonIgnore] [SerializeReference] private Transform scopeLocation;
 
     // Class settings
     private int AmmoCount = -1;
@@ -32,44 +33,84 @@ public class Weapon : Item
         }
     }
 
+    [JsonIgnore] public float effectiveShootInterval
+    {
+        get
+        {
+            float finalInterval = this.shootInterval;
+
+            if (this.equipedAttachments.TryGetValue(AttachmentType.Muzzle, out Attachment muzzle))
+            {
+                finalInterval *= muzzle.shootIntervalMultiplier;
+            }
+
+            return finalInterval;
+        }
+    }
+
     [JsonIgnore] public bool fullAuto { get; private set; }
-    [JsonIgnore] public bool ReadyToShot => this.lastShoot + this.shootInterval <= Time.time;
-    [JsonIgnore] public Dictionary<AttachmentType, Attachment> equippedAttachments { get; private set; } = new();
+    [JsonIgnore] public bool ReadyToShot => this.lastShoot + this.effectiveShootInterval <= Time.time;
+    [JsonIgnore] public Dictionary<AttachmentType, Attachment> equipedAttachments { get; private set; } = new();
+
     [JsonIgnore] private float lastShoot = float.MinValue;
     [JsonIgnore] private Object Flash;
     [JsonIgnore] private WeaponScriptable weaponScriptable;
 
     protected Weapon(): base() { }
 
-    public Weapon(ItemScriptable itemScriptable): base(itemScriptable)
+    public Weapon(WeaponScriptable itemScriptable): base(itemScriptable)
     {
         this.Setup(itemScriptable);
     }
 
-    public Weapon(ItemScriptable itemScriptable, WorldItem worldItem): base(itemScriptable, worldItem)
+    public Weapon(WeaponScriptable itemScriptable, WorldItem worldItem): base(itemScriptable, worldItem)
     {
         this.Setup(itemScriptable);
     }
 
-    private void Setup(ItemScriptable itemScriptable)
+    private void Setup(WeaponScriptable weaponScriptable)
     {
-        this.weaponScriptable = itemScriptable as WeaponScriptable;
+        this.weaponScriptable = weaponScriptable;
 
-        if (weaponScriptable != null)
+        if (this.weaponScriptable != null)
         {
             this.fullAuto = this.weaponScriptable.fullAuto;
             this.shootInterval = this.weaponScriptable.shootInterval;
             this.magazine = this.weaponScriptable.magazine;
             this.Flash = this.weaponScriptable.Flash;
         }
-
-        this.bulletSpawn = this.worldItem.transform.Find("bullet_spawn");
-        if (this.bulletSpawn == null)
-            throw new System.Exception("Weapons bullet_spawn is null");
-
-        if (this.AmmoCount != -1 && this.magazine != null)
+        else
         {
-            this.magazine = new(this.magazine.MaxAmmo, this.AmmoCount, this.magazine.AmmoType);
+            Debug.LogWarning("[w] WeaponScriptable is null");
+        }
+
+        if (this.muzzleLocation == null)
+        {
+            this.muzzleLocation = this.worldItem.transform.Find("MuzzleLocation");
+
+            if (this.muzzleLocation == null)
+                throw new System.Exception("Weapons MuzzleLocation is null");
+        }
+
+        if (this.scopeLocation == null)
+        {
+            this.scopeLocation = this.worldItem.transform.Find("ScopeLocation");
+
+            if (this.scopeLocation == null)
+                throw new System.Exception("Weapons ScopeLocation is null");
+        }
+
+        if (this.AmmoCount != -1 || this.magazine == null)
+        {
+            if (this.weaponScriptable != null)
+            {
+                int startingAmmo = this.AmmoCount != -1 ? this.AmmoCount : this.weaponScriptable.MagazineBullets;
+                this.magazine = new Magazine(this.weaponScriptable.MagazineCapacity, startingAmmo, this.weaponScriptable.bullet);
+            }
+            else
+            {
+                Debug.LogError("Cannot instantiate magazine: ScriptableObject is null.");
+            }
         }
 
         Debug.Log("[i] New weapon created");
@@ -86,10 +127,19 @@ public class Weapon : Item
             return;
         }
 
+        if (this.equipedAttachments.TryGetValue(AttachmentType.Muzzle, out Attachment muzzle))
+        {
+            bulletType.Muzzle = muzzle;
+        }
+        else
+        {
+            bulletType.Muzzle = null;
+        }
+
         bulletType.Shoot(startPosition, direction, this.hitLayers, shootSound: this.weaponScriptable.shootSound);
         this.lastShoot = Time.time;
 
-        Object.Instantiate(this.Flash, this.bulletSpawn.position, this.worldItem.transform.rotation);
+        Object.Instantiate(this.Flash, this.muzzleLocation.position, this.worldItem.transform.rotation);
         Debug.Log("[i] Bullet shot from gun");
     }
 
@@ -117,22 +167,28 @@ public class Weapon : Item
 
     public void EquipAttachment(Attachment attachment)
     {
-        if (this.equippedAttachments.ContainsKey(attachment.attachmentType))
+        if (this.equipedAttachments.ContainsKey(attachment.attachmentType))
         {
             Debug.Log("[i] Swapping attachment of type: " + attachment.attachmentType);
             // TODO: Add Swapping logic
             return;
         }
 
-        this.equippedAttachments[attachment.attachmentType] = attachment;
+        attachment.worldItem.transform.SetParent(this.muzzleLocation);
+        attachment.worldItem.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+        attachment.worldItem.gameObject.SetActive(true);
+
+        this.equipedAttachments[attachment.attachmentType] = attachment;
         Debug.Log("[i] Equipped: " + attachment.ItemName);
     }
 
     public Attachment UnequipAttachment(AttachmentType type)
     {
-        if (this.equippedAttachments.TryGetValue(type, out Attachment attachment))
+        if (this.equipedAttachments.TryGetValue(type, out Attachment attachment))
         {
-            this.equippedAttachments.Remove(type);
+            this.equipedAttachments.Remove(type);
+            attachment.worldItem.transform.SetParent(null);
+
             Debug.Log($"[i] Unequipped: {attachment.ItemName} from {type} slot");
             return attachment;
         }

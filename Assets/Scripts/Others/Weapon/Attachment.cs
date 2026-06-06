@@ -1,7 +1,14 @@
+using UnityEngine;
+using Newtonsoft.Json;
+
+[System.Serializable]
 public class Attachment: Item
 {
-    public AttachmentScriptable attachment { get; private set; }
-    public AttachmentType attachmentType { get; private set; }
+    [Header("Attachment Settings")]
+    [JsonIgnore] public AttachmentScriptable attachmentScriptable;
+    [JsonIgnore] public AttachmentType attachmentType => attachmentScriptable.Type;
+    [JsonIgnore] public float shootIntervalMultiplier => attachmentScriptable.shootIntervalMultiplier;
+    [JsonIgnore] public float damageMultiplier => attachmentScriptable.damageMultiplier;
 
     public Attachment(AttachmentScriptable attachmentScriptable) : base(attachmentScriptable)
     {
@@ -15,7 +22,6 @@ public class Attachment: Item
 
     private void Instantiate(AttachmentScriptable attachmentScriptable)
     {
-        this.attachment = attachmentScriptable;
-        this.attachmentType = attachmentScriptable.Type;
+        this.attachmentScriptable = attachmentScriptable;
     }
 }
