@@ -10,7 +10,6 @@ public class SeedClass: Item
 {
     public bool planted;
     public float growthtime = 180;
-    public bool Placed;
 
     [JsonProperty] private int stage = 0;
 
@@ -113,14 +112,18 @@ public class SeedClass: Item
     {
         if (planted)
         {
-            this.planted = false;
-            this.stage = 0;
-
+          
             GameObject weapon = UnityEngine.Object.Instantiate(this.Gun);
             weapon.transform.SetPositionAndRotation(this.worldItem.transform.position, this.worldItem.transform.rotation);
 
-            UnityEngine.Object.Destroy(this.worldItem.gameObject);        
-        } 
+            UnityEngine.Object.Destroy(this.worldItem.gameObject);
+
+            this.planted = false;
+            this.stage = 0;
+            this.potworlditem.Pickupable = true;
+            this.potclass.HasSeed = false;
+            this.worldItem.EventUpdate -= TryPlant;
+        }
     }
 
     public void GiveToPot(InputAction.CallbackContext callbackContext)

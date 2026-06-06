@@ -12,6 +12,7 @@ public class Placables: Item
     [JsonIgnore] protected LayerMask ignoreMask;
     [JsonIgnore] protected GameObject HologramObject;
     [JsonIgnore] protected Vector3 originalscale;
+    [JsonIgnore] protected Vector3 handScale;
 
     [JsonIgnore] private Material redMaterial;
     [JsonIgnore] private Material greenMaterial;
@@ -40,8 +41,20 @@ public class Placables: Item
         this.greenMaterial.color = new Color32(0, 255, 0, 120);
         // ChatGPT Ende
 
-        this.worldItem.EventDrop += () => { this.worldItem.GetComponent<MeshCollider>().enabled = true; this.HologramObject.SetActive(false); };
-        this.worldItem.EventPickup += () => { this.Placed = false; };
+        this.worldItem.EventDrop += () => 
+        { 
+            this.worldItem.GetComponent<MeshRenderer>().enabled = true;
+            this.HologramObject.SetActive(false);
+            this.worldItem.transform.localScale = this.originalscale;
+        };
+        this.worldItem.EventPickup += () => 
+        { 
+            this.Placed = false;
+            Vector3 HandScale = this.worldItem.transform.parent.transform.localScale;
+            this.handScale = new Vector3(30f / HandScale.x, 30f / HandScale.y, 30f / HandScale.z);
+            this.worldItem.transform.localScale = this.handScale;
+
+        };
     }
 
     protected override void OnUpdate()
