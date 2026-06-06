@@ -22,5 +22,5 @@ MonoBehaviour:
   - Section: []
   stationary: 1
   positions:
-  - {x: 624.2359, y: 11.16, z: 363.5956}
+  - {x: -42.27, y: 11.271, z: 1353.71}
   staytimer: 100000000

@@ -12,11 +12,12 @@ public class MerchantClass : Interactable
 {
     [Header("MerchantClass")]
 
-    public GameObject UIPage;
-    protected Sections[] buyables;
+    public GameObject UIPage;   
     public MerchantScriptable merchantScriptable;
     protected int selectedSection;
+    protected Sections[] buyables;
     private bool showingFunds = false;
+    private bool changePos = true;
     private Inventory? inventory;
     private SphereCollider capsuleCollider;
 
@@ -77,6 +78,10 @@ public class MerchantClass : Interactable
     protected override void Update()
     {
         base.Update();
+        if (this.changePos)
+        {
+            GlobalVariables.Instance.gameManager.StartCoroutine(this.ChangePosition());
+        }
     }
 
     public override void Start()
@@ -95,8 +100,6 @@ public class MerchantClass : Interactable
         this.capsuleCollider = this.gameObject.GetComponent<SphereCollider>();
         this.capsuleCollider.isTrigger = true;
         this.capsuleCollider.radius = 4;
-
-        GlobalVariables.Instance.gameManager.StartCoroutine(this.ChangePosition());    
     }
 
     protected override void Interact(Entity interactingEntity)
@@ -109,15 +112,22 @@ public class MerchantClass : Interactable
 
         showUI();      
 
+        this.gameObject.AddComponent<SphereCollider>();
+        this.gameObject.GetComponents<SphereCollider>()[1].radius = 15f;
+        this.gameObject.GetComponents<SphereCollider>()[1].isTrigger = true;
+
         Debug.Log("[i] Interacting with Merchant");
     }
 
     private IEnumerator ChangePosition()
     {
         this.merchantScriptable.NewPosition();
-        this.transform.position = this.merchantScriptable.currentPosition;
+        this.transform.localPosition = this.merchantScriptable.currentPosition;
+        this.changePos = false;
 
-        yield return new WaitForSeconds(this.merchantScriptable.staytimer * 60f);
+        yield return new WaitForSeconds(this.merchantScriptable.staytimer * 60f);      
+        
+        this.changePos = true;
     }
 
     private void showUI()
@@ -182,6 +192,9 @@ public class MerchantClass : Interactable
     {
         SphereCollider capsuleCollider = this.gameObject.GetComponent<SphereCollider>();
         capsuleCollider.enabled = false;
+
+        Destroy(this.gameObject.GetComponents<SphereCollider>()[1]);
+
 
         hideUI();
     }
