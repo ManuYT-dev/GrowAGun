@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &2634349745532263828
+--- !u!1 &8168493444782348050
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,48 +8,47 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 4441354573861506473}
-  - component: {fileID: 8969051280498876792}
-  - component: {fileID: 3571300888343622561}
-  - component: {fileID: 4341777693748645662}
-  - component: {fileID: -6977739582305125070}
+  - component: {fileID: 2213853507721398315}
+  - component: {fileID: 4269162750425214933}
+  - component: {fileID: 6630125250442103218}
+  - component: {fileID: 3959458183151290366}
   m_Layer: 0
-  m_Name: gold_plant_pot
+  m_Name: PotHologram
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4441354573861506473
+--- !u!4 &2213853507721398315
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2634349745532263828}
+  m_GameObject: {fileID: 8168493444782348050}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.00000003774895, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 237.723, y: 11.93, z: 80.21289}
-  m_LocalScale: {x: 30, y: 30, z: 30}
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 15, y: 15, z: 15}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &8969051280498876792
+--- !u!33 &4269162750425214933
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2634349745532263828}
-  m_Mesh: {fileID: 3081530237100437367, guid: 309538109042ec3438d4863b9c008fc5, type: 3}
---- !u!23 &3571300888343622561
+  m_GameObject: {fileID: 8168493444782348050}
+  m_Mesh: {fileID: -4530102470037191035, guid: d9ce33715b97a564287e7c44e60b2704, type: 3}
+--- !u!23 &6630125250442103218
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2634349745532263828}
+  m_GameObject: {fileID: 8168493444782348050}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -68,8 +67,8 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -8376051882776848332, guid: 309538109042ec3438d4863b9c008fc5, type: 3}
-  - {fileID: 2880698764536241793, guid: 309538109042ec3438d4863b9c008fc5, type: 3}
+  - {fileID: 2100000, guid: 5cdc5911ef1352b45b672b01403542af, type: 2}
+  - {fileID: 2100000, guid: 5cdc5911ef1352b45b672b01403542af, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -93,13 +92,13 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &4341777693748645662
+--- !u!114 &3959458183151290366
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2634349745532263828}
+  m_GameObject: {fileID: 8168493444782348050}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8225a690838b87445b4e80f4f07af260, type: 3}
@@ -107,10 +106,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WorldItem
   prefabID: 7
   textHeightOffset: 1
-  defaultInteractionSize: 0.1
+  defaultInteractionSize: 2
   ToggleInteraction: 0
   _IsOnGround: 1
-  _scriptableID: 5
+  _scriptableID: 6
   _itemData:
     rid: -2
   itemOwner: {fileID: 0}
@@ -119,25 +118,3 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
---- !u!64 &-6977739582305125070
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2634349745532263828}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 3081530237100437367, guid: 309538109042ec3438d4863b9c008fc5, type: 3}

@@ -5,13 +5,10 @@ public class Pot: Placables
 {
 
     [Header("Pot Settigns")]
-    public bool HasSeed;
-    public bool Placed;
+    public bool HasSeed;    
     protected bool Placeable;
 
     [JsonIgnore] protected PotScriptable potScriptable;
-
-    protected SeedClass seed;
 
     protected Pot() : base() { }
 
@@ -41,10 +38,13 @@ public class Pot: Placables
 
         this.HologramObject = Object.Instantiate(HologramPrefab);
         this.HologramObject.transform.SetParent(this.worldItem.transform);
-
-        this.originalscale = new Vector3(30f, 30f, 30f);
+        this.HologramObject.transform.localPosition = new(0f, 0f, 0f);
+        this.HologramObject.gameObject.SetActive(false);
+       
+        this.originalscale = new Vector3(15f, 15f, 15f);       
 
         this.potScriptable = itemScriptable as PotScriptable;
         this.placeableAreas = this.potScriptable.mask;
+        this.ignoreMask = this.potScriptable.ignoreMask;
     }
 }

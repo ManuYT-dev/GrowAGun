@@ -16,11 +16,9 @@ public class WeaponScriptable : ItemScriptable
 
     // Created on script start
     public Bullet bullet;
-    public Magazine magazine;
 
     private void OnEnable()
     {
         this.bullet = new(this.bulletDamage, this.bulletTravelDistance);
-        this.magazine = new(this.MagazineCapacity, this.MagazineBullets, this.bullet);
     }
 }

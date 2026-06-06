@@ -9,6 +9,7 @@ TagManager:
   - TPC
   - FPC
   - MainCanvas
+  - Pot
   layers:
   - Default
   - TransparentFX
@@ -23,8 +24,8 @@ TagManager:
   - Interactable
   - PlaceableArea
   - HostileNPC
-  - 
-  - 
+  - Interaction Text
+  - Plantable
   - 
   - 
   - 

@@ -48,6 +48,7 @@ public class Interactable : BaseBehaviour
             collider.isTrigger = true;
             collider.radius = this.defaultInteractionSize;
             collider.center = Vector3.zero;
+            collider.GetComponent<SphereCollider>();
         }
 
         InputHandler.Items.Interact.started += this.HandleInput;
@@ -130,7 +131,7 @@ public class Interactable : BaseBehaviour
         }
 
         this.canvasObj = new GameObject("InteractionUI_" + gameObject.name);
-        this.canvasObj.transform.SetParent(null);
+        this.canvasObj.transform.SetParent(null);        
 
         Canvas canvas = this.canvasObj.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.WorldSpace;
@@ -138,6 +139,8 @@ public class Interactable : BaseBehaviour
 
         GameObject textObj = new GameObject("PromptText");
         textObj.transform.SetParent(this.canvasObj.transform, false);
+        textObj.layer = LayerMask.NameToLayer("Interaction Text");
+
         TextMeshProUGUI text = textObj.AddComponent<TextMeshProUGUI>();
 
         TMP_FontAsset overlayFont = Resources.Load<TMP_FontAsset>("Fonts & Materials/UIOnTop");

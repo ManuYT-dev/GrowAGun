@@ -18,8 +18,14 @@ public class IDToPrefab
                     Debug.LogWarning($"[w] PrefabID of \"{prefab.name}\" not set");
                     continue;
                 }
-
-                AllPrefabs.Add(baseScript.prefabID, prefab);
+                try
+                {
+                    AllPrefabs.Add(baseScript.prefabID, prefab);
+                }
+                catch
+                {
+                    Debug.LogError($"[e] This Prefab ID is already taken. Prefab ID: \"{baseScript.prefabID}\" | Name Owner: \"{AllPrefabs[baseScript.prefabID].name}\" | Claimíng Ownership: \"{prefab.name}\"");
+                }
             }
         }
         Debug.Log("[i] IDToPrefab initialized");

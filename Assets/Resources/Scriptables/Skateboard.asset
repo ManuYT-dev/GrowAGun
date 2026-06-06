@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40f98a32538c43944808ecd06fde76eb, type: 3}
   m_Name: Skateboard
   m_EditorClassIdentifier: Assembly-CSharp::ItemScriptable
-  ScriptableID: 2
+  ScriptableID: 1
   itemType: 2
   itemName: Skateboard
   itemIcon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}

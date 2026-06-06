@@ -178,14 +178,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6788989eebb82bc44bd5a27462cf2993, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CivilianNPC
-  prefabID: 11
-  _health: 100
+  prefabID: 10
   itemSocket: {fileID: 0}
   Foot: {fileID: 0}
+  whatToShoot:
+    serializedVersion: 2
+    m_Bits: 0
   _currentItem: {fileID: 0}
+  _health: 100
   walkingSpeed: 10
+  currentPathIDX: 0
+  respawnLocation: {x: 0, y: 0, z: 0}
   walkingPath:
   - {x: 50, y: 0, z: 0}
   - {x: 50, y: 0, z: 50}
-  currentPathIDX: 0
-  respawnLocation: {x: 0, y: 0, z: 0}
+  itemPrefab: 10
+  GettingShot: 0

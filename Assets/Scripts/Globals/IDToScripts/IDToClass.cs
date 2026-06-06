@@ -14,7 +14,8 @@ static public class IDToClass
             { ItemType.Weapon, typeof(Weapon) },
             { ItemType.Skateboard, typeof(Skateboard) },
             { ItemType.Pot, typeof(Pot) },
-            { ItemType.SeedDetector, typeof(SeedDetektor) }
+            { ItemType.SeedDetector, typeof(SeedDetektor)},
+            { ItemType.Seed, typeof(SeedClass) }
         };
         Debug.Log("[i] IDToClass initialized");
     }

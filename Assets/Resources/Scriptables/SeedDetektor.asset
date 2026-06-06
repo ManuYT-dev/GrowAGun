@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee7588512b4b7dd4995768b51cbadb65, type: 3}
   m_Name: SeedDetektor
   m_EditorClassIdentifier: Assembly-CSharp::SeedDetektorScriptable
-  ScriptableID: 3
+  ScriptableID: 2
   itemType: 4
   itemName: SeedDetektor
   itemIcon: {fileID: 21300000, guid: b261804ca5062c84da8a2a4fd97e83e1, type: 3}

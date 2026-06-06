@@ -179,7 +179,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23d437684f9df7e439c3e26fabde4bae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HostileNPC
-  prefabID: 12
+  prefabID: 11
   itemSocket: {fileID: 151202114468829479}
   Foot: {fileID: 0}
   whatToShoot:
@@ -193,13 +193,13 @@ MonoBehaviour:
   walkingPath:
   - {x: -50, y: 0, z: 0}
   - {x: -50, y: 0, z: -50}
-  itemPrefab: 4
+  itemPrefab: 11
   sightRange: 15
   chaseSpeed: 12
+  waitUntilReturn: 5
   currentState: 1
   enemyType: 1
-  fireRate: 0.5
-  shootingAngle: 30
+  maxSpreadDegrees: 5
 --- !u!1 &7411205155829394810
 GameObject:
   m_ObjectHideFlags: 0

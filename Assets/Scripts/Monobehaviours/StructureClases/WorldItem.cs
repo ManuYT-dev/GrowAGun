@@ -26,6 +26,7 @@ public class WorldItem : Interactable
 
     [Header("State")]
     public bool IsEquipped { get; private set; } = false;
+    public bool Pickupable = true;
     [SerializeField] protected bool _IsOnGround = true;
     [SerializeField] private scriptableIDs _scriptableID;
 
@@ -95,12 +96,15 @@ public class WorldItem : Interactable
 
     protected override void Interact(Entity interactingEntity)
     {
-        this.itemOwner = interactingEntity;
-        this.ItemData.ItemInventory = interactingEntity.gameObject.GetComponent<Inventory>();
-        this.Pickup();
+        if (this.Pickupable)
+        {
+            this.itemOwner = interactingEntity;
+            this.ItemData.ItemInventory = interactingEntity.gameObject.GetComponent<Inventory>();
+            this.Pickup();
 
-        this.EventInteract?.Invoke(interactingEntity);
-        Debug.Log("[i] WorldItem interacted");
+            this.EventInteract?.Invoke(interactingEntity);
+            Debug.Log("[i] WorldItem interacted");
+        }        
     }
 
     public void Equip(Transform hand)
@@ -164,7 +168,7 @@ public class WorldItem : Interactable
 
     public override void ShowText(Entity entity)
     {
-        if (!this.IsOnGround) return;
+        if (!this.IsOnGround || ! this.Pickupable) return;
         base.ShowText(entity);
     }
 }

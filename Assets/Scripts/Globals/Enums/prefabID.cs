@@ -8,13 +8,28 @@ public enum PrefabID
     Cube_Seed,
     MuzzleFlash,
     Skateboard,
-    Pistol_Gun,
-    MP5_Gun,
-    red_plant_pot,
-    gold_plant_pot,
+
+    Pot_gold,
+    Pot_red,
+    Pot_blue,
     Pot_hologram,
+
     SeedDetektor,
     BaseNPC,
     CivilianNPC,
     HostileNPC,
+
+    Glock_Seed,
+    Deagle_Seed,
+    MP5_Seed,
+    Ak47_Seed,
+    M4A4_Seed,
+    AWP_Seed,
+
+    Glock_Gun,
+    Deagle_Gun,
+    MP5_Gun,
+    AK47_Gun,
+    M4A4_Gun,
+    AWP_Gun,
 }
