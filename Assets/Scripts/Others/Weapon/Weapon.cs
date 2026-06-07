@@ -1,5 +1,6 @@
 using Newtonsoft.Json;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 
@@ -9,6 +10,7 @@ public class Weapon : Item
     [Header("Weapon Settings")]
     [JsonIgnore] [SerializeField] public LayerMask hitLayers = Physics.AllLayers; // Gemini Start: Wie kann ich nach bestimmten hitLayern filtern
     [JsonIgnore] [SerializeField] protected float shootInterval;
+    [JsonIgnore][SerializeField] private Dictionary<AttachmentType, Attachment> _equipedAttachments = new();
 
     [JsonIgnore] [SerializeReference] public Magazine magazine;
     [JsonIgnore] [SerializeReference] private Transform muzzleLocation;
@@ -48,7 +50,7 @@ public class Weapon : Item
         {
             float finalInterval = this.shootInterval;
 
-            if (this.equipedAttachments.TryGetValue(AttachmentType.Muzzle, out Attachment muzzle))
+            if (this.EquipedAttachments.TryGetValue(AttachmentType.Muzzle, out Attachment muzzle))
             {
                 finalInterval *= muzzle.shootIntervalMultiplier;
             }
@@ -57,10 +59,14 @@ public class Weapon : Item
         }
     }
 
+    [JsonIgnore] public Dictionary<AttachmentType, Attachment> EquipedAttachments
+    {
+        get => this._equipedAttachments;
+        private set => _equipedAttachments = value;
+    }
+
     [JsonIgnore] public bool fullAuto { get; private set; }
     [JsonIgnore] public bool ReadyToShot => this.lastShoot + this.effectiveShootInterval <= Time.time;
-    [JsonIgnore] public Dictionary<AttachmentType, Attachment> equipedAttachments { get; private set; } = new();
-
     [JsonIgnore] private float lastShoot = float.MinValue;
     [JsonIgnore] private Object Flash;
     [JsonIgnore] private WeaponScriptable weaponScriptable;
@@ -114,7 +120,24 @@ public class Weapon : Item
 
         if (this.worldItem != null)
         {
-            this.worldItem.EventEquip += _ => this.playerHandsContainer = _;
+            this.worldItem.EventEquip += _ =>
+            {
+                this.playerHandsContainer = _;
+
+                foreach (KeyValuePair<AttachmentType, Attachment> keyValuePairs in this.EquipedAttachments)
+                {
+                    try
+                    {
+                        if (keyValuePairs.Value == null || keyValuePairs.Value.worldItem == null)
+                            continue;
+                        keyValuePairs.Value.worldItem.gameObject.SetActive(true);
+                    }
+                    catch
+                    {
+                        Debug.LogError("[e] Error while trying to activate a attachment");
+                    }
+                }
+            };
             this.worldItem.EventUnEquip += () => this.playerHandsContainer = null;
         }
 
@@ -132,7 +155,7 @@ public class Weapon : Item
             return;
         }
 
-        if (this.equipedAttachments.TryGetValue(AttachmentType.Muzzle, out Attachment muzzle))
+        if (this.EquipedAttachments.TryGetValue(AttachmentType.Muzzle, out Attachment muzzle))
         {
             bulletType.Muzzle = muzzle;
         }
@@ -174,7 +197,7 @@ public class Weapon : Item
     {
         Attachment oldAttachment = null;
 
-        if (this.equipedAttachments.ContainsKey(attachment.attachmentType))
+        if (this.EquipedAttachments.ContainsKey(attachment.attachmentType))
         {
             Debug.Log("[i] Swapping attachment of type: " + attachment.attachmentType);
             oldAttachment = this.UnequipAttachment(attachment.attachmentType);
@@ -194,7 +217,7 @@ public class Weapon : Item
         attachment.worldItem.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
         attachment.worldItem.gameObject.SetActive(true);
 
-        this.equipedAttachments[attachment.attachmentType] = attachment;
+        this.EquipedAttachments[attachment.attachmentType] = attachment;
         Debug.Log("[i] Equipped: " + attachment.ItemName);
 
         return oldAttachment;
@@ -202,9 +225,9 @@ public class Weapon : Item
 
     public Attachment UnequipAttachment(AttachmentType type)
     {
-        if (this.equipedAttachments.TryGetValue(type, out Attachment attachment))
+        if (this.EquipedAttachments.TryGetValue(type, out Attachment attachment))
         {
-            this.equipedAttachments.Remove(type);
+            this.EquipedAttachments.Remove(type);
             attachment.worldItem.transform.SetParent(null);
 
             Debug.Log($"[i] Unequipped: {attachment.ItemName} from {type} slot");
@@ -218,15 +241,16 @@ public class Weapon : Item
     public void ZoomIn()
     {
         this.isAiming = true;
+        UIMananger.ShowCrosshair(false);
 
         if (this.hipFireLocalPosition == Vector3.zero && this.playerHandsContainer != null)
         {
             this.hipFireLocalPosition = this.playerHandsContainer.localPosition;
         }
 
-        if (this.equipedAttachments == null)
+        if (this.EquipedAttachments == null)
             return;
-        if (!this.equipedAttachments.TryGetValue(AttachmentType.Sight, out Attachment sight))
+        if (!this.EquipedAttachments.TryGetValue(AttachmentType.Sight, out Attachment sight))
             return;
 
         sight.SetActiveCamera(true);
@@ -235,10 +259,11 @@ public class Weapon : Item
     public void ZoomOut()
     {
         this.isAiming = false;
+        UIMananger.ShowCrosshair(true);
 
-        if (this.equipedAttachments == null)
+        if (this.EquipedAttachments == null)
             return;
-        if (!this.equipedAttachments.TryGetValue(AttachmentType.Sight, out Attachment sight))
+        if (!this.EquipedAttachments.TryGetValue(AttachmentType.Sight, out Attachment sight))
             return;
 
         sight.SetActiveCamera(false);
@@ -249,6 +274,7 @@ public class Weapon : Item
         this.UpdateAimPosition();
     }
 
+    // Gemini start: How can i make the gun scope in with a nice effect
     public void UpdateAimPosition()
     {
         if (this.worldItem == null || !this.worldItem.IsEquipped || this.playerHandsContainer == null) return;
@@ -266,30 +292,38 @@ public class Weapon : Item
 
         if (this.isAiming)
         {
-            Transform activeAimPoint = this.scopeLocation;
+            Vector3 activeAimPointWorld = this.scopeLocation.position;
 
-            if (this.equipedAttachments != null && this.equipedAttachments.TryGetValue(AttachmentType.Sight, out Attachment sight))
+            if (this.EquipedAttachments != null && this.EquipedAttachments.TryGetValue(AttachmentType.Sight, out Attachment sight))
             {
-                Camera pipCamera = sight.worldItem.transform.GetComponentInChildren<Camera>(true);
-                if (pipCamera != null)
+                MeshRenderer[] allRenderers = sight.worldItem.transform.GetComponentsInChildren<MeshRenderer>(true);
+
+                foreach (MeshRenderer renderer in allRenderers)
                 {
-                    activeAimPoint = pipCamera.transform;
+                    string objName = renderer.gameObject.name.ToLower();
+
+                    if (objName.Contains("lens") || objName.Contains("glass") || objName.Contains("reticle"))
+                    {
+                        activeAimPointWorld = renderer.bounds.center;
+                        break;
+                    }
                 }
             }
 
-            if (activeAimPoint != null)
-            {
-                Vector3 targetScopeWorldPos = cameraTransform.TransformPoint(new Vector3(0, 0, this.aimDistanceZ));
-                Vector3 worldOffset = targetScopeWorldPos - activeAimPoint.position;
-                Vector3 targetHandsWorldPos = this.playerHandsContainer.position + worldOffset;
-                targetLocalPosition = cameraTransform.InverseTransformPoint(targetHandsWorldPos);
-            }
+            Vector3 targetScopeWorldPos = cameraTransform.TransformPoint(new Vector3(0, 0, this.aimDistanceZ));
+            Vector3 worldOffset = targetScopeWorldPos - activeAimPointWorld;
+            Vector3 targetHandsWorldPos = this.playerHandsContainer.position + worldOffset;
+
+            targetLocalPosition = cameraTransform.InverseTransformPoint(targetHandsWorldPos);
         }
 
+        // Lerp is goated it is fast at first but gets slower overtime the 3 value is a percantage
+        // value 1 = (0, 0, 0) value 2 = (8, 8, 8) value3 = 0.5 (50%) solution =  (4, 4, 4)
         this.playerHandsContainer.localPosition = Vector3.Lerp(
             this.playerHandsContainer.localPosition,
             targetLocalPosition,
             Time.deltaTime * this.aimSpeed
         );
     }
+    // Gemini end
 }

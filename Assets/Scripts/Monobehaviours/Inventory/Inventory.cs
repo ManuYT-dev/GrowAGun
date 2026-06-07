@@ -317,7 +317,6 @@ public class Inventory: BaseBehaviour
         if (Slot == 0)
             Slot = this.Hotbar.Length;
         this.currentIDX = Slot - 1;
-        this.EquipCurrentIDX();
         Debug.Log("[i] Selecting slot");
     }
 
@@ -325,7 +324,6 @@ public class Inventory: BaseBehaviour
     {
         float temp = context.ReadValue<float>();
         this.currentIDX += (int)temp;
-        this.EquipCurrentIDX();
         Debug.Log("[i] Scrolling slot");
     }
 
@@ -356,6 +354,8 @@ public class Inventory: BaseBehaviour
     {
         if (isHotbar)
         {
+            if (this.currentIDX == slotIndex)
+                this.entity.UnEquipItem();
             this.Hotbar[slotIndex] = null;
         }
         else

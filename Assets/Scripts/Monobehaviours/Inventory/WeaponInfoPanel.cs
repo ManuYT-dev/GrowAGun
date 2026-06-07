@@ -47,12 +47,12 @@ public class WeaponInfoPanel : MonoBehaviour
         this.ClearSlot(this.muzzleSlot.transform);
         this.ClearSlot(this.opticSlot.transform);
 
-        if (weapon.equipedAttachments.TryGetValue(AttachmentType.Sight, out Attachment sightData))
+        if (weapon.EquipedAttachments.TryGetValue(AttachmentType.Sight, out Attachment sightData))
         {
             this.SpawnAttachmentIcon(sightData, this.opticSlot.transform);
         }
 
-        if (weapon.equipedAttachments.TryGetValue(AttachmentType.Muzzle, out Attachment muzzleData))
+        if (weapon.EquipedAttachments.TryGetValue(AttachmentType.Muzzle, out Attachment muzzleData))
         {
             this.SpawnAttachmentIcon(muzzleData, this.muzzleSlot.transform);
         }
