@@ -30,20 +30,41 @@ public class AttachmentSlot: MonoBehaviour, IDropHandler
             return;
         }
 
-        if (this.transform.childCount == 0)
-        {
-            currentWeapon.EquipAttachment(attachment);
-            draggingItem.parentAfterDrag = this.transform;
+        // Gemini start: Add the swapping logic 
+        Attachment oldAttachment = currentWeapon.EquipAttachment(attachment);
 
+        if (oldAttachment != null)
+        {
+            DraggableItem oldUiItem = this.transform.GetComponentInChildren<DraggableItem>();
+
+            if (oldUiItem != null && draggingItem.sourceSlot != null)
+            {
+                oldUiItem.parentAfterDrag = draggingItem.sourceSlot.transform;
+                oldUiItem.transform.SetParent(draggingItem.sourceSlot.transform);
+
+                if (draggingItem.sourceSlot.inventoryBackend != null)
+                {
+                    draggingItem.sourceSlot.inventoryBackend.TryAddItemAt(
+                        oldAttachment,
+                        draggingItem.sourceSlot.isHotbar,
+                        draggingItem.sourceSlot.slotIndex
+                    );
+                }
+            }
+        }
+        else
+        {
             if (draggingItem.sourceSlot != null && draggingItem.sourceSlot.inventoryBackend != null)
             {
                 draggingItem.sourceSlot.inventoryBackend.RemoveItemFromSlot(
                     draggingItem.sourceSlot.isHotbar,
                     draggingItem.sourceSlot.slotIndex
-                    );
+                );
             }
-
-            Debug.Log("[i] Equiped a new item");
         }
+
+        draggingItem.parentAfterDrag = this.transform;
+        Debug.Log("[i] Equipped a new item");
+        // Gemini end
     }
 }

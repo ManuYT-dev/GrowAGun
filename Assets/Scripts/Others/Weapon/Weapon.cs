@@ -21,7 +21,6 @@ public class Weapon : Item
     [JsonIgnore] public bool isAiming { get; private set; }
     [JsonIgnore] private bool hasSavedHipPosition = false;
     [JsonIgnore] private Vector3 hipFireLocalPosition = Vector3.zero;
-    [JsonIgnore] private Transform fpcCameraTransform;
     [JsonIgnore] private Transform playerHandsContainer;
 
     // Class settings
@@ -171,13 +170,14 @@ public class Weapon : Item
         this.magazine.Refill(ammoCount, bulletType);
     }
 
-    public void EquipAttachment(Attachment attachment)
+    public Attachment EquipAttachment(Attachment attachment)
     {
+        Attachment oldAttachment = null;
+
         if (this.equipedAttachments.ContainsKey(attachment.attachmentType))
         {
             Debug.Log("[i] Swapping attachment of type: " + attachment.attachmentType);
-            // TODO: Add Swapping logic
-            return;
+            oldAttachment = this.UnequipAttachment(attachment.attachmentType);
         }
 
         switch (attachment.attachmentType)
@@ -196,6 +196,8 @@ public class Weapon : Item
 
         this.equipedAttachments[attachment.attachmentType] = attachment;
         Debug.Log("[i] Equipped: " + attachment.ItemName);
+
+        return oldAttachment;
     }
 
     public Attachment UnequipAttachment(AttachmentType type)

@@ -51,20 +51,33 @@ public class DropItem : BaseBehaviour, IDropHandler
             // When we pull a attachment on a weapon
             if (transformsItem.itemReference is Weapon weapon && draggingItem.itemReference is Attachment attachment)
             {
-                weapon.EquipAttachment(attachment);
-                Destroy(draggingItem.gameObject);
+                Attachment oldAttachment = weapon.EquipAttachment(attachment); Destroy(draggingItem.gameObject);
+
+                if (oldAttachment != null)
+                {
+                    if (draggingItem.sourceSlot != null && draggingItem.sourceSlot.inventoryBackend != null)
+                    {
+                        draggingItem.sourceSlot.inventoryBackend.TryAddItemAt(
+                            oldAttachment,
+                            draggingItem.sourceSlot.isHotbar,
+                            draggingItem.sourceSlot.slotIndex
+                        );
+                    }
+                }
+                else
+                {
+                    if (draggingItem.sourceSlot != null && draggingItem.sourceSlot.inventoryBackend != null)
+                    {
+                        draggingItem.sourceSlot.inventoryBackend.RemoveItemFromSlot(
+                            draggingItem.sourceSlot.isHotbar,
+                            draggingItem.sourceSlot.slotIndex
+                        );
+                    }
+                }
 
                 if (WeaponInfoPanel.Instance != null && WeaponInfoPanel.Instance.currentWeapon == weapon)
                 {
                     WeaponInfoPanel.Instance.DisplayInfo(weapon);
-                }
-
-                if (draggingItem.sourceSlot != null && draggingItem.sourceSlot.inventoryBackend != null)
-                {
-                    draggingItem.sourceSlot.inventoryBackend.RemoveItemFromSlot(
-                        draggingItem.sourceSlot.isHotbar,
-                        draggingItem.sourceSlot.slotIndex
-                    );
                 }
 
                 Debug.Log("[i] Attachment equipped via inventory drop");
