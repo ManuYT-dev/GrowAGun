@@ -132,27 +132,44 @@ public class CharacterControlMovement : BaseBehaviour
 
     private void Crouch(InputAction.CallbackContext context)
     {
+        // Target your visual 3D model specifically (ignoring the camera and inventory)
+        Transform bodyMesh = this.CharacterController.transform.Find("Capsule");
+
         if (context.performed)
         {
-            Vector3 characterHeight = this.CharacterController.transform.localScale;
-            characterHeight.y /= 2f;
-            this.CharacterController.transform.localScale = characterHeight;
+            // 1. Shrink the invisible physics collider
+            this.CharacterController.height /= 2f;
 
-            Transform weapon_handle = this.CharacterController.transform.Find("FPCamera").Find("Hand");  // Cube ist die Hand, in der der Player die Waffe h�llt. 
-            Vector3 handleHeight = weapon_handle.localScale;
-            handleHeight.y *= 2f;
-            weapon_handle.localScale = handleHeight;
+            // 2. Shrink the visual bean specifically!
+            if (bodyMesh != null)
+            {
+                bodyMesh.localScale = new Vector3(bodyMesh.localScale.x, bodyMesh.localScale.y / 2f, bodyMesh.localScale.z);
+            }
+
+            // 3. Move the camera down physically
+            Transform fpCamera = this.CharacterController.transform.Find("FPCamera");
+            if (fpCamera != null)
+            {
+                fpCamera.localPosition = new Vector3(fpCamera.localPosition.x, fpCamera.localPosition.y - 1f, fpCamera.localPosition.z);
+            }
         }
         else
         {
-            Vector3 characterHeight = this.CharacterController.transform.localScale;
-            characterHeight.y *= 2f;
-            this.CharacterController.transform.localScale = characterHeight;
+            // 1. Restore physical collider height
+            this.CharacterController.height *= 2f;
 
-            Transform weapon_handle = this.CharacterController.transform.Find("FPCamera").Find("Hand");
-            Vector3 handleHeight = weapon_handle.localScale;
-            handleHeight.y /= 2f;
-            weapon_handle.localScale = handleHeight;
+            // 2. Restore the visual bean's height
+            if (bodyMesh != null)
+            {
+                bodyMesh.localScale = new Vector3(bodyMesh.localScale.x, bodyMesh.localScale.y * 2f, bodyMesh.localScale.z);
+            }
+
+            // 3. Move the camera back up
+            Transform fpCamera = this.CharacterController.transform.Find("FPCamera");
+            if (fpCamera != null)
+            {
+                fpCamera.localPosition = new Vector3(fpCamera.localPosition.x, fpCamera.localPosition.y + 1f, fpCamera.localPosition.z);
+            }
         }
     }
 }
