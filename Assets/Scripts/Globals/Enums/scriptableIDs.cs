@@ -14,7 +14,6 @@ public enum scriptableIDs
     Pot_gold,
     Pot_red,
     Pot_blue,
-    Pot_blue,
     Pot_hologram,
 
     [Header("Seeds")]
