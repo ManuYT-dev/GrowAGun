@@ -78,15 +78,19 @@ public class Magazine
             Debug.LogWarning("Trying to reload the wrong Ammo type");
             return 0;
         }
+
+        if (ammoAmount < 0)
+            return 0;
+
         Debug.Log("[i] Ammo reloaded");
-        int reloadedAmmo = (this.AmmoLeft + ammoAmount) - this.MaxAmmo; // if it is negative more ammo is trying to be reloaded than possible
-        if (reloadedAmmo <= 0)
+        int leftoverAmmo = (this.AmmoLeft + ammoAmount) - this.MaxAmmo; // if it is negative more ammo is trying to be reloaded than possible
+        if (leftoverAmmo <= 0)
         {
             this.AmmoLeft += ammoAmount;
             return 0;
         }
 
-        this.AmmoLeft += (ammoAmount - reloadedAmmo);
-        return reloadedAmmo;
+        this.AmmoLeft += (ammoAmount - leftoverAmmo);
+        return leftoverAmmo;
     }
 }

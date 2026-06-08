@@ -5,5 +5,6 @@ using Newtonsoft.Json.Converters;
 public enum AttachmentType
 {
     Sight,
-    Muzzle
+    Muzzle,
+    Magazine
 }

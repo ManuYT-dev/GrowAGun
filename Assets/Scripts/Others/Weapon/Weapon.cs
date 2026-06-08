@@ -1,6 +1,5 @@
 using Newtonsoft.Json;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 
@@ -12,10 +11,10 @@ public class Weapon : Item
     [JsonIgnore] [SerializeField] protected float shootInterval;
     [JsonIgnore][SerializeField] private Dictionary<AttachmentType, Attachment> _equipedAttachments = new();
 
-    [JsonIgnore] [SerializeReference] public Magazine magazine;
+    [JsonIgnore] [SerializeReference] public Bullet chamber;
     [JsonIgnore] [SerializeReference] private Transform muzzleLocation;
     [JsonIgnore] [SerializeReference] private Transform scopeLocation;
-
+    
     [Header("Aiming Settings")]
     [JsonIgnore] public float aimSpeed = 10f;
     [JsonIgnore] public float aimDistanceZ = 0.2f;
@@ -26,8 +25,6 @@ public class Weapon : Item
     [JsonIgnore] private Transform playerHandsContainer;
 
     // Class settings
-
-    private int AmmoCount = -1;
 
     [JsonIgnore] public float effectiveShootInterval
     {
@@ -53,16 +50,12 @@ public class Weapon : Item
     {
         get
         {
-            return this.magazine != null ? this.magazine.AmmoLeft : -1;
-        }
-        private set
-        {
-            AmmoCount = value;
+            int chamberLoaded = this.chamber != null ? 1 : 0;
 
-            if (this.magazine != null && value != -1)
-            {
-                this.magazine = new Magazine(this.magazine.MaxAmmo, value, this.magazine.AmmoType);
-            }
+            if (this.magazine == null)
+                return chamberLoaded;
+
+            return this.magazine.AmmoLeft + chamberLoaded;
         }
     }
     [JsonIgnore] public bool fullAuto { get; private set; }
@@ -70,6 +63,7 @@ public class Weapon : Item
     [JsonIgnore] private float lastShoot = float.MinValue;
     [JsonIgnore] private Object Flash;
     [JsonIgnore] private WeaponScriptable weaponScriptable;
+    [JsonIgnore] private Magazine magazine;
 
     protected Weapon(): base() { }
 
@@ -89,9 +83,6 @@ public class Weapon : Item
 
         if (this.weaponScriptable != null)
         {
-            int startingAmmo = this.AmmoCount != -1 ? this.AmmoCount : this.weaponScriptable.MagazineBullets;
-            this.magazine = new Magazine(this.weaponScriptable.MagazineCapacity, startingAmmo, this.weaponScriptable.bullet);
-
             this.fullAuto = this.weaponScriptable.fullAuto;
             this.shootInterval = this.weaponScriptable.shootInterval;
             this.Flash = this.weaponScriptable.Flash;
@@ -145,26 +136,34 @@ public class Weapon : Item
 
     public void Shoot(Vector3 startPosition, Vector3 direction)
     {
-        if (!this.worldItem.IsEquipped) return;
-        if (!this.ReadyToShot) return;
+        if (!this.worldItem.IsEquipped)
+            return;
+        if (!this.ReadyToShot)
+            return;
 
-        if (!this.magazine.TryTakeBullet(out Bullet bulletType))
+        if (this.chamber == null)
         {
-            Debug.Log("Trying to shoot with no ammo left");
+            Debug.Log("Trying to shoot with no ammo in chamber");
             return;
         }
 
         if (this.EquipedAttachments.TryGetValue(AttachmentType.Muzzle, out Attachment muzzle))
         {
-            bulletType.Muzzle = muzzle;
+            this.chamber.Muzzle = muzzle;
         }
         else
         {
-            bulletType.Muzzle = null;
+            this.chamber.Muzzle = null;
         }
 
-        bulletType.Shoot(startPosition, direction, this.hitLayers, shootSound: this.weaponScriptable.shootSound);
+        this.chamber.Shoot(startPosition, direction, this.hitLayers, shootSound: this.weaponScriptable.shootSound);
         this.lastShoot = Time.time;
+        this.chamber = null;
+
+        if (!this.magazine.TryTakeBullet(out Bullet bulletType))
+        {
+            this.chamber = bulletType;
+        }
 
         Object.Instantiate(this.Flash, this.muzzleLocation.position, this.worldItem.transform.rotation);
         Debug.Log("[i] Bullet shot from gun");
@@ -189,7 +188,13 @@ public class Weapon : Item
 
     public void Reload(int ammoCount, Bullet bulletType)
     {
-        this.magazine.Refill(ammoCount, bulletType);
+        if (ammoCount <= 0)
+            return;
+
+        this.chamber = bulletType;
+        ammoCount--;
+
+        this.magazine?.Refill(ammoCount, bulletType);
     }
 
     public Attachment EquipAttachment(Attachment attachment)
