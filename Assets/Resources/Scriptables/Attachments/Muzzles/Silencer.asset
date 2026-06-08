@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b5c18ccf971e3a49b6d5bde6b2f8108, type: 3}
+  m_Name: Silencer
+  m_EditorClassIdentifier: Assembly-CSharp::AttachmentScriptable
+  ScriptableID: 8
+  itemType: 5
+  itemName: Silencer
+  itemIcon: {fileID: 21300000, guid: 8f9908db49759514c8eaebba70c2b41b, type: 3}
+  itemPrefab: {fileID: 1752367733997479717, guid: 104197634512a3040af07daa86886d26, type: 3}
+  maxStackSize: 1
+  Price: 0
+  isStackable: 0
+  canBeDropped: 1
+  Type: 1
+  shootIntervalMultiplier: 0.5
+  damageMultiplier: 2

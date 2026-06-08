@@ -12,7 +12,7 @@ public class HostileNPC: BaseNPC
 
     [Header("Combat Settings")]
 
-    [SerializeField] private float maxSpreadDegrees = 5f;
+    [SerializeField] private float maxSpreadDegrees = 10f;
 
     private bool returningSpawn;
     private Transform player;
@@ -215,8 +215,8 @@ public class HostileNPC: BaseNPC
 
         if (this.CurrentItem.ItemData is Weapon weapon && weapon.ReadyToShot)
         {
-            Vector3 shootStartPos = this.transform.position + Vector3.up;
-            Vector3 targetPos = this.player.position + Vector3.up;
+            Vector3 shootStartPos = this.transform.position;
+            Vector3 targetPos = this.player.position;
 
             Vector3 shootDirection = (targetPos - shootStartPos).normalized;
 

@@ -14,6 +14,7 @@ public enum scriptableIDs
     Pot_gold,
     Pot_red,
     Pot_blue,
+    Pot_blue,
     Pot_hologram,
 
     [Header("Seeds")]
@@ -31,4 +32,10 @@ public enum scriptableIDs
     AK47_Gun,
     M4A4_Gun,
     AWP_Gun,
+    
+    [Header("Attachments")]
+    Silencer,
+    Optic_A,
+    Optic_B,
+    Optic_C,
 }

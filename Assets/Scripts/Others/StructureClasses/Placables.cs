@@ -125,7 +125,7 @@ public class Placables: Item
             Vector3 point = hit.point;
             GameObject hitObject = hit.collider.gameObject;  
             
-            this.ItemInventory.RemoveItem();
+            this.ItemInventory.RemoveCurrentItem();
 
             this.worldItem.transform.position = point;
             this.worldItem.transform.localScale = this.originalscale;

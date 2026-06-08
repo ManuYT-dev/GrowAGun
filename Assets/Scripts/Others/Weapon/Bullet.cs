@@ -1,10 +1,11 @@
 using UnityEngine;
 
 [System.Serializable]
-public class Bullet
+public class Bullet: Item
 {
     public float Damage { get; private set; }
     public float MaxDistance { get; private set; }
+    public Attachment Muzzle;
 
     public Bullet(float damage, float maxDistance)
     {
@@ -34,7 +35,7 @@ public class Bullet
         {
             if (hitInfo.collider.TryGetComponent(out Entity enemy))
             {
-                enemy.TakeDamage(this.Damage);
+                enemy.TakeDamage(this.Damage * (this.Muzzle != null ? this.Muzzle.damageMultiplier : 1));
                 Debug.Log("[i] Bullet damaged target");
             }
         }

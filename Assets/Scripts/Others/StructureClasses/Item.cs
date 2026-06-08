@@ -63,7 +63,7 @@ public class Item
         }
         else
         {
-            Debug.LogError("Error: The provided ItemScriptable has no Item prefab");
+            Debug.LogError("[E]: The provided ItemScriptable has no Item prefab");
         }
     }
 

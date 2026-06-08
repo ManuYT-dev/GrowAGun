@@ -17,7 +17,4 @@ public class ItemScriptable : ScriptableObject
     public int Price;
     public bool isStackable = false;
     public bool canBeDropped = true;
-
 }
-
-
