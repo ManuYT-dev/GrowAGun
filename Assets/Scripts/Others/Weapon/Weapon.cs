@@ -94,7 +94,6 @@ public class Weapon : Item
 
             this.fullAuto = this.weaponScriptable.fullAuto;
             this.shootInterval = this.weaponScriptable.shootInterval;
-            this.magazine = this.weaponScriptable.magazine;
             this.Flash = this.weaponScriptable.Flash;
         }
         else

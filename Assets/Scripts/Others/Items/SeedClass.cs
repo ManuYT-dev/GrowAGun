@@ -128,7 +128,7 @@ public class SeedClass: Item
 
     public void GiveToPot(InputAction.CallbackContext callbackContext)
     {
-        this.ItemInventory.RemoveItem();
+        this.ItemInventory.RemoveCurrentItem();
 
         this.worldItem.transform.position = new(this.potworlditem.transform.position.x, this.potworlditem.transform.position.y + 0.174003f, this.potworlditem.transform.position.z);
         this.worldItem.transform.SetParent(this.potworlditem.transform);
