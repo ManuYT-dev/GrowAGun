@@ -189,8 +189,6 @@ MonoBehaviour:
   walkingSpeed: 10
   currentPathIDX: 0
   respawnLocation: {x: 0, y: 0, z: 0}
-  walkingPath:
-  - {x: 50, y: 0, z: 0}
-  - {x: 50, y: 0, z: 50}
+  walkingPath: []
   itemPrefab: 10
   GettingShot: 0

@@ -62,6 +62,9 @@ public class Placables: Item
         if (this.worldItem.IsEquipped)
         {
             this.worldItem.GetComponent<MeshCollider>().enabled = false;
+            this.worldItem.transform.rotation = Quaternion.identity;
+            this.worldItem.transform.localScale = this.handScale;
+
             HologramPreview();
         }
             
@@ -85,7 +88,8 @@ public class Placables: Item
             Vector3 point = hit.point;
             GameObject hitObject = hit.collider.gameObject;
 
-            this.HologramObject.transform.localRotation = Quaternion.identity;
+            this.HologramObject.transform.rotation = Quaternion.identity;
+            this.HologramObject.transform.localScale = Vector3.one;
 
             bool isInMask = (placeableAreas.value & (1 << hitObject.layer)) != 0;
 
