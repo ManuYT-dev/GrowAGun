@@ -193,8 +193,9 @@ public class MerchantClass : Interactable
         SphereCollider capsuleCollider = this.gameObject.GetComponent<SphereCollider>();
         capsuleCollider.enabled = false;
 
-        Destroy(this.gameObject.GetComponents<SphereCollider>()[1]);
-
+        SphereCollider[] colliders = this.gameObject.GetComponents<SphereCollider>();
+        if (2 <= colliders.Length)
+            Destroy(colliders[1]);
 
         hideUI();
     }

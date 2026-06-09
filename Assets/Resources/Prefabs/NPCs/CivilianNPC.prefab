@@ -186,9 +186,11 @@ MonoBehaviour:
     m_Bits: 0
   _currentItem: {fileID: 0}
   _health: 100
-  walkingSpeed: 10
+  walkingSpeed: 5
   currentPathIDX: 0
-  respawnLocation: {x: 0, y: 0, z: 0}
-  walkingPath: []
+  respawnLocation: {x: 235.6153, y: 11.01092, z: 248.86}
+  walkingPath:
+  - {x: 235.6153, y: 11.01092, z: 250.6101}
+  - {x: 231.6153, y: 11.01092, z: 230.6101}
   itemPrefab: 10
   GettingShot: 0

@@ -187,7 +187,7 @@ MonoBehaviour:
     m_Bits: 3831
   _currentItem: {fileID: 0}
   _health: 100
-  walkingSpeed: 6
+  walkingSpeed: 5
   currentPathIDX: 0
   respawnLocation: {x: 0, y: 0, z: 0}
   walkingPath:

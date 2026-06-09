@@ -6,13 +6,13 @@ public class NPC_Handler : MonoBehaviour
 {
     public static NPC_Handler Instance;
 
-    public List<GameObject> NPCs = new List<GameObject>();
+    public List<GameObject> NPCs = new();
     
     public void Initialize()
     {
         foreach(Transform path in this.transform)
         {
-            List<Vector3> points = new List<Vector3>();
+            List<Vector3> points = new();
 
             foreach (Transform point in path)
             {
@@ -63,6 +63,6 @@ public class NPC_Handler : MonoBehaviour
 
     private void Start()
     {
-        //Initialize();
+        Initialize();
     }
 }

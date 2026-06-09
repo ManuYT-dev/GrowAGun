@@ -45,6 +45,11 @@ public class BaseNPC: Entity
         this.transform.position = spawnPosition != null ? spawnPosition : this.transform.position;
         this.respawnLocation = spawnPosition;
         this.Instantiated = true;
+
+        // Force restart agent because he is like a old car
+        this.agent.enabled = false;
+        this.agent.enabled = true;
+
         Debug.Log("[i] Succesfully instantiated a new BaseNPC");
     }
 
@@ -54,7 +59,7 @@ public class BaseNPC: Entity
         this.walkingPath = paths ?? new List<Vector3>();
     }
 
-    protected virtual void Start()
+    private void Awake()
     {
         this.agent = this.GetComponent<NavMeshAgent>();
         this.rb = this.GetComponent<Rigidbody>();
@@ -64,6 +69,7 @@ public class BaseNPC: Entity
 
         this.agent.obstacleAvoidanceType = ObstacleAvoidanceType.LowQualityObstacleAvoidance; // gemini prompt: how can i increase performance when using NavMeshAgent
         this.agent.stoppingDistance = 0.5f;
+        this.agent.autoBraking = true;
 
         this.agent.speed = this.walkingSpeed;
 
