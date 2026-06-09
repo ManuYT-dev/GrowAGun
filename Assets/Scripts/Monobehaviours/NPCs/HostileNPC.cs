@@ -33,8 +33,10 @@ public class HostileNPC: BaseNPC
         }
     }
 
-    protected void Start()
+    protected override void Start()
     {
+        base.Start();
+
         if (!this.Instantiated)
             this.Instantiate(this.transform.position, this.walkingPath);
 

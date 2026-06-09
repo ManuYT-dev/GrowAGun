@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class NPC_Handler : MonoBehaviour
 {
@@ -15,6 +16,7 @@ public class NPC_Handler : MonoBehaviour
 
             foreach (Transform point in path)
             {
+
                 points.Add(point.position);
             }
 
@@ -25,10 +27,35 @@ public class NPC_Handler : MonoBehaviour
             }
 
             GameObject NPC = Object.Instantiate(NPCprefab); 
-            Vector3 spawnpoints = points[0];
+            Vector3 spawnpoint = points[0];
             points.RemoveAt(0);
 
-            NPC.transform.GetComponent<CivilianNPC>().Instantiate(spawnpoints, points);
+            NavMeshAgent agent = NPC.GetComponent<NavMeshAgent>();
+
+            if (agent != null)
+            {
+                agent.enabled = false;
+
+                if (NavMesh.SamplePosition(spawnpoint, out NavMeshHit hit, 2f, NavMesh.AllAreas))
+                {
+                    spawnpoint = hit.position + new Vector3(0f,0.99f,0f);
+                }
+                else
+                {
+                    Debug.LogWarning("Kein NavMesh in der Nähe vom Spawnpoint gefunden.");
+                    Object.Destroy(NPC);
+                    continue;
+                }
+            }
+            else
+            {
+                NPC.transform.position = spawnpoint;
+                Debug.LogWarning("NPC hat keinen NavMeshAgent.");
+            }
+
+
+            NPC.transform.GetComponent<CivilianNPC>().Instantiate(spawnpoint, points);
+            agent.enabled = true;
 
             this.NPCs.Add(NPC);
         }
@@ -36,6 +63,6 @@ public class NPC_Handler : MonoBehaviour
 
     private void Start()
     {
-        Initialize();
+        //Initialize();
     }
 }

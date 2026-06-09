@@ -54,7 +54,7 @@ public class BaseNPC: Entity
         this.walkingPath = paths ?? new List<Vector3>();
     }
 
-    protected virtual void Awake()
+    protected virtual void Start()
     {
         this.agent = this.GetComponent<NavMeshAgent>();
         this.rb = this.GetComponent<Rigidbody>();
@@ -118,7 +118,7 @@ public class BaseNPC: Entity
         yield return new WaitForSeconds(respawnAfter);
 
         GameObject newNPC = Instantiate(IDToPrefab.GetPrefab(NPC_ID));
-        newNPC.GetComponent<BaseNPC>().Instantiate(this.respawnLocation);
+        newNPC.GetComponent<BaseNPC>().Instantiate(this.respawnLocation, this.walkingPath);
         Debug.Log("[i] Finished respawning");
     }
 
