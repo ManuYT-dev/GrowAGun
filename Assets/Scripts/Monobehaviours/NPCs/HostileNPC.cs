@@ -222,7 +222,7 @@ public class HostileNPC: BaseNPC
 
             if (weapon.currentAmmoCount == 0)
             {
-                weapon.Reload(weapon.magazine.MaxAmmo, weapon.magazine.AmmoType);
+                weapon.Reload(30, new(100, 100));
             }
 
             weapon.Shoot(shootStartPos, shootDirection, this.maxSpreadDegrees);

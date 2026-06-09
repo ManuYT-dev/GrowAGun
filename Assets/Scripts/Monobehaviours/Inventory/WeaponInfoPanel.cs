@@ -36,7 +36,6 @@ public class WeaponInfoPanel : MonoBehaviour
         this.panelContainer.SetActive(true);
 
         this.weaponNameText.text = weapon.ItemName;
-        this.ammoStatsText.text = $"Ammo: {weapon.currentAmmoCount} / {weapon.magazine.MaxAmmo}";
         this.currentWeapon = weapon;
 
         this.UpdateVisualSlots(weapon);

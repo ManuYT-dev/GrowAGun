@@ -290,12 +290,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8225a690838b87445b4e80f4f07af260, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldItem
-  prefabID: 0
+  prefabID: 20
   textHeightOffset: 1
   defaultInteractionSize: 2.5
-  ToggleInteraction: 1
+  ToggleInteraction: 0
+  Pickupable: 1
   _IsOnGround: 1
-  _scriptableID: 0
+  _scriptableID: 15
   _itemData:
     rid: -2
   itemOwner: {fileID: 0}
@@ -303,4 +304,4 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: -2
-      type: {class: '', ns: '', asm: ''}
+      type: {class: , ns: , asm: }

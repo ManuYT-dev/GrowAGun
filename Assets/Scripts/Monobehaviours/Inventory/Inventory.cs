@@ -211,9 +211,9 @@ public class Inventory: BaseBehaviour
             }
             return true;
         }
-        catch
+        catch (Exception e)
         {
-            Debug.LogError("[e] Selected slot is out of bounds");
+            Debug.LogError($"[e] Error selecting slot {e}");
             return false;
         }
     }

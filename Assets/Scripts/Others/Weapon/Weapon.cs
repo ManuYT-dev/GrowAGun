@@ -1,7 +1,7 @@
 using Newtonsoft.Json;
 using System.Collections.Generic;
 using UnityEngine;
-
+using UnityEngine.Rendering;
 
 [System.Serializable]
 public class Weapon : Item
@@ -9,12 +9,12 @@ public class Weapon : Item
     [Header("Weapon Settings")]
     [JsonIgnore] [SerializeField] public LayerMask hitLayers = Physics.AllLayers; // Gemini Start: Wie kann ich nach bestimmten hitLayern filtern
     [JsonIgnore] [SerializeField] protected float shootInterval;
-    [JsonIgnore][SerializeField] private Dictionary<AttachmentType, Attachment> _equipedAttachments = new();
 
     [JsonIgnore] [SerializeReference] public Bullet chamber;
     [JsonIgnore] [SerializeReference] private Transform muzzleLocation;
     [JsonIgnore] [SerializeReference] private Transform scopeLocation;
-    
+    [JsonIgnore] [SerializeReference] private Dictionary<AttachmentType, Attachment> _equipedAttachments = new();
+
     [Header("Aiming Settings")]
     [JsonIgnore] public float aimSpeed = 10f;
     [JsonIgnore] public float aimDistanceZ = 0.2f;
@@ -26,7 +26,8 @@ public class Weapon : Item
 
     // Class settings
 
-    [JsonIgnore] public float effectiveShootInterval
+    [JsonIgnore]
+    public float effectiveShootInterval
     {
         get
         {
@@ -46,6 +47,7 @@ public class Weapon : Item
         get => this._equipedAttachments;
         private set => _equipedAttachments = value;
     }
+
     [JsonProperty] public int currentAmmoCount
     {
         get
@@ -58,6 +60,8 @@ public class Weapon : Item
             return this.magazine.AmmoLeft + chamberLoaded;
         }
     }
+
+
     [JsonIgnore] public bool fullAuto { get; private set; }
     [JsonIgnore] public bool ReadyToShot => this.lastShoot + this.effectiveShootInterval <= Time.time;
     [JsonIgnore] private float lastShoot = float.MinValue;
@@ -143,27 +147,20 @@ public class Weapon : Item
 
         if (this.chamber == null)
         {
-            Debug.Log("Trying to shoot with no ammo in chamber");
-            return;
+           if (this.magazine == null || !this.magazine.TryTakeBullet(out this.chamber))
+            {
+                Debug.Log("Trying to shoot with no ammo in chamber");
+                return;
+            }
         }
 
-        if (this.EquipedAttachments.TryGetValue(AttachmentType.Muzzle, out Attachment muzzle))
-        {
-            this.chamber.Muzzle = muzzle;
-        }
-        else
-        {
-            this.chamber.Muzzle = null;
-        }
+        this.EquipedAttachments.TryGetValue(AttachmentType.Muzzle, out Attachment Muzzle);
 
-        this.chamber.Shoot(startPosition, direction, this.hitLayers, shootSound: this.weaponScriptable.shootSound);
+        this.chamber.Shoot(startPosition, direction, this.hitLayers, Muzzle: Muzzle);
         this.lastShoot = Time.time;
         this.chamber = null;
 
-        if (!this.magazine.TryTakeBullet(out Bullet bulletType))
-        {
-            this.chamber = bulletType;
-        }
+        this.magazine.TryTakeBullet(out this.chamber);
 
         Object.Instantiate(this.Flash, this.muzzleLocation.position, this.worldItem.transform.rotation);
         Debug.Log("[i] Bullet shot from gun");
@@ -194,12 +191,18 @@ public class Weapon : Item
         this.chamber = bulletType;
         ammoCount--;
 
-        this.magazine?.Refill(ammoCount, bulletType);
+        this.magazine?.Refill(ammoCount, this.magazine.AllowedBulletTypes[0]);
     }
 
     public Attachment EquipAttachment(Attachment attachment)
     {
         Attachment oldAttachment = null;
+
+        if (attachment.worldItem == null)
+        {
+            Debug.LogError("[e] Attachment has no WorldItem");
+            return null;
+        }
 
         if (this.EquipedAttachments.ContainsKey(attachment.attachmentType))
         {
@@ -216,6 +219,9 @@ public class Weapon : Item
             case AttachmentType.Muzzle:
                 attachment.worldItem.transform.SetParent(this.muzzleLocation);
                 break;
+            case AttachmentType.Magazine:
+                this.magazine = attachment.worldItem.ItemData is Magazine mag ? mag : null;
+                break;
         }
 
         attachment.worldItem.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
@@ -229,6 +235,13 @@ public class Weapon : Item
 
     public Attachment UnequipAttachment(AttachmentType type)
     {
+        switch (type)
+        {
+            case AttachmentType.Magazine:
+                this.magazine = null;
+                break;
+        }
+
         if (this.EquipedAttachments.TryGetValue(type, out Attachment attachment))
         {
             this.EquipedAttachments.Remove(type);

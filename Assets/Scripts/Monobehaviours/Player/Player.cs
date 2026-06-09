@@ -56,7 +56,7 @@ public class Player : Entity
         InputHandler.Weapons.Reload.performed += _ =>
         {
             if (this.CurrentItem != null && this.CurrentItem.ItemData is Weapon weapon)
-                weapon.Reload(weapon.magazine.MaxAmmo, weapon.magazine.AmmoType);
+                weapon.Reload(30, new(100, 100));
         };
 
         // Shooting

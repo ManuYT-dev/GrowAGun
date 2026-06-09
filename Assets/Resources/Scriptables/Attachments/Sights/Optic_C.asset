@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b5c18ccf971e3a49b6d5bde6b2f8108, type: 3}
   m_Name: Optic_C
   m_EditorClassIdentifier: Assembly-CSharp::AttachmentScriptable
-  ScriptableID: 11
+  ScriptableID: 22
   itemType: 5
   itemName: Optic_C
   itemIcon: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}

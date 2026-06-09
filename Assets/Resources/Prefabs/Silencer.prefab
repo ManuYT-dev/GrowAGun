@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2126529637987252278}
+  - component: {fileID: 2109291790742162926}
   m_Layer: 0
   m_Name: Silencer
   m_TagString: Untagged
@@ -32,6 +33,33 @@ Transform:
   - {fileID: 6641081574553735034}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2109291790742162926
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1887224983392983818}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8225a690838b87445b4e80f4f07af260, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorldItem
+  prefabID: 0
+  textHeightOffset: 1
+  defaultInteractionSize: 2
+  ToggleInteraction: 0
+  Pickupable: 1
+  _IsOnGround: 1
+  _scriptableID: 19
+  _itemData:
+    rid: -2
+  itemOwner: {fileID: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &4653861664573795413
 GameObject:
   m_ObjectHideFlags: 0
@@ -44,7 +72,6 @@ GameObject:
   - component: {fileID: 7018044110271334802}
   - component: {fileID: 8097996118864502009}
   - component: {fileID: 6956586268191651200}
-  - component: {fileID: 727228887326063038}
   m_Layer: 0
   m_Name: Cylinder
   m_TagString: Untagged
@@ -61,7 +88,7 @@ Transform:
   m_GameObject: {fileID: 4653861664573795413}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0.735, z: 3.839}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.1, y: 0.10000001, z: 0.10000001}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -147,29 +174,3 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
---- !u!114 &727228887326063038
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4653861664573795413}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8225a690838b87445b4e80f4f07af260, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WorldItem
-  prefabID: 0
-  textHeightOffset: 1
-  defaultInteractionSize: 2
-  ToggleInteraction: 0
-  _IsOnGround: 1
-  _scriptableID: 8
-  _itemData:
-    rid: -2
-  itemOwner: {fileID: 0}
-  references:
-    version: 2
-    RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }

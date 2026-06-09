@@ -1,10 +1,14 @@
+using System.Linq;
 using UnityEngine;
 
 [System.Serializable]
-public class Magazine
+public class Magazine: Attachment
 {
     public int MaxAmmo { get; private set; }
-    [SerializeReference] private int _ammoleft;
+    public float ReloadTimeMultiplier { get; private set; }
+    public Bullet CurrentBullet { get; private set; }
+    public Bullet[] AllowedBulletTypes { get; private set; }
+
     public int AmmoLeft { 
         get
         {
@@ -23,6 +27,7 @@ public class Magazine
             }
         }
     }
+
     public bool AnyAmmoLeft
     {
         get
@@ -39,14 +44,16 @@ public class Magazine
         }
     }
 
-    public Bullet AmmoType { get; private set; }
+    [SerializeField] private int _ammoleft;
 
-    public Magazine(int maxAmmo, int startAmmo, Bullet ammoType)
+    public Magazine(MagazineScriptable magazineScriptable): base(magazineScriptable)
     {
-        this.MaxAmmo = maxAmmo;
-        this.AmmoLeft = startAmmo;
-        this.AmmoType = ammoType;
-        Debug.Log("[i] New item created");
+        this.Instantiate(magazineScriptable);
+    }
+
+    public Magazine(MagazineScriptable magazineScriptable, WorldItem worldItem): base(magazineScriptable, worldItem)
+    {
+        this.Instantiate(magazineScriptable);
     }
 
     public Bullet? TakeBullet()
@@ -54,7 +61,7 @@ public class Magazine
         if (this.AnyAmmoLeft)
         {
             this.AmmoLeft -= 1;
-            return this.AmmoType;
+            return this.CurrentBullet;
         } 
         return null; 
     }
@@ -62,35 +69,48 @@ public class Magazine
     public bool TryTakeBullet(out Bullet value) // value is the Prefab of the bullet
     {
         value = this.TakeBullet();
-
-        if (value != null)
-        {
-            Debug.Log($"Bullets left: {this.AmmoLeft}");
-            return true;
-        }
-        return false;
+        return value != null;
     }
 
     public int Refill(int ammoAmount, Bullet ammoType)
     {
-        if (this.AmmoType != ammoType)
-        {
-            Debug.LogWarning("Trying to reload the wrong Ammo type");
-            return 0;
-        }
-
         if (ammoAmount < 0)
             return 0;
 
+        // If not in allowed bullets
+        if (!this.AllowedBulletTypes.Contains(ammoType))
+        {
+            Debug.LogWarning("[w] Trying to add a Bullet that doesn´t fit in the Magazine");
+            return ammoAmount;
+        }
+
+        // If currentBullet isn´t ammoType and the currentBullet is not null
+        if (this.CurrentBullet != null && this.CurrentBullet != ammoType)
+        {
+            Debug.LogWarning("[w] Trying to reload the wrong Ammo type");
+            return ammoAmount;
+        }
+
         Debug.Log("[i] Ammo reloaded");
-        int leftoverAmmo = (this.AmmoLeft + ammoAmount) - this.MaxAmmo; // if it is negative more ammo is trying to be reloaded than possible
+        this.CurrentBullet = ammoType;
+        int leftoverAmmo = (this.AmmoLeft + ammoAmount) - this.MaxAmmo; // if it is negative more ammo is trying to be reloaded than possible        this.CurrentBullet = ammoType;
+
         if (leftoverAmmo <= 0)
         {
             this.AmmoLeft += ammoAmount;
             return 0;
         }
 
-        this.AmmoLeft += (ammoAmount - leftoverAmmo);
+        this.AmmoLeft = this.MaxAmmo;
         return leftoverAmmo;
+    }
+
+    private void Instantiate(MagazineScriptable magazineScriptable)
+    {
+        this.MaxAmmo = magazineScriptable.MaxAmmo;
+        this.AmmoLeft = magazineScriptable.startingAmmo;
+        this.ReloadTimeMultiplier = magazineScriptable.reloadTimeMultiplier;
+        this.AllowedBulletTypes = magazineScriptable.allowedBulletTypes;
+        Debug.Log("[i] New item created");
     }
 }
