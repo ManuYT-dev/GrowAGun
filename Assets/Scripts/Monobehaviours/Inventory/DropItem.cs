@@ -29,11 +29,15 @@ public class DropItem : BaseBehaviour, IDropHandler
 
                     if (this.inventoryBackend != null)
                     {
-                        this.inventoryBackend.TryAddItemAt(attachment, this.isHotbar, this.slotIndex);
-                    }
+                        bool success = this.inventoryBackend.TryAddItemAt(attachment, this.isHotbar, this.slotIndex);
 
-                    Destroy(draggingItem.gameObject);
-                    Debug.Log("[i] Moved attachment from weapon back to inventory");
+                        if (success)
+                        {
+                            currentWeapon.UnequipAttachment(draggingItem.sourceAttachmentSlot.acceptedType);
+                            Destroy(draggingItem.gameObject);
+                            Debug.Log("[i] Moved attachment from weapon back to inventory");
+                        }
+                    }
                 }
                 return;
             }
@@ -50,7 +54,7 @@ public class DropItem : BaseBehaviour, IDropHandler
             // When we pull a attachment on a weapon
             if (transformsItem.itemReference is Weapon weapon && draggingItem.itemReference is Attachment attachment)
             {
-                if (transformsItem.sourceSlot != null)
+                if (draggingItem.sourceSlot != null)
                 {
                     // Equip the new attachment and if a attachment was on the slot then we get it returned
                     Attachment oldAttachment = weapon.EquipAttachment(attachment);

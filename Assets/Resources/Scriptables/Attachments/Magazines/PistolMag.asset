@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86639048404216f4e92f6ca96385e254, type: 3}
   m_Name: PistolMag
   m_EditorClassIdentifier: Assembly-CSharp::MagazineScriptable
-  ScriptableID: 18
+  ScriptableID: 23
   itemType: 7
   itemName: 
   itemIcon: {fileID: 0}

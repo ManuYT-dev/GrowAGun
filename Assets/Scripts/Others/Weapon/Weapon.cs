@@ -132,7 +132,15 @@ public class Weapon : Item
                     }
                 }
             };
-            this.worldItem.EventUnEquip += () => this.playerHandsContainer = null;
+            this.worldItem.EventUnEquip += () =>
+            {
+                this.ZoomOut();
+
+                if (this.hasSavedHipPosition && this.playerHandsContainer != null)
+                    this.playerHandsContainer.localPosition = this.hipFireLocalPosition;
+
+                this.playerHandsContainer = null;
+            };
         }
 
         Debug.Log("[i] New weapon created");
@@ -160,7 +168,7 @@ public class Weapon : Item
         this.lastShoot = Time.time;
         this.chamber = null;
 
-        this.magazine.TryTakeBullet(out this.chamber);
+        this.magazine?.TryTakeBullet(out this.chamber);
 
         Object.Instantiate(this.Flash, this.muzzleLocation.position, this.worldItem.transform.rotation);
         Debug.Log("[i] Bullet shot from gun");
@@ -277,13 +285,12 @@ public class Weapon : Item
     {
         this.isAiming = false;
         UIMananger.ShowCrosshair(true);
-
+        
         if (this.EquipedAttachments == null)
             return;
-        if (!this.EquipedAttachments.TryGetValue(AttachmentType.Sight, out Attachment sight))
-            return;
 
-        sight.SetActiveCamera(false);
+        if (this.EquipedAttachments.TryGetValue(AttachmentType.Sight, out Attachment sight))
+            sight.SetActiveCamera(false);
     }
 
     protected override void OnUpdate()
