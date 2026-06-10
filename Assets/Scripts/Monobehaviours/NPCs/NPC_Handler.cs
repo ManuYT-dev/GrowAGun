@@ -22,7 +22,7 @@ public class NPC_Handler : MonoBehaviour
 
             if (!IDToPrefab.TryGetPrefab(PrefabID.CivilianNPC, out GameObject NPCprefab))
             {
-                Debug.LogWarning("[w] pot_hologram is null");
+                Debug.LogWarning("[w] NPC is null");
                 return;
             }
 

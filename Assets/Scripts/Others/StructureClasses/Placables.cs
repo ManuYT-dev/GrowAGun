@@ -108,7 +108,7 @@ public class Placables: Item
             }
 
             float ySize = HologramObject.GetComponent<Renderer>().bounds.size.y;
-            HologramObject.transform.position = point;
+            this.HologramObject.transform.position = point;
         }
         else
         {
