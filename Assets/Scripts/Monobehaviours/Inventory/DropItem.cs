@@ -29,18 +29,21 @@ public class DropItem : BaseBehaviour, IDropHandler
 
                     if (this.inventoryBackend != null)
                     {
-                        this.inventoryBackend.TryAddItemAt(attachment, this.isHotbar, this.slotIndex);
-                    }
+                        bool success = this.inventoryBackend.TryAddItemAt(attachment, this.isHotbar, this.slotIndex);
 
-                    Destroy(draggingItem.gameObject);
-                    Debug.Log("[i] Moved attachment from weapon back to inventory");
+                        if (success)
+                        {
+                            currentWeapon.UnequipAttachment(draggingItem.sourceAttachmentSlot.acceptedType);
+                            Destroy(draggingItem.gameObject);
+                            Debug.Log("[i] Moved attachment from weapon back to inventory");
+                        }
+                    }
                 }
                 return;
             }
 
             draggingItem.parentAfterDrag = this.transform;
         }
-
         else
         {
             DraggableItem transformsItem = this.transform.GetComponentInChildren<DraggableItem>();
@@ -51,40 +54,89 @@ public class DropItem : BaseBehaviour, IDropHandler
             // When we pull a attachment on a weapon
             if (transformsItem.itemReference is Weapon weapon && draggingItem.itemReference is Attachment attachment)
             {
-                Attachment oldAttachment = weapon.EquipAttachment(attachment); Destroy(draggingItem.gameObject);
-
-                if (oldAttachment != null)
+                if (draggingItem.sourceSlot != null)
                 {
-                    if (draggingItem.sourceSlot != null && draggingItem.sourceSlot.inventoryBackend != null)
+                    // Equip the new attachment and if a attachment was on the slot then we get it returned
+                    Attachment oldAttachment = weapon.EquipAttachment(attachment);
+
+                    if (oldAttachment != null)
                     {
-                        draggingItem.sourceSlot.inventoryBackend.TryAddItemAt(
-                            oldAttachment,
-                            draggingItem.sourceSlot.isHotbar,
-                            draggingItem.sourceSlot.slotIndex
-                        );
+                        if (draggingItem.sourceSlot.inventoryBackend != null)
+                        {
+                            // Clear the slot
+                            draggingItem.sourceSlot.inventoryBackend.RemoveItemFromSlot(
+                                draggingItem.sourceSlot.isHotbar,
+                                draggingItem.sourceSlot.slotIndex
+                            );
+
+                            // Put old weapon attachment in slot
+                            draggingItem.sourceSlot.inventoryBackend.TryAddItemAt(
+                                oldAttachment,
+                                draggingItem.sourceSlot.isHotbar,
+                                draggingItem.sourceSlot.slotIndex
+                            );
+                        }
                     }
-                }
-                else
-                {
-                    if (draggingItem.sourceSlot != null && draggingItem.sourceSlot.inventoryBackend != null)
+                    else
                     {
-                        draggingItem.sourceSlot.inventoryBackend.RemoveItemFromSlot(
-                            draggingItem.sourceSlot.isHotbar,
-                            draggingItem.sourceSlot.slotIndex
-                        );
+                        // We remove the item from the inventory because we put it on a gun
+                        if (draggingItem.sourceSlot.inventoryBackend != null)
+                        {
+                            draggingItem.sourceSlot.inventoryBackend.RemoveItemFromSlot(
+                                draggingItem.sourceSlot.isHotbar,
+                                draggingItem.sourceSlot.slotIndex
+                            );
+                        }
                     }
+
+                    // We destroy the ui object to not have duplicates
+                    Destroy(draggingItem.gameObject);
+
+                    if (WeaponInfoPanel.Instance != null && WeaponInfoPanel.Instance.currentWeapon == weapon)
+                    {
+                        WeaponInfoPanel.Instance.DisplayInfo(weapon);
+                    }
+
+                    Debug.Log("[i] Attachment equipped via inventory drop");
+                    return;
                 }
 
-                if (WeaponInfoPanel.Instance != null && WeaponInfoPanel.Instance.currentWeapon == weapon)
+                // If the item comes from a attachment slot
+                if (draggingItem.sourceAttachmentSlot != null)
                 {
-                    WeaponInfoPanel.Instance.DisplayInfo(weapon);
-                }
+                    Weapon activeWeapon = WeaponInfoPanel.Instance.currentWeapon;
 
-                Debug.Log("[i] Attachment equipped via inventory drop");
-                return;
+                    if (activeWeapon != null)
+                    {
+                        // Unequip the attachment from the UI (Selected gun)
+                        activeWeapon.UnequipAttachment(draggingItem.sourceAttachmentSlot.acceptedType);
+
+                        // Equip the Attachment on the new gun we are pulling the attachment on
+                        Attachment oldAttachment = weapon.EquipAttachment(attachment);
+
+                        if (oldAttachment != null)
+                        {
+                            // If we had a attachment on the gun we swap them
+                            activeWeapon.EquipAttachment(oldAttachment);
+                        }
+                    }
+
+                    Destroy(draggingItem.gameObject);
+
+                    if (WeaponInfoPanel.Instance != null)
+                    {
+                        Weapon currentUIWeapon = WeaponInfoPanel.Instance.currentWeapon;
+
+                        if (currentUIWeapon == weapon || currentUIWeapon == activeWeapon)
+                            WeaponInfoPanel.Instance.DisplayInfo(WeaponInfoPanel.Instance.currentWeapon);
+                    }
+
+                    Debug.Log("[i] Attachment swapped between weapon slot and inventory weapon");
+                    return;
+                }
             }
 
-            (transformsItem.transform.parent, draggingItem.parentAfterDrag) = (draggingItem.parentAfterDrag, transform);
+            (transformsItem.transform.parent, draggingItem.parentAfterDrag) = (draggingItem.parentAfterDrag, this.transform);
         }
 
         if (this.inventoryBackend != null && draggingItem.sourceSlot != null)
@@ -92,5 +144,6 @@ public class DropItem : BaseBehaviour, IDropHandler
             this.inventoryBackend.MoveOrSwapItem(draggingItem.sourceSlot, this);
         }
         Debug.Log("[i] Inventory item slot changed");
+        // Noch nie hab ich so viel kommentiert in einer File sei Froh Peter
     }
 }

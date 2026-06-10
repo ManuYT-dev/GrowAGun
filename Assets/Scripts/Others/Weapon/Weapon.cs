@@ -1,8 +1,7 @@
 using Newtonsoft.Json;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
-
+using UnityEngine.Rendering;
 
 [System.Serializable]
 public class Weapon : Item
@@ -10,11 +9,11 @@ public class Weapon : Item
     [Header("Weapon Settings")]
     [JsonIgnore] [SerializeField] public LayerMask hitLayers = Physics.AllLayers; // Gemini Start: Wie kann ich nach bestimmten hitLayern filtern
     [JsonIgnore] [SerializeField] protected float shootInterval;
-    [JsonIgnore][SerializeField] private Dictionary<AttachmentType, Attachment> _equipedAttachments = new();
 
-    [JsonIgnore] [SerializeReference] public Magazine magazine;
+    [JsonIgnore] [SerializeReference] public Bullet chamber;
     [JsonIgnore] [SerializeReference] private Transform muzzleLocation;
     [JsonIgnore] [SerializeReference] private Transform scopeLocation;
+    [JsonIgnore] [SerializeReference] private Dictionary<AttachmentType, Attachment> _equipedAttachments = new();
 
     [Header("Aiming Settings")]
     [JsonIgnore] public float aimSpeed = 10f;
@@ -27,9 +26,8 @@ public class Weapon : Item
 
     // Class settings
 
-    private int AmmoCount = -1;
-
-    [JsonIgnore] public float effectiveShootInterval
+    [JsonIgnore]
+    public float effectiveShootInterval
     {
         get
         {
@@ -49,27 +47,27 @@ public class Weapon : Item
         get => this._equipedAttachments;
         private set => _equipedAttachments = value;
     }
+
     [JsonProperty] public int currentAmmoCount
     {
         get
         {
-            return this.magazine != null ? this.magazine.AmmoLeft : -1;
-        }
-        private set
-        {
-            AmmoCount = value;
+            int chamberLoaded = this.chamber != null ? 1 : 0;
 
-            if (this.magazine != null && value != -1)
-            {
-                this.magazine = new Magazine(this.magazine.MaxAmmo, value, this.magazine.AmmoType);
-            }
+            if (this.magazine == null)
+                return chamberLoaded;
+
+            return this.magazine.AmmoLeft + chamberLoaded;
         }
     }
+
+
     [JsonIgnore] public bool fullAuto { get; private set; }
     [JsonIgnore] public bool ReadyToShot => this.lastShoot + this.effectiveShootInterval <= Time.time;
     [JsonIgnore] private float lastShoot = float.MinValue;
     [JsonIgnore] private Object Flash;
     [JsonIgnore] private WeaponScriptable weaponScriptable;
+    [JsonIgnore] private Magazine magazine;
 
     protected Weapon(): base() { }
 
@@ -89,9 +87,6 @@ public class Weapon : Item
 
         if (this.weaponScriptable != null)
         {
-            int startingAmmo = this.AmmoCount != -1 ? this.AmmoCount : this.weaponScriptable.MagazineBullets;
-            this.magazine = new Magazine(this.weaponScriptable.MagazineCapacity, startingAmmo, this.weaponScriptable.bullet);
-
             this.fullAuto = this.weaponScriptable.fullAuto;
             this.shootInterval = this.weaponScriptable.shootInterval;
             this.Flash = this.weaponScriptable.Flash;
@@ -137,7 +132,15 @@ public class Weapon : Item
                     }
                 }
             };
-            this.worldItem.EventUnEquip += () => this.playerHandsContainer = null;
+            this.worldItem.EventUnEquip += () =>
+            {
+                this.ZoomOut();
+
+                if (this.hasSavedHipPosition && this.playerHandsContainer != null)
+                    this.playerHandsContainer.localPosition = this.hipFireLocalPosition;
+
+                this.playerHandsContainer = null;
+            };
         }
 
         Debug.Log("[i] New weapon created");
@@ -145,26 +148,27 @@ public class Weapon : Item
 
     public void Shoot(Vector3 startPosition, Vector3 direction)
     {
-        if (!this.worldItem.IsEquipped) return;
-        if (!this.ReadyToShot) return;
-
-        if (!this.magazine.TryTakeBullet(out Bullet bulletType))
-        {
-            Debug.Log("Trying to shoot with no ammo left");
+        if (!this.worldItem.IsEquipped)
             return;
+        if (!this.ReadyToShot)
+            return;
+
+        if (this.chamber == null)
+        {
+           if (this.magazine == null || !this.magazine.TryTakeBullet(out this.chamber))
+            {
+                Debug.Log("Trying to shoot with no ammo in chamber");
+                return;
+            }
         }
 
-        if (this.EquipedAttachments.TryGetValue(AttachmentType.Muzzle, out Attachment muzzle))
-        {
-            bulletType.Muzzle = muzzle;
-        }
-        else
-        {
-            bulletType.Muzzle = null;
-        }
+        this.EquipedAttachments.TryGetValue(AttachmentType.Muzzle, out Attachment Muzzle);
 
-        bulletType.Shoot(startPosition, direction, this.hitLayers, shootSound: this.weaponScriptable.shootSound);
+        this.chamber.Shoot(startPosition, direction, this.hitLayers, Muzzle: Muzzle);
         this.lastShoot = Time.time;
+        this.chamber = null;
+
+        this.magazine?.TryTakeBullet(out this.chamber);
 
         Object.Instantiate(this.Flash, this.muzzleLocation.position, this.worldItem.transform.rotation);
         Debug.Log("[i] Bullet shot from gun");
@@ -189,12 +193,24 @@ public class Weapon : Item
 
     public void Reload(int ammoCount, Bullet bulletType)
     {
-        this.magazine.Refill(ammoCount, bulletType);
+        if (ammoCount <= 0)
+            return;
+
+        this.chamber = bulletType;
+        ammoCount--;
+
+        this.magazine?.Refill(ammoCount, this.magazine.AllowedBulletTypes[0]);
     }
 
     public Attachment EquipAttachment(Attachment attachment)
     {
         Attachment oldAttachment = null;
+
+        if (attachment.worldItem == null)
+        {
+            Debug.LogError("[e] Attachment has no WorldItem");
+            return null;
+        }
 
         if (this.EquipedAttachments.ContainsKey(attachment.attachmentType))
         {
@@ -211,6 +227,9 @@ public class Weapon : Item
             case AttachmentType.Muzzle:
                 attachment.worldItem.transform.SetParent(this.muzzleLocation);
                 break;
+            case AttachmentType.Magazine:
+                this.magazine = attachment.worldItem.ItemData is Magazine mag ? mag : null;
+                break;
         }
 
         attachment.worldItem.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
@@ -224,6 +243,13 @@ public class Weapon : Item
 
     public Attachment UnequipAttachment(AttachmentType type)
     {
+        switch (type)
+        {
+            case AttachmentType.Magazine:
+                this.magazine = null;
+                break;
+        }
+
         if (this.EquipedAttachments.TryGetValue(type, out Attachment attachment))
         {
             this.EquipedAttachments.Remove(type);
@@ -259,13 +285,12 @@ public class Weapon : Item
     {
         this.isAiming = false;
         UIMananger.ShowCrosshair(true);
-
+        
         if (this.EquipedAttachments == null)
             return;
-        if (!this.EquipedAttachments.TryGetValue(AttachmentType.Sight, out Attachment sight))
-            return;
 
-        sight.SetActiveCamera(false);
+        if (this.EquipedAttachments.TryGetValue(AttachmentType.Sight, out Attachment sight))
+            sight.SetActiveCamera(false);
     }
 
     protected override void OnUpdate()

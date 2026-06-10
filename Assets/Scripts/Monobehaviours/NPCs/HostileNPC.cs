@@ -38,7 +38,7 @@ public class HostileNPC: BaseNPC
         if (!this.Instantiated)
             this.Instantiate(this.transform.position, this.walkingPath);
 
-        // Override walking speed for hostile NPC´s
+        // Override walking speed for hostile NPCï¿½s
         this.walkingSpeed = 6f;
 
         GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
@@ -225,7 +225,7 @@ public class HostileNPC: BaseNPC
 
             if (weapon.currentAmmoCount == 0)
             {
-                weapon.Reload(weapon.magazine.MaxAmmo, weapon.magazine.AmmoType);
+                weapon.Reload(30, new(100, 100));
             }
 
             weapon.Shoot(shootStartPos, shootDirection, this.maxSpreadDegrees);

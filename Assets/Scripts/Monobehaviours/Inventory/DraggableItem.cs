@@ -8,7 +8,7 @@ public class DraggableItem : BaseBehaviour, IBeginDragHandler, IDragHandler, IEn
     public Image image;
     [HideInInspector] public Transform parentAfterDrag;
 
-    [HideInInspector] public DropItem sourceSlot;
+    [HideInInspector] public DropItem sourceSlot { get; set; }
     [HideInInspector] public AttachmentSlot sourceAttachmentSlot;
 
     public Item itemReference;
@@ -20,6 +20,12 @@ public class DraggableItem : BaseBehaviour, IBeginDragHandler, IDragHandler, IEn
 
         this.sourceSlot = this.GetComponentInParent<DropItem>();
         this.sourceAttachmentSlot = this.GetComponentInParent<AttachmentSlot>();
+
+        if (this.sourceSlot == null)
+        {
+            Debug.Log("Sigma Ligma Igma Nigma GOon");
+            int t = 1;
+        }
 
         Transform canvasTransform = this.GetComponentInParent<Canvas>().rootCanvas.transform;
         this.transform.SetParent(canvasTransform);

@@ -12,6 +12,7 @@ public class WeaponInfoPanel : MonoBehaviour
 
     public AttachmentSlot opticSlot;
     public AttachmentSlot muzzleSlot;
+    public AttachmentSlot magazineSlot;
 
     [Header("Prefabs")]
     public GameObject draggableItemPrefab;
@@ -36,7 +37,6 @@ public class WeaponInfoPanel : MonoBehaviour
         this.panelContainer.SetActive(true);
 
         this.weaponNameText.text = weapon.ItemName;
-        this.ammoStatsText.text = $"Ammo: {weapon.currentAmmoCount} / {weapon.magazine.MaxAmmo}";
         this.currentWeapon = weapon;
 
         this.UpdateVisualSlots(weapon);
@@ -46,6 +46,7 @@ public class WeaponInfoPanel : MonoBehaviour
     {
         this.ClearSlot(this.muzzleSlot.transform);
         this.ClearSlot(this.opticSlot.transform);
+        this.ClearSlot(this.magazineSlot.transform);
 
         if (weapon.EquipedAttachments.TryGetValue(AttachmentType.Sight, out Attachment sightData))
         {
@@ -55,6 +56,11 @@ public class WeaponInfoPanel : MonoBehaviour
         if (weapon.EquipedAttachments.TryGetValue(AttachmentType.Muzzle, out Attachment muzzleData))
         {
             this.SpawnAttachmentIcon(muzzleData, this.muzzleSlot.transform);
+        }
+
+        if (weapon.EquipedAttachments.TryGetValue(AttachmentType.Magazine, out Attachment magazineData))
+        {
+            this.SpawnAttachmentIcon(magazineData, this.magazineSlot.transform);
         }
     }
 

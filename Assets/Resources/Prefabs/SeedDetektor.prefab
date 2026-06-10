@@ -387,6 +387,7 @@ MonoBehaviour:
   textHeightOffset: 1
   defaultInteractionSize: 2.5
   ToggleInteraction: 0
+  Pickupable: 1
   _IsOnGround: 1
   _scriptableID: 2
   _itemData:

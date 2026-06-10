@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86639048404216f4e92f6ca96385e254, type: 3}
+  m_Name: PistolMag
+  m_EditorClassIdentifier: Assembly-CSharp::MagazineScriptable
+  ScriptableID: 23
+  itemType: 7
+  itemName: 
+  itemIcon: {fileID: 0}
+  itemPrefab: {fileID: 0}
+  maxStackSize: 1
+  Price: 0
+  isStackable: 0
+  canBeDropped: 1
+  Type: 2
+  shootIntervalMultiplier: 1
+  damageMultiplier: 1
+  MaxAmmo: 30
+  startingAmmo: 30
+  reloadTimeMultiplier: 1
+  allowedBulletTypes:
+  - ShootSound: {fileID: 0}
+    HitSound: {fileID: 0}

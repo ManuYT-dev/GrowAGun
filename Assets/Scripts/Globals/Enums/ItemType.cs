@@ -10,5 +10,6 @@ public enum ItemType
     Pot,
     SeedDetector,
     Attachment,
-    Seed
+    Seed,
+    Magazine
 }
