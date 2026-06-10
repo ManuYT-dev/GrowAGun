@@ -110,7 +110,7 @@ public class WorldItem : Interactable
     public void Equip(Transform hand)
     {
         // Hand ist der Ort wo das Item sein soll/gehalten werden soll.
-        this.transform.parent = hand;
+        this.transform.SetParent(hand, true);
         this.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
         this.IsEquipped = true;
         this.IsOnGround = false;
@@ -147,7 +147,7 @@ public class WorldItem : Interactable
         this.itemOwner = null;
         this.IsOnGround = true;
         this.IsEquipped = false;
-        this.gameObject.transform.parent = null;
+        this.gameObject.transform.SetParent(null);
         this.ItemData.ItemInventory = null;
 
         this.EventDrop?.Invoke();

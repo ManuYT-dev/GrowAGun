@@ -8,9 +8,9 @@ public class CivilianNPC: BaseNPC
     [SerializeField] private bool GettingShot;
 
     private Coroutine damageTask;
-    private bool reachedEnd => walkingPath != null && walkingPath.Count == currentPathIDX;
+    private bool reachedEnd => walkingPath == null || currentPathIDX >= walkingPath.Count;
 
-    private void Start()
+    protected void Start()
     {
         if (!this.Instantiated)
             this.Instantiate(this.transform.position, this.walkingPath);
@@ -82,6 +82,12 @@ public class CivilianNPC: BaseNPC
 
     protected override void Walk()
     {
+        if (!this.agent.isOnNavMesh)
+        {
+            Debug.LogWarning("[w] Agent is not on NavMesh: " + transform.position);
+            return;
+        }
+
         base.Walk();
 
         if (!this.agent.pathPending)

@@ -38,6 +38,9 @@ public class HostileNPC: BaseNPC
         if (!this.Instantiated)
             this.Instantiate(this.transform.position, this.walkingPath);
 
+        // Override walking speed for hostile NPC´s
+        this.walkingSpeed = 6f;
+
         GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
         if (playerObj != null)
         {
@@ -194,7 +197,7 @@ public class HostileNPC: BaseNPC
                 this.currentState = AIState.Returning;
                 this.agent.speed = this.walkingSpeed;
 
-                GlobalVariables.Instance.gameManager.StartCoroutine(this.Wait());
+                GlobalVariables.Instance.gameManager.StartCoroutine(this.Wait(this.waitUntilReturn));
             }
         }
     }
