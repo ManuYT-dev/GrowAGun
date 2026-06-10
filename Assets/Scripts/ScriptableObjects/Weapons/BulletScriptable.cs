@@ -1,20 +1,16 @@
 using UnityEngine;
 
-[System.Serializable]
-public class Bullet
+[CreateAssetMenu(fileName = "BulletScriptable", menuName = "Weapon/BulletScriptable")]
+public class BulletScriptable : ScriptableObject
 {
-    public float Damage { get; private set; }
-    public float MaxDistance { get; private set; }
-    [SerializeField] private AudioDataScriptable ShootSound = null;
-    [SerializeField] private AudioDataScriptable HitSound = null;
+    public float Damage = 10f;
+    public float MaxDistance = 1000f;
 
+    public AudioDataScriptable ShootSound = null;
+    public AudioDataScriptable HitSound = null;
 
-    public Bullet(float damage, float maxDistance)
-    {
-        this.Damage = damage;
-        this.MaxDistance = maxDistance;
-        Debug.Log("[i] New bullet created");
-    }
+    public BulletID bulletID = BulletID.Null;
+    public BulletType bulletType = BulletType.Null;
 
     public void Shoot(
         Vector3 origin,
@@ -24,7 +20,7 @@ public class Bullet
         Attachment Muzzle = null)
     {
         Debug.Log("[i] Bullet was shoot");
-
+        
         if (AudioManager.instance != null && this.ShootSound != null)
             AudioManager.instance.PlaySound(this.ShootSound);
 
@@ -43,6 +39,7 @@ public class Bullet
         Debug.DrawRay(origin, direction * this.MaxDistance, Color.black, 2f);
     }
 
+    #region privates
     private void HandleHit(Entity enemy, Attachment Muzzle = null)
     {
         float damageMultiplier = Muzzle != null ? Muzzle.damageMultiplier : 1;
@@ -53,4 +50,10 @@ public class Bullet
 
         Debug.Log("[i] Bullet damaged target");
     }
+
+    private void DrawShoot()
+    {
+
+    }
+    #endregion
 }

@@ -223,10 +223,10 @@ public class HostileNPC: BaseNPC
 
             Vector3 shootDirection = (targetPos - shootStartPos).normalized;
 
-            if (weapon.currentAmmoCount == 0)
-            {
-                weapon.Reload(30, new(100, 100));
-            }
+            //if (weapon.currentAmmoCount == 0)
+            //{
+            //    weapon.Reload(30, weapon.);
+            //}
 
             weapon.Shoot(shootStartPos, shootDirection, this.maxSpreadDegrees);
         }

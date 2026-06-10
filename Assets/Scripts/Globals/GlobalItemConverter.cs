@@ -38,7 +38,7 @@ public class GlobalItemConverter : JsonConverter
             return null;
         }
 
-        scriptableIDs id = TokenID.ToObject<scriptableIDs>();
+        scriptableID id = TokenID.ToObject<scriptableID>();
         Item freshItem = IDToClass.CreateItem(id);
 
         JsonSerializer localSerializer = new JsonSerializer();

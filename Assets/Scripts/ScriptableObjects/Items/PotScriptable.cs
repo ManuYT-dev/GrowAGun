@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "PotScriptable", menuName = "Scriptable Objects/PotScriptable")]
+[CreateAssetMenu(fileName = "PotScriptable", menuName = "Inventory/PotScriptable")]
 public class PotScriptable : ItemScriptable
 {
     [SerializeField] public LayerMask mask;

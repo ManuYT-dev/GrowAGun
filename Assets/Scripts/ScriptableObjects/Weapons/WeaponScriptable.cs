@@ -15,10 +15,5 @@ public class WeaponScriptable : ItemScriptable
     public AudioDataScriptable reloadSound;
 
     // Created on script start
-    public Bullet bullet;
-
-    private void OnEnable()
-    {
-        this.bullet = new(this.bulletDamage, this.bulletTravelDistance);
-    }
+    public BulletScriptable bullet;
 }

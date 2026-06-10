@@ -6,8 +6,8 @@ public class Magazine: Attachment
 {
     public int MaxAmmo { get; private set; }
     public float ReloadTimeMultiplier { get; private set; }
-    public Bullet CurrentBullet { get; private set; }
-    public Bullet[] AllowedBulletTypes { get; private set; }
+    public BulletScriptable CurrentBullet { get; private set; }
+    public BulletType AllowedBulletType { get; private set; }
 
     public int AmmoLeft { 
         get
@@ -56,7 +56,7 @@ public class Magazine: Attachment
         this.Instantiate(magazineScriptable);
     }
 
-    public Bullet? TakeBullet()
+    public BulletScriptable? TakeBullet()
     {
         if (this.AnyAmmoLeft)
         {
@@ -66,19 +66,19 @@ public class Magazine: Attachment
         return null; 
     }
     
-    public bool TryTakeBullet(out Bullet value) // value is the Prefab of the bullet
+    public bool TryTakeBullet(out BulletScriptable value) // value is the Prefab of the bullet
     {
         value = this.TakeBullet();
         return value != null;
     }
 
-    public int Refill(int ammoAmount, Bullet ammoType)
+    public int Refill(int ammoAmount, BulletScriptable ammoType)
     {
         if (ammoAmount < 0)
             return 0;
 
         // If not in allowed bullets
-        if (!this.AllowedBulletTypes.Contains(ammoType))
+        if (this.AllowedBulletType != ammoType.bulletType)
         {
             Debug.LogWarning("[w] Trying to add a Bullet that doesn´t fit in the Magazine");
             return ammoAmount;
@@ -110,7 +110,7 @@ public class Magazine: Attachment
         this.MaxAmmo = magazineScriptable.MaxAmmo;
         this.AmmoLeft = magazineScriptable.startingAmmo;
         this.ReloadTimeMultiplier = magazineScriptable.reloadTimeMultiplier;
-        this.AllowedBulletTypes = magazineScriptable.allowedBulletTypes;
+        this.AllowedBulletType = magazineScriptable.allowedBulletType;
         Debug.Log("[i] New item created");
     }
 }

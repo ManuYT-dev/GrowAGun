@@ -9,8 +9,9 @@ public class Weapon : Item
     [Header("Weapon Settings")]
     [JsonIgnore] [SerializeField] public LayerMask hitLayers = Physics.AllLayers; // Gemini Start: Wie kann ich nach bestimmten hitLayern filtern
     [JsonIgnore] [SerializeField] protected float shootInterval;
+    [JsonIgnore] [SerializeField] private BulletType ammoType = BulletType.Null; 
 
-    [JsonIgnore] [SerializeReference] public Bullet chamber;
+    [JsonIgnore] [SerializeReference] public BulletScriptable chamber;
     [JsonIgnore] [SerializeReference] private Transform muzzleLocation;
     [JsonIgnore] [SerializeReference] private Transform scopeLocation;
     [JsonIgnore] [SerializeReference] private Dictionary<AttachmentType, Attachment> _equipedAttachments = new();
@@ -191,7 +192,7 @@ public class Weapon : Item
         this.Shoot(position, direction);
     }
 
-    public void Reload(int ammoCount, Bullet bulletType)
+    public void Reload(int ammoCount, BulletScriptable bulletType)
     {
         if (ammoCount <= 0)
             return;
@@ -199,7 +200,7 @@ public class Weapon : Item
         this.chamber = bulletType;
         ammoCount--;
 
-        this.magazine?.Refill(ammoCount, this.magazine.AllowedBulletTypes[0]);
+        // this.magazine?.Refill(ammoCount, this.magazine.AllowedBulletType);
     }
 
     public Attachment EquipAttachment(Attachment attachment)

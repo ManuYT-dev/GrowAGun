@@ -275,13 +275,14 @@ MonoBehaviour:
   Foot: {fileID: 4378095552249910580}
   whatToShoot:
     serializedVersion: 2
-    m_Bits: 3319
+    m_Bits: 7415
   _currentItem: {fileID: 0}
   _health: 100
   slotPrefab: {fileID: 8097750565105868674, guid: 5110d07890b36574685111e2a0e95c3d, type: 3}
   hotbarUIParent: {fileID: 0}
   mainInvUIParent: {fileID: 0}
   draggableItemPrefab: {fileID: 6678441461800007496, guid: 03ed27c52bbfe7e49b5ba151a019ac8b, type: 3}
+  DeathScreen: {fileID: 0}
   inventory: {fileID: 0}
 --- !u!1 &4131859318208709593
 GameObject:

@@ -4,7 +4,7 @@ using UnityEngine;
 public class ItemScriptable : ScriptableObject
 {
     [Header("Static Info")]
-    public scriptableIDs ScriptableID = scriptableIDs.Null;
+    public scriptableID ScriptableID = scriptableID.Null;
     public ItemType itemType;
     public string itemName = "";
     public Sprite itemIcon;

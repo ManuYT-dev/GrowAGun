@@ -5,7 +5,7 @@ using Newtonsoft.Json;
 public class Item
 {
     [Header("Item Settings")]
-    public scriptableIDs ScriptableID;
+    public scriptableID ScriptableID;
     public string ItemName;
 
     public int MaxStackSize;

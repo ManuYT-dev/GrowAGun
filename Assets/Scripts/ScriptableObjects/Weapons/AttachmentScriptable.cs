@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "AttachmentScriptable", menuName = "Inventory/AttachmentScriptable")]
+[CreateAssetMenu(fileName = "AttachmentScriptable", menuName = "Weapon/AttachmentScriptable")]
 public class AttachmentScriptable : ItemScriptable
 {
     [Header("Attachment Data")]

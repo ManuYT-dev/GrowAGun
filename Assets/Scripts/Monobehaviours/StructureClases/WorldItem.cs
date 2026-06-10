@@ -28,7 +28,7 @@ public class WorldItem : Interactable
     public bool IsEquipped { get; private set; } = false;
     public bool Pickupable = true;
     [SerializeField] protected bool _IsOnGround = true;
-    [SerializeField] private scriptableIDs _scriptableID;
+    [SerializeField] private scriptableID _scriptableID;
 
     public Action EventUpdate;
     public Action<Entity> EventInteract;
@@ -43,7 +43,7 @@ public class WorldItem : Interactable
         get { return _itemData; }
         private set { _itemData = value; }
     }
-    public scriptableIDs ScriptableID
+    public scriptableID ScriptableID
     {
         get { return _scriptableID; }
         private set { _scriptableID = value; }
@@ -63,7 +63,7 @@ public class WorldItem : Interactable
 
         if (this.ItemData == null)
         {
-            if (this.ScriptableID == scriptableIDs.Null)
+            if (this.ScriptableID == scriptableID.Null)
                 throw new Exception("No Item or ItemID defined");
             this.ItemData = IDToClass.CreateItem(this.ScriptableID, this);
         }

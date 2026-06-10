@@ -3,7 +3,7 @@ using Newtonsoft.Json;
 using UnityEngine;
 
 [JsonConverter(typeof(StringEnumConverter))]
-public enum scriptableIDs
+public enum scriptableID
 {
     [Header("Other")]
     Null,
