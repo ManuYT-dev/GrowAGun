@@ -44,8 +44,9 @@ public class Placables: Item
         this.worldItem.EventDrop += () => 
         { 
             this.worldItem.GetComponent<MeshRenderer>().enabled = true;
+            this.worldItem.GetComponent<MeshCollider>().enabled = true;
             this.HologramObject.SetActive(false);
-            this.worldItem.transform.localScale = this.originalscale;
+            this.worldItem.transform.localScale = this.originalscale;         
         };
         this.worldItem.EventPickup += () => 
         { 

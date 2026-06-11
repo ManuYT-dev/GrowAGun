@@ -28,8 +28,8 @@ public class Skateboard: Item
     {
         PlayerInputsUseCases();
         this.player = GameObject.FindWithTag("Player")?.GetComponent<Entity>();
-        this.foot = player.GetComponent<Entity>().transform.Find("Foot");
-        this.hand = player.GetComponent<Entity>().transform.Find("Hand");
+        this.foot = player.Foot;
+        this.hand = player.Hand;
         Debug.Log("[i] New skateboard created");
     }
 
