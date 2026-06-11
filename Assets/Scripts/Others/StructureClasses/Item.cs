@@ -27,21 +27,31 @@ public class Item
 
     public Item(ItemScriptable itemScriptable)
     {
-        this.isProperlyInitialized = true;
-        this.SetValues(itemScriptable);
         this.CreateWorldObject();
-        if (this.worldItem != null)
-            this.worldItem.EventUpdate += OnUpdate;
+        this.Initialize(itemScriptable);
+
         Debug.Log("[i] New item created");
     }
 
     public Item(ItemScriptable itemScriptable, WorldItem worldItem)
     {
+        this.worldItem = worldItem;
+        this.Initialize(itemScriptable);
+
+        this.worldItem.EventUpdate += OnUpdate;
+
+        Debug.Log("[i] New item created");
+    }
+
+    public void Initialize(ItemScriptable itemScriptable)
+    {
         this.isProperlyInitialized = true;
         this.SetValues(itemScriptable);
-        this.worldItem = worldItem;
-        this.worldItem.EventUpdate += OnUpdate;
-        Debug.Log("[i] New item created");
+
+        if (this.worldItem != null)
+        {
+            this.worldItem.EventUpdate += OnUpdate;            
+        }
     }
 
     public void CreateWorldObject()

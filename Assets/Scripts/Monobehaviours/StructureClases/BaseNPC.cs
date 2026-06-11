@@ -29,7 +29,7 @@ public class BaseNPC: Entity
         get => _waiting;
         set
         {
-            if (this.agent != null && !this.gameObject.IsDestroyed())
+            if (this.agent != null && this.agent.isOnNavMesh)
                 this.agent.isStopped = value;
             _waiting = value;
         }

@@ -13,11 +13,14 @@ public class Player : Entity
     public Transform mainInvUIParent;
     public GameObject draggableItemPrefab;
 
-    public GameObject DeathScreen;
+    [Header("Player Parts")]
+    public GameObject Eyes;
 
     public Inventory inventory;
     private CharacterControlMovement characterControlMovement;
     private bool isShooting = false;
+
+    public GameObject DeathScreen;
 
     void Awake()
     {
@@ -28,6 +31,8 @@ public class Player : Entity
 
         this.characterControlMovement = this.gameObject.AddComponent<CharacterControlMovement>();
         this.characterControlMovement.Instantiate(true);
+
+        this.Eyes.SetActive(false);
 
         this.InitiateInputs();
 
@@ -49,6 +54,11 @@ public class Player : Entity
             if (!weapon.fullAuto)
                 this.isShooting = false;
         }
+
+        if (GlobalVariables.Instance.SkateboardUsed)
+            this.Eyes.SetActive(true);
+        else if (this.Eyes.activeSelf)
+            this.Eyes.SetActive(false);
     }
 
     private void InitiateInputs()
