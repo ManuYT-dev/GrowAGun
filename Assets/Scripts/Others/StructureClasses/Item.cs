@@ -18,7 +18,6 @@ public class Item
     [JsonIgnore] public GameObject ItemPrefab;
     [JsonIgnore] public Inventory ItemInventory;
     [JsonIgnore] public WorldItem worldItem;
-    [JsonIgnore] public Rigidbody RigidBody;
 
     private bool isProperlyInitialized;
 
@@ -28,42 +27,31 @@ public class Item
 
     public Item(ItemScriptable itemScriptable)
     {
-        this.isProperlyInitialized = true;
-        this.SetValues(itemScriptable);
         this.CreateWorldObject();
+        this.Initialize(itemScriptable);
 
-        if (this.worldItem != null)
-        {
-            this.worldItem.EventUpdate += OnUpdate;
-            if (this.worldItem.TryGetComponent(out Rigidbody rigidbody))
-            {
-                this.RigidBody = rigidbody;
-
-                this.worldItem.EventEquip += _ => { this.RigidBody.useGravity = false; this.RigidBody.freezeRotation = true; };
-                this.worldItem.EventDrop += () => { this.RigidBody.useGravity = true; this.RigidBody.freezeRotation = false; };
-            }
-        }
-            
         Debug.Log("[i] New item created");
     }
 
     public Item(ItemScriptable itemScriptable, WorldItem worldItem)
     {
-        this.isProperlyInitialized = true;
-        this.SetValues(itemScriptable);
         this.worldItem = worldItem;
+        this.Initialize(itemScriptable);
 
         this.worldItem.EventUpdate += OnUpdate;
 
-        if (this.worldItem.TryGetComponent(out Rigidbody rigidbody))
-        {
-            this.RigidBody = rigidbody;
-
-            this.worldItem.EventEquip += _ => { this.RigidBody.useGravity = false; this.RigidBody.freezeRotation = true; };
-            this.worldItem.EventDrop += () => { this.RigidBody.useGravity = true; this.RigidBody.freezeRotation = false; };
-        }
-
         Debug.Log("[i] New item created");
+    }
+
+    public void Initialize(ItemScriptable itemScriptable)
+    {
+        this.isProperlyInitialized = true;
+        this.SetValues(itemScriptable);
+
+        if (this.worldItem != null)
+        {
+            this.worldItem.EventUpdate += OnUpdate;            
+        }
     }
 
     public void CreateWorldObject()

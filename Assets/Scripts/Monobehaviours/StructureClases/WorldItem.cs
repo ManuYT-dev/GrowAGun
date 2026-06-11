@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[RequireComponent(typeof(Rigidbody))]
 public class WorldItem : Interactable
 {
     protected bool IsOnGround
@@ -67,6 +68,13 @@ public class WorldItem : Interactable
                 throw new Exception("No Item or ItemID defined");
             this.ItemData = IDToClass.CreateItem(this.ScriptableID, this);
         }
+
+        if (this.TryGetComponent(out Rigidbody rigidbody))
+        {
+            this.EventEquip += _ => { rigidbody.useGravity = false; rigidbody.constraints = RigidbodyConstraints.FreezeAll; };
+            this.EventDrop += () => { rigidbody.useGravity = true; rigidbody.constraints = RigidbodyConstraints.None; };
+        }
+
         Debug.Log("[i] WorldItem started");
     }
 
@@ -90,7 +98,8 @@ public class WorldItem : Interactable
     public void Initialize(Item itemData)
     {
         this.ItemData = itemData;
-        this.ItemData.worldItem = this;
+        this.ItemData.worldItem = this;       
+
         Debug.Log("[i] WorldItem initialized");
     }
 
