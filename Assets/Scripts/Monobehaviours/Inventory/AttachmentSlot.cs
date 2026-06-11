@@ -24,9 +24,16 @@ public class AttachmentSlot: MonoBehaviour, IDropHandler
         }
 
         Weapon currentWeapon = WeaponInfoPanel.Instance.currentWeapon;
+
         if (currentWeapon == null)
         {
             Debug.LogWarning("[w] There is currently no weapon selected can´t move item into slot");
+            return;
+        }
+
+        if (attachment is Magazine magazine && magazine.AllowedBulletType != currentWeapon.AllowedAmmoType)
+        {
+            Debug.Log("[i] Trying to equip a magazine that doesn´t fit");
             return;
         }
 

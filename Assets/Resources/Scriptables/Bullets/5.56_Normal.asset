@@ -16,3 +16,5 @@ MonoBehaviour:
   MaxDistance: 1000
   ShootSound: {fileID: 0}
   HitSound: {fileID: 0}
+  bulletID: 1
+  bulletType: 1

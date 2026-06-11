@@ -12,9 +12,11 @@ public static class GlobalSystem
         FileLogger.Init();
         Serializer.Init();
         InputHandler.Init();
+
         IDToScriptable.Init();
         IDToClass.Init();
         IDToPrefab.Init();
+        IDToBullet.Init();
 
         Application.quitting += Exit;
         Debug.Log("[i] GlobalSystem initialized and Exit listener registered.");

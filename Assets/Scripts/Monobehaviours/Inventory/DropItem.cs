@@ -54,6 +54,13 @@ public class DropItem : BaseBehaviour, IDropHandler
             // When we pull a attachment on a weapon
             if (transformsItem.itemReference is Weapon weapon && draggingItem.itemReference is Attachment attachment)
             {
+                if (attachment is Magazine magazine && magazine.AllowedBulletType != weapon.AllowedAmmoType)
+                {
+                    Debug.Log("[i] Trying to equip a magazine that doesn´t fit");
+                    return;
+                }
+
+                // if the item comes from the hotbar
                 if (draggingItem.sourceSlot != null)
                 {
                     // Equip the new attachment and if a attachment was on the slot then we get it returned

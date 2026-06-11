@@ -27,6 +27,4 @@ MonoBehaviour:
   MaxAmmo: 30
   startingAmmo: 30
   reloadTimeMultiplier: 1
-  allowedBulletTypes:
-  - ShootSound: {fileID: 0}
-    HitSound: {fileID: 0}
+  allowedBulletType: 2

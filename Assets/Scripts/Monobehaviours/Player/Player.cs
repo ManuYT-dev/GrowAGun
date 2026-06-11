@@ -55,8 +55,12 @@ public class Player : Entity
     {
         InputHandler.Weapons.Reload.performed += _ =>
         {
-            //if (this.CurrentItem != null && this.CurrentItem.ItemData is Weapon weapon)
-            //    weapon.Reload(30, new(100, 100));
+            if (this.CurrentItem != null && this.CurrentItem.ItemData is Weapon weapon)
+            {
+                BulletScriptable[] bullets = IDToBullet.GetBulletsByType(weapon.AllowedAmmoType);
+
+                weapon.Reload(30, bullets[0]);
+            }
         };
 
         // Shooting

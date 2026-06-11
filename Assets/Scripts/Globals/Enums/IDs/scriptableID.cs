@@ -37,5 +37,6 @@ public enum scriptableID
     Optic_A,
     Optic_B,
     Optic_C,
-    Magazine,
+    PistolMag,
+    RifleMag,
 }
