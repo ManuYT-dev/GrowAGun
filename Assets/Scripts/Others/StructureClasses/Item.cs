@@ -5,7 +5,7 @@ using Newtonsoft.Json;
 public class Item
 {
     [Header("Item Settings")]
-    public scriptableIDs ScriptableID;
+    public scriptableID ScriptableID;
     public string ItemName;
 
     public int MaxStackSize;
@@ -66,7 +66,7 @@ public class Item
             this.ItemPrefab = Object.Instantiate(ItemPrefab);
             if (!this.ItemPrefab.TryGetComponent(out this.worldItem))
             {
-                throw new System.Exception("Object doesn´t have WorldItem component");
+                throw new System.Exception("Object doesnï¿½t have WorldItem component");
             }
             this.worldItem.Initialize(this);
             Debug.Log("[i] New Object created");

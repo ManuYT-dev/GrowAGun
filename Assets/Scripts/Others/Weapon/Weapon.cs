@@ -1,31 +1,26 @@
 using Newtonsoft.Json;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 [System.Serializable]
 public class Weapon : Item
 {
+    #region Inspector Set Parameters
     [Header("Weapon Settings")]
     [JsonIgnore] [SerializeField] public LayerMask hitLayers = Physics.AllLayers; // Gemini Start: Wie kann ich nach bestimmten hitLayern filtern
     [JsonIgnore] [SerializeField] protected float shootInterval;
 
-    [JsonIgnore] [SerializeReference] public Bullet chamber;
+    [JsonIgnore] [SerializeReference] public BulletScriptable chamber;
     [JsonIgnore] [SerializeReference] private Transform muzzleLocation;
     [JsonIgnore] [SerializeReference] private Transform scopeLocation;
     [JsonIgnore] [SerializeReference] private Dictionary<AttachmentType, Attachment> _equipedAttachments = new();
 
     [Header("Aiming Settings")]
-    [JsonIgnore] public float aimSpeed = 10f;
-    [JsonIgnore] public float aimDistanceZ = 0.2f;
+    [JsonIgnore] [SerializeReference] public float aimSpeed = 10f;
+    [JsonIgnore] [SerializeReference] public float aimDistanceZ = 0.2f;
+    #endregion
 
-    [JsonIgnore] public bool isAiming { get; private set; }
-    [JsonIgnore] private bool hasSavedHipPosition = false;
-    [JsonIgnore] private Vector3 hipFireLocalPosition = Vector3.zero;
-    [JsonIgnore] private Transform playerHandsContainer;
-
-    // Class settings
-
+    #region Properties
     [JsonIgnore]
     public float effectiveShootInterval
     {
@@ -45,8 +40,10 @@ public class Weapon : Item
     [JsonIgnore] public Dictionary<AttachmentType, Attachment> EquipedAttachments
     {
         get => this._equipedAttachments;
-        private set => _equipedAttachments = value;
+        private set => this._equipedAttachments = value;
     }
+
+    [JsonIgnore] public BulletType AllowedAmmoType {get; private set;}
 
     [JsonProperty] public int currentAmmoCount
     {
@@ -61,13 +58,22 @@ public class Weapon : Item
         }
     }
 
-
     [JsonIgnore] public bool fullAuto { get; private set; }
     [JsonIgnore] public bool ReadyToShot => this.lastShoot + this.effectiveShootInterval <= Time.time;
+    [JsonIgnore] public bool isAiming { get; private set; }
+    #endregion
+
+    #region Runtime vars
+    [JsonIgnore] private bool hasSavedHipPosition = false;
     [JsonIgnore] private float lastShoot = float.MinValue;
+    
+    [JsonIgnore] private Vector3 hipFireLocalPosition = Vector3.zero;
+
+    [JsonIgnore] private Transform playerHandsContainer;
     [JsonIgnore] private Object Flash;
     [JsonIgnore] private WeaponScriptable weaponScriptable;
-    [JsonIgnore] private Magazine magazine;
+    [JsonIgnore] [SerializeReference] private Magazine magazine;
+    #endregion
 
     protected Weapon(): base() { }
 
@@ -90,6 +96,7 @@ public class Weapon : Item
             this.fullAuto = this.weaponScriptable.fullAuto;
             this.shootInterval = this.weaponScriptable.shootInterval;
             this.Flash = this.weaponScriptable.Flash;
+            this.AllowedAmmoType = this.weaponScriptable.bulletType;
         }
         else
         {
@@ -191,15 +198,21 @@ public class Weapon : Item
         this.Shoot(position, direction);
     }
 
-    public void Reload(int ammoCount, Bullet bulletType)
+    public void Reload(int ammoCount, BulletScriptable bulletType)
     {
         if (ammoCount <= 0)
             return;
 
+        if (bulletType.bulletType != this.AllowedAmmoType)
+        {
+            Debug.LogWarning("[w] Trying to reload the wrong ammo type");
+            return;
+        }   
+
         this.chamber = bulletType;
         ammoCount--;
 
-        this.magazine?.Refill(ammoCount, this.magazine.AllowedBulletTypes[0]);
+        this.magazine?.Refill(ammoCount, bulletType);
     }
 
     public Attachment EquipAttachment(Attachment attachment)
@@ -301,10 +314,12 @@ public class Weapon : Item
     // Gemini start: How can i make the gun scope in with a nice effect
     public void UpdateAimPosition()
     {
-        if (this.worldItem == null || !this.worldItem.IsEquipped || this.playerHandsContainer == null) return;
+        if (this.worldItem == null || !this.worldItem.IsEquipped || this.playerHandsContainer == null)
+            return;
 
         Transform cameraTransform = this.playerHandsContainer.parent;
-        if (cameraTransform == null) return;
+        if (cameraTransform == null)
+            return;
 
         if (!this.hasSavedHipPosition)
         {

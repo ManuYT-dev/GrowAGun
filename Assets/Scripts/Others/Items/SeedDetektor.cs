@@ -36,7 +36,7 @@ public class SeedDetektor: Item
 
     private void Setup(ItemScriptable itemScriptable)
     {
-        if (this.ScriptableID == scriptableIDs.Null)
+        if (this.ScriptableID == scriptableID.Null)
         {
             Debug.LogWarning("[w] ScriptableID for SeedDetektor was never set");
             return;

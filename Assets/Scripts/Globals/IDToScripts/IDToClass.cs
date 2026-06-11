@@ -22,7 +22,7 @@ static public class IDToClass
         Debug.Log("[i] IDToClass initialized");
     }
 
-    static public Item CreateItem(scriptableIDs id)
+    static public Item CreateItem(scriptableID id)
     {
         ItemScriptable scriptable = IDToScriptable.GetObject(id);
         if (scriptable == null) { Debug.LogWarning("[w] Item has not ScriptableID"); return null; }
@@ -32,7 +32,7 @@ static public class IDToClass
         return (Item)Activator.CreateInstance(classType, new object[] { scriptable});
     }
 
-    static public Item CreateItem(scriptableIDs id, WorldItem item)
+    static public Item CreateItem(scriptableID id, WorldItem item)
     {
         ItemScriptable scriptable = IDToScriptable.GetObject(id);
         if (scriptable == null) { Debug.LogWarning("[w] Item has not ScriptableID"); return null; }

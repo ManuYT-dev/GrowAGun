@@ -148,14 +148,17 @@ public class HostileNPC: BaseNPC
 
         if (!this.agent.pathPending && this.agent.remainingDistance <= this.agent.stoppingDistance)
         {
-            if (this.returningSpawn)
+            if (this.returningSpawn) // Reset so he repeats the route
             {
-                GlobalVariables.Instance.gameManager.StartCoroutine(this.Respawn(PrefabID.HostileNPC, 10f));
+                this.currentPathIDX = 0;
+                this.returningSpawn = false;
+                this.agent.SetDestination(this.walkingPath[currentPathIDX]);
+                this.waitingTask = GlobalVariables.Instance.gameManager.StartCoroutine(this.Wait());
                 return;
             }
 
             this.currentPathIDX++;
-            if (this.currentPathIDX == this.walkingPath.Count)
+            if (this.currentPathIDX >= this.walkingPath.Count)
             {
                 this.returningSpawn = true;
                 this.agent.SetDestination(this.respawnLocation);
@@ -225,7 +228,13 @@ public class HostileNPC: BaseNPC
 
             if (weapon.currentAmmoCount == 0)
             {
-                weapon.Reload(30, new(100, 100));
+                BulletScriptable[] bullets = IDToBullet.GetBulletsByType(weapon.AllowedAmmoType);
+
+                if (bullets == null || bullets.Length == 0)
+                {
+                    return;
+                }
+                weapon.Reload(5000, bullets[0]);
             }
 
             weapon.Shoot(shootStartPos, shootDirection, this.maxSpreadDegrees);

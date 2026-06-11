@@ -1,7 +1,6 @@
 using Newtonsoft.Json;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 // Gemini: Rework my GlobalVariables so that they show up in the inspector
 public class GlobalVariables : BaseBehaviour
