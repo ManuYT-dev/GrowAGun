@@ -15,7 +15,7 @@ public class UIWeaponManager : MonoBehaviour
 
         if (this.TextAmmoStats != null)
         {
-            this.TextAmmoStats.text = $"Ammo: {activeWeapon.MaxAmmo}/{activeWeapon.currentAmmoCount}";
+            this.TextAmmoStats.text = $"Ammo: {activeWeapon.currentAmmoCount}/{activeWeapon.MaxAmmo}";
 
             int halfAmmo = Mathf.FloorToInt(activeWeapon.MaxAmmo / 2);
             if (halfAmmo < activeWeapon.currentAmmoCount)

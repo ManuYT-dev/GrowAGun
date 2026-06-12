@@ -1,8 +1,8 @@
 using UnityEngine;
 
-public class UIMananger : MonoBehaviour
+public class UIManager : MonoBehaviour
 {
-    public static UIMananger Instance;
+    public static UIManager Instance;
     public GameObject Crosshair;
     public GameObject UiWeaponObjPrefab;
     public UIWeaponManager UIweaponManager;
@@ -31,19 +31,19 @@ public class UIMananger : MonoBehaviour
 
     public static void ShowCrosshair(bool show)
     {
-        if (UIMananger.Instance == null)
+        if (UIManager.Instance == null)
         {
             Debug.LogWarning("[w] There is no Instance of UIManager");
             return;
         }
 
-        if (UIMananger.Instance.Crosshair == null)
+        if (UIManager.Instance.Crosshair == null)
         {
             Debug.LogWarning("[w] There is no Crosshair set in UIManager");
             return;
         }
 
-        UIMananger.Instance.Crosshair.SetActive(show);
+        UIManager.Instance.Crosshair.SetActive(show);
     }
 
 }

@@ -58,6 +58,7 @@ public class Weapon : Item
 
     [JsonIgnore] public bool fullAuto { get; private set; }
     [JsonIgnore] public bool ReadyToShot => this.lastShoot + this.effectiveShootInterval <= Time.time;
+    [JsonIgnore] public bool HeldByPlayer => this.worldItem != null ? this.worldItem.ItemOwner is Player : false;
     [JsonIgnore] public int MaxAmmo => (this.magazine?.MaxAmmo ?? 0) + 1; // +1 for the chamber
     [JsonIgnore] public bool isAiming { get; private set; }
     [JsonIgnore] public BulletType AllowedAmmoType { get; private set; }
@@ -148,6 +149,9 @@ public class Weapon : Item
 
         this.magazine?.TryTakeBullet(out this.chamber);
 
+        if (this.HeldByPlayer)
+            UIManager.Instance.UIweaponManager.UpdateTextDesigns(this);
+
         Object.Instantiate(this.Flash, this.muzzleLocation.position, this.worldItem.transform.rotation);
         Debug.Log("[i] Bullet shot from gun");
     }
@@ -167,7 +171,6 @@ public class Weapon : Item
         // Gemini end
 
         this.Shoot(position, direction);
-        UIMananger.Instance.UIweaponManager.UpdateTextDesigns(this);
     }
 
     public void Reload(int ammoCount, BulletScriptable bulletType)
@@ -185,7 +188,8 @@ public class Weapon : Item
         ammoCount--;
 
         this.magazine?.Refill(ammoCount, bulletType);
-        UIMananger.Instance.UIweaponManager.UpdateTextDesigns(this);
+        if (this.HeldByPlayer)
+            UIManager.Instance.UIweaponManager.UpdateTextDesigns(this);
     }
 
     public Attachment EquipAttachment(Attachment attachment)
@@ -215,6 +219,8 @@ public class Weapon : Item
                 break;
             case AttachmentType.Magazine:
                 this.magazine = attachment.worldItem.ItemData is Magazine mag ? mag : null;
+                if (this.HeldByPlayer)
+                    UIManager.Instance.UIweaponManager.UpdateTextDesigns(this);
                 break;
         }
 
@@ -252,7 +258,9 @@ public class Weapon : Item
     public void ZoomIn()
     {
         this.isAiming = true;
-        UIMananger.ShowCrosshair(false);
+
+        if (this.HeldByPlayer)
+            UIManager.ShowCrosshair(false);
 
         if (this.hipFireLocalPosition == Vector3.zero && this.playerHandsContainer != null)
         {
@@ -270,7 +278,9 @@ public class Weapon : Item
     public void ZoomOut()
     {
         this.isAiming = false;
-        UIMananger.ShowCrosshair(true);
+
+        if (this.HeldByPlayer)
+            UIManager.ShowCrosshair(true);
         
         if (this.EquipedAttachments == null)
             return;
@@ -360,19 +370,28 @@ public class Weapon : Item
                     }
                 }
 
-                UIMananger.Instance.UIweaponManager.UpdateTextDesigns(this);
-                UIMananger.Instance.UIweaponManager.SetUIVisibility(true);
+                if (this.HeldByPlayer)
+                {
+                    UIManager.Instance.UIweaponManager.UpdateTextDesigns(this);
+                    UIManager.Instance.UIweaponManager.SetUIVisibility(true);
+                }
             };
-            this.worldItem.EventUnEquip += () =>
-            {
-                this.ZoomOut();
 
-                if (this.hasSavedHipPosition && this.playerHandsContainer != null)
-                    this.playerHandsContainer.localPosition = this.hipFireLocalPosition;
-
-                UIMananger.Instance.UIweaponManager.SetUIVisibility(true);
-                this.playerHandsContainer = null;
-            };
+            this.worldItem.EventUnEquip += () => Cancel();
+            this.worldItem.EventDrop += () => Cancel();
         }
+    }
+
+    private void Cancel()
+    {
+        this.ZoomOut();
+
+        if (this.hasSavedHipPosition && this.playerHandsContainer != null)
+            this.playerHandsContainer.localPosition = this.hipFireLocalPosition;
+
+        if (this.HeldByPlayer)
+            UIManager.Instance.UIweaponManager.SetUIVisibility(false);
+        
+        this.playerHandsContainer = null;
     }
 }
