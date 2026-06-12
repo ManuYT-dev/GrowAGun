@@ -43,8 +43,6 @@ public class Weapon : Item
         private set => this._equipedAttachments = value;
     }
 
-    [JsonIgnore] public BulletType AllowedAmmoType {get; private set;}
-
     [JsonProperty] public int currentAmmoCount
     {
         get
@@ -60,7 +58,10 @@ public class Weapon : Item
 
     [JsonIgnore] public bool fullAuto { get; private set; }
     [JsonIgnore] public bool ReadyToShot => this.lastShoot + this.effectiveShootInterval <= Time.time;
+    [JsonIgnore] public int MaxAmmo => (this.magazine?.MaxAmmo ?? 0) + 1; // +1 for the chamber
     [JsonIgnore] public bool isAiming { get; private set; }
+    [JsonIgnore] public BulletType AllowedAmmoType { get; private set; }
+
     #endregion
 
     #region Runtime vars
@@ -119,37 +120,7 @@ public class Weapon : Item
                 throw new System.Exception("Weapons ScopeLocation is null");
         }
 
-        if (this.worldItem != null)
-        {
-            this.worldItem.EventEquip += _ =>
-            {
-                this.playerHandsContainer = _;
-
-                foreach (KeyValuePair<AttachmentType, Attachment> keyValuePairs in this.EquipedAttachments)
-                {
-                    try
-                    {
-                        if (keyValuePairs.Value == null || keyValuePairs.Value.worldItem == null)
-                            continue;
-                        keyValuePairs.Value.worldItem.gameObject.SetActive(true);
-                    }
-                    catch
-                    {
-                        Debug.LogError("[e] Error while trying to activate a attachment");
-                    }
-                }
-            };
-            this.worldItem.EventUnEquip += () =>
-            {
-                this.ZoomOut();
-
-                if (this.hasSavedHipPosition && this.playerHandsContainer != null)
-                    this.playerHandsContainer.localPosition = this.hipFireLocalPosition;
-
-                this.playerHandsContainer = null;
-            };
-        }
-
+        this.InitializeEvents();
         Debug.Log("[i] New weapon created");
     }
 
@@ -196,6 +167,7 @@ public class Weapon : Item
         // Gemini end
 
         this.Shoot(position, direction);
+        UIMananger.Instance.UIweaponManager.UpdateTextDesigns(this);
     }
 
     public void Reload(int ammoCount, BulletScriptable bulletType)
@@ -213,6 +185,7 @@ public class Weapon : Item
         ammoCount--;
 
         this.magazine?.Refill(ammoCount, bulletType);
+        UIMananger.Instance.UIweaponManager.UpdateTextDesigns(this);
     }
 
     public Attachment EquipAttachment(Attachment attachment)
@@ -365,4 +338,41 @@ public class Weapon : Item
         );
     }
     // Gemini end
+    private void InitializeEvents()
+    {
+        if (this.worldItem != null)
+        {
+            this.worldItem.EventEquip += _ =>
+            {
+                this.playerHandsContainer = _;
+
+                foreach (KeyValuePair<AttachmentType, Attachment> keyValuePairs in this.EquipedAttachments)
+                {
+                    try
+                    {
+                        if (keyValuePairs.Value == null || keyValuePairs.Value.worldItem == null)
+                            continue;
+                        keyValuePairs.Value.worldItem.gameObject.SetActive(true);
+                    }
+                    catch
+                    {
+                        Debug.LogError("[e] Error while trying to activate a attachment");
+                    }
+                }
+
+                UIMananger.Instance.UIweaponManager.UpdateTextDesigns(this);
+                UIMananger.Instance.UIweaponManager.SetUIVisibility(true);
+            };
+            this.worldItem.EventUnEquip += () =>
+            {
+                this.ZoomOut();
+
+                if (this.hasSavedHipPosition && this.playerHandsContainer != null)
+                    this.playerHandsContainer.localPosition = this.hipFireLocalPosition;
+
+                UIMananger.Instance.UIweaponManager.SetUIVisibility(true);
+                this.playerHandsContainer = null;
+            };
+        }
+    }
 }
