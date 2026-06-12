@@ -8,9 +8,15 @@ public class NPC_Handler : MonoBehaviour
 
     public List<GameObject> NPCs = new();
     
-    public void Initialize()
+    public void Initialize(PrefabID NPCKind)
     {
-        foreach(Transform path in this.transform)
+        string pathOBJ = "EnemyPath";
+        if (NPCKind == PrefabID.CivilianNPC)
+        {
+            pathOBJ = "FriendlyPath";
+        }            
+
+        foreach(Transform path in this.transform.Find(pathOBJ))
         {
             List<Vector3> points = new();
 
@@ -20,13 +26,16 @@ public class NPC_Handler : MonoBehaviour
                 points.Add(point.position);
             }
 
-            if (!IDToPrefab.TryGetPrefab(PrefabID.CivilianNPC, out GameObject NPCprefab))
+            if (!IDToPrefab.TryGetPrefab(NPCKind, out GameObject NPCprefab))
             {
                 Debug.LogWarning("[w] NPC is null");
                 return;
             }
+            
+            GameObject NPC = Object.Instantiate(NPCprefab);
+            if (NPCKind == PrefabID.HostileNPC)
+                NPC.GetComponent<HostileNPC>().itemPrefab = PrefabID.Glock_Gun;
 
-            GameObject NPC = Object.Instantiate(NPCprefab); 
             Vector3 spawnpoint = points[0];
             points.RemoveAt(0);
 
@@ -53,8 +62,11 @@ public class NPC_Handler : MonoBehaviour
                 Debug.LogWarning("NPC hat keinen NavMeshAgent.");
             }
 
+            if (NPCKind == PrefabID.CivilianNPC)
+                NPC.transform.GetComponent<CivilianNPC>().Instantiate(spawnpoint, points);
+            else
+                NPC.transform.GetComponent<HostileNPC>().Instantiate(spawnpoint, points);
 
-            NPC.transform.GetComponent<CivilianNPC>().Instantiate(spawnpoint, points);
             agent.enabled = true;
 
             this.NPCs.Add(NPC);
@@ -63,6 +75,7 @@ public class NPC_Handler : MonoBehaviour
 
     private void Start()
     {
-        Initialize();
+        Initialize(PrefabID.HostileNPC);
+        Initialize(PrefabID.CivilianNPC);
     }
 }

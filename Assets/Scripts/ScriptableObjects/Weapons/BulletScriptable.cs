@@ -31,7 +31,7 @@ public class BulletScriptable : ScriptableObject
         Ray gunRay = new(origin, direction);
         if (Physics.Raycast(gunRay, out RaycastHit hitInfo, this.MaxDistance, mask, query))
         {
-            if (hitInfo.collider.TryGetComponent(out Entity enemy))
+            if (hitInfo.collider.transform.root.TryGetComponent(out Entity enemy))
             {
                 this.HandleHit(enemy, Muzzle);
             }

@@ -4,7 +4,8 @@ public class HostileNPC: BaseNPC
 {
     [Header("Hostile Settings")]
 
-    [SerializeField] private float sightRange = 15f;
+    [SerializeField] private float shootingRange = 15f;
+    [SerializeField] private float sightRange = 30f;
     [SerializeField] private float chaseSpeed = 12f;
     [SerializeField] private float waitUntilReturn = 5f;
     [SerializeField] private AIState currentState;
@@ -33,8 +34,10 @@ public class HostileNPC: BaseNPC
         }
     }
 
-    protected void Start()
+    protected override void Start()
     {
+        base.Start();
+
         if (!this.Instantiated)
             this.Instantiate(this.transform.position, this.walkingPath);
 
@@ -105,7 +108,7 @@ public class HostileNPC: BaseNPC
 
     private void CheckLos()
     {
-        // Return if player isnt set or the distance is bigger than LOS range
+        // Return if player isnt set or the distance is bigger than LOS (Line Of Sight) range
         if (this.player == null || Vector3.Distance(this.transform.position, this.player.position) > this.sightRange)
         {
             this.HasLOS = false;
@@ -113,13 +116,20 @@ public class HostileNPC: BaseNPC
         }
 
         Vector3 startPoint = this.transform.position + Vector3.up;
-        Vector3 endPoint = this.player.position + Vector3.up;
-        
+        Vector3 endPoint = this.player.transform.Find("Main").position;
+
         // Linecast cause we already check if he is close enough
-        if (Physics.Linecast(startPoint, endPoint, out RaycastHit hitInfo, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+        if (Physics.Linecast(startPoint, endPoint, out RaycastHit hitInfo, Physics.AllLayers, QueryTriggerInteraction.Ignore))
         {
-            this.HasLOS = hitInfo.transform.CompareTag("Player");
+            this.HasLOS =
+                hitInfo.transform.CompareTag("Player") ||
+                hitInfo.transform.root.CompareTag("Player");
+
             this.Waiting = !this.HasLOS && this.Waiting;
+        }
+        else
+        {
+            Debug.DrawLine(startPoint, endPoint, Color.yellow);
         }
     }
 
@@ -178,7 +188,7 @@ public class HostileNPC: BaseNPC
 
         if (this.HasLOS)
         {
-            if (this.TargetInShootingRange(this.player.position, this.sightRange))
+            if (this.TargetInShootingRange(this.player.position, this.shootingRange))
             {
                 this.currentState = AIState.Shooting;
                 return;
@@ -207,7 +217,7 @@ public class HostileNPC: BaseNPC
 
     private void HandleShooting()
     {
-        if (!this.HasLOS || !this.TargetInShootingRange(this.player.position, this.sightRange))
+        if (!this.HasLOS || !this.TargetInShootingRange(this.player.position, this.shootingRange))
         {
             this.currentState = AIState.Chasing;
             return;
@@ -237,7 +247,7 @@ public class HostileNPC: BaseNPC
                 weapon.Reload(5000, bullets[0]);
             }
 
-            weapon.Shoot(shootStartPos, shootDirection, this.maxSpreadDegrees);
+            weapon.Shoot(shootStartPos, shootDirection, spread: this.maxSpreadDegrees);
         }
     }
 

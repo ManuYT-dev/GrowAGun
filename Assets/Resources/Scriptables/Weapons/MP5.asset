@@ -16,13 +16,13 @@ MonoBehaviour:
   itemType: 1
   itemName: MP5
   itemIcon: {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
-  itemPrefab: {fileID: 7729174244569801363, guid: f8e62ace9525b394495bc54266fad038, type: 3}
+  itemPrefab: {fileID: 7167649385588900955, guid: 2cdc1c7114058954798b8d869b2a7b8e, type: 3}
   maxStackSize: 1
   Price: 130
   isStackable: 0
   canBeDropped: 1
   fullAuto: 1
   shootInterval: 0.1
-  bulletType: 1
+  bulletType: 2
   Flash: {fileID: 2716833788867710846, guid: 421e0f7ba7d0f9245b3e115e6cc3a82c, type: 3}
-  reloadSound: {fileID: 0}
+  reloadSound: {fileID: 11400000, guid: eef041ac4a64a8f43b90c8eec98e4949, type: 2}
