@@ -183,8 +183,10 @@ public class Weapon : Item
 
     public void Shoot(Vector3 position, Vector3 direction, float spread)
     {
-        if (!this.worldItem.IsEquipped) return;
-        if (!this.ReadyToShot) return;
+        if (!this.worldItem.IsEquipped)
+            return;
+        if (!this.ReadyToShot)
+            return;
 
         // Gemini start how can i add spread to a gun
         Quaternion perfectAim = Quaternion.LookRotation(direction);

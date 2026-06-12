@@ -4,7 +4,8 @@ public class HostileNPC: BaseNPC
 {
     [Header("Hostile Settings")]
 
-    [SerializeField] private float sightRange = 15f;
+    [SerializeField] private float shootingRange = 15f;
+    [SerializeField] private float sightRange = 30f;
     [SerializeField] private float chaseSpeed = 12f;
     [SerializeField] private float waitUntilReturn = 5f;
     [SerializeField] private AIState currentState;
@@ -187,7 +188,7 @@ public class HostileNPC: BaseNPC
 
         if (this.HasLOS)
         {
-            if (this.TargetInShootingRange(this.player.position, this.sightRange))
+            if (this.TargetInShootingRange(this.player.position, this.shootingRange))
             {
                 this.currentState = AIState.Shooting;
                 return;
@@ -216,7 +217,7 @@ public class HostileNPC: BaseNPC
 
     private void HandleShooting()
     {
-        if (!this.HasLOS || !this.TargetInShootingRange(this.player.position, this.sightRange))
+        if (!this.HasLOS || !this.TargetInShootingRange(this.player.position, this.shootingRange))
         {
             this.currentState = AIState.Chasing;
             return;
@@ -246,7 +247,7 @@ public class HostileNPC: BaseNPC
                 weapon.Reload(5000, bullets[0]);
             }
 
-            weapon.Shoot(shootStartPos, shootDirection, this.maxSpreadDegrees);
+            weapon.Shoot(shootStartPos, shootDirection, spread: this.maxSpreadDegrees);
         }
     }
 

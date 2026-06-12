@@ -586,12 +586,13 @@ MonoBehaviour:
   - {x: -50, y: 0, z: 0}
   - {x: -50, y: 0, z: -50}
   itemPrefab: 11
-  sightRange: 15
+  shootingRange: 15
+  sightRange: 30
   chaseSpeed: 12
   waitUntilReturn: 5
   currentState: 0
   enemyType: 1
-  maxSpreadDegrees: 10
+  maxSpreadDegrees: 6
 --- !u!1 &5251015579137020669
 GameObject:
   m_ObjectHideFlags: 0
