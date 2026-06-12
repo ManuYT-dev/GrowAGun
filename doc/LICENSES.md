@@ -1,0 +1,62 @@
+# Project Credits & Licenses
+
+## 3D Models & Environment Assets
+
+**Standard Unity Asset Store EULA:**
+* Abandoned buildings
+* Assets_FenceChained
+* FreeOpenBuilding_1.1.2
+* GVOZDY (Water Fountain)
+* jewelry_shop
+* LowpolyStreetPack
+* oldmatress
+* POLYGON city pack
+* russian_buildings
+* SimplePoly City - Low Poly Assets
+* SkateBoard
+
+**Creative Commons CC0 1.0 (Public Domain):**
+* Kyle Fuji (Furniture & Infrastructure Assets)
+
+## Weapons & Attachments
+
+**Standard Unity Asset Store EULA:**
+* Low Poly Guns
+* Low Poly Optic Pack 1
+
+## Textures & Materials
+
+**Standard Unity Asset Store EULA:**
+* Hand Painted Seamless Wood Texture
+* IgniteCoders (Water Texture)
+* LowlyPoly (Grass Textures)
+* YughuesFreeSandMaterials
+
+## Audio & Sound Effects
+
+* **[Snake's Authentic Gun Sounds](https://f8studios.itch.io/snakes-authentic-gun-sounds)**
+  * Creator: f8studios
+* **[Snake's Second Authentic Gun Sounds Pack](https://f8studios.itch.io/snakes-second-authentic-gun-sounds-pack)**
+  * Creator: f8studios
+
+## User Interface (UI)
+
+* **[Menu UI Buttons](https://nectanebo.itch.io/menu-buttons)**
+  * Creator: nectanebo
+
+## AI-Generated Content
+
+## AI Assistance & Generated Content
+
+**ChatGPT (OpenAI)**
+The following assets were generated with the assistance of ChatGPT:
+* Pot assets / designs
+* Seed assets / designs
+* Main UI Background Screen
+
+**Gemini (Google)**
+* Code assistance, debugging, and this licenses file.
+
+---
+
+*All other unlisted code, scripts, and original project files remain the property of their respective creators.*
