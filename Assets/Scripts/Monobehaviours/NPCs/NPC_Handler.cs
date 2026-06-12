@@ -34,7 +34,7 @@ public class NPC_Handler : MonoBehaviour
             
             GameObject NPC = Object.Instantiate(NPCprefab);
             if (NPCKind == PrefabID.HostileNPC)
-                NPC.GetComponent<HostileNPC>().itemPrefab = PrefabID.MP5_Gun;
+                NPC.GetComponent<HostileNPC>().itemPrefab = PrefabID.Glock_Gun;
 
             Vector3 spawnpoint = points[0];
             points.RemoveAt(0);

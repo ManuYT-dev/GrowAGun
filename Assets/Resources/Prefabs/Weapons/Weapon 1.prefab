@@ -297,7 +297,7 @@ MonoBehaviour:
   ToggleInteraction: 0
   Pickupable: 1
   _IsOnGround: 1
-  _scriptableID: 15
+  _scriptableID: 0
   _itemData:
     rid: -2
   itemOwner: {fileID: 0}
