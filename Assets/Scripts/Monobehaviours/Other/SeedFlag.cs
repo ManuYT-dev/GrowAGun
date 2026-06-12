@@ -3,6 +3,7 @@ using UnityEngine;
 public class SeedFlag : Interactable
 {
     [SerializeReference] private GroundSeed groundSeed;
+    [SerializeReference] private GameObject seedPrefab;
     private bool initialized;
 
     public void Initialize(GroundSeed seed)
@@ -27,8 +28,8 @@ public class SeedFlag : Interactable
     {
         if (interactingEntity.gameObject.TryGetComponent(out Inventory inventory))
         {
-            Debug.LogError("Seed item not finished yet implement it here when finished");
-            // inventory.AddItem(...);
+            GameObject seed = Instantiate(this.seedPrefab);
+            seed.transform.position = this.transform.position;
         }
         else
             Debug.LogWarning("Interacting Entity has no inventory");

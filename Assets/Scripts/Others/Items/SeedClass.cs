@@ -138,6 +138,8 @@ public class SeedClass: Item
         this.potclass.HasSeed = true;
         this.planted = true;
         this.worldItem.Pickupable = false;
+        this.worldItem.gameObject.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.FreezeAll;
+
         this.potworlditem.Pickupable = false;
         this.potworlditem.HideText();
 

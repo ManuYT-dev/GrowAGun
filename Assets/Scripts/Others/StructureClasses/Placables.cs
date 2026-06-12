@@ -140,6 +140,7 @@ public class Placables: Item
 
             this.HologramObject.SetActive(false);
 
+            this.worldItem.gameObject.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.FreezeAll;
             Placed = true;
         }
     }
