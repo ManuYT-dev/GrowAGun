@@ -5,7 +5,8 @@
 ## February 2026
 
 ### February 27, 2026
-* **Peter:** Initialized the repository by adding Unity project settings and packages. Built the initial player movement using the Rigidbody component.
+* **Peter:** Initialized the repository by adding Unity project settings and packages. Built the initial player movement using the Rigidbody component. 
+Problems: Crouching was bugged, when speed was to high we phased through walls and also we sticked to the wall, also we didn`t know at all wtf a quanternion was and why we had to use it and how.
 
 ---
 
@@ -13,31 +14,36 @@
 
 ### March 27, 2026
 * **Manuel:** Prepared the core classes by creating the `Entity` and `Bullet` classes, as well as the `Weapon` class to enable shooting mechanics.
+Problems: weapons were way harder to add then we thought
 
 ### March 29, 2026
 * **Manuel:** Tested the weapon shooting mechanics using a debug cube.
 * **Peter:** Downloaded assets and started building the map. Built a prototype for player movement using Unity's `CharacterController` and synced branches.
+Problems: Finding good Assets and making the Island was difficult without experience, but CharacterController was perfect to use for player because it fully fixed our collision bugs, but crouching wrongfully scaled the hand later on.
 
 ### March 30, 2026
-* **Manuel:** Finished the `Bullet` class, integrating it with the weapons, and implemented the `Item` class to allow picking up weapons.
+* **Manuel:** Finished the `Bullet` class, integrating it with the weapons, and implemented the `Item` class to allow picking up weapons. Problems: We forgot to add Physics to the items.
 * **Peter:** Limited the vertical angle on the player camera and added streets and grass textures to the map.
-
+Problems: We didn`t know at all wtf a quanternion was and why we had to use it and how.
 ---
 
 ## April 2026
 
 ### April 1, 2026
 * **Manuel:** Created an inventory system to equip and unequip items. Created the base `Interactable` class and implemented it.
+Problems: Dropping items deleted them and sometimes the text of interactables became blocky.
 
 ### April 2, 2026
 * **Manuel:** Fixed a bug causing weapons to despawn when dropped, added a shooting interval, and resolved a merge conflict.
 * **Peter:** Placed buildings on the map and imported more Unity assets.
+Problems: Buildings with inside was literaly impossible to find.
 
 ### April 5, 2026
 * **Manuel:** Refactored the codebase to make it cleaner and more readable, while transferring and cleaning up files between devices.
 
 ### April 6, 2026
 * **Manuel:** Fully cleaned up the `CharacterControlMovement` script and refactored the `InputHandler` to support multiple devices.
+Problems: We used unity new ControlSystem which needed to add like input actions which caused alot of headaches later on.
 
 ### April 20, 2026
 * **Manuel:** Transitioned the project files to Unity's new Input System and prepared files for a GitHub migration.
@@ -50,7 +56,7 @@
 
 ### April 24, 2026
 * **Manuel:** Fixed an error being thrown when the inventory wasn't found.
-* **Peter:** Removed Raycasting from jump calculations in favor of `.isGrounded`, and merged vertical and horizontal movement logic.
+* **Peter:** Removed Raycasting from jump calculations in favor of `.isGrounded`, and merged vertical and horizontal movement logic. This was possible because CharacterController is my goat and it was bugged like rigidbody.
 
 ### April 25, 2026
 * **Manuel:** Continued updating interactables and nearly finished fixing a distortion bug.
@@ -64,6 +70,7 @@
 ### April 29, 2026
 * **Manuel:** Completed the `Magazine` class and updated the TODO list.
 * **Peter:** Heavily expanded the map by adding buildings, a starter home, a forest, bushes, factories with fences, and various colliders.
+Problems: Map and assets took so much time away.
 
 ---
 
@@ -72,6 +79,7 @@
 ### May 1, 2026
 * **Manuel:** Reworked the `Bullet` class to utilize raytracing, found and fixed a bug preventing it from doing damage. Merged scene and horizontal aiming updates.
 * **Peter:** Added skateboard functionality, allowing players to equip it under them with a left-click.
+Problems: Skateboard was put under player falsy rotated and you glitch it out so you could walk as fast as i you were using a skateboard.
 
 ### May 2, 2026
 * **Manuel:** Created a `GlobalVariables` file to reduce redundancy. *(Overtime)*: Created and finished a unified `PlayerScript` to replace three separate scripts.
@@ -79,9 +87,11 @@
 ### May 3, 2026
 * **Manuel:** Handled branch merging for the new player features.
 * **Peter:** Upgraded the skateboard logic by adding base speeds, accelerating momentum, and directional tracking based on camera view.
+Problems: Skateboard does not lose its speed on collision. This still exists. Also it had glitches like pressing a would just walk left insted of steering and when you used it and unused it, the dimesion would warp and bug out.
 
 ### May 4, 2026
-* **Peter:** Fixed a bug causing the skateboard to warp dimensions when switching hotbars, and implemented an acceleration/deceleration momentum system.
+* **Peter:** Fixed a bug causing the skateboard to warp dimensions when using and unusing it, and implemented an acceleration/deceleration momentum system.
+
 
 ### May 5, 2026
 * **Peter:** Deleted the TODO file in favor of a Kanban board. Finished skateboard braking and steering functionality, fixed camera positioning while skating, and adjusted access modifiers for Unity Inspector compatibility.
@@ -100,15 +110,16 @@
 * **Manuel:** Fixed errors caused by incorrect file save names in the input system, added missing tags, and fixed camera bugs.
 
 ### May 10, 2026
-* **Manuel:** Restructured files and successfully completed the `WorldItem` rework, adding the `Item` class for future development.
+* **Manuel:** Restructured files and successfully completed the `WorldItem` rework, adding the `Item` class for future development. This was done because Prof. Bechtold said our structure is not good we should split items and worlditems.
 * **Peter:** Fixed skateboard errors and merged interactable updates.
 
 ### May 11, 2026
-* **Manuel:** Worked on successfully combining `WorldItem` and `Item` functionality.
+* **Manuel:** Worked on successfully combining `WorldItem` and `Item` functionality. Problems: Multiple items could be picked up at the same time.
 
 ### May 12, 2026
 * **Manuel:** Completely finished the `ItemClass` feature with no remaining bugs.
 * **Peter:** Implemented a new `Logger` class that automatically logs debug information to a text file. Created a `Door` object feature.
+Problems: Doors is a Problem that i don`t want to talk about, because it caused me so much headache. First i added a hinge to do the rotation but that was bad, because the interraction was with the hinge and not with the door. So i scraped that and reworked it so the door rotates it self. But with assets for the houses and their doors my calculations didn't work. So now i need to get the hinge back and force the text onto the door.
 
 ### May 13, 2026
 * **Manuel:** Finished the foundational updates for weapons, including picking up world items.
@@ -134,36 +145,43 @@
 ### May 19, 2026
 * **Manuel:** Built and finished the Main Menu scene. Completed the `WeaponScriptable` feature, including two demo variants.
 * **Peter:** Started building the `Merchant` class to allow buying items from shops.
+Problems: At the time we hadn't given the player money so yeah it did not.
 
 ### May 20, 2026
 * **Manuel:** Finished the `groundSeedClass` feature, refactored global variables, and successfully completed a sweep to add detailed logging and comments to non-MonoBehaviour classes.
 * **Peter:** Built the interactive Merchant UI with buttons and prefabs. Removed hinges from doors to fix their rotation, created a `Seed` class, tweaked skateboard scales, and renamed directories.
+Problems: I Peter had no idea how to create this and added a seedclass that didn't do anything really because pots were missing and i wasn't sure how to make this work.
 
 ### May 21, 2026
 * **Manuel:** Created the `SeedFlag` class, enabled seed respawning, fixed skateboard/item bugs, and built the backend to serialize/save Global Variables.
 
 ### May 22, 2026
 * **Manuel:** Implemented serialization to successfully save and load hardcoded Entity objects and items.
+Problems: At the time Manuel didn't really think about what we needed to save so the itemclasses were not saved which made the serializeation useless for anything else then positions of items.
 
 ### May 23, 2026
 * **Manuel:** Got inventory serialization working (tested with guns and skateboards) as well as World Object serialization. *(Overtime)*: Fixed bugs with serialized guns not manifesting as world objects.
-* **Peter:** Created `SeedScriptables` and imported required gun assets.
+* **Peter:** Created `SeedScriptables` and imported required gun assets. This gave me Peter an Idea what to do for the seeds and pots so this was a step in the right direction.
+Problems: If you spammed escape it would open multiple pause menus.
 
 ### May 24, 2026
 * **Manuel:** Completely finished the Serialization feature by fixing scriptable saving bugs.
-* **Peter:** Created the UI for the Hardware Store.
+* **Peter:** Created the UI for the Hardware Store. Problems: If you add this UI to the Scene you have to rewire the functions so it works with the merchant on the ground.
 
 ### May 25, 2026
 * **Manuel:** Created a `SeedDetector` system capable of finding the nearest ground seeds.
 * **Peter:** Built a robust `Placables` class allowing pots to be placed dynamically using layer masks and a hologram preview.
+Problems: This is when the rescaling of children, because of the hand, came back to bite.
 
 ### May 26, 2026
 * **Manuel:** Finished the `SeedDetector` feature and started working on reading dynamically set keybinds.
 * **Peter:** Finished `Placables` serialization and mapped placement spots in the starter house. Enhanced the debug logs for ID translation classes.
+Problems: But it had a similar bug to the skateboard which warped it and the hologram sometimes hittet the hand or the pot.
 
 ### May 27, 2026
 * **Manuel:** Completed the majority of the UI and backend for the Settings menu, and fixed bugs involving saving to hard drives.
 * **Peter:** Added a world border and made water teleport the player back if they fall in.
+Problems: At the time we didn't have a system to handle dying.
 
 ### May 28, 2026
 * **Manuel:** Fixed a bug where fullscreen modes improperly darkened the screen and locked resolution. Created scripts for upcoming AI mechanics.
@@ -171,12 +189,14 @@
 
 ### May 29, 2026
 * **Manuel:** Added a NavMesh to the map and got an early `Entity` (AI) walking successfully.
-* **Peter:** Started building the Pause Setting Scene.
+Problems: This had its bugs on the main map later.
+
+* **Peter:** Started building the Pause Scene.
 
 ### May 30, 2026
 * **Manuel:** Mostly finished the NPC logic branch. *(Overtime)*: Realized hostile NPCs were missing and began implementing them.
 * **Peter:** Finished the Pause Menu, enabling the player to save games and change settings mid-session.
-
+Problems: If you spammed escape it would open multiple pause menus.
 ---
 
 ## June 2026
@@ -186,7 +206,7 @@
 * **Peter:** Fully finished the Hardware Store buying loop. Fixed UI scaling issues on the pause menu and resolved an insufficient funds bug.
 
 ### June 3, 2026
-* **Manuel:** Repaired the game-loading pipeline and applied final code review updates.
+* **Manuel:** Repaired the game-loading pipeline and applied final code review updates. So you couldn't merge into main without somebody taking a look at it. Its like a pull request.
 
 ### June 4, 2026
 * **Manuel:** Completely finished the Audio system, while fixing bugs related to DPI scaling, FOV settings, and pause menu offsets. *(Overtime)*: Fixed a bug preventing the gun from rotating properly to shoot.
@@ -195,9 +215,10 @@
 ### June 5, 2026
 * **Manuel:** Began tracking spawnpoint bugs and managed to make items visually transfer from inventory to weapons in the UI. *(Overtime)*: Finished getting weapon attachments (like muzzles) displaying in UI.
 * **Peter:** Began building a functional Bed system. Downscaled the map, added a new house, pulled the water closer, and populated all buildings with spawnpoints. *(Overtime)*: Made it possible to plant seeds into pots with visible growing tiers.
+Problems: The seed placement always got destroyed because of a heritage problem.
 
 ### June 6, 2026
-* **Manuel:** Built a working Picture-in-Picture (PiP) demo for sniper scopes. *(Overtime)*: Got red dot sights properly functioning.
+* **Manuel:** Built a working Picture-in-Picture (PiP) demo for sniper scopes. *(Overtime)*: Got red dot sights properly functioning. Problems: Crounching also bugged this out plus the handscaling made it useless.
 * **Peter:** Finished the seed planting loop, allowing mature seeds to yield weapons, and fixed pot scaling/hologram bugs. *(Overtime)*: Built out the Dealer logic so seeds could be actively bought.
 
 ### June 7, 2026
@@ -209,11 +230,12 @@
 
 ### June 9, 2026
 * **Manuel:** Got magazine statistics working and finished the `MagazineToAttachment` feature for swapping parts. *(Overtime)*: Fixed an NPC spawning/pathing bug.
-* **Peter:** Generated spawnpoints and NavMesh paths for the AI NPCs.
+* **Peter:** Generated spawnpoints and NavMesh paths for the AI NPCs. 
+Problems: The NPCs at first through errors because they weren't perfectly on the nav mesh and also when i Peter fixed that they sometimes spawned under water. But i added street as only walkable layer, but sometimes they just crossed the street as they want to.
 
 ### June 10, 2026
 * **Manuel:** Fixed errors related to weapon scoping, added required scriptables.
-* **Peter:** Fixed severe scaling glitches caused by crouching.
+* **Peter:** Fixed severe scaling glitches caused by crouching by restructuring the player completely which brought its bugs, like Npc didn't shoot its linecast well so the Player was never chased and shot at, also he doesn't take any damage from the cops.
 
 ### June 11, 2026
 * **Manuel:** Completed the `BulletToScriptable` system rework.
@@ -221,4 +243,4 @@
 
 ### June 12, 2026
 * **Manuel:** Built dynamic UI components that change color based on ammunition levels, and finalized the Weapon UI updating logic.
-* **Peter:** Armed the map's Hostile NPCs with MP5 weapons and successfully fixed their tracking logic so they could target the player.
+* **Peter:** Armed the map's Hostile NPCs with MP5 weapons and successfully fixed their tracking logic so they could target the playe, but they still don't do any damage.
