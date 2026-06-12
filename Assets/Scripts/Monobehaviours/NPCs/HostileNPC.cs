@@ -107,7 +107,7 @@ public class HostileNPC: BaseNPC
 
     private void CheckLos()
     {
-        // Return if player isnt set or the distance is bigger than LOS range
+        // Return if player isnt set or the distance is bigger than LOS (Line Of Sight) range
         if (this.player == null || Vector3.Distance(this.transform.position, this.player.position) > this.sightRange)
         {
             this.HasLOS = false;
@@ -115,13 +115,20 @@ public class HostileNPC: BaseNPC
         }
 
         Vector3 startPoint = this.transform.position + Vector3.up;
-        Vector3 endPoint = this.player.position + Vector3.up;
-        
+        Vector3 endPoint = this.player.transform.Find("Main").position;
+
         // Linecast cause we already check if he is close enough
         if (Physics.Linecast(startPoint, endPoint, out RaycastHit hitInfo, Physics.AllLayers, QueryTriggerInteraction.Ignore))
         {
-            this.HasLOS = hitInfo.transform.CompareTag("Player") || hitInfo.transform.root.CompareTag("Player");
+            this.HasLOS =
+                hitInfo.transform.CompareTag("Player") ||
+                hitInfo.transform.root.CompareTag("Player");
+
             this.Waiting = !this.HasLOS && this.Waiting;
+        }
+        else
+        {
+            Debug.DrawLine(startPoint, endPoint, Color.yellow);
         }
     }
 
