@@ -10,6 +10,7 @@ TagManager:
   - FPC
   - MainCanvas
   - Pot
+  - PlayerBody
   layers:
   - Default
   - TransparentFX

@@ -119,7 +119,7 @@ public class WorldItem : Interactable
     public void Equip(Transform hand)
     {
         // Hand ist der Ort wo das Item sein soll/gehalten werden soll.
-        this.transform.SetParent(hand, true);
+        this.transform.SetParent(hand);
         this.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
         this.IsEquipped = true;
         this.IsOnGround = false;

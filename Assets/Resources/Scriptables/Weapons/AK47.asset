@@ -23,19 +23,6 @@ MonoBehaviour:
   canBeDropped: 1
   fullAuto: 1
   shootInterval: 0.15
-  bulletDamage: 30
-  bulletTravelDistance: 1000
-  MagazineCapacity: 30
-  MagazineBullets: 1
+  bulletType: 1
   Flash: {fileID: 2716833788867710846, guid: 421e0f7ba7d0f9245b3e115e6cc3a82c, type: 3}
-  shootSound: {fileID: 11400000, guid: f5b523f4e8d15504c96727b58529f341, type: 2}
-  reloadSound: {fileID: 0}
-  magazine:
-    rid: 4457634674725093599
-  references:
-    version: 2
-    RefIds:
-    - rid: 4457634674725093599
-      type: {class: Magazine, ns: , asm: Assembly-CSharp}
-      data:
-        _ammoleft: 1
+  reloadSound: {fileID: 11400000, guid: 458f207b901f89c46bb59664a89f3a8a, type: 2}

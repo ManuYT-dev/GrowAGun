@@ -17,7 +17,7 @@ public class BaseNPC: Entity
     [SerializeField] protected int currentPathIDX = 0;
     [SerializeField] protected Vector3 respawnLocation;
     [SerializeField] protected List<Vector3> walkingPath;
-    [SerializeField] protected PrefabID itemPrefab; // Item the entity spawns with
+    [SerializeField] public PrefabID itemPrefab; // Item the entity spawns with
 
     // Static values
     protected bool Despawning;
@@ -72,6 +72,11 @@ public class BaseNPC: Entity
 
         this.agent.speed = this.walkingSpeed;
 
+        Debug.Log("[i] Succesfully awaked a new BaseNPC");
+    }
+
+    protected virtual void Start()
+    {
         if (this.itemPrefab != PrefabID.Null)
         {
             if (!IDToPrefab.TryGetPrefab(this.itemPrefab, out GameObject item))
@@ -88,7 +93,7 @@ public class BaseNPC: Entity
             WorldItem worldItem = Instantiate(item).GetComponent<WorldItem>();
             this.HoldItem(worldItem);
         }
-        Debug.Log("[i] Succesfully awaked a new BaseNPC");
+        Debug.Log("Handled adding items to NPC");
     }
 
     protected virtual void Update()

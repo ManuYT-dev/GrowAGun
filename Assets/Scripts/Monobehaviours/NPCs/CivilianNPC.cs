@@ -10,8 +10,10 @@ public class CivilianNPC: BaseNPC
     private Coroutine damageTask;
     private bool reachedEnd => walkingPath == null || currentPathIDX >= walkingPath.Count;
 
-    protected void Start()
+    protected override void Start()
     {
+        base.Start();
+
         if (!this.Instantiated)
             this.Instantiate(this.transform.position, this.walkingPath);
 

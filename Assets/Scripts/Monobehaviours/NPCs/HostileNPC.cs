@@ -33,8 +33,10 @@ public class HostileNPC: BaseNPC
         }
     }
 
-    protected void Start()
+    protected override void Start()
     {
+        base.Start();
+
         if (!this.Instantiated)
             this.Instantiate(this.transform.position, this.walkingPath);
 
@@ -116,9 +118,9 @@ public class HostileNPC: BaseNPC
         Vector3 endPoint = this.player.position + Vector3.up;
         
         // Linecast cause we already check if he is close enough
-        if (Physics.Linecast(startPoint, endPoint, out RaycastHit hitInfo, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+        if (Physics.Linecast(startPoint, endPoint, out RaycastHit hitInfo, Physics.AllLayers, QueryTriggerInteraction.Ignore))
         {
-            this.HasLOS = hitInfo.transform.CompareTag("Player");
+            this.HasLOS = hitInfo.transform.CompareTag("Player") || hitInfo.transform.root.CompareTag("Player");
             this.Waiting = !this.HasLOS && this.Waiting;
         }
     }
