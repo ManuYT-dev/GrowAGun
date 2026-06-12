@@ -129,12 +129,12 @@ public class CharacterControlMovement : BaseBehaviour
         if (context.performed)
         {
             this.cur_speed = GlobalVariables.Instance.CurrentSpeed * 1.4f;
-            GlobalVariables.Instance.CurrentCamera.fieldOfView = PlayerPrefs.GetFloat("PlayerFOV", 90) * 1.1f;
+            GlobalVariables.Instance.CurrentCamera.fieldOfView = PlayerPrefs.GetFloat(Enum_PlayerPrefs.PlayerFOV.ToString(), 90) * 1.1f;
         }
         else
         {
             this.cur_speed = GlobalVariables.Instance.CurrentSpeed;
-            GlobalVariables.Instance.CurrentCamera.fieldOfView = PlayerPrefs.GetFloat("PlayerFOV", 90);
+            GlobalVariables.Instance.CurrentCamera.fieldOfView = PlayerPrefs.GetFloat(Enum_PlayerPrefs.PlayerFOV.ToString(), 90);
         }
     }
 

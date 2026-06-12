@@ -87,9 +87,9 @@ public class AudioManager: MonoBehaviour
 
     public void UpdateVolumes()
     {
-        float VolumeGeneral = PlayerPrefs.GetFloat("General_Volume", 100f) / 100;
-        float VolumeMusic = PlayerPrefs.GetFloat("Music_Volume", 100f) / 100;
-        float VolumeSFX = PlayerPrefs.GetFloat("SFX_Volume", 100f) / 100;
+        float VolumeGeneral = PlayerPrefs.GetFloat(Enum_PlayerPrefs.General_Volume.ToString(), 100f) / 100;
+        float VolumeMusic = PlayerPrefs.GetFloat(Enum_PlayerPrefs.Music_Volume.ToString(), 100f) / 100;
+        float VolumeSFX = PlayerPrefs.GetFloat(Enum_PlayerPrefs.SFX_Volume.ToString(), 100f) / 100;
 
         this.musicSource.volume = VolumeMusic * VolumeGeneral * this.currentSongVolume;
         this.sfxSource.volume = VolumeSFX * VolumeGeneral;

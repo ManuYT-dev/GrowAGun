@@ -2022,6 +2022,7 @@ GameObject:
   - component: {fileID: 3469204453205532877}
   - component: {fileID: 2505210403683706875}
   - component: {fileID: 5577207682174390044}
+  - component: {fileID: 6351051112119451832}
   m_Layer: 5
   m_Name: MerchantUI
   m_TagString: Untagged
@@ -2133,6 +2134,27 @@ MonoBehaviour:
   ToggleInteraction: 0
   UIPage: {fileID: 0}
   merchantScriptable: {fileID: 0}
+--- !u!135 &6351051112119451832
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4549755544437650249}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.5
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &6187267693216038346
 GameObject:
   m_ObjectHideFlags: 0

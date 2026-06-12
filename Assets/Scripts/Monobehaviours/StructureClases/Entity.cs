@@ -27,7 +27,7 @@ public class Entity : BaseBehaviour
     }
 
     [SerializeField] private float _health;
-    public float Health
+    public virtual float Health
     {
         get { return _health; }
         set { _health = value; }

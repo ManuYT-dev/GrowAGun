@@ -20,9 +20,27 @@ public class Player : Entity
 
     public GameObject DeathScreen;
 
+    public static float Health 
+    { 
+        get => PlayerPrefs.GetFloat(Enum_PlayerPrefs.HP.ToString(), 100f); 
+        set => PlayerPrefs.SetFloat(Enum_PlayerPrefs.HP.ToString(), value);
+    }
+
+    public static float Money
+    {
+        get => PlayerPrefs.GetFloat(Enum_PlayerPrefs.Money.ToString(), 67f);
+        set => PlayerPrefs.SetFloat(Enum_PlayerPrefs.Money.ToString(), value);
+    }
+
+    public static float ASP
+    {
+        get => PlayerPrefs.GetFloat(Enum_PlayerPrefs.ASP.ToString(), 0f);
+        set => PlayerPrefs.SetFloat(Enum_PlayerPrefs.ASP.ToString(), value);
+    }
+
     void Awake()
     {
-        this.Health = 100;
+        Health = 100;
 
         this.inventory = this.gameObject.AddComponent<Inventory>();
         this.inventory.Instantiate(10, 30, this.slotPrefab, this.hotbarUIParent, this.mainInvUIParent, this.draggableItemPrefab, true);
