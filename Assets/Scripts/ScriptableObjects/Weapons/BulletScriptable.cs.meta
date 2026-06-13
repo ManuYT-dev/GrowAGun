@@ -1,2 +1,13 @@
 fileFormatVersion: 2
 guid: 5191e8a225317ad4d980935d53f674da
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - ShootSound: {fileID: 11400000, guid: eef041ac4a64a8f43b90c8eec98e4949, type: 2}
+  - HitSound: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

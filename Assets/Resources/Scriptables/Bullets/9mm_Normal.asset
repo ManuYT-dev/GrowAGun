@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BulletScriptable
   Damage: 5
   MaxDistance: 1000
-  ShootSound: {fileID: 0}
+  Speed: 150
+  ShootSound: {fileID: 11400000, guid: eef041ac4a64a8f43b90c8eec98e4949, type: 2}
   HitSound: {fileID: 0}
   bulletID: 3
   bulletType: 2
+  bulletPrefab: {fileID: 1853201272333250975, guid: 17df210441ed1164dae7f0000845752b, type: 3}

@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class HostileNPC: BaseNPC
 {
+    #region Inspector Variables
     [Header("Hostile Settings")]
 
     [SerializeField] private float shootingRange = 15f;
@@ -14,7 +15,9 @@ public class HostileNPC: BaseNPC
     [Header("Combat Settings")]
 
     [SerializeField] private float maxSpreadDegrees = 10f;
+    #endregion
 
+    #region Runtime Variables
     private bool returningSpawn;
     private Transform player;
     private Vector3 lastKnownPlayerPosition;
@@ -33,6 +36,7 @@ public class HostileNPC: BaseNPC
             }
         }
     }
+    #endregion
 
     protected override void Start()
     {
@@ -109,7 +113,8 @@ public class HostileNPC: BaseNPC
     private void CheckLos()
     {
         // Return if player isnt set or the distance is bigger than LOS (Line Of Sight) range
-        if (this.player == null || Vector3.Distance(this.transform.position, this.player.position) > this.sightRange)
+        float sightSquared = this.sightRange * this.sightRange; // We use * because its faster than Math.Pow()
+        if (this.player == null || (this.transform.position - this.player.position).sqrMagnitude > sightSquared) // sqrMagnitude because PCs hate roots
         {
             this.HasLOS = false;
             return;
