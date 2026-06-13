@@ -193,7 +193,7 @@ GameObject:
   - component: {fileID: 7573936342733522322}
   - component: {fileID: 1700665881494107613}
   m_Layer: 12
-  m_Name: Capsule
+  m_Name: Eyes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -593,6 +593,7 @@ MonoBehaviour:
   currentState: 0
   enemyType: 1
   maxSpreadDegrees: 6
+  eyePosition: {fileID: 2481184124667706988}
 --- !u!1 &5251015579137020669
 GameObject:
   m_ObjectHideFlags: 0

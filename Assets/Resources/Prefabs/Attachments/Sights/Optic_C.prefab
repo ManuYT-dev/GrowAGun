@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5315649674664222749}
   - component: {fileID: 2829315375617134054}
   - component: {fileID: 8018258588403211913}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Lens
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -101,7 +101,7 @@ GameObject:
   - component: {fileID: 8050627793856856459}
   - component: {fileID: 6843882681855847781}
   - component: {fileID: 5473870481704713503}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: ReticleQuad
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -193,7 +193,8 @@ GameObject:
   - component: {fileID: 2984035808720908570}
   - component: {fileID: 9172958850248520374}
   - component: {fileID: 1015104153534065070}
-  m_Layer: 0
+  - component: {fileID: 7983187395574253480}
+  m_Layer: 2
   m_Name: Optic_C
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -315,6 +316,33 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+--- !u!54 &7983187395574253480
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3632593669459366095}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &9176271869229053763
 GameObject:
   m_ObjectHideFlags: 0
@@ -326,7 +354,7 @@ GameObject:
   - component: {fileID: 2041448808448896270}
   - component: {fileID: 3749849215290633875}
   - component: {fileID: 6444859494427596891}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Camera
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -31,13 +31,13 @@ public class NPC_Handler : MonoBehaviour
                 Debug.LogWarning("[w] NPC is null");
                 return;
             }
-            
-            GameObject NPC = Object.Instantiate(NPCprefab);
-            if (NPCKind == PrefabID.HostileNPC)
-                NPC.GetComponent<HostileNPC>().itemPrefab = PrefabID.Glock_Gun;
 
             Vector3 spawnpoint = points[0];
             points.RemoveAt(0);
+
+            GameObject NPC = Object.Instantiate(NPCprefab, spawnpoint, Quaternion.identity);
+            if (NPCKind == PrefabID.HostileNPC)
+                NPC.GetComponent<HostileNPC>().itemPrefab = PrefabID.Glock_Gun;
 
             NavMeshAgent agent = NPC.GetComponent<NavMeshAgent>();
 

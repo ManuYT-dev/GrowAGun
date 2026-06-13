@@ -1,5 +1,6 @@
 using Newtonsoft.Json;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 [System.Serializable]
@@ -75,6 +76,7 @@ public class Weapon : Item
     [JsonIgnore] [SerializeReference] private Magazine magazine;
     #endregion
 
+    #region Class Construction
     protected Weapon(): base() { }
 
     public Weapon(WeaponScriptable itemScriptable): base(itemScriptable)
@@ -152,12 +154,23 @@ public class Weapon : Item
 
         Debug.Log("[i] New weapon created");
     }
+    #endregion
 
-    public void Shoot(Vector3 startPosition, Vector3 direction)
+    protected override void OnUpdate()
+    {
+        this.UpdateAimPosition();
+    }
+
+    #region General Weapon Functions
+    public void Shoot(Vector3 eyeOrigin, Vector3 endPosition)
     {
         if (!this.worldItem.IsEquipped)
             return;
+
         if (!this.ReadyToShot)
+            return;
+
+        if (this.GunInWall(eyeOrigin))
             return;
 
         if (this.chamber == null)
@@ -171,33 +184,54 @@ public class Weapon : Item
 
         this.EquipedAttachments.TryGetValue(AttachmentType.Muzzle, out Attachment Muzzle);
 
+        Vector3 startPosition = this.muzzleLocation.position;
+        Vector3 direction = (endPosition - startPosition).normalized;
+
         this.chamber.Shoot(startPosition, direction, this.hitLayers, Muzzle: Muzzle);
         this.lastShoot = Time.time;
         this.chamber = null;
 
         this.magazine?.TryTakeBullet(out this.chamber);
 
-        Object.Instantiate(this.Flash, this.muzzleLocation.position, this.worldItem.transform.rotation);
+        Object.Instantiate(this.Flash, startPosition, Quaternion.LookRotation(direction));
         Debug.Log("[i] Bullet shot from gun");
     }
 
-    public void Shoot(Vector3 position, Vector3 direction, float spread)
+    public void Shoot(Vector3 eyeOrigin, Vector3 endPosition, float spread)
     {
         if (!this.worldItem.IsEquipped)
             return;
+
         if (!this.ReadyToShot)
             return;
 
-        // Gemini start how can i add spread to a gun
-        Quaternion perfectAim = Quaternion.LookRotation(direction);
+        if (this.GunInWall(eyeOrigin))
+            return;
+
+        if (this.chamber == null)
+        {
+            if (this.magazine == null || !this.magazine.TryTakeBullet(out this.chamber))
+            {
+                Debug.Log("Trying to shoot with no ammo in chamber");
+                return;
+            }
+        }
+
+        // Gemini start: How can i update the shoot function to now start at the muzzle and have a end position
+        Vector3 directionToTarget = endPosition - this.muzzleLocation.position;
+        float originalDistance = directionToTarget.magnitude;
+
+        Quaternion perfectAim = Quaternion.LookRotation(directionToTarget.normalized);
+        
         float randomX = Random.Range(-spread, spread);
         float randomY = Random.Range(-spread, spread);
-
         Quaternion spreadRotation = Quaternion.Euler(randomX, randomY, 0);
-        direction = perfectAim * spreadRotation * Vector3.forward;
+
+        Vector3 spreadDirection = perfectAim * spreadRotation * Vector3.forward;
+        Vector3 newEndPosition = this.muzzleLocation.position + (spreadDirection * originalDistance);
         // Gemini end
 
-        this.Shoot(position, direction);
+        this.Shoot(eyeOrigin, newEndPosition);
     }
 
     public void Reload(int ammoCount, BulletScriptable bulletType)
@@ -217,6 +251,26 @@ public class Weapon : Item
         this.magazine?.Refill(ammoCount, bulletType);
     }
 
+    private bool GunInWall(Vector3 eyeOrigin)
+    {
+        Vector3 actualStartPoint = this.muzzleLocation.position;
+        Vector3 eyeToMuzzle = this.muzzleLocation.position - eyeOrigin;
+
+        Ray ray = new(eyeOrigin, eyeToMuzzle.normalized);
+
+        int HolderLayerID = this.worldItem.transform.root.gameObject.layer; // Get the layer of the entity holding the item
+        int WeaponLayerID = this.worldItem.gameObject.layer; // Get the layer of the weapon
+        // Layermask uses 4 Byte (32 Bits == 32 Layers Total) thats why we need shifting (<<) which we learned in cabs
+        // And we need ~ to negate so we take AllLayers except these 2 (~ swaps 0 to 1 and 1 to 0)
+        LayerMask maskWithoutPlayer = ~((1 << HolderLayerID) | (1 << WeaponLayerID)); // Raycast of all Layers except the layer of the one holding the item
+
+        if (Physics.Raycast(ray, out RaycastHit wallHit, eyeToMuzzle.magnitude, maskWithoutPlayer))
+            return true;
+        return false;
+    }
+    #endregion
+
+    #region Attachments
     public Attachment EquipAttachment(Attachment attachment)
     {
         Attachment oldAttachment = null;
@@ -308,11 +362,6 @@ public class Weapon : Item
             sight.SetActiveCamera(false);
     }
 
-    protected override void OnUpdate()
-    {
-        this.UpdateAimPosition();
-    }
-
     // Gemini start: How can i make the gun scope in with a nice effect
     public void UpdateAimPosition()
     {
@@ -367,4 +416,5 @@ public class Weapon : Item
         );
     }
     // Gemini end
+    #endregion
 }

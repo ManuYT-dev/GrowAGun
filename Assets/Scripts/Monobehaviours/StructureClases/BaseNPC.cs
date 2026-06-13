@@ -127,7 +127,7 @@ public class BaseNPC: Entity
 
         yield return new WaitForSeconds(respawnAfter);
 
-        GameObject newNPC = Instantiate(IDToPrefab.GetPrefab(NPC_ID));
+        GameObject newNPC = Instantiate(IDToPrefab.GetPrefab(NPC_ID), this.respawnLocation, Quaternion.identity);
         newNPC.GetComponent<BaseNPC>().Instantiate(this.respawnLocation, this.walkingPath);
         Debug.Log("[i] Finished respawning");
     }

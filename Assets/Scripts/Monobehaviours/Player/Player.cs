@@ -1,5 +1,3 @@
-using System.IO;
-using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -45,11 +43,23 @@ public class Player : Entity
         if (GlobalVariables.Instance == null || GlobalVariables.Instance.InUI)
             return;
 
-        if (this.isShooting && this.CurrentItem != null && this.CurrentItem.ItemData is Weapon weapon)
+        if (this.isShooting && this.CurrentItem != null && this.CurrentItem.ItemData is Weapon weapon && weapon.chamber != null)
         {
-            Vector3 shootOrigin = GlobalVariables.Instance.CurrentCamera.transform.position;
-            Vector3 shootDirection = GlobalVariables.Instance.CurrentCamera.transform.forward;
-            weapon.Shoot(shootOrigin, shootDirection);
+            Vector3 sceenCenter = new(0.5f, 0.5f, 0);
+            Ray aimRay = GlobalVariables.Instance.CurrentCamera.ViewportPointToRay(sceenCenter);
+
+            float maxDistance = weapon.chamber.MaxDistance;
+
+            // Gemini start: Select all layers except Player
+            int playerLayerID = this.transform.root.gameObject.layer;
+            LayerMask maskWithoutPlayer = Physics.AllLayers & ~(1 << playerLayerID);
+            // Gemini end
+
+            bool hitSomething = Physics.Raycast(aimRay, out RaycastHit hitInfo, maxDistance,
+                maskWithoutPlayer, queryTriggerInteraction: QueryTriggerInteraction.Ignore);
+
+            Vector3 endPoint = hitSomething ? hitInfo.point : aimRay.origin + (aimRay.direction * maxDistance);
+            weapon.Shoot(GlobalVariables.Instance.CurrentCamera.transform.position, endPoint);
 
             if (!weapon.fullAuto)
                 this.isShooting = false;

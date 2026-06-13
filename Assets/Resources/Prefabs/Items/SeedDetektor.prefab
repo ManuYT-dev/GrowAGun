@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6447643390533846918}
   - component: {fileID: 1248073516047693543}
   - component: {fileID: 2153463848324940216}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Dings
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -124,7 +124,7 @@ GameObject:
   - component: {fileID: 891415377830363615}
   - component: {fileID: 8624056417439447195}
   - component: {fileID: 8056458108403844457}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Handle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -236,7 +236,7 @@ GameObject:
   - component: {fileID: 6502637227105260324}
   - component: {fileID: 2649636710370090387}
   - component: {fileID: 1402165930633138437}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Sphere
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -346,7 +346,8 @@ GameObject:
   m_Component:
   - component: {fileID: 7839710821391966213}
   - component: {fileID: 53913935974148270}
-  m_Layer: 0
+  - component: {fileID: 8129724071918954271}
+  m_Layer: 2
   m_Name: SeedDetektor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -398,3 +399,30 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+--- !u!54 &8129724071918954271
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8812425615949384064}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0

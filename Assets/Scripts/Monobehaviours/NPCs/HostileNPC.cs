@@ -15,6 +15,7 @@ public class HostileNPC: BaseNPC
     [Header("Combat Settings")]
 
     [SerializeField] private float maxSpreadDegrees = 10f;
+    [SerializeField] private GameObject eyePosition;
     #endregion
 
     #region Runtime Variables
@@ -236,11 +237,6 @@ public class HostileNPC: BaseNPC
 
         if (this.CurrentItem.ItemData is Weapon weapon && weapon.ReadyToShot)
         {
-            Vector3 shootStartPos = this.transform.position;
-            Vector3 targetPos = this.player.position;
-
-            Vector3 shootDirection = (targetPos - shootStartPos).normalized;
-
             if (weapon.currentAmmoCount == 0)
             {
                 BulletScriptable[] bullets = IDToBullet.GetBulletsByType(weapon.AllowedAmmoType);
@@ -252,7 +248,7 @@ public class HostileNPC: BaseNPC
                 weapon.Reload(5000, bullets[0]);
             }
 
-            weapon.Shoot(shootStartPos, shootDirection, spread: this.maxSpreadDegrees);
+            weapon.Shoot(this.eyePosition.transform.position, this.player.position, spread: this.maxSpreadDegrees);
         }
     }
 
