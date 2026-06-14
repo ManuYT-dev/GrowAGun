@@ -5,7 +5,8 @@ public class UIManager : MonoBehaviour
     public static UIManager Instance;
     public GameObject Crosshair;
     public GameObject UiWeaponObjPrefab;
-    public UIWeaponManager UIweaponManager;
+    public GameObject UIPlayerStatsPrefab;
+    [HideInInspector] public UIWeaponManager UIweaponManager;
 
     private void Awake()
     {
@@ -18,13 +19,14 @@ public class UIManager : MonoBehaviour
             Instance = this;
         }
 
-        GameObject UiWeaponObj = Instantiate(this.UiWeaponObjPrefab);
-        UiWeaponObj.transform.SetParent(this.transform);
+        GameObject UiWeaponObj = Instantiate(this.UiWeaponObjPrefab, this.transform);
         this.UIweaponManager = UiWeaponObj.GetComponent<UIWeaponManager>();
         if (this.UIweaponManager == null)
         {
             Debug.LogError("[e] UiWeaponObjPrefab component wasn´t added to the UI");
         }
+
+        Instantiate(this.UIPlayerStatsPrefab, this.transform);
 
         Debug.Log("[i] UIMananger initialized");
     }

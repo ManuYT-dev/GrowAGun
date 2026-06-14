@@ -55,7 +55,6 @@ public class PlayerStatsHandler : MonoBehaviour
 
         InitStages(10);
 
-        Player.StatsReset(); // This is for Debuging purposes. If you want the stats to be saved across sesions, you have to delete this.
         xpPopUps = 0;
         xpGained = 0;
 
@@ -71,9 +70,11 @@ public class PlayerStatsHandler : MonoBehaviour
     }
     public void UpdateHP(float hp)
     {
-        this.health = hp;
-
-        healthbar.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, healthbarBg.sizeDelta.x / 100f * hp);
+        if (!start)
+        {
+            this.health = hp;
+            healthbar.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, healthbarBg.sizeDelta.x / 100f * hp);
+        }       
     }
 
     public void UpdateXP(float xp, float xpgain)
@@ -87,8 +88,11 @@ public class PlayerStatsHandler : MonoBehaviour
 
     public void UpdateMoney(float money)
     {
-        this.money = money;
-        this.moneyOverlay.GetComponent<TextMeshProUGUI>().text = $"${this.money}";
+        if (!start)
+        {
+            this.money = money;
+            this.moneyOverlay.GetComponent<TextMeshProUGUI>().text = $"${this.money}";
+        }
     }
 
     private IEnumerator showXPPopUp(float time = 0.5f, float xpgain = 0)

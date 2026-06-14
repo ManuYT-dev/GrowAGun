@@ -22,29 +22,16 @@ public class Player : Entity
 
     public GameObject DeathScreen;
 
-    public static float Health 
-    { 
-        get => PlayerPrefs.GetFloat(Enum_PlayerPrefs.HP.ToString(), 100f);
+    public static float Health = 100f;
+    public static float Money = 67f;
 
-        set
-        {
-            PlayerPrefs.SetFloat(Enum_PlayerPrefs.HP.ToString(), value);
-            PlayerStatsHandler.Instance.UpdateHP(value);
-        }
-    }
-
-    public static float Money
-    {
-        get => PlayerPrefs.GetFloat(Enum_PlayerPrefs.Money.ToString(), 67f);
-        set => PlayerPrefs.SetFloat(Enum_PlayerPrefs.Money.ToString(), value);
-    }
-
+    private static float _asp = 0f;
     public static float ASP
     {
-        get => PlayerPrefs.GetFloat(Enum_PlayerPrefs.ASP.ToString(), 0f);
+        get => _asp;
         set
         {
-            float asp = ASP;
+            float asp = _asp;
             if (ASPStages.Count != CurrentASPStage + 1)
             {
                 if (value >= ASPStages[CurrentASPStage])
@@ -53,15 +40,11 @@ public class Player : Entity
                 }
             }
             PlayerStatsHandler.Instance.UpdateXP(value, value - asp);
-            PlayerPrefs.SetFloat(Enum_PlayerPrefs.ASP.ToString(), value);            
-        }   
+            _asp = value;
+        }
     }
 
-    public static int CurrentASPStage
-    {
-        get => PlayerPrefs.GetInt(Enum_PlayerPrefs.CurrentASPStage.ToString(), 0);
-        set => PlayerPrefs.SetInt(Enum_PlayerPrefs.CurrentASPStage.ToString(), value);
-    }
+    public static int CurrentASPStage = 0;
 
     private static Dictionary<int, int> _aspStages;
 
@@ -79,9 +62,7 @@ public class Player : Entity
     
 
     void Awake()
-    {
-        Health = 100;
-
+    {        
         this.inventory = this.gameObject.AddComponent<Inventory>();
         this.inventory.Instantiate(10, 30, this.slotPrefab, this.hotbarUIParent, this.mainInvUIParent, this.draggableItemPrefab, true);
 
@@ -91,6 +72,9 @@ public class Player : Entity
         this.Eyes.SetActive(false);
 
         this.InitiateInputs();
+
+        if (StaticLoadData.LoadGame)
+            this.PlayerStatsLoad();
 
         this.gameObject.AddComponent<ItemInteractor>();
         Debug.Log("[i] Player initialized");
@@ -211,11 +195,19 @@ public class Player : Entity
         InputHandler.Player.Jump.performed -= Respawn;
     }
 
-    public static void StatsReset()
+    public void PlayerStatsLoad()
     {
-        ASP = 0f;
-        Money = 67f;
-        Health = 100f;
-        CurrentASPStage = 0;
+        ASP = PlayerPrefs.GetFloat(Enum_PlayerPrefs.ASP.ToString(), 0f);
+        Money = PlayerPrefs.GetFloat(Enum_PlayerPrefs.Money.ToString(), 67f);
+        Health = PlayerPrefs.GetFloat(Enum_PlayerPrefs.HP.ToString(), 100f);
+        CurrentASPStage = PlayerPrefs.GetInt(Enum_PlayerPrefs.CurrentASPStage.ToString(),0);
+    }
+
+    public static void PlayerStatsSave()
+    {
+        PlayerPrefs.SetFloat(Enum_PlayerPrefs.ASP.ToString(), ASP);
+        PlayerPrefs.SetFloat(Enum_PlayerPrefs.HP.ToString(), Health);
+        PlayerPrefs.SetFloat(Enum_PlayerPrefs.Money.ToString(), Money);
+        PlayerPrefs.SetFloat(Enum_PlayerPrefs.CurrentASPStage.ToString(), CurrentASPStage);
     }
 }

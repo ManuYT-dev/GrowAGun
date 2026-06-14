@@ -72579,6 +72579,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 700503248543240006, guid: 36c385b5760acdd42864f786210a8442, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 878986522972417980, guid: 36c385b5760acdd42864f786210a8442, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -73437,6 +73441,7 @@ PrefabInstance:
     - {fileID: 5446576700954298505, guid: 36c385b5760acdd42864f786210a8442, type: 3}
     - {fileID: 1347579381329508777, guid: 36c385b5760acdd42864f786210a8442, type: 3}
     - {fileID: -7525798490066882902, guid: 36c385b5760acdd42864f786210a8442, type: 3}
+    - {fileID: 7252831285187996520, guid: 36c385b5760acdd42864f786210a8442, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 921221051747279582, guid: 36c385b5760acdd42864f786210a8442, type: 3}
       insertIndex: 4
