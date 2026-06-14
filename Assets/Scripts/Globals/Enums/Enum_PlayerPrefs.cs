@@ -9,6 +9,7 @@ public enum Enum_PlayerPrefs
     Money,
     ASP,
     HP,
+    CurrentASPStage,
     # endregion
 
     # region PlayerSettings

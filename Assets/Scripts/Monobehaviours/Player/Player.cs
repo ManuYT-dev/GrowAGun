@@ -2,6 +2,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
+using Unity.VisualScripting;
+using System.Collections.Generic;
 
 public class Player : Entity
 {
@@ -22,8 +24,13 @@ public class Player : Entity
 
     public static float Health 
     { 
-        get => PlayerPrefs.GetFloat(Enum_PlayerPrefs.HP.ToString(), 100f); 
-        set => PlayerPrefs.SetFloat(Enum_PlayerPrefs.HP.ToString(), value);
+        get => PlayerPrefs.GetFloat(Enum_PlayerPrefs.HP.ToString(), 100f);
+
+        set
+        {
+            PlayerPrefs.SetFloat(Enum_PlayerPrefs.HP.ToString(), value);
+            PlayerStatsHandler.Instance.UpdateHP(value);
+        }
     }
 
     public static float Money
@@ -35,8 +42,41 @@ public class Player : Entity
     public static float ASP
     {
         get => PlayerPrefs.GetFloat(Enum_PlayerPrefs.ASP.ToString(), 0f);
-        set => PlayerPrefs.SetFloat(Enum_PlayerPrefs.ASP.ToString(), value);
+        set
+        {
+            float asp = ASP;
+            if (ASPStages.Count != CurrentASPStage + 1)
+            {
+                if (value >= ASPStages[CurrentASPStage])
+                {
+                    CurrentASPStage++;
+                }
+            }
+            PlayerStatsHandler.Instance.UpdateXP(value, value - asp);
+            PlayerPrefs.SetFloat(Enum_PlayerPrefs.ASP.ToString(), value);            
+        }   
     }
+
+    public static int CurrentASPStage
+    {
+        get => PlayerPrefs.GetInt(Enum_PlayerPrefs.CurrentASPStage.ToString(), 0);
+        set => PlayerPrefs.SetInt(Enum_PlayerPrefs.CurrentASPStage.ToString(), value);
+    }
+
+    private static Dictionary<int, int> _aspStages;
+
+    public static Dictionary<int, int> ASPStages
+    {
+        get
+        {
+            return _aspStages;
+        }
+        set
+        {
+            _aspStages = value;
+        }
+    }
+    
 
     void Awake()
     {
@@ -75,6 +115,17 @@ public class Player : Entity
             this.Eyes.SetActive(true);
         else if (this.Eyes.activeSelf)
             this.Eyes.SetActive(false);
+    }
+
+    public override void TakeDamage(float damage)
+    {
+        Health -= damage;
+
+        if (Health <= 0)
+        {
+            this.DestroyEntity();
+        }
+        Debug.Log("[i] Player took damage");   
     }
 
     private void InitiateInputs()
@@ -158,5 +209,13 @@ public class Player : Entity
         this.gameObject.GetComponent<CharacterController>().enabled = true;
         DeathScreen.gameObject.SetActive(false);
         InputHandler.Player.Jump.performed -= Respawn;
+    }
+
+    public static void StatsReset()
+    {
+        ASP = 0f;
+        Money = 67f;
+        Health = 100f;
+        CurrentASPStage = 0;
     }
 }
