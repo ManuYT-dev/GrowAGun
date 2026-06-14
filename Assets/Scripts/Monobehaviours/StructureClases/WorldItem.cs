@@ -139,9 +139,15 @@ public class WorldItem : Interactable
         Debug.Log("[i] WorldItem unequiped");
     }
 
-    public void Pickup()
+    private void Pickup()
     {
-        if (!IsOnGround) return;
+        if (!IsOnGround)
+            return;
+
+        if (this.gameObject.TryGetComponent(out Collider collider)){
+            collider.enabled = false;
+        }
+
         if (this.ItemData.ItemInventory != null)
         {
             this.ItemData.ItemInventory.AddItem(this.ItemData);
@@ -158,6 +164,11 @@ public class WorldItem : Interactable
         this.IsEquipped = false;
         this.gameObject.transform.SetParent(null);
         this.ItemData.ItemInventory = null;
+
+        if (this.gameObject.TryGetComponent(out Collider collider))
+        {
+            collider.enabled = true;
+        }
 
         this.EventDrop?.Invoke();
         Debug.Log("[i] WorldItem droped");

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1455182119959248300}
   - component: {fileID: 4155100890960414547}
   - component: {fileID: 8751226338846055842}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Shaft
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -99,7 +99,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1671670146460026768}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: MuzzleLocation
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -130,7 +130,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3234127290050970977}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: ScopeLocation
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -163,7 +163,7 @@ GameObject:
   - component: {fileID: 1584569712684925394}
   - component: {fileID: 1610755807875898961}
   - component: {fileID: 9078492192396027376}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Barrel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -253,7 +253,7 @@ GameObject:
   - component: {fileID: 1596395930100633736}
   - component: {fileID: 1831748873268555425}
   - component: {fileID: 2363450941329606610}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Weapon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
