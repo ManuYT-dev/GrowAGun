@@ -9,6 +9,7 @@ public class Attachment: Item
     [JsonIgnore] public AttachmentType attachmentType => attachmentScriptable.Type;
     [JsonIgnore] public float shootIntervalMultiplier => attachmentScriptable.shootIntervalMultiplier;
     [JsonIgnore] public float damageMultiplier => attachmentScriptable.damageMultiplier;
+    [JsonIgnore] public float aimDistanceZ => attachmentScriptable.aimDistanceZ;
     private Camera sightCamera;
 
     public Attachment(AttachmentScriptable attachmentScriptable) : base(attachmentScriptable)

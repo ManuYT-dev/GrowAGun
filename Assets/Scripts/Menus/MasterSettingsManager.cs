@@ -167,7 +167,7 @@ public class MasterSettingsManager : MonoBehaviour
 
         Instantiate(this.headerPrefab, this.ContentContainer).GetComponent<TextMeshProUGUI>().text = "GENERAL";
 
-        this.pendingFOV = pendingFOV = PlayerPrefs.GetFloat("PlayerFOV", 90f);
+        this.pendingFOV = PlayerPrefs.GetFloat("PlayerFOV", 90f);
         this.pendingSens = PlayerPrefs.GetFloat("MouseSensitivity", 30f);
         this.pendingGeneral = PlayerPrefs.GetFloat("General_Volume", 100f);
         this.pendingMusic = PlayerPrefs.GetFloat("Music_Volume", 100f);

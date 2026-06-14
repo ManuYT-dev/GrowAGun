@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
+using UnityEngine.EventSystems;
 
 public class Player : Entity
 {
@@ -84,7 +85,11 @@ public class Player : Entity
         };
 
         // Shooting
-        InputHandler.Items.Primary.started += _ => this.isShooting = true;
+        InputHandler.Items.Primary.started += _ =>
+        {
+            if (!EventSystem.current.IsPointerOverGameObject())
+                this.isShooting = true;
+        };
         InputHandler.Items.Primary.canceled += _ => this.isShooting = false;
 
         // Scoping

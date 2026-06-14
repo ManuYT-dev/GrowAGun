@@ -194,6 +194,7 @@ GameObject:
   - component: {fileID: 9172958850248520374}
   - component: {fileID: 1015104153534065070}
   - component: {fileID: 7983187395574253480}
+  - component: {fileID: 4055882519424636330}
   m_Layer: 2
   m_Name: Optic_C
   m_TagString: Untagged
@@ -343,6 +344,28 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!64 &4055882519424636330
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3632593669459366095}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 8569351586093713087, guid: fcd1f4eb6b617d84d9900ee02492bdff, type: 3}
 --- !u!1 &9176271869229053763
 GameObject:
   m_ObjectHideFlags: 0

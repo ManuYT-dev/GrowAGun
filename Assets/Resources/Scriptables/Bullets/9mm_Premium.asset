@@ -19,4 +19,4 @@ MonoBehaviour:
   HitSound: {fileID: 0}
   bulletID: 4
   bulletType: 2
-  bulletPrefab: {fileID: 1853201272333250975, guid: 17df210441ed1164dae7f0000845752b, type: 3}
+  bulletPrefab: {fileID: 1086664671600574, guid: 55b21e55c1586cf49a53656ed86f92cb, type: 3}

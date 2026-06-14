@@ -18,7 +18,6 @@ public class Weapon : Item
 
     [Header("Aiming Settings")]
     [JsonIgnore] [SerializeReference] public float aimSpeed = 10f;
-    [JsonIgnore] [SerializeReference] public float aimDistanceZ = 0.2f;
     #endregion
 
     #region Properties
@@ -383,9 +382,11 @@ public class Weapon : Item
         if (this.isAiming)
         {
             Vector3 activeAimPointWorld = this.scopeLocation.position;
+            float aimDistance = 0;
 
             if (this.EquipedAttachments != null && this.EquipedAttachments.TryGetValue(AttachmentType.Sight, out Attachment sight))
             {
+                aimDistance = sight.aimDistanceZ;
                 MeshRenderer[] allRenderers = sight.worldItem.transform.GetComponentsInChildren<MeshRenderer>(true);
 
                 foreach (MeshRenderer renderer in allRenderers)
@@ -400,7 +401,7 @@ public class Weapon : Item
                 }
             }
 
-            Vector3 targetScopeWorldPos = cameraTransform.TransformPoint(new Vector3(0, 0, this.aimDistanceZ));
+            Vector3 targetScopeWorldPos = cameraTransform.TransformPoint(new Vector3(0, 0, aimDistance));
             Vector3 worldOffset = targetScopeWorldPos - activeAimPointWorld;
             Vector3 targetHandsWorldPos = this.playerHandsContainer.position + worldOffset;
 
