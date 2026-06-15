@@ -2,7 +2,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
-using Unity.VisualScripting;
 using System.Collections.Generic;
 
 public class Player : Entity
@@ -22,8 +21,37 @@ public class Player : Entity
 
     public GameObject DeathScreen;
 
-    public static float Health = 100f;
-    public static float Money = 67f;
+    private static float _health = 100f;
+    public static float Health { 
+        get
+        {
+            return _health;
+        }
+        private set
+        {
+            if (value < 0)
+            {
+                value = 0;
+                
+            }
+            PlayerStatsHandler.Instance.UpdateHP(value);
+            _health = value;           
+        }
+    }
+
+    private static float _money = 67f;
+    public static float Money
+    {
+        get
+        {
+            return _money;
+        }
+        set
+        {
+            PlayerStatsHandler.Instance.UpdateMoney(value);
+            _money = value;
+        }
+    }
 
     private static float _asp = 0f;
     public static float ASP
@@ -193,6 +221,7 @@ public class Player : Entity
         this.gameObject.GetComponent<CharacterController>().enabled = true;
         DeathScreen.gameObject.SetActive(false);
         InputHandler.Player.Jump.performed -= Respawn;
+        Health = 100f;
     }
 
     public void PlayerStatsLoad()

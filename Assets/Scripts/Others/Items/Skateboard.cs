@@ -88,6 +88,7 @@ public class Skateboard: Item
         if (GlobalVariables.Instance.SkateboardUsed)
         {
             Player.ASP += 4;
+            this.player.TakeDamage(4);
             worldItem.Equip(foot);
             worldItem.transform.Rotate(0f, 90f, 0f);
             GlobalVariables.Instance.CurrentSpeed = GlobalVariables.Instance.DefaultSpeedPlayer;

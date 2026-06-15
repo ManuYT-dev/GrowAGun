@@ -57,7 +57,7 @@ public class MerchantClass : Interactable
             return ;
         }
 
-        if (itemScriptable != null && itemScriptable.Price <= Player.Health)
+        if (itemScriptable != null && itemScriptable.Price <= Player.Money)
         {
             WorldItem selectedbuyable = Instantiate(itemScriptable.itemPrefab).GetComponent<WorldItem>();
 
@@ -65,7 +65,7 @@ public class MerchantClass : Interactable
             Item ItemData = IDToClass.CreateItem(selectedbuyable.ScriptableID, selectedbuyable);
             selectedbuyable.Initialize(ItemData);
 
-            Player.Health -= selectedbuyable.ItemData.Price;
+            Player.Money -= selectedbuyable.ItemData.Price;
             this.inventory.AddItem(selectedbuyable.ItemData);
         }
         else

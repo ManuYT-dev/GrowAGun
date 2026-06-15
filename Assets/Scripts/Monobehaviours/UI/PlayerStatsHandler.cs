@@ -33,6 +33,7 @@ public class PlayerStatsHandler : MonoBehaviour
 
     [SerializeField] private Transform popUpBox;
 
+    [SerializeField] private GameObject hpTextObj;
     [SerializeField] private GameObject xpGainedUI;
     [SerializeField] private GameObject xpFraction;    
     [SerializeField] private GameObject moneyOverlay;
@@ -74,6 +75,7 @@ public class PlayerStatsHandler : MonoBehaviour
         {
             this.health = hp;
             healthbar.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, healthbarBg.sizeDelta.x / 100f * hp);
+            hpTextObj.GetComponent<TextMeshProUGUI>().text = $"{this.health} HP";
         }       
     }
 
