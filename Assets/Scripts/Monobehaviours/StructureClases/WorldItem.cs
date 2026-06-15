@@ -16,7 +16,7 @@ public class WorldItem : Interactable
             _IsOnGround = value;
             if (value)
             {
-                this.ShowText(this.itemOwner);
+                this.ShowText(this.ItemOwner);
             }
             else
             {
@@ -49,7 +49,7 @@ public class WorldItem : Interactable
         get { return _scriptableID; }
         private set { _scriptableID = value; }
     }
-    [SerializeField] private Entity itemOwner;
+    public Entity ItemOwner { get; private set; }
 
     public override void Start()
     {
@@ -107,7 +107,7 @@ public class WorldItem : Interactable
     {
         if (this.Pickupable)
         {
-            this.itemOwner = interactingEntity;
+            this.ItemOwner = interactingEntity;
             this.ItemData.ItemInventory = interactingEntity.gameObject.GetComponent<Inventory>();
             this.Pickup();
 
@@ -159,7 +159,7 @@ public class WorldItem : Interactable
 
     public void Drop()
     {
-        this.itemOwner = null;
+        this.ItemOwner = null;
         this.IsOnGround = true;
         this.IsEquipped = false;
         this.gameObject.transform.SetParent(null);

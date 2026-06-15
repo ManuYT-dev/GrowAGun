@@ -35,8 +35,8 @@ public class Skateboard: Item
 
     protected override void OnUpdate()
     {
-        if (GlobalVariables.Instance.SkateboardUsed) 
-            Movement();
+        if (GlobalVariables.Instance.SkateboardUsed)      
+            Movement(); 
     }
 
     public void UnEquip()
@@ -73,7 +73,6 @@ public class Skateboard: Item
             GlobalVariables.Instance.CurrentSpeed -= 2f * Time.deltaTime;
         }
         GlobalVariables.Instance.CurrentSpeed = Math.Clamp(GlobalVariables.Instance.CurrentSpeed, 0, this.max_speed);
-
     }
 
     public void PlayerInputsUseCases()
@@ -88,6 +87,8 @@ public class Skateboard: Item
         GlobalVariables.Instance.SkateboardUsed = !GlobalVariables.Instance.SkateboardUsed;
         if (GlobalVariables.Instance.SkateboardUsed)
         {
+            Player.ASP += 4;
+            this.player.TakeDamage(4);
             worldItem.Equip(foot);
             worldItem.transform.Rotate(0f, 90f, 0f);
             GlobalVariables.Instance.CurrentSpeed = GlobalVariables.Instance.DefaultSpeedPlayer;

@@ -167,11 +167,11 @@ public class MasterSettingsManager : MonoBehaviour
 
         Instantiate(this.headerPrefab, this.ContentContainer).GetComponent<TextMeshProUGUI>().text = "GENERAL";
 
-        this.pendingFOV = PlayerPrefs.GetFloat("PlayerFOV", 90f);
-        this.pendingSens = PlayerPrefs.GetFloat("MouseSensitivity", 30f);
-        this.pendingGeneral = PlayerPrefs.GetFloat("General_Volume", 100f);
-        this.pendingMusic = PlayerPrefs.GetFloat("Music_Volume", 100f);
-        this.pendingSFX = PlayerPrefs.GetFloat("SFX_Volume", 100f);
+        this.pendingFOV = PlayerPrefs.GetFloat(Enum_PlayerPrefs.PlayerFOV.ToString(), 90f);
+        this.pendingSens = PlayerPrefs.GetFloat(Enum_PlayerPrefs.MouseSensitivity.ToString(), 30f);
+        this.pendingGeneral = PlayerPrefs.GetFloat(Enum_PlayerPrefs.General_Volume.ToString(), 100f);
+        this.pendingMusic = PlayerPrefs.GetFloat(Enum_PlayerPrefs.Music_Volume.ToString(), 100f);
+        this.pendingSFX = PlayerPrefs.GetFloat(Enum_PlayerPrefs.SFX_Volume.ToString(), 100f);
         this.pendingFullscreen = Screen.fullScreen;
 
         // FOV
@@ -258,7 +258,7 @@ public class MasterSettingsManager : MonoBehaviour
         }
 
         // --- THE FIX: Load exactly what they saved last time ---
-        this.pendingResIndex = PlayerPrefs.GetInt("ResolutionIndex", fallbackIndex);
+        this.pendingResIndex = PlayerPrefs.GetInt(Enum_PlayerPrefs.ResolutionIndex.ToString(), fallbackIndex);
 
         resDropdown.AddOptions(options);
         resDropdown.value = this.pendingResIndex;
@@ -437,12 +437,12 @@ public class MasterSettingsManager : MonoBehaviour
 
         Screen.SetResolution(selectedRes.x, selectedRes.y, mode);
 
-        PlayerPrefs.SetFloat("PlayerFOV", this.pendingFOV);
-        PlayerPrefs.SetFloat("MouseSensitivity", this.pendingSens);
-        PlayerPrefs.SetFloat("General_Volume", this.pendingGeneral);
-        PlayerPrefs.SetFloat("Music_Volume", this.pendingMusic);
-        PlayerPrefs.SetFloat("SFX_Volume", this.pendingSFX);
-        PlayerPrefs.SetInt("ResolutionIndex", this.pendingResIndex);
+        PlayerPrefs.SetFloat(Enum_PlayerPrefs.PlayerFOV.ToString(), this.pendingFOV);
+        PlayerPrefs.SetFloat(Enum_PlayerPrefs.MouseSensitivity.ToString(), this.pendingSens);
+        PlayerPrefs.SetFloat(Enum_PlayerPrefs.General_Volume.ToString(), this.pendingGeneral);
+        PlayerPrefs.SetFloat(Enum_PlayerPrefs.Music_Volume.ToString(), this.pendingMusic);
+        PlayerPrefs.SetFloat(Enum_PlayerPrefs.SFX_Volume.ToString(), this.pendingSFX);
+        PlayerPrefs.SetInt(Enum_PlayerPrefs.ResolutionIndex.ToString(), this.pendingResIndex);
         PlayerPrefs.Save();
 
         SaveUserRebinds();

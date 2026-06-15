@@ -43,8 +43,6 @@ public class Weapon : Item
         private set => this._equipedAttachments = value;
     }
 
-    [JsonIgnore] public BulletType AllowedAmmoType {get; private set;}
-
     [JsonProperty] public int currentAmmoCount
     {
         get
@@ -60,7 +58,11 @@ public class Weapon : Item
 
     [JsonIgnore] public bool fullAuto { get; private set; }
     [JsonIgnore] public bool ReadyToShot => this.lastShoot + this.effectiveShootInterval <= Time.time;
+    [JsonIgnore] public bool HeldByPlayer => this.worldItem != null ? this.worldItem.ItemOwner is Player : false;
+    [JsonIgnore] public int MaxAmmo => (this.magazine?.MaxAmmo ?? 0) + 1; // +1 for the chamber
     [JsonIgnore] public bool isAiming { get; private set; }
+
+    [JsonIgnore] public BulletType AllowedAmmoType {get; private set;}
     #endregion
 
     #region Runtime vars
@@ -120,37 +122,7 @@ public class Weapon : Item
                 throw new System.Exception("Weapons ScopeLocation is null");
         }
 
-        if (this.worldItem != null)
-        {
-            this.worldItem.EventEquip += _ =>
-            {
-                this.playerHandsContainer = _;
-
-                foreach (KeyValuePair<AttachmentType, Attachment> keyValuePairs in this.EquipedAttachments)
-                {
-                    try
-                    {
-                        if (keyValuePairs.Value == null || keyValuePairs.Value.worldItem == null)
-                            continue;
-                        keyValuePairs.Value.worldItem.gameObject.SetActive(true);
-                    }
-                    catch
-                    {
-                        Debug.LogError("[e] Error while trying to activate a attachment");
-                    }
-                }
-            };
-            this.worldItem.EventUnEquip += () =>
-            {
-                this.ZoomOut();
-
-                if (this.hasSavedHipPosition && this.playerHandsContainer != null)
-                    this.playerHandsContainer.localPosition = this.hipFireLocalPosition;
-
-                this.playerHandsContainer = null;
-            };
-        }
-
+        this.InitializeEvents();
         Debug.Log("[i] New weapon created");
     }
     #endregion
@@ -191,6 +163,9 @@ public class Weapon : Item
         this.chamber = null;
 
         this.magazine?.TryTakeBullet(out this.chamber);
+
+        if (this.HeldByPlayer)
+            UIManager.Instance.UIweaponManager.UpdateTextDesigns(this);
 
         Object.Instantiate(this.Flash, startPosition, Quaternion.LookRotation(direction));
         Debug.Log("[i] Bullet shot from gun");
@@ -248,6 +223,8 @@ public class Weapon : Item
         ammoCount--;
 
         this.magazine?.Refill(ammoCount, bulletType);
+        if (this.HeldByPlayer)
+            UIManager.Instance.UIweaponManager.UpdateTextDesigns(this);
     }
 
     private bool GunInWall(Vector3 eyeOrigin)
@@ -297,6 +274,8 @@ public class Weapon : Item
                 break;
             case AttachmentType.Magazine:
                 this.magazine = attachment.worldItem.ItemData is Magazine mag ? mag : null;
+                if (this.HeldByPlayer)
+                    UIManager.Instance.UIweaponManager.UpdateTextDesigns(this);
                 break;
         }
 
@@ -334,7 +313,9 @@ public class Weapon : Item
     public void ZoomIn()
     {
         this.isAiming = true;
-        UIMananger.ShowCrosshair(false);
+
+        if (this.HeldByPlayer)
+            UIManager.ShowCrosshair(false);
 
         if (this.hipFireLocalPosition == Vector3.zero && this.playerHandsContainer != null)
         {
@@ -352,7 +333,9 @@ public class Weapon : Item
     public void ZoomOut()
     {
         this.isAiming = false;
-        UIMananger.ShowCrosshair(true);
+
+        if (this.HeldByPlayer)
+            UIManager.ShowCrosshair(true);
         
         if (this.EquipedAttachments == null)
             return;
@@ -415,6 +398,53 @@ public class Weapon : Item
             targetLocalPosition,
             Time.deltaTime * this.aimSpeed
         );
+    }
+    // Gemini end
+    private void InitializeEvents()
+    {
+        if (this.worldItem != null)
+        {
+            this.worldItem.EventEquip += _ =>
+            {
+                this.playerHandsContainer = _;
+
+                foreach (KeyValuePair<AttachmentType, Attachment> keyValuePairs in this.EquipedAttachments)
+                {
+                    try
+                    {
+                        if (keyValuePairs.Value == null || keyValuePairs.Value.worldItem == null)
+                            continue;
+                        keyValuePairs.Value.worldItem.gameObject.SetActive(true);
+                    }
+                    catch
+                    {
+                        Debug.LogError("[e] Error while trying to activate a attachment");
+                    }
+                }
+
+                if (this.HeldByPlayer)
+                {
+                    UIManager.Instance.UIweaponManager.UpdateTextDesigns(this);
+                    UIManager.Instance.UIweaponManager.SetUIVisibility(true);
+                }
+            };
+
+            this.worldItem.EventUnEquip += () => Cancel();
+            this.worldItem.EventDrop += () => Cancel();
+        }
+    }
+
+    private void Cancel()
+    {
+        this.ZoomOut();
+
+        if (this.hasSavedHipPosition && this.playerHandsContainer != null)
+            this.playerHandsContainer.localPosition = this.hipFireLocalPosition;
+
+        if (this.HeldByPlayer)
+            UIManager.Instance.UIweaponManager.SetUIVisibility(false);
+        
+        this.playerHandsContainer = null;
     }
     // Gemini end
     #endregion

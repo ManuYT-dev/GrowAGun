@@ -43,7 +43,6 @@ public class GlobalVariables : BaseBehaviour
     public float DefaultSpeedSkateboard = 7f;
     public float JumpHeight = 1f;
     public float CurrentSpeed = 10f;
-    public float Money = 100f;
 
     [JsonIgnore] private List<Vector3> _spawnpoints;
     [JsonIgnore] public List<Vector3> Spawnpoints { 
@@ -119,7 +118,7 @@ public class GlobalVariables : BaseBehaviour
         else
         {
             Instance = this;
-            this.DPI = PlayerPrefs.GetFloat("MouseSensitivity", 15);
+            this.DPI = PlayerPrefs.GetFloat(Enum_PlayerPrefs.MouseSensitivity.ToString(), 15);
         }
 
         if (this.SerializeSpawnpoints != null && this.SerializeSpawnpoints.Count > 0)
@@ -152,7 +151,7 @@ public class GlobalVariables : BaseBehaviour
             Debug.LogWarning("[w] FPCamera could not be found");
 
         this.SkateboardUsed = this.SkateboardUsed ? this.SkateboardUsed : false;
-        this.FOV = PlayerPrefs.GetFloat("PlayerFOV", 90);
+        this.FOV = PlayerPrefs.GetFloat(Enum_PlayerPrefs.PlayerFOV.ToString(), 90);
 
         Serializer.Load();
     }

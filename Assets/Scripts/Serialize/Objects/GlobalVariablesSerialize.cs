@@ -8,14 +8,12 @@ public class GlobalVariablesSerialize
 
     public GlobalVariablesSerialize()
     {
-        this.Money = GlobalVariables.Instance.Money;
         this.CurrentSpeed = GlobalVariables.Instance.CurrentSpeed;
         this.SkateboardUsed = GlobalVariables.Instance.SkateboardUsed;
     }
 
     public void UpdateValues()
     {
-        GlobalVariables.Instance.Money = this.Money;
         GlobalVariables.Instance.CurrentSpeed = this.CurrentSpeed;
         GlobalVariables.Instance.SkateboardUsed = this.SkateboardUsed;
     }

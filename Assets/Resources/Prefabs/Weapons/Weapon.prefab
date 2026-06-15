@@ -300,12 +300,11 @@ MonoBehaviour:
   _scriptableID: 0
   _itemData:
     rid: -2
-  itemOwner: {fileID: 0}
   references:
     version: 2
     RefIds:
     - rid: -2
-      type: {class: , ns: , asm: }
+      type: {class: '', ns: '', asm: ''}
 --- !u!54 &2363450941329606610
 Rigidbody:
   m_ObjectHideFlags: 0

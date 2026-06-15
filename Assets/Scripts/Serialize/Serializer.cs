@@ -29,6 +29,8 @@ public static class Serializer
         savePackage.SavedWorldItems = new();
         savePackage.SavedWorldItems.GatherSceneWorldItems();
 
+        Player.PlayerStatsSave();
+
         string json = JsonConvert.SerializeObject(savePackage, GlobalVariables.Instance.Settings);
         File.WriteAllText(Path.Combine(Serializer.saveDirectory, fileName), json);
 
