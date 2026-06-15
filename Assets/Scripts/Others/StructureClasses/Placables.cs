@@ -49,12 +49,11 @@ public class Placables: Item
             this.worldItem.transform.localScale = this.originalscale;         
         };
         this.worldItem.EventPickup += () => 
-        { 
+        {
             this.Placed = false;
             Vector3 HandScale = this.worldItem.transform.parent.transform.localScale;
             this.handScale = new Vector3(30f / HandScale.x, 30f / HandScale.y, 30f / HandScale.z);
             this.worldItem.transform.localScale = this.handScale;
-
         };
     }
 

@@ -12,7 +12,7 @@ public class Item
     public int Price;
     public bool CanBeDropped;
     public bool IsStackable;
-    public int Amount = 1;
+    public int Amount { get; private set; } = 1;
 
     [JsonIgnore] public Sprite ItemIcon;
     [JsonIgnore] public GameObject ItemPrefab;
@@ -75,6 +75,37 @@ public class Item
         {
             Debug.LogError("[E]: The provided ItemScriptable has no Item prefab");
         }
+    }
+
+    public int AddAmount(int amountToAdd)
+    {
+        if (!this.IsStackable)
+        {
+            return amountToAdd;
+        }
+
+        int newTotal = this.Amount + amountToAdd;
+
+        if (newTotal <= this.MaxStackSize)
+        {
+            this.Amount = newTotal;
+            return 0;
+        }
+        else
+        {
+            this.Amount = this.MaxStackSize;
+            return newTotal - this.MaxStackSize;
+        }
+    }
+
+    public void SetAmount(int newAmount)
+    {
+        if (!this.IsStackable || this.MaxStackSize < newAmount)
+        {
+            return;
+        }
+
+        this.Amount = newAmount;
     }
 
     protected virtual void OnUpdate()

@@ -70,10 +70,6 @@ public class Inventory: BaseBehaviour
         Debug.Log("[i] Inventory initialized");
     }
 
-    protected void Update()
-    {
-    }
-
     public void Instantiate(int HotbarSlots, int ItemSlots, GameObject slotPrefab, Transform hotbarParent, Transform mainInvParent, GameObject itemPrefab, bool CreateInventoryLocation = false)
     {
         this.SlotPrefab = slotPrefab;
@@ -98,67 +94,29 @@ public class Inventory: BaseBehaviour
         Debug.Log("[i] Inventory instantiated");
     }
 
-    // Gemini prompt: How can i procedurally generate my inventory
-    private void GenerateUI()
-    {
-        if (this.SlotPrefab == null)
-        {
-            Debug.LogWarning("Slot Prefab is missing! Cannot generate UI.");
-            return;
-        }
-
-        if (this.HotbarUIParent != null)
-        {
-            for (int i = 0; i < this.HotbarSlots; i++)
-            {
-                GameObject newSlot = Instantiate(this.SlotPrefab, this.HotbarUIParent);
-                newSlot.name = $"HotbarSlot_{i}";
-
-                DropItem slotScript = newSlot.GetComponent<DropItem>();
-                slotScript.slotIndex = i;
-                slotScript.isHotbar = true;
-                slotScript.inventoryBackend = this;
-
-                this.HotbarUISlots[i] = slotScript;
-            }
-            Debug.Log("[i] Generated Hotbar");
-        }
-        else
-        {
-            Debug.LogWarning("[w] Warning no hotbar ui selected");
-        }
-
-        if (this.MainInvUIParent != null)
-        {
-            for (int i = 0; i < this.ItemSlots; i++)
-            {
-                GameObject newSlot = Instantiate(this.SlotPrefab, this.MainInvUIParent);
-                newSlot.name = $"MainInvSlot_{i}";
-
-                DropItem slotScript = newSlot.GetComponent<DropItem>();
-                slotScript.slotIndex = i;
-                slotScript.isHotbar = false;
-                slotScript.inventoryBackend = this;
-
-                this.MainInvUISlots[i] = slotScript;
-            }
-            Debug.Log("[i] Generated MainInv");
-        }
-        else
-        {
-            Debug.LogWarning("[w] Warning no MainInv ui selected");
-        }
-    }
-
-    public void MoveOrSwapItem(DropItem sourceUI, DropItem targetUI)
-    {
-        this.SwapItems(sourceUI.isHotbar, sourceUI.slotIndex, targetUI.isHotbar, targetUI.slotIndex);
-    }
-
-    // Gemini end
-
+    #region Publics
     public void AddItem(Item newItem)
     {
+        if (newItem == null)
+            return;
+
+        if (newItem.IsStackable)
+        {
+            int leftover = this.TryStackItem(newItem);
+
+            if (leftover <= 0)
+            {
+                if (newItem.worldItem != null)
+                {
+                    Destroy(newItem.worldItem.gameObject);
+                }
+                Debug.Log("[i] Item fully stacked into existing slots");
+                return;
+            }
+
+            newItem.SetAmount(leftover);
+        }
+
         // Gemini prompt: How can i get the index of the first empty slot in a array
         int hotbarIdx = Array.IndexOf(this.Hotbar, null);
         int mainInvIdx = (hotbarIdx == -1) ? Array.IndexOf(this.MainInventory, null) : -1;
@@ -167,6 +125,7 @@ public class Inventory: BaseBehaviour
         if (hotbarIdx == -1 && mainInvIdx == -1)
         {
             Debug.LogWarning("[w] Inventory is completely full!");
+            newItem?.worldItem?.transform?.SetParent(null);
             return;
         }
 
@@ -303,6 +262,77 @@ public class Inventory: BaseBehaviour
         }
     }
 
+    public void RemoveCurrentItem()
+    {
+        if (this.currentIDX == -1)
+            return;
+
+        this.entity.DropItem();
+        this.Hotbar[this.currentIDX] = null;
+
+        foreach (Transform child in this.HotbarUISlots[this.currentIDX].transform)
+        {
+            Destroy(child.gameObject);
+        }
+    }
+
+    public void MoveOrSwapItem(DropItem sourceUI, DropItem targetUI)
+    {
+        this.SwapItems(sourceUI.isHotbar, sourceUI.slotIndex, targetUI.isHotbar, targetUI.slotIndex);
+    }
+
+    // Only remove from List dont destroy the item
+    public void RemoveItemFromSlot(bool isHotbar, int slotIndex)
+    {
+        if (isHotbar)
+        {
+            if (this.currentIDX == slotIndex)
+                this.entity.UnEquipItem();
+            this.Hotbar[slotIndex] = null;
+        }
+        else
+        {
+            this.MainInventory[slotIndex] = null;
+        }
+        Debug.Log($"[i] Removed item from {(isHotbar ? "Hotbar" : "MainInv")} slot {slotIndex}");
+    }
+
+    public bool TryAddItemAt(Item item, bool isHotbar, int slotIndex)
+    {
+        if (isHotbar)
+        {
+            return this.TryAddHotbar(item, slotIndex, true);
+        }
+        else
+        {
+            return this.TryAddMainInv(item, slotIndex);
+        }
+    }
+#endregion
+
+    #region Privates
+    private void SpawnItemUI(Transform slotParent, Item item)
+    {
+        if (this.DraggableItemPrefab == null) return;
+
+        GameObject uiItem = Instantiate(this.DraggableItemPrefab, slotParent);
+        if (uiItem.TryGetComponent(out DraggableItem dragScript))
+        {
+            dragScript.image.sprite = item.ItemIcon;
+            dragScript.itemReference = item;
+        }
+    }
+
+    private void SetItemLocation(Item newItem)
+    {
+        if (newItem.worldItem != null)
+        {
+            if (this.ItemLocation != null)
+                newItem.worldItem.transform.parent = this.ItemLocation;
+
+            newItem.worldItem.UnEquip();
+        }
+    }
     private void SelectSlot(InputAction.CallbackContext context)
     {
         // Gemini prompt: Wie kann ich herausfinden ob eine taste gerade gedr�ckt oder losgelassen wird
@@ -335,68 +365,88 @@ public class Inventory: BaseBehaviour
         Debug.Log("[i] Keyhandler initialized");
     }
 
-    public void RemoveCurrentItem()
+    private int TryStackItem(Item newItem)
     {
-        if (this.currentIDX == -1)
+        int amountLeft = newItem.Amount;
+
+        for (int i = 0; i < this.Hotbar.Length; i++)
+        {
+            Item slot = this.Hotbar[i];
+            if (slot != null && slot.ScriptableID == newItem.ScriptableID)
+            {
+                amountLeft = slot.AddAmount(amountLeft);
+
+                if (amountLeft <= 0)
+                    return 0;
+            }
+        }
+
+        for (int i = 0; i < this.MainInventory.Length; i++)
+        {
+            Item slot = this.MainInventory[i];
+            if (slot != null && slot.ScriptableID == newItem.ScriptableID)
+            {
+                amountLeft = slot.AddAmount(amountLeft);
+
+                if (amountLeft <= 0)
+                    return 0;
+            }
+        }
+
+        return amountLeft;
+    }
+
+    // Gemini prompt: How can i procedurally generate my inventory
+    private void GenerateUI()
+    {
+        if (this.SlotPrefab == null)
+        {
+            Debug.LogWarning("Slot Prefab is missing! Cannot generate UI.");
             return;
-
-        this.entity.DropItem();
-        this.Hotbar[this.currentIDX] = null;
-
-        foreach (Transform child in this.HotbarUISlots[this.currentIDX].transform)
-        {
-            Destroy(child.gameObject);
         }
-    }
 
-    // Only remove from List dont destroy the item
-    public void RemoveItemFromSlot(bool isHotbar, int slotIndex)
-    {
-        if (isHotbar)
+        if (this.HotbarUIParent != null)
         {
-            if (this.currentIDX == slotIndex)
-                this.entity.UnEquipItem();
-            this.Hotbar[slotIndex] = null;
-        }
-        else
-        {
-            this.MainInventory[slotIndex] = null;
-        }
-        Debug.Log($"[i] Removed item from {(isHotbar ? "Hotbar" : "MainInv")} slot {slotIndex}");
-    }
+            for (int i = 0; i < this.HotbarSlots; i++)
+            {
+                GameObject newSlot = Instantiate(this.SlotPrefab, this.HotbarUIParent);
+                newSlot.name = $"HotbarSlot_{i}";
 
-    public bool TryAddItemAt(Item item, bool isHotbar, int slotIndex)
-    {
-        if (isHotbar)
-        {
-            return this.TryAddHotbar(item, slotIndex, true);
+                DropItem slotScript = newSlot.GetComponent<DropItem>();
+                slotScript.slotIndex = i;
+                slotScript.isHotbar = true;
+                slotScript.inventoryBackend = this;
+
+                this.HotbarUISlots[i] = slotScript;
+            }
+            Debug.Log("[i] Generated Hotbar");
         }
         else
         {
-            return this.TryAddMainInv(item, slotIndex);
+            Debug.LogWarning("[w] Warning no hotbar ui selected");
         }
-    }
 
-    private void SpawnItemUI(Transform slotParent, Item item)
-    {
-        if (this.DraggableItemPrefab == null) return;
-
-        GameObject uiItem = Instantiate(this.DraggableItemPrefab, slotParent);
-        if (uiItem.TryGetComponent(out DraggableItem dragScript))
+        if (this.MainInvUIParent != null)
         {
-            dragScript.image.sprite = item.ItemIcon;
-            dragScript.itemReference = item;
-        }
-    }
+            for (int i = 0; i < this.ItemSlots; i++)
+            {
+                GameObject newSlot = Instantiate(this.SlotPrefab, this.MainInvUIParent);
+                newSlot.name = $"MainInvSlot_{i}";
 
-    private void SetItemLocation(Item newItem)
-    {
-        if (newItem.worldItem != null)
+                DropItem slotScript = newSlot.GetComponent<DropItem>();
+                slotScript.slotIndex = i;
+                slotScript.isHotbar = false;
+                slotScript.inventoryBackend = this;
+
+                this.MainInvUISlots[i] = slotScript;
+            }
+            Debug.Log("[i] Generated MainInv");
+        }
+        else
         {
-            if (this.ItemLocation != null)
-                newItem.worldItem.transform.parent = this.ItemLocation;
-
-            newItem.worldItem.UnEquip();
+            Debug.LogWarning("[w] Warning no MainInv ui selected");
         }
     }
+    // Gemini end
+    #endregion
 }
