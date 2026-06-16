@@ -12,7 +12,8 @@ public class ItemInteractor : BaseBehaviour
         get { return _currentItem; }
         private set
         {
-            if (_currentItem == value) return;
+            if (_currentItem == value)
+                return;
 
             if (_currentItem != null)
                 _currentItem.HideText();

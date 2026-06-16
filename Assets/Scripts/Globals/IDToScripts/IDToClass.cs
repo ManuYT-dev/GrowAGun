@@ -25,7 +25,11 @@ static public class IDToClass
     static public Item CreateItem(scriptableID id)
     {
         ItemScriptable scriptable = IDToScriptable.GetObject(id);
-        if (scriptable == null) { Debug.LogWarning("[w] Item has not ScriptableID"); return null; }
+
+        if (scriptable == null) {
+            Debug.LogWarning("[w] Item has not ScriptableID");
+            return null;
+        }
 
         Type classType = AllItemClasses[scriptable.itemType];
         Debug.Log("[i] Item created");
@@ -35,7 +39,11 @@ static public class IDToClass
     static public Item CreateItem(scriptableID id, WorldItem item)
     {
         ItemScriptable scriptable = IDToScriptable.GetObject(id);
-        if (scriptable == null) { Debug.LogWarning("[w] Item has not ScriptableID"); return null; }
+
+        if (scriptable == null) {
+            Debug.LogWarning("[w] Item has not ScriptableID");
+            return null;
+        }
 
         Type classType = AllItemClasses[scriptable.itemType];
         Debug.Log("[i] Item created with WorldItem");

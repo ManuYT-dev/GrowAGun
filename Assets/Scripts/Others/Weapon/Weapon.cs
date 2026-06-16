@@ -58,6 +58,7 @@ public class Weapon : Item
         }
     }
 
+    [JsonIgnore] public float aimDistanceZ => this.EquipedAttachments.ContainsKey(AttachmentType.Sight) ? this.EquipedAttachments[AttachmentType.Sight].aimDistanceZ : 0;
     [JsonIgnore] public bool fullAuto { get; private set; }
     [JsonIgnore] public bool ReadyToShot => this.lastShoot + this.effectiveShootInterval <= Time.time;
     [JsonIgnore] public bool isAiming { get; private set; }
@@ -73,6 +74,7 @@ public class Weapon : Item
     [JsonIgnore] private Object Flash;
     [JsonIgnore] private WeaponScriptable weaponScriptable;
     [JsonIgnore] [SerializeReference] private Magazine magazine;
+    [JsonIgnore] private MeshRenderer cachedScopeGlass;
     #endregion
 
     #region Class Construction
@@ -290,6 +292,7 @@ public class Weapon : Item
         {
             case AttachmentType.Sight:
                 attachment.worldItem.transform.SetParent(this.scopeLocation);
+                this.FindAndCacheScopeGlass();
                 break;
 
             case AttachmentType.Muzzle:
@@ -315,6 +318,10 @@ public class Weapon : Item
         {
             case AttachmentType.Magazine:
                 this.magazine = null;
+                break;
+
+            case AttachmentType.Sight:
+                this.FindAndCacheScopeGlass();
                 break;
         }
 
@@ -382,26 +389,13 @@ public class Weapon : Item
         if (this.isAiming)
         {
             Vector3 activeAimPointWorld = this.scopeLocation.position;
-            float aimDistance = 0;
 
-            if (this.EquipedAttachments != null && this.EquipedAttachments.TryGetValue(AttachmentType.Sight, out Attachment sight))
+            if (this.cachedScopeGlass != null)
             {
-                aimDistance = sight.aimDistanceZ;
-                MeshRenderer[] allRenderers = sight.worldItem.transform.GetComponentsInChildren<MeshRenderer>(true);
-
-                foreach (MeshRenderer renderer in allRenderers)
-                {
-                    string objName = renderer.gameObject.name.ToLower();
-
-                    if (objName.Contains("lens") || objName.Contains("glass") || objName.Contains("reticle"))
-                    {
-                        activeAimPointWorld = renderer.bounds.center;
-                        break;
-                    }
-                }
+                activeAimPointWorld = this.cachedScopeGlass.bounds.center;
             }
 
-            Vector3 targetScopeWorldPos = cameraTransform.TransformPoint(new Vector3(0, 0, aimDistance));
+            Vector3 targetScopeWorldPos = cameraTransform.TransformPoint(new Vector3(0, 0, this.aimDistanceZ));
             Vector3 worldOffset = targetScopeWorldPos - activeAimPointWorld;
             Vector3 targetHandsWorldPos = this.playerHandsContainer.position + worldOffset;
 
@@ -415,6 +409,27 @@ public class Weapon : Item
             targetLocalPosition,
             Time.deltaTime * this.aimSpeed
         );
+    }
+
+    private void FindAndCacheScopeGlass()
+    {
+        this.cachedScopeGlass = null;
+
+        if (this.EquipedAttachments != null && this.EquipedAttachments.TryGetValue(AttachmentType.Sight, out Attachment sight))
+        {
+            MeshRenderer[] allRenderers = sight.worldItem.transform.GetComponentsInChildren<MeshRenderer>(true);
+
+            foreach (MeshRenderer renderer in allRenderers)
+            {
+                string objName = renderer.gameObject.name.ToLower();
+
+                if (objName.Contains("lens") || objName.Contains("glass") || objName.Contains("reticle"))
+                {
+                    this.cachedScopeGlass = renderer;
+                    break;
+                }
+            }
+        }
     }
     // Gemini end
     #endregion

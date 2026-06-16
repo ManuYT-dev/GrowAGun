@@ -1,9 +1,7 @@
-using System.Collections;
 using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UI;
 
 public class Interactable : BaseBehaviour
 {
@@ -28,7 +26,6 @@ public class Interactable : BaseBehaviour
 
     [SerializeField] private bool ToggleInteraction = false;
     private Entity interactor;
-
 
     public virtual void Start()
     // Wenn man bei einer anderen classe Start benutzen will muss man das machen:
@@ -63,7 +60,8 @@ public class Interactable : BaseBehaviour
     //      base.Update();
     //      "der code in deiner update"
     // }
-        if (!this.ToggleInteraction) return;
+        if (!this.ToggleInteraction)
+            return;
 
         this.UpdateUIOrientation();
     }
@@ -71,8 +69,6 @@ public class Interactable : BaseBehaviour
     {
         throw new System.Exception("Implement your own interaction for the object");
     }
-
-
 
     public virtual void ShowText(Entity interactor)
     {

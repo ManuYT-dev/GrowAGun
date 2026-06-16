@@ -19,7 +19,7 @@ MonoBehaviour:
   itemPrefab: {fileID: 1033768419160372159, guid: 036e69f5e7a57bf45b4b2f14b12aaa30, type: 3}
   maxStackSize: 64
   Price: 100
-  isStackable: 0
+  isStackable: 1
   canBeDropped: 1
   Weapon: {fileID: 5008776059932322670, guid: 8d3e450f134f4e544bd30922b6f359c2, type: 3}
   Growthtime: 30

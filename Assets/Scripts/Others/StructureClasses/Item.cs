@@ -108,6 +108,25 @@ public class Item
         this.Amount = newAmount;
     }
 
+    // returns true when empty
+    public bool RemoveAmount(int amountToRemove = 1)
+    {
+        if (!this.IsStackable)
+        {
+            return true;
+        }
+
+        this.Amount -= amountToRemove;
+
+        if (this.Amount <= 0)
+        {
+            this.Amount = 0;
+            return true;
+        }
+
+        return false;
+    }
+
     protected virtual void OnUpdate()
     {
 

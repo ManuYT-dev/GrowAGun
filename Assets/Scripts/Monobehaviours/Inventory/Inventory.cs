@@ -52,6 +52,8 @@ public class Inventory: BaseBehaviour
     }
 
     private bool Instantiated = false;
+
+    #region DefaultFunctions
     protected void Start()
     {
         if (!this.Instantiated)
@@ -93,6 +95,7 @@ public class Inventory: BaseBehaviour
         this.Instantiated = true;
         Debug.Log("[i] Inventory instantiated");
     }
+    #endregion
 
     #region Publics
     public void AddItem(Item newItem)
@@ -262,7 +265,7 @@ public class Inventory: BaseBehaviour
         }
     }
 
-    public void RemoveCurrentItem()
+    public void DropCurrentItem()
     {
         if (this.currentIDX == -1)
             return;
@@ -281,20 +284,57 @@ public class Inventory: BaseBehaviour
         this.SwapItems(sourceUI.isHotbar, sourceUI.slotIndex, targetUI.isHotbar, targetUI.slotIndex);
     }
 
-    // Only remove from List dont destroy the item
-    public void RemoveItemFromSlot(bool isHotbar, int slotIndex)
+    // Remove and Drop the item from a Slot optionally also destroy its worldItem
+    // Returns true if slot is empty otherwise false
+    public bool RemoveItemFromSlot(bool isHotbar, int slotIndex, bool destroyWorldItem = false)
     {
-        if (isHotbar)
+        Item targetItem = isHotbar ? this.Hotbar[slotIndex] : this.MainInventory[slotIndex];
+
+        if (targetItem == null)
+            return true;
+
+        bool isEmpty = targetItem.RemoveAmount(1);
+
+        if (isEmpty)
         {
-            if (this.currentIDX == slotIndex)
-                this.entity.UnEquipItem();
-            this.Hotbar[slotIndex] = null;
+            if (isHotbar)
+            {
+                if (this.currentIDX == slotIndex)
+                {
+                    this.entity.DropItem();
+                }
+                this.Hotbar[slotIndex] = null;
+            }
+            else
+            {
+                this.MainInventory[slotIndex] = null;
+            }
+
+            DropItem uiSlot = isHotbar ? this.HotbarUISlots[slotIndex] : this.MainInvUISlots[slotIndex];
+            if (uiSlot != null)
+            {
+                foreach (Transform child in uiSlot.transform)
+                {
+                    Destroy(child.gameObject);
+                }
+            }
+
+            if (destroyWorldItem)
+            {
+                if (targetItem.worldItem != null)
+                {
+                    Destroy(targetItem.worldItem.gameObject);
+                }
+            }
+
+            Debug.Log($"[i] Removed item from {(isHotbar ? "Hotbar" : "MainInv")} slot {slotIndex}");
         }
         else
         {
-            this.MainInventory[slotIndex] = null;
+            Debug.Log($"[i] Reduced item amount in {(isHotbar ? "Hotbar" : "MainInv")} slot {slotIndex}. Remaining: {targetItem.Amount}");
         }
-        Debug.Log($"[i] Removed item from {(isHotbar ? "Hotbar" : "MainInv")} slot {slotIndex}");
+
+        return isEmpty;
     }
 
     public bool TryAddItemAt(Item item, bool isHotbar, int slotIndex)
@@ -308,7 +348,7 @@ public class Inventory: BaseBehaviour
             return this.TryAddMainInv(item, slotIndex);
         }
     }
-#endregion
+    #endregion
 
     #region Privates
     private void SpawnItemUI(Transform slotParent, Item item)
@@ -361,7 +401,7 @@ public class Inventory: BaseBehaviour
     {
         InputHandler.Inventory.ScrollSlots.performed += this.ScrollSlot;
         InputHandler.Inventory.SelectSlot.performed += this.SelectSlot;
-        InputHandler.Items.Drop.started += _ => this.RemoveCurrentItem();
+        InputHandler.Items.Drop.started += _ => this.DropCurrentItem();
         Debug.Log("[i] Keyhandler initialized");
     }
 
