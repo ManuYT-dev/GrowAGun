@@ -360,6 +360,9 @@ public class Inventory: BaseBehaviour
         {
             dragScript.image.sprite = item.ItemIcon;
             dragScript.itemReference = item;
+
+            item.UIDraggableItem = dragScript;
+            item.UpdateUIText();
         }
     }
 

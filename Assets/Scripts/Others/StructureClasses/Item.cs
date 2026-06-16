@@ -12,15 +12,27 @@ public class Item
     public int Price;
     public bool CanBeDropped;
     public bool IsStackable;
-    public int Amount { get; private set; } = 1;
+    public int Amount
+    {
+        get => _amount;
+        private set
+        {
+            _amount = value;
+            this.UpdateUIText();
+        }
+    }
 
     [JsonIgnore] public Sprite ItemIcon;
     [JsonIgnore] public GameObject ItemPrefab;
     [JsonIgnore] public Inventory ItemInventory;
     [JsonIgnore] public WorldItem worldItem;
+    [JsonIgnore] public DraggableItem UIDraggableItem;
+
+    private int _amount = 1;
 
     private bool isProperlyInitialized;
 
+    #region Inits
     protected Item()
     {
     }
@@ -76,6 +88,39 @@ public class Item
         }
     }
 
+    private void SetValues(ItemScriptable itemScriptable)
+    {
+        if (!this.isProperlyInitialized)
+        {
+            throw new System.Exception("CRITICAL: A child class forgot to call base(ItemScriptable)!");
+        }
+
+        this.ScriptableID = itemScriptable.ScriptableID;
+        this.ItemName = itemScriptable.itemName;
+        this.ItemIcon = itemScriptable.itemIcon;
+        this.ItemPrefab = itemScriptable.itemPrefab;
+        this.MaxStackSize = itemScriptable.maxStackSize;
+        this.Price = itemScriptable.Price;
+        this.IsStackable = itemScriptable.isStackable;
+        this.CanBeDropped = itemScriptable.canBeDropped;
+        Debug.Log("[i] Item values set");
+    }
+    #endregion
+
+    #region Publics
+    public void UpdateUIText()
+    {
+        if (this.UIDraggableItem != null && this.UIDraggableItem.ItemAmountText != null)
+        {
+            if (!this.IsStackable)
+            {
+                this.UIDraggableItem.ItemAmountText.text = "";
+                return;
+            }
+            this.UIDraggableItem.ItemAmountText.text = $"{this.Amount.ToString()}x";
+        }
+    }
+
     public int AddAmount(int amountToAdd)
     {
         if (!this.IsStackable)
@@ -125,7 +170,8 @@ public class Item
 
         return false;
     }
-
+    #endregion
+    
     protected virtual void OnUpdate()
     {
 
@@ -135,23 +181,5 @@ public class Item
     {
         this.worldItem.EventUpdate -= this.OnUpdate;
         this.worldItem.EventDestroy -= this.OnDestroy;
-    }
-
-    private void SetValues(ItemScriptable itemScriptable)
-    {
-        if (!this.isProperlyInitialized)
-        {
-            throw new System.Exception("CRITICAL: A child class forgot to call base(ItemScriptable)!");
-        }
-
-        this.ScriptableID = itemScriptable.ScriptableID;
-        this.ItemName = itemScriptable.itemName;
-        this.ItemIcon = itemScriptable.itemIcon;
-        this.ItemPrefab = itemScriptable.itemPrefab;
-        this.MaxStackSize = itemScriptable.maxStackSize;
-        this.Price = itemScriptable.Price;
-        this.IsStackable = itemScriptable.isStackable;
-        this.CanBeDropped = itemScriptable.canBeDropped;
-        Debug.Log("[i] Item values set");
     }
 }

@@ -1,11 +1,13 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using TMPro;
 
 // https://www.youtube.com/watch?v=kWRyZ3hb1Vc
 public class DraggableItem : BaseBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
 {
     public Image image;
+    public TextMeshProUGUI ItemAmountText;
     [HideInInspector] public Transform parentAfterDrag;
 
     [HideInInspector] public DropItem sourceSlot { get; set; }
@@ -20,12 +22,6 @@ public class DraggableItem : BaseBehaviour, IBeginDragHandler, IDragHandler, IEn
 
         this.sourceSlot = this.GetComponentInParent<DropItem>();
         this.sourceAttachmentSlot = this.GetComponentInParent<AttachmentSlot>();
-
-        if (this.sourceSlot == null)
-        {
-            Debug.Log("Sigma Ligma Igma Nigma GOon");
-            int t = 1;
-        }
 
         Transform canvasTransform = this.GetComponentInParent<Canvas>().rootCanvas.transform;
         this.transform.SetParent(canvasTransform);
