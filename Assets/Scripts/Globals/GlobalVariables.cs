@@ -34,7 +34,20 @@ public class GlobalVariables : BaseBehaviour
     [Header("General")]
     public float Gravity = 9.81f;
     public string PauseMenuName = "PauseMenu";
-    public bool InUI = false;
+
+    private bool _inUI = false;
+    public bool InUI { 
+        get
+        {
+            return _inUI;
+        }
+        set
+        {
+            _inUI = value;
+            Player.MouseLock(!_inUI);
+        }
+    }
+
     public HashSet<GroundSeed> GroundSeeds = new();
     public GameManager? gameManager;
 

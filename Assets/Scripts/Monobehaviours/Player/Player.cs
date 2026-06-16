@@ -106,7 +106,16 @@ public class Player : Entity
             this.PlayerStatsLoad();
 
         this.gameObject.AddComponent<ItemInteractor>();
+        
         Debug.Log("[i] Player initialized");
+    }
+
+    private void Start()
+    {
+        if (GlobalVariables.Instance.InUI)
+        {
+            MouseLock(false);
+        }
     }
 
     protected void Update()
@@ -255,5 +264,22 @@ public class Player : Entity
         PlayerPrefs.SetFloat(Enum_PlayerPrefs.HP.ToString(), Health);
         PlayerPrefs.SetFloat(Enum_PlayerPrefs.Money.ToString(), Money);
         PlayerPrefs.SetFloat(Enum_PlayerPrefs.CurrentASPStage.ToString(), CurrentASPStage);
+    }
+
+    public static void MouseLock(bool y)
+    {
+        if (y)
+        {
+            //ChatGPT
+            //Prompt: chat wie kann man mouse locken in unity
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+            //Ende
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
     }
 }
