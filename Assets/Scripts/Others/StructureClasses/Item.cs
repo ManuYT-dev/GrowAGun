@@ -38,8 +38,6 @@ public class Item
         this.worldItem = worldItem;
         this.Initialize(itemScriptable);
 
-        this.worldItem.EventUpdate += OnUpdate;
-
         Debug.Log("[i] New item created");
     }
 
@@ -50,7 +48,8 @@ public class Item
 
         if (this.worldItem != null)
         {
-            this.worldItem.EventUpdate += OnUpdate;            
+            this.worldItem.EventUpdate += this.OnUpdate;
+            this.worldItem.EventDestroy += this.OnDestroy;
         }
     }
 
@@ -130,6 +129,12 @@ public class Item
     protected virtual void OnUpdate()
     {
 
+    }
+
+    protected virtual void OnDestroy()
+    {
+        this.worldItem.EventUpdate -= this.OnUpdate;
+        this.worldItem.EventDestroy -= this.OnDestroy;
     }
 
     private void SetValues(ItemScriptable itemScriptable)

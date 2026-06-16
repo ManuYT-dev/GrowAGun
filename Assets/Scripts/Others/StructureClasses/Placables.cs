@@ -74,6 +74,11 @@ public class Placables: Item
             
     }
 
+    protected override void OnDestroy()
+    {
+        base.OnDestroy();
+    }
+
     public void HologramPreview()
     {
         // ChatGPT: ja aber ich meine wenn es den Layer Mask nicht hittet aber trotzdem ein Gameobject hitte4t

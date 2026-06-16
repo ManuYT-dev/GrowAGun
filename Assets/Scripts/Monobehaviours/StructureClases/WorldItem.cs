@@ -32,6 +32,7 @@ public class WorldItem : Interactable
     [SerializeField] private scriptableID _scriptableID;
 
     public Action EventUpdate;
+    public Action EventDestroy;
     public Action<Entity> EventInteract;
     public Action<Transform> EventEquip;
     public Action EventUnEquip;
@@ -76,6 +77,12 @@ public class WorldItem : Interactable
     {
         base.Update();
         this.EventUpdate?.Invoke();
+    }
+
+    protected override void OnDestroy()
+    {
+        base.OnDestroy();
+        this.EventDestroy?.Invoke();
     }
 
     public void Load(WorldItemSerialize worldItemSerialize)
