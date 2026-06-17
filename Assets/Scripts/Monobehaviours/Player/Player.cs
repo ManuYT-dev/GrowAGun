@@ -35,7 +35,7 @@ public class Player : Entity
                 value = 0;
                 
             }
-            PlayerStatsHandler.Instance.UpdateHP(value);
+            PlayerStatsHandler.Instance?.UpdateHP(value);
             _health = value;           
         }
     }
@@ -49,10 +49,12 @@ public class Player : Entity
         }
         set
         {
-            PlayerStatsHandler.Instance.UpdateMoney(value);
+            PlayerStatsHandler.Instance?.UpdateMoney(value);
             _money = value;
         }
     }
+
+    public static int CurrentASPStage = 0;
 
     private static float _asp = 0f;
     public static float ASP
@@ -60,23 +62,19 @@ public class Player : Entity
         get => _asp;
         set
         {
-            float asp = _asp;
-            if (ASPStages.Count != CurrentASPStage + 1)
+            if (ASPStages != null && ASPStages.Count != CurrentASPStage + 1)
             {
                 if (value >= ASPStages[CurrentASPStage])
                 {
                     CurrentASPStage++;
                 }
             }
-            PlayerStatsHandler.Instance.UpdateXP(value, value - asp);
+            PlayerStatsHandler.Instance?.UpdateXP(value, value - ASP);
             _asp = value;
         }
     }
 
-    public static int CurrentASPStage = 0;
-
     private static Dictionary<int, int> _aspStages;
-
     public static Dictionary<int, int> ASPStages
     {
         get
@@ -88,7 +86,6 @@ public class Player : Entity
             _aspStages = value;
         }
     }
-    
 
     void Awake()
     {        

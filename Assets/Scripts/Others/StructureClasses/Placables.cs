@@ -1,6 +1,6 @@
 using Newtonsoft.Json;
 using UnityEngine;
-using UnityEngine.ProBuilder.Shapes;
+using UnityEngine.InputSystem;
 
 public class Placables: Item
 {
@@ -31,10 +31,7 @@ public class Placables: Item
 
     private void Setup()
     {
-        InputHandler.Items.Primary.performed += _ => {
-            if (this.worldItem.IsEquipped && this.placable)
-                this.PlaceObject();
-        };
+        InputHandler.Items.Primary.performed += this.PrimaryPressed;
 
         // ChatGPT: nein wie erstelle ich ein Material im code
         this.redMaterial = new Material(Shader.Find("Universal Render Pipeline/Lit"));
@@ -71,12 +68,12 @@ public class Placables: Item
 
             HologramPreview();
         }
-            
     }
 
     protected override void OnDestroy()
     {
         base.OnDestroy();
+        InputHandler.Items.Primary.performed -= this.PrimaryPressed;
     }
 
     public void HologramPreview()
@@ -185,5 +182,11 @@ public class Placables: Item
             placedWorldItem.gameObject.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.FreezeAll;
             placedPlacable.Placed = true;
         }
+    }
+
+    private void PrimaryPressed(InputAction.CallbackContext callbackContext)
+    {
+        if (this.worldItem.IsEquipped && this.placable)
+            this.PlaceObject();
     }
 }

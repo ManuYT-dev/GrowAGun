@@ -1,10 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Drawing;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
-using static System.Net.Mime.MediaTypeNames;
+
 
 public class PlayerStatsHandler : MonoBehaviour
 {
@@ -84,8 +82,8 @@ public class PlayerStatsHandler : MonoBehaviour
         this.xp = xp;
         xpGained += xpgain;
 
-        if (!start)
-            GlobalVariables.Instance.gameManager.StartCoroutine(showXPPopUp(0.5f, xpgain));
+        if (!start && GlobalVariables.Instance != null)
+            GlobalVariables.Instance.gameManager?.StartCoroutine(showXPPopUp(0.5f, xpgain));
     }
 
     public void UpdateMoney(float money)

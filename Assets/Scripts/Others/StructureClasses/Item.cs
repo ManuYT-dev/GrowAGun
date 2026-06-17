@@ -12,6 +12,8 @@ public class Item
     public int Price;
     public bool CanBeDropped;
     public bool IsStackable;
+
+    [JsonIgnore]
     public int Amount
     {
         get => _amount;
@@ -28,8 +30,7 @@ public class Item
     [JsonIgnore] public WorldItem worldItem;
     [JsonIgnore] public DraggableItem UIDraggableItem;
 
-    private int _amount = 1;
-
+    [JsonProperty] private int _amount = 1;
     private bool isProperlyInitialized;
 
     #region Inits
@@ -47,8 +48,8 @@ public class Item
 
     public Item(ItemScriptable itemScriptable, WorldItem worldItem)
     {
-        this.worldItem = worldItem;
         this.Initialize(itemScriptable);
+        this.BindEvents(worldItem);
 
         Debug.Log("[i] New item created");
     }
@@ -57,12 +58,6 @@ public class Item
     {
         this.isProperlyInitialized = true;
         this.SetValues(itemScriptable);
-
-        if (this.worldItem != null)
-        {
-            this.worldItem.EventUpdate += this.OnUpdate;
-            this.worldItem.EventDestroy += this.OnDestroy;
-        }
     }
 
     public void CreateWorldObject()
@@ -74,12 +69,13 @@ public class Item
 
         if (this.ItemPrefab != null)
         {
-            this.ItemPrefab = Object.Instantiate(ItemPrefab);
-            if (!this.ItemPrefab.TryGetComponent(out this.worldItem))
+            GameObject spawnedItem = Object.Instantiate(this.ItemPrefab);
+            if (!spawnedItem.TryGetComponent(out this.worldItem))
             {
                 throw new System.Exception("Object doesn�t have WorldItem component");
             }
-            this.worldItem.Initialize(this);
+
+            this.BindEvents(this.worldItem);
             Debug.Log("[i] New Object created");
         }
         else
@@ -164,7 +160,7 @@ public class Item
 
         if (this.Amount <= 0)
         {
-            this.Amount = 0;
+            this.Amount = 1;
             return true;
         }
 
@@ -181,5 +177,17 @@ public class Item
     {
         this.worldItem.EventUpdate -= this.OnUpdate;
         this.worldItem.EventDestroy -= this.OnDestroy;
+    }
+
+    private void BindEvents(WorldItem targetWorldItem)
+    {
+        this.worldItem = targetWorldItem;
+        this.worldItem.Initialize(this);
+
+        this.worldItem.EventUpdate -= this.OnUpdate;
+        this.worldItem.EventDestroy -= this.OnDestroy;
+
+        this.worldItem.EventUpdate += this.OnUpdate;
+        this.worldItem.EventDestroy += this.OnDestroy;
     }
 }
