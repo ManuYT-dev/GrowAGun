@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.Linq;
 
 public class SaveDataInventory
@@ -21,7 +20,15 @@ public class SaveDataInventory
         {
             for (int i = 0; i < inventory.Hotbar.Length; i++)
             {
-                inventory.TryAddHotbar(this.HotbarItems.ElementAtOrDefault(i), i, true);
+                Item item = this.HotbarItems.ElementAtOrDefault(i);
+
+                if (item == null)
+                {
+                    continue;
+                }
+
+                item.worldItem.LoadIntoInventory(inventory.Owner);
+                inventory.TryAddHotbar(item, i, true);
             }
         }
 
@@ -29,7 +36,15 @@ public class SaveDataInventory
         {
             for (int i = 0; i < inventory.MainInventory.Length; i++)
             {
-                inventory.TryAddMainInv(this.MainInventoryItems.ElementAtOrDefault(i), i);
+                Item item = this.MainInventoryItems.ElementAtOrDefault(i);
+
+                if (item == null)
+                {
+                    return;
+                }
+
+                item.worldItem.LoadIntoInventory(inventory.Owner);
+                inventory.TryAddMainInv(item, i);
             }
         }
     }

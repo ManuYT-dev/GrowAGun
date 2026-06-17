@@ -22,7 +22,6 @@ public class Inventory: BaseBehaviour
     [SerializeReference] private Item[] _hotbar;
     [SerializeReference] private Item[] _mainInventory;
     [SerializeField] private Transform ItemLocation;
-    [SerializeField] private Entity entity;
     [SerializeField] private int _currentIDX;
 
     // Property
@@ -51,22 +50,28 @@ public class Inventory: BaseBehaviour
         }
     }
 
+    public Entity Owner { get; private set; }
     private bool Instantiated = false;
 
     #region DefaultFunctions
+    protected void Awake()
+    {
+        Transform _ = this.transform.Find("Inventory");
+        if (_ != null)
+        {
+            this.ItemLocation = _;
+        }
+
+        this.TryGetComponent(out Entity entity);
+        this.Owner = entity;
+    }
+
     protected void Start()
     {
         if (!this.Instantiated)
         {
             throw new Exception("INITIALIZE INVENTORY!!!");
         }
-
-        Transform _ = this.transform.Find("Inventory");
-        if (_ != null)
-        {
-            this.ItemLocation = _;
-        }
-        this.TryGetComponent(out this.entity);
 
         this.KeyHandler();
         Debug.Log("[i] Inventory initialized");
@@ -253,14 +258,14 @@ public class Inventory: BaseBehaviour
 
     public void UnEquipCurrentIDX()
     {
-        WorldItem CurItem = this.entity.CurrentItem;
+        WorldItem CurItem = this.Owner.CurrentItem;
         if (CurItem != null)
         {
             if (this.ItemLocation != null)
                 CurItem.transform.parent = this.ItemLocation;
             else
                 CurItem.transform.parent = null;
-            this.entity.UnEquipItem();
+            this.Owner.UnEquipItem();
             Debug.Log("[i] Unequiping Item");
         }
     }
@@ -270,7 +275,7 @@ public class Inventory: BaseBehaviour
         if (this.currentIDX == -1)
             return;
 
-        this.entity.DropItem();
+        this.Owner.DropItem();
         this.Hotbar[this.currentIDX] = null;
 
         foreach (Transform child in this.HotbarUISlots[this.currentIDX].transform)
@@ -301,7 +306,7 @@ public class Inventory: BaseBehaviour
             {
                 if (this.currentIDX == slotIndex)
                 {
-                    this.entity.DropItem();
+                    this.Owner.DropItem();
                 }
                 this.Hotbar[slotIndex] = null;
             }

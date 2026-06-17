@@ -6,7 +6,6 @@ public class EntitySerialize
     public SerializableQuaternion Rotation;
     public PrefabID prefabID;
 
-
     // Wird gebraucht weil der JSON serializer es will
     public EntitySerialize() { }
 

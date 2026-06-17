@@ -5,6 +5,36 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(Rigidbody))]
 public class WorldItem : Interactable
 {
+    [Header("State")]
+    public bool IsEquipped { get; private set; } = false;
+    public bool Pickupable = true;
+    [SerializeField] protected bool _IsOnGround = true;
+    [SerializeField] private scriptableID _scriptableID;
+
+    public Action EventUpdate;
+    public Action EventDestroy;
+    public Action<Entity> EventInteract;
+    public Action<Transform> EventEquip;
+    public Action EventUnEquip;
+    public Action EventPickup;
+    public Action EventDrop;
+
+    #region Properties
+    [SerializeReference] private Item _itemData;
+    public Item ItemData
+    {
+        get { return _itemData; }
+        private set { _itemData = value; }
+    }
+
+    public scriptableID ScriptableID
+    {
+        get { return _scriptableID; }
+        private set { _scriptableID = value; }
+    }
+
+    public Entity ItemOwner { get; private set; }
+
     protected bool IsOnGround
     {
         get
@@ -24,34 +54,9 @@ public class WorldItem : Interactable
             }
         }
     }
+    #endregion
 
-    [Header("State")]
-    public bool IsEquipped { get; private set; } = false;
-    public bool Pickupable = true;
-    [SerializeField] protected bool _IsOnGround = true;
-    [SerializeField] private scriptableID _scriptableID;
-
-    public Action EventUpdate;
-    public Action EventDestroy;
-    public Action<Entity> EventInteract;
-    public Action<Transform> EventEquip;
-    public Action EventUnEquip;
-    public Action EventPickup;
-    public Action EventDrop;
-
-    [SerializeReference] private Item _itemData;
-    public Item ItemData
-    {
-        get { return _itemData; }
-        private set { _itemData = value; }
-    }
-    public scriptableID ScriptableID
-    {
-        get { return _scriptableID; }
-        private set { _scriptableID = value; }
-    }
-    public Entity ItemOwner { get; private set; }
-
+    #region Inits
     public override void Start()
     {
         base.Start();
@@ -66,8 +71,14 @@ public class WorldItem : Interactable
 
         if (this.TryGetComponent(out Rigidbody rigidbody))
         {
-            this.EventEquip += _ => { rigidbody.useGravity = false; rigidbody.constraints = RigidbodyConstraints.FreezeAll; };
-            this.EventDrop += () => { rigidbody.useGravity = true; rigidbody.constraints = RigidbodyConstraints.None; };
+            this.EventEquip += _ => {
+                rigidbody.useGravity = false;
+                rigidbody.constraints = RigidbodyConstraints.FreezeAll;
+            };
+            this.EventDrop += () => {
+                rigidbody.useGravity = true;
+                rigidbody.constraints = RigidbodyConstraints.None;
+            };
         }
 
         Debug.Log("[i] WorldItem started");
@@ -117,20 +128,59 @@ public class WorldItem : Interactable
 
         this.ItemData = IDToClass.CreateItem(this.ScriptableID, this);
     }
+    #endregion
+
+    #region Saveing
+    public void LoadIntoInventory(Entity owner)
+    {
+        this.ItemOwner = owner;
+        this.ItemData.ItemInventory = owner.gameObject.GetComponent<Inventory>();
+        this.IsOnGround = false;
+
+        if (this.gameObject.TryGetComponent(out Collider collider))
+        {
+            collider.enabled = false;
+        }
+
+        if (this.TryGetComponent(out Rigidbody rigidbody))
+        {
+            rigidbody.useGravity = false;
+            rigidbody.constraints = RigidbodyConstraints.FreezeAll;
+        }
+    }
+    #endregion
+
+    #region Overrides
+    public virtual void UnEquip()
+    {
+        this.IsEquipped = false;
+        this.IsOnGround = false;
+        this.Hide();
+
+        this.EventUnEquip?.Invoke();
+        Debug.Log("[i] WorldItem unequiped");
+    }
+
+    public override void ShowText(Entity entity)
+    {
+        if (!this.IsOnGround || ! this.Pickupable)
+            return;
+        base.ShowText(entity);
+    }
 
     protected override void Interact(Entity interactingEntity)
     {
         if (this.Pickupable)
         {
-            this.ItemOwner = interactingEntity;
-            this.ItemData.ItemInventory = interactingEntity.gameObject.GetComponent<Inventory>();
-            this.Pickup();
+            this.Pickup(interactingEntity);
 
             this.EventInteract?.Invoke(interactingEntity);
             Debug.Log("[i] WorldItem interacted");
-        }        
+        }
     }
+    #endregion
 
+    #region WorldObjects
     public void Equip(Transform hand)
     {
         // Hand ist der Ort wo das Item sein soll/gehalten werden soll.
@@ -142,34 +192,6 @@ public class WorldItem : Interactable
 
         this.EventEquip?.Invoke(hand);
         Debug.Log("[i] WorldItem equiped");
-    }
-
-    public virtual void UnEquip()
-    {      
-        this.IsEquipped = false;
-        this.IsOnGround = false;
-        this.Hide();
-
-        this.EventUnEquip?.Invoke();
-        Debug.Log("[i] WorldItem unequiped");
-    }
-
-    private void Pickup()
-    {
-        if (!IsOnGround)
-            return;
-
-        if (this.gameObject.TryGetComponent(out Collider collider)){
-            collider.enabled = false;
-        }
-
-        if (this.ItemData.ItemInventory != null)
-        {
-            this.ItemData.ItemInventory.AddItem(this.ItemData);
-        }
-
-        this.EventPickup?.Invoke();
-        Debug.Log("[i] WorldItem picked up");
     }
 
     public void Drop()
@@ -201,9 +223,26 @@ public class WorldItem : Interactable
         this.gameObject.SetActive(true);
     }
 
-    public override void ShowText(Entity entity)
+    private void Pickup(Entity pickupEntity)
     {
-        if (!this.IsOnGround || ! this.Pickupable) return;
-        base.ShowText(entity);
+        if (!this.IsOnGround)
+            return;
+
+        this.ItemOwner = pickupEntity;
+        this.ItemData.ItemInventory = pickupEntity.gameObject.GetComponent<Inventory>();
+
+        if (this.gameObject.TryGetComponent(out Collider collider))
+        {
+            collider.enabled = false;
+        }
+
+        if (this.ItemData.ItemInventory != null)
+        {
+            this.ItemData.ItemInventory.AddItem(this.ItemData);
+        }
+
+        this.EventPickup?.Invoke();
+        Debug.Log("[i] WorldItem picked up");
     }
+    #endregion
 }

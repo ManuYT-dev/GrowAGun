@@ -39,8 +39,8 @@ public class Item
 
     public Item(ItemScriptable itemScriptable)
     {
-        this.CreateWorldObject();
         this.Initialize(itemScriptable);
+        this.CreateWorldObject();
 
         Debug.Log("[i] New item created");
     }
