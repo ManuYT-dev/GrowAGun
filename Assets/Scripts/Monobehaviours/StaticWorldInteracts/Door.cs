@@ -2,13 +2,18 @@ using UnityEngine;
 
 public class Door: Interactable
 {
-    private bool opened = false;
-    private bool rotating = false;
+    [Header("Door Settings")]
+    [SerializeField] private float scale = 1f;
     [SerializeField] private float time = 1f;
     [SerializeField] private float rotated;
+
+    #region Runtime Vars
+    private bool opened = false;
+    private bool rotating = false;
     private Vector3 DoorSize;
     private Vector3 DoorPosition;
-    [SerializeField] private float scale = 1f;
+    #endregion
+
     public override void Start()
     {
         base.Start();
