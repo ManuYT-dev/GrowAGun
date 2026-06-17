@@ -10,6 +10,7 @@ public class PauseMenu: BaseBehaviour
     {
         Time.timeScale = 1f;
         SceneManager.UnloadSceneAsync(this.gameObject.scene);
+        GlobalVariables.Instance.InUI = false;
         Debug.Log("[i] Continuing");
     }
 
