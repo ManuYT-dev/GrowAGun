@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5795839237160257642}
   - component: {fileID: 6052653759738649617}
   - component: {fileID: 8772923038151736969}
+  - component: {fileID: 4219507718905918993}
   m_Layer: 14
   m_Name: red_pot
   m_TagString: Pot
@@ -147,3 +148,25 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 3
+--- !u!64 &4219507718905918993
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4336411158161616915}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -4530102470037191035, guid: d9ce33715b97a564287e7c44e60b2704, type: 3}

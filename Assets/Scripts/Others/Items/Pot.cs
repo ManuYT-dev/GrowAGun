@@ -3,7 +3,6 @@ using UnityEngine;
 
 public class Pot: Placables
 {
-
     [Header("Pot Settigns")]
     public bool HasSeed;    
     protected bool Placeable;

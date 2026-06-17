@@ -11,7 +11,8 @@ GameObject:
   - component: {fileID: 2213853507721398315}
   - component: {fileID: 4269162750425214933}
   - component: {fileID: 6630125250442103218}
-  - component: {fileID: 3959458183151290366}
+  - component: {fileID: 2183308183580180922}
+  - component: {fileID: -194553428084254044}
   m_Layer: 0
   m_Name: PotHologram
   m_TagString: Untagged
@@ -92,7 +93,34 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &3959458183151290366
+--- !u!54 &2183308183580180922
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8168493444782348050}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &-194553428084254044
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -101,20 +129,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 8168493444782348050}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8225a690838b87445b4e80f4f07af260, type: 3}
+  m_Script: {fileID: 11500000, guid: 7f3b66b746e762e4aa866a0b201a7186, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WorldItem
+  m_EditorClassIdentifier: Assembly-CSharp::BaseBehaviour
   prefabID: 7
-  textHeightOffset: 1
-  defaultInteractionSize: 2
-  ToggleInteraction: 0
-  _IsOnGround: 1
-  _scriptableID: 6
-  _itemData:
-    rid: -2
-  itemOwner: {fileID: 0}
-  references:
-    version: 2
-    RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }

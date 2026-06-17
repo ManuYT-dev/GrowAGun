@@ -9,10 +9,13 @@ public class ItemInteractor : BaseBehaviour
     private Interactable _currentItem;
     public Interactable CurrentItem
     {
-        get { return _currentItem; }
+        get {
+            return _currentItem;
+        }
         private set
         {
-            if (_currentItem == value) return;
+            if (_currentItem == value)
+                return;
 
             if (_currentItem != null)
                 _currentItem.HideText();

@@ -12,15 +12,27 @@ public class Item
     public int Price;
     public bool CanBeDropped;
     public bool IsStackable;
-    public int Amount = 1;
+    public int Amount
+    {
+        get => _amount;
+        private set
+        {
+            _amount = value;
+            this.UpdateUIText();
+        }
+    }
 
     [JsonIgnore] public Sprite ItemIcon;
     [JsonIgnore] public GameObject ItemPrefab;
     [JsonIgnore] public Inventory ItemInventory;
     [JsonIgnore] public WorldItem worldItem;
+    [JsonIgnore] public DraggableItem UIDraggableItem;
+
+    private int _amount = 1;
 
     private bool isProperlyInitialized;
 
+    #region Inits
     protected Item()
     {
     }
@@ -38,8 +50,6 @@ public class Item
         this.worldItem = worldItem;
         this.Initialize(itemScriptable);
 
-        this.worldItem.EventUpdate += OnUpdate;
-
         Debug.Log("[i] New item created");
     }
 
@@ -50,7 +60,8 @@ public class Item
 
         if (this.worldItem != null)
         {
-            this.worldItem.EventUpdate += OnUpdate;            
+            this.worldItem.EventUpdate += this.OnUpdate;
+            this.worldItem.EventDestroy += this.OnDestroy;
         }
     }
 
@@ -77,11 +88,6 @@ public class Item
         }
     }
 
-    protected virtual void OnUpdate()
-    {
-
-    }
-
     private void SetValues(ItemScriptable itemScriptable)
     {
         if (!this.isProperlyInitialized)
@@ -98,5 +104,82 @@ public class Item
         this.IsStackable = itemScriptable.isStackable;
         this.CanBeDropped = itemScriptable.canBeDropped;
         Debug.Log("[i] Item values set");
+    }
+    #endregion
+
+    #region Publics
+    public void UpdateUIText()
+    {
+        if (this.UIDraggableItem != null && this.UIDraggableItem.ItemAmountText != null)
+        {
+            if (!this.IsStackable)
+            {
+                this.UIDraggableItem.ItemAmountText.text = "";
+                return;
+            }
+            this.UIDraggableItem.ItemAmountText.text = $"{this.Amount.ToString()}x";
+        }
+    }
+
+    public int AddAmount(int amountToAdd)
+    {
+        if (!this.IsStackable)
+        {
+            return amountToAdd;
+        }
+
+        int newTotal = this.Amount + amountToAdd;
+
+        if (newTotal <= this.MaxStackSize)
+        {
+            this.Amount = newTotal;
+            return 0;
+        }
+        else
+        {
+            this.Amount = this.MaxStackSize;
+            return newTotal - this.MaxStackSize;
+        }
+    }
+
+    public void SetAmount(int newAmount)
+    {
+        if (!this.IsStackable || this.MaxStackSize < newAmount)
+        {
+            return;
+        }
+
+        this.Amount = newAmount;
+    }
+
+    // returns true when empty
+    public bool RemoveAmount(int amountToRemove = 1)
+    {
+        if (!this.IsStackable)
+        {
+            return true;
+        }
+
+        this.Amount -= amountToRemove;
+
+        if (this.Amount <= 0)
+        {
+            this.Amount = 0;
+            return true;
+        }
+
+        return false;
+    }
+    #endregion
+    
+    protected virtual void OnUpdate()
+    {
+
+    }
+
+    protected virtual void OnDestroy()
+    {
+        this.worldItem.EventUpdate -= this.OnUpdate;
+        this.worldItem.EventDestroy -= this.OnDestroy;
     }
 }

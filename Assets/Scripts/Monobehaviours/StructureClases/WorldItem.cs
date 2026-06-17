@@ -32,6 +32,7 @@ public class WorldItem : Interactable
     [SerializeField] private scriptableID _scriptableID;
 
     public Action EventUpdate;
+    public Action EventDestroy;
     public Action<Entity> EventInteract;
     public Action<Transform> EventEquip;
     public Action EventUnEquip;
@@ -61,13 +62,7 @@ public class WorldItem : Interactable
         );
         this.InteractionText = $"{keyboardKey} to pickup";
         // Gemini end
-
-        if (this.ItemData == null)
-        {
-            if (this.ScriptableID == scriptableID.Null)
-                throw new Exception("No Item or ItemID defined");
-            this.ItemData = IDToClass.CreateItem(this.ScriptableID, this);
-        }
+        this.CreateItemData();
 
         if (this.TryGetComponent(out Rigidbody rigidbody))
         {
@@ -82,6 +77,12 @@ public class WorldItem : Interactable
     {
         base.Update();
         this.EventUpdate?.Invoke();
+    }
+
+    protected override void OnDestroy()
+    {
+        base.OnDestroy();
+        this.EventDestroy?.Invoke();
     }
 
     public void Load(WorldItemSerialize worldItemSerialize)
@@ -101,6 +102,20 @@ public class WorldItem : Interactable
         this.ItemData.worldItem = this;       
 
         Debug.Log("[i] WorldItem initialized");
+    }
+
+    public void CreateItemData()
+    {
+        if (this.ScriptableID == scriptableID.Null)
+            throw new Exception("No Item or ItemID defined");
+
+        if (this.ItemData != null)
+        {
+            Debug.LogWarning("[w] ItemData is already created can�t create again");
+            return;
+        }
+
+        this.ItemData = IDToClass.CreateItem(this.ScriptableID, this);
     }
 
     protected override void Interact(Entity interactingEntity)

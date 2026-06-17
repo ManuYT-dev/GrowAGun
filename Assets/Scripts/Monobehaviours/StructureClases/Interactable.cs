@@ -1,9 +1,7 @@
-using System.Collections;
 using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UI;
 
 public class Interactable : BaseBehaviour
 {
@@ -29,7 +27,7 @@ public class Interactable : BaseBehaviour
     [SerializeField] private bool ToggleInteraction = false;
     private Entity interactor;
 
-
+    #region Init
     public virtual void Start()
     // Wenn man bei einer anderen classe Start benutzen will muss man das machen:
     // protected override void Start()
@@ -63,7 +61,8 @@ public class Interactable : BaseBehaviour
     //      base.Update();
     //      "der code in deiner update"
     // }
-        if (!this.ToggleInteraction) return;
+        if (!this.ToggleInteraction)
+            return;
 
         this.UpdateUIOrientation();
     }
@@ -72,8 +71,15 @@ public class Interactable : BaseBehaviour
         throw new System.Exception("Implement your own interaction for the object");
     }
 
+    protected virtual void OnDestroy()
+    {
+        if (this.canvasObj != null)
+            Destroy(this.canvasObj);
+        InputHandler.Items.Interact.started -= this.HandleInput;
+    }
+    #endregion
 
-
+    #region Public
     public virtual void ShowText(Entity interactor)
     {
         this.ToggleInteraction = true;
@@ -95,7 +101,9 @@ public class Interactable : BaseBehaviour
         this.interactor = null;
         Debug.Log("[i] WorldItem text hidden");
     }
+    #endregion
 
+    #region Private
     private void UpdateUIOrientation()
     {
         if (this.canvasObj == null) return;
@@ -110,16 +118,11 @@ public class Interactable : BaseBehaviour
 
     private void HandleInput(InputAction.CallbackContext _)
     {
-        if (this.ToggleInteraction && this.interactor != null)
+        if (this.ToggleInteraction && this.interactor != null && this.isActiveAndEnabled)
         {
             Debug.Log("[i] Interacting");
             this.Interact(this.interactor);
         }
-    }
-
-    private void OnDestroy()
-    {
-        if (this.canvasObj != null) Destroy(this.canvasObj);
     }
 
     // Gemini prompt: How can i create ui in my code
@@ -164,4 +167,5 @@ public class Interactable : BaseBehaviour
         this.canvasObj.SetActive(false);
         Debug.Log("[i] UI created");
     }
+#endregion
 }
