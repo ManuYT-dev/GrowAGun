@@ -177,7 +177,7 @@ public class Player : Entity
         // Shooting
         InputHandler.Items.Primary.started += _ =>
         {
-            if (!EventSystem.current.IsPointerOverGameObject())
+            if (!EventSystem.current.IsPointerOverGameObject() && !GlobalVariables.Instance.InUI)
                 this.isShooting = true;
         };
         InputHandler.Items.Primary.canceled += _ => this.isShooting = false;
@@ -185,7 +185,7 @@ public class Player : Entity
         // Scoping
         InputHandler.Items.Secondary.started += _ =>
         {
-            if (this.CurrentItem != null && this.CurrentItem.ItemData is Weapon weapon)
+            if (this.CurrentItem != null && this.CurrentItem.ItemData is Weapon weapon && !GlobalVariables.Instance.InUI)
                 weapon.ZoomIn();
         };
 
@@ -199,6 +199,8 @@ public class Player : Entity
     protected override void DestroyEntity()
     {
         Debug.Log("[i] Player Died");
+        Time.timeScale = 0f;
+        GlobalVariables.Instance.InUI = true;
         GlobalVariables.Instance.gameManager.StartCoroutine(this.RespawnScreen());
     }
 
@@ -246,8 +248,14 @@ public class Player : Entity
         this.gameObject.transform.position = GlobalVariables.Instance.Spawnpoints[GlobalVariables.Instance.CurrentSpawnIDX];
         this.gameObject.GetComponent<CharacterController>().enabled = true;
         DeathScreen.gameObject.SetActive(false);
+
         InputHandler.Player.Jump.performed -= Respawn;
+
+        inventory.UnEquipCurrentIDX();
         Health = 100f;
+
+        Time.timeScale = 1f;
+        GlobalVariables.Instance.InUI = false;
     }
 
     public void PlayerStatsLoad()
