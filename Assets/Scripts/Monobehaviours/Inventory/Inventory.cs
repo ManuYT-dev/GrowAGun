@@ -45,9 +45,12 @@ public class Inventory: BaseBehaviour
             return _currentIDX;
         }
         set
-        {   
-            _currentIDX = Mathf.Clamp(value, 0, this.Hotbar.Length - 1);
-            this.EquipCurrentIDX();
+        {
+            if (!GlobalVariables.Instance.InUI)
+            {
+                _currentIDX = Mathf.Clamp(value, 0, this.Hotbar.Length - 1);
+                this.EquipCurrentIDX();
+            }
         }
     }
 
