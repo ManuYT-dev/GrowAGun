@@ -8,6 +8,7 @@ public class Interactable : BaseBehaviour
     [Header("Interaction Settings")]
     [SerializeField] protected float textHeightOffset = 1f;  // how high over the center of the object the text should be 
     [SerializeField] public float defaultInteractionSize = 2f;
+    [SerializeReference] protected Collider OptionalCollider;
 
     private GameObject canvasObj;
     private string _interactiontext;
@@ -39,14 +40,19 @@ public class Interactable : BaseBehaviour
         this.InteractionText = "Default"; // Default text
         this.gameObject.layer = LayerMask.NameToLayer("Interactable");
 
-        SphereCollider? collider = this.gameObject.GetComponents<SphereCollider>()?.FirstOrDefault();
-        if (collider == null)
+        if (this.OptionalCollider == null)
         {
-            collider = this.gameObject.AddComponent<SphereCollider>();
-            collider.isTrigger = true;
-            collider.radius = this.defaultInteractionSize;
-            collider.center = Vector3.zero;
-            collider.GetComponent<SphereCollider>();
+            this.OptionalCollider = this.gameObject.GetComponent<Collider>();
+            if (this.OptionalCollider == null)
+            {
+                SphereCollider newSphere = this.gameObject.AddComponent<SphereCollider>();
+
+                newSphere.isTrigger = true;
+                newSphere.radius = this.defaultInteractionSize;
+                newSphere.center = Vector3.zero;
+
+                this.OptionalCollider = newSphere;
+            }
         }
 
         InputHandler.Items.Interact.started += this.HandleInput;
@@ -106,12 +112,13 @@ public class Interactable : BaseBehaviour
     #region Private
     private void UpdateUIOrientation()
     {
-        if (this.canvasObj == null) return;
+        if (this.canvasObj == null)
+            return;
 
         float temp_heightOffset = this.textHeightOffset;
 
         this.canvasObj.transform.SetPositionAndRotation(
-            position: this.transform.position + (Vector3.up * temp_heightOffset),
+            position: this.OptionalCollider.bounds.center + (Vector3.up * temp_heightOffset),
             rotation: GlobalVariables.Instance.CurrentCamera.transform.rotation
             );
     }
