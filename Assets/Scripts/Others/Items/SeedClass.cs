@@ -175,6 +175,7 @@ public class SeedClass: Item
         plantedSeed.planted = true;
 
         plantedSeed.worldItem.Pickupable = false;
+        plantedSeed.worldItem.HideText();
         plantedSeed.worldItem.gameObject.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.FreezeAll;
 
         this.potworlditem.Pickupable = false;
