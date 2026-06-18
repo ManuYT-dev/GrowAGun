@@ -72153,18 +72153,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 3992092132327854598, guid: 18889206df9289d43aa34156f7dbe4a3, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.04
-      objectReference: {fileID: 0}
-    - target: {fileID: 3992092132327854598, guid: 18889206df9289d43aa34156f7dbe4a3, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3992092132327854598, guid: 18889206df9289d43aa34156f7dbe4a3, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3992092132327854598, guid: 18889206df9289d43aa34156f7dbe4a3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 248.59
       objectReference: {fileID: 0}
@@ -72208,8 +72196,7 @@ PrefabInstance:
       propertyPath: m_Name
       value: Skateboard
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 779914701234462363, guid: 18889206df9289d43aa34156f7dbe4a3, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

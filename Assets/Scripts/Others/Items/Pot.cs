@@ -3,12 +3,13 @@ using UnityEngine;
 
 public class Pot: Placables
 {
-    [Header("Pot Settigns")]
-    public bool HasSeed;    
-    protected bool Placeable;
+    [Header("Pot Settings")]
+    public bool HasSeed;
+    public SeedClass placedSeed;
 
     [JsonIgnore] protected PotScriptable potScriptable;
 
+    #region Inits
     protected Pot() : base() { }
 
     public Pot(ItemScriptable itemScriptable) : base(itemScriptable)
@@ -46,4 +47,13 @@ public class Pot: Placables
         this.placeableAreas = this.potScriptable.mask;
         this.ignoreMask = this.potScriptable.ignoreMask;
     }
+
+    public override void Load(ItemScriptable baseData, WorldItem targetWorldItem = null)
+    {
+        base.Load(baseData, targetWorldItem);
+
+        if (this.Placed)
+            this.PlacePot(this.worldItem, this, this.worldItem.transform.position);
+    }
+    #endregion
 }
