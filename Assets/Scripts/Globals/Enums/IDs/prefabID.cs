@@ -32,4 +32,6 @@ public enum PrefabID
     AK47_Gun,
     M4A4_Gun,
     AWP_Gun,
+
+    Ground_Seed,
 }
