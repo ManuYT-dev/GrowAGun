@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class Entity : BaseBehaviour
 {
-    [SerializeField] private Transform itemSocket;
-    [SerializeField] private Transform Foot;
+    [SerializeField] public Transform Hand;
+    [SerializeField] public Transform Foot;
     [SerializeField] private LayerMask whatToShoot;
 
     [SerializeReference] private WorldItem _currentItem;
@@ -27,7 +27,7 @@ public class Entity : BaseBehaviour
     }
 
     [SerializeField] private float _health;
-    public float Health
+    public virtual float Health
     {
         get { return _health; }
         set { _health = value; }
@@ -50,7 +50,7 @@ public class Entity : BaseBehaviour
         if (this.CurrentItem == null)
             return;
        
-        this.CurrentItem.Equip(this.itemSocket);
+        this.CurrentItem.Equip(this.Hand);
         Debug.Log("[i] Holding item");
     }
 

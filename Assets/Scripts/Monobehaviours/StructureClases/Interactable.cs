@@ -1,15 +1,14 @@
-using System.Collections;
 using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UI;
 
 public class Interactable : BaseBehaviour
 {
     [Header("Interaction Settings")]
     [SerializeField] protected float textHeightOffset = 1f;  // how high over the center of the object the text should be 
     [SerializeField] public float defaultInteractionSize = 2f;
+    [SerializeReference] protected Collider OptionalCollider;
 
     private GameObject canvasObj;
     private string _interactiontext;
@@ -29,7 +28,7 @@ public class Interactable : BaseBehaviour
     [SerializeField] private bool ToggleInteraction = false;
     private Entity interactor;
 
-
+    #region Init
     public virtual void Start()
     // Wenn man bei einer anderen classe Start benutzen will muss man das machen:
     // protected override void Start()
@@ -41,14 +40,19 @@ public class Interactable : BaseBehaviour
         this.InteractionText = "Default"; // Default text
         this.gameObject.layer = LayerMask.NameToLayer("Interactable");
 
-        SphereCollider? collider = this.gameObject.GetComponents<SphereCollider>()?.FirstOrDefault();
-        if (collider == null)
+        if (this.OptionalCollider == null)
         {
-            collider = this.gameObject.AddComponent<SphereCollider>();
-            collider.isTrigger = true;
-            collider.radius = this.defaultInteractionSize;
-            collider.center = Vector3.zero;
-            collider.GetComponent<SphereCollider>();
+            this.OptionalCollider = this.gameObject.GetComponent<Collider>();
+            if (this.OptionalCollider == null)
+            {
+                SphereCollider newSphere = this.gameObject.AddComponent<SphereCollider>();
+
+                newSphere.isTrigger = true;
+                newSphere.radius = this.defaultInteractionSize;
+                newSphere.center = Vector3.zero;
+
+                this.OptionalCollider = newSphere;
+            }
         }
 
         InputHandler.Items.Interact.started += this.HandleInput;
@@ -63,7 +67,8 @@ public class Interactable : BaseBehaviour
     //      base.Update();
     //      "der code in deiner update"
     // }
-        if (!this.ToggleInteraction) return;
+        if (!this.ToggleInteraction)
+            return;
 
         this.UpdateUIOrientation();
     }
@@ -72,8 +77,15 @@ public class Interactable : BaseBehaviour
         throw new System.Exception("Implement your own interaction for the object");
     }
 
+    protected virtual void OnDestroy()
+    {
+        if (this.canvasObj != null)
+            Destroy(this.canvasObj);
+        InputHandler.Items.Interact.started -= this.HandleInput;
+    }
+    #endregion
 
-
+    #region Public
     public virtual void ShowText(Entity interactor)
     {
         this.ToggleInteraction = true;
@@ -95,31 +107,29 @@ public class Interactable : BaseBehaviour
         this.interactor = null;
         Debug.Log("[i] WorldItem text hidden");
     }
+    #endregion
 
+    #region Private
     private void UpdateUIOrientation()
     {
-        if (this.canvasObj == null) return;
+        if (this.canvasObj == null)
+            return;
 
         float temp_heightOffset = this.textHeightOffset;
 
         this.canvasObj.transform.SetPositionAndRotation(
-            position: this.transform.position + (Vector3.up * temp_heightOffset),
+            position: this.OptionalCollider.bounds.center + (Vector3.up * temp_heightOffset),
             rotation: GlobalVariables.Instance.CurrentCamera.transform.rotation
             );
     }
 
     private void HandleInput(InputAction.CallbackContext _)
     {
-        if (this.ToggleInteraction && this.interactor != null)
+        if (this.ToggleInteraction && this.interactor != null && this.isActiveAndEnabled)
         {
             Debug.Log("[i] Interacting");
             this.Interact(this.interactor);
         }
-    }
-
-    private void OnDestroy()
-    {
-        if (this.canvasObj != null) Destroy(this.canvasObj);
     }
 
     // Gemini prompt: How can i create ui in my code
@@ -164,4 +174,5 @@ public class Interactable : BaseBehaviour
         this.canvasObj.SetActive(false);
         Debug.Log("[i] UI created");
     }
+#endregion
 }

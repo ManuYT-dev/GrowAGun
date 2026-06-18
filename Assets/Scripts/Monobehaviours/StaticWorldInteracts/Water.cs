@@ -4,6 +4,9 @@ public class Water: BaseBehaviour
 {
     private void OnTriggerEnter(Collider other)
     {
-        other.GetComponent<Player>().TakeDamage(10000f);
+        if (other.gameObject.TryGetComponent(out Player p))
+        {
+            p.TakeDamage(10000f);
+        }        
     }
 }

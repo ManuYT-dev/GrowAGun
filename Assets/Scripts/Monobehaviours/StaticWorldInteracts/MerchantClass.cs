@@ -57,7 +57,7 @@ public class MerchantClass : Interactable
             return ;
         }
 
-        if (itemScriptable != null && itemScriptable.Price <= GlobalVariables.Instance.Money)
+        if (itemScriptable != null && itemScriptable.Price <= Player.Money)
         {
             WorldItem selectedbuyable = Instantiate(itemScriptable.itemPrefab).GetComponent<WorldItem>();
 
@@ -65,7 +65,7 @@ public class MerchantClass : Interactable
             Item ItemData = IDToClass.CreateItem(selectedbuyable.ScriptableID, selectedbuyable);
             selectedbuyable.Initialize(ItemData);
 
-            GlobalVariables.Instance.Money -= selectedbuyable.ItemData.Price;
+            Player.Money -= selectedbuyable.ItemData.Price;
             this.inventory.AddItem(selectedbuyable.ItemData);
         }
         else
@@ -193,8 +193,9 @@ public class MerchantClass : Interactable
         SphereCollider capsuleCollider = this.gameObject.GetComponent<SphereCollider>();
         capsuleCollider.enabled = false;
 
-        Destroy(this.gameObject.GetComponents<SphereCollider>()[1]);
-
+        SphereCollider[] colliders = this.gameObject.GetComponents<SphereCollider>();
+        if (2 <= colliders.Length)
+            Destroy(colliders[1]);
 
         hideUI();
     }

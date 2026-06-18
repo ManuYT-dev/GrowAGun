@@ -10,6 +10,7 @@ TagManager:
   - FPC
   - MainCanvas
   - Pot
+  - PlayerBody
   layers:
   - Default
   - TransparentFX
@@ -26,7 +27,7 @@ TagManager:
   - HostileNPC
   - Interaction Text
   - Plantable
-  - 
+  - Street
   - 
   - 
   - 

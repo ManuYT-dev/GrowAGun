@@ -12,40 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1ecaaabd97bf774fa9ae3b2421075f2, type: 3}
   m_Name: SAUG
   m_EditorClassIdentifier: Assembly-CSharp::SeedScriptables
-  Weapon:
-    itemID: 0
-    ItemName: 
-    MaxStackSize: 0
-    Price: 0
-    CanBeDropped: 0
-    IsStackable: 0
-    Amount: 0
-    savedPosition:
-      x: 0
-      y: 0
-      z: 0
-    savedRotation:
-      x: 0
-      y: 0
-      z: 0
-      w: 0
-    ItemIcon: {fileID: 0}
-    ItemPrefab: {fileID: 0}
-    ItemInventory: {fileID: 0}
-    worldItem: {fileID: 0}
-    shootInterval: 0
-    fullAuto: 0
-    hitLayers:
-      serializedVersion: 2
-      m_Bits: 0
-    BulletType:
-      rid: -2
-    magazine:
-      rid: -2
-    bulletSpawn: {fileID: 0}
+  ScriptableID: 0
+  itemType: 0
+  itemName: 
+  itemIcon: {fileID: 0}
+  itemPrefab: {fileID: 0}
+  maxStackSize: 1
+  Price: 0
+  isStackable: 1
+  canBeDropped: 1
+  Weapon: {fileID: 0}
   Growthtime: 230
-  references:
-    version: 2
-    RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
+  Color32:
+    serializedVersion: 2
+    rgba: 0

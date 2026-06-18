@@ -1,6 +1,5 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -18,7 +17,7 @@ public class BaseNPC: Entity
     [SerializeField] protected int currentPathIDX = 0;
     [SerializeField] protected Vector3 respawnLocation;
     [SerializeField] protected List<Vector3> walkingPath;
-    [SerializeField] protected PrefabID itemPrefab; // Item the entity spawns with
+    [SerializeField] public PrefabID itemPrefab; // Item the entity spawns with
 
     // Static values
     protected bool Despawning;
@@ -29,7 +28,7 @@ public class BaseNPC: Entity
         get => _waiting;
         set
         {
-            if (this.agent != null && !this.gameObject.IsDestroyed())
+            if (this.agent != null && this.agent.isOnNavMesh)
                 this.agent.isStopped = value;
             _waiting = value;
         }
@@ -45,6 +44,11 @@ public class BaseNPC: Entity
         this.transform.position = spawnPosition != null ? spawnPosition : this.transform.position;
         this.respawnLocation = spawnPosition;
         this.Instantiated = true;
+
+        // Force restart agent because he is like a old car
+        this.agent.enabled = false;
+        this.agent.enabled = true;
+
         Debug.Log("[i] Succesfully instantiated a new BaseNPC");
     }
 
@@ -54,7 +58,7 @@ public class BaseNPC: Entity
         this.walkingPath = paths ?? new List<Vector3>();
     }
 
-    protected virtual void Awake()
+    private void Awake()
     {
         this.agent = this.GetComponent<NavMeshAgent>();
         this.rb = this.GetComponent<Rigidbody>();
@@ -64,9 +68,15 @@ public class BaseNPC: Entity
 
         this.agent.obstacleAvoidanceType = ObstacleAvoidanceType.LowQualityObstacleAvoidance; // gemini prompt: how can i increase performance when using NavMeshAgent
         this.agent.stoppingDistance = 0.5f;
+        this.agent.autoBraking = true;
 
         this.agent.speed = this.walkingSpeed;
 
+        Debug.Log("[i] Succesfully awaked a new BaseNPC");
+    }
+
+    protected virtual void Start()
+    {
         if (this.itemPrefab != PrefabID.Null)
         {
             if (!IDToPrefab.TryGetPrefab(this.itemPrefab, out GameObject item))
@@ -83,7 +93,7 @@ public class BaseNPC: Entity
             WorldItem worldItem = Instantiate(item).GetComponent<WorldItem>();
             this.HoldItem(worldItem);
         }
-        Debug.Log("[i] Succesfully awaked a new BaseNPC");
+        Debug.Log("Handled adding items to NPC");
     }
 
     protected virtual void Update()
@@ -117,8 +127,8 @@ public class BaseNPC: Entity
 
         yield return new WaitForSeconds(respawnAfter);
 
-        GameObject newNPC = Instantiate(IDToPrefab.GetPrefab(NPC_ID));
-        newNPC.GetComponent<BaseNPC>().Instantiate(this.respawnLocation);
+        GameObject newNPC = Instantiate(IDToPrefab.GetPrefab(NPC_ID), this.respawnLocation, Quaternion.identity);
+        newNPC.GetComponent<BaseNPC>().Instantiate(this.respawnLocation, this.walkingPath);
         Debug.Log("[i] Finished respawning");
     }
 

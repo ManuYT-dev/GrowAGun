@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -51,14 +51,18 @@ public class CharacterControlMovement : BaseBehaviour
 
         forward.y = 0f;
         right.y = 0f;
+
         Vector3 move_f = new Vector3();
+
         if (GlobalVariables.Instance.SkateboardUsed && this.moveInput.y < 0)
             move_f = forward * Math.Abs(this.moveInput.y);
         else if (GlobalVariables.Instance.SkateboardUsed && this.moveInput.y == 0)
             move_f = forward * 1f;
         else
             move_f = forward * this.moveInput.y;
+
         Vector3 move_r = new Vector3();
+
         if (GlobalVariables.Instance.SkateboardUsed)
         {
             this.CharacterController.transform.Rotate(0f, moveInput.x * Time.deltaTime * 50, 0f);
@@ -67,11 +71,13 @@ public class CharacterControlMovement : BaseBehaviour
         {
             move_r = right * this.moveInput.x;
         }
+
         Vector3 move = move_f + move_r;
+
         move.Normalize();
         move *= this.cur_speed;
-
         move.y = this.fallspeed;
+
         this.CharacterController.Move(move*Time.deltaTime);
     }
 
@@ -81,9 +87,11 @@ public class CharacterControlMovement : BaseBehaviour
         {
             float mouseX = lookInput.x * GlobalVariables.Instance.DPI * Time.deltaTime;
             float mouseY = lookInput.y * GlobalVariables.Instance.DPI * Time.deltaTime;
+
             this.xRotation -= mouseY;
             this.xRotation = Mathf.Clamp(xRotation, -80f, 80f);
             GlobalVariables.Instance.CurrentCamera.transform.localRotation = Quaternion.Euler(this.xRotation, 0f, 0f);
+
             this.CharacterController.transform.Rotate(0f, mouseX, 0f);
         }
         else
@@ -103,13 +111,13 @@ public class CharacterControlMovement : BaseBehaviour
         InputHandler.Player.Crouch.canceled += this.Crouch;
         InputHandler.Player.Sprint.performed += this.Sprint;
         InputHandler.Player.Sprint.canceled += this.Sprint;
+
         Debug.Log("[i] Initiating Inputs");
     }
     private void Look(InputAction.CallbackContext context) => this.Lookaround(context.ReadValue<Vector2>());
     private void Movement(InputAction.CallbackContext context) => this.moveInput = context.ReadValue<Vector2>();
     private void Jump(InputAction.CallbackContext _)
     {
-        Debug.Log($"isGrounded: {this.CharacterController.isGrounded} | fallspeed: {this.fallspeed}");
         if (this.CharacterController.isGrounded)
         {
             this.fallspeed = Mathf.Sqrt(GlobalVariables.Instance.JumpHeight * 2f * GlobalVariables.Instance.Gravity);
@@ -121,12 +129,12 @@ public class CharacterControlMovement : BaseBehaviour
         if (context.performed)
         {
             this.cur_speed = GlobalVariables.Instance.CurrentSpeed * 1.4f;
-            GlobalVariables.Instance.CurrentCamera.fieldOfView = PlayerPrefs.GetFloat("PlayerFOV", 90) * 1.1f;
+            GlobalVariables.Instance.CurrentCamera.fieldOfView = PlayerPrefs.GetFloat(Enum_PlayerPrefs.PlayerFOV.ToString(), 90) * 1.1f;
         }
         else
         {
             this.cur_speed = GlobalVariables.Instance.CurrentSpeed;
-            GlobalVariables.Instance.CurrentCamera.fieldOfView = PlayerPrefs.GetFloat("PlayerFOV", 90);
+            GlobalVariables.Instance.CurrentCamera.fieldOfView = PlayerPrefs.GetFloat(Enum_PlayerPrefs.PlayerFOV.ToString(), 90);
         }
     }
 
@@ -134,25 +142,24 @@ public class CharacterControlMovement : BaseBehaviour
     {
         if (context.performed)
         {
-            Vector3 characterHeight = this.CharacterController.transform.localScale;
-            characterHeight.y /= 2f;
-            this.CharacterController.transform.localScale = characterHeight;
+            Transform body = this.transform.Find("Main").Find("Body");
+            body.localScale = new(1f, body.localScale.y * 0.65f, 1f);
 
-            Transform weapon_handle = this.CharacterController.transform.Find("Hand");  // Cube ist die Hand, in der der Player die Waffe h�llt. 
-            Vector3 handleHeight = weapon_handle.localScale;
-            handleHeight.y *= 2f;
-            weapon_handle.localScale = handleHeight;
+            Transform accesories = this.transform.Find("Accesories");
+            accesories.localPosition = new(0f, accesories.localPosition.y - (1f - body.localScale.y), 0f);
+
+            this.CharacterController.height = 1f;
         }
         else
         {
-            Vector3 characterHeight = this.CharacterController.transform.localScale;
-            characterHeight.y *= 2f;
-            this.CharacterController.transform.localScale = characterHeight;
+            Transform body = this.transform.Find("Main").Find("Body");
 
-            Transform weapon_handle = this.CharacterController.transform.Find("Hand");
-            Vector3 handleHeight = weapon_handle.localScale;
-            handleHeight.y /= 2f;
-            weapon_handle.localScale = handleHeight;
+            Transform accesories = this.transform.Find("Accesories");
+            accesories.localPosition = new(0f, accesories.localPosition.y + (1f - body.localScale.y), 0f);
+        
+            body.localScale = new(1f, body.localScale.y / 0.65f, 1f);
+
+            this.CharacterController.height = 2f;
         }
     }
 }

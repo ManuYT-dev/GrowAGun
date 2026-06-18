@@ -1,6 +1,4 @@
 using Newtonsoft.Json;
-using NUnit.Framework;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -13,7 +11,7 @@ public class SeedClass: Item
 
     [JsonProperty] private int stage = 0;
 
-    [JsonIgnore] protected GameObject Gun;
+    [JsonIgnore] protected GameObject GunPrefab;
     [JsonIgnore] protected SeedScriptables seedScriptables;
   
     [JsonIgnore] private Pot potclass;
@@ -44,7 +42,7 @@ public class SeedClass: Item
         
         this.seedScriptables = itemscriptable as SeedScriptables;
         this.growthtime = seedScriptables.Growthtime;
-        this.Gun = seedScriptables.Weapon;
+        this.GunPrefab = seedScriptables.Weapon;
 
         children = new List<Transform>();
         foreach (Transform child in this.worldItem.transform)
@@ -113,10 +111,10 @@ public class SeedClass: Item
         if (planted)
         {
           
-            GameObject weapon = UnityEngine.Object.Instantiate(this.Gun);
+            GameObject weapon = Object.Instantiate(this.GunPrefab);
             weapon.transform.SetPositionAndRotation(this.worldItem.transform.position, this.worldItem.transform.rotation);
 
-            UnityEngine.Object.Destroy(this.worldItem.gameObject);
+            Object.Destroy(this.worldItem.gameObject);
 
             this.planted = false;
             this.stage = 0;
@@ -128,16 +126,57 @@ public class SeedClass: Item
 
     public void GiveToPot(InputAction.CallbackContext callbackContext)
     {
-        this.ItemInventory.RemoveItem();
+        bool isEmpty = this.ItemInventory.RemoveItemFromSlot(true, this.ItemInventory.currentIDX, false);
 
-        this.worldItem.transform.position = new(this.potworlditem.transform.position.x, this.potworlditem.transform.position.y + 0.174003f, this.potworlditem.transform.position.z);
-        this.worldItem.transform.SetParent(this.potworlditem.transform);
+        SeedClass plantedSeed = null;
+        WorldItem plantedWorldItem = null;
 
-        GlobalVariables.Instance.gameManager.StartCoroutine(this.GrowthTick());
+        if (!isEmpty)
+        {
+            GameObject seed = Object.Instantiate(this.ItemPrefab);
+            plantedWorldItem = seed.GetComponent<WorldItem>();
+
+            if (plantedWorldItem == null)
+            {
+                Debug.LogError("[e] The seed has no WorldItem");
+                return;
+            }
+
+            plantedWorldItem.CreateItemData();
+
+            if (plantedWorldItem.ItemData is SeedClass temp)
+            {
+                plantedSeed = temp;
+            }
+
+            if (plantedSeed == null)
+            {
+                Debug.LogError("[e] The seed has no ItemData");
+                return;
+            }
+
+            plantedSeed.potworlditem = this.potworlditem;
+            plantedSeed.potclass = this.potclass;
+        }
+        else
+        {
+            plantedSeed = this;
+            plantedWorldItem = this.worldItem;
+        }
+
+        plantedWorldItem.transform.SetPositionAndRotation(
+                    new Vector3(this.potworlditem.transform.position.x, this.potworlditem.transform.position.y + 0.174003f, this.potworlditem.transform.position.z),
+                    Quaternion.identity);
+        plantedWorldItem.transform.SetParent(this.potworlditem.transform);
+
+        GlobalVariables.Instance.gameManager.StartCoroutine(plantedSeed.GrowthTick());
 
         this.potclass.HasSeed = true;
-        this.planted = true;
-        this.worldItem.Pickupable = false;
+        plantedSeed.planted = true;
+
+        plantedSeed.worldItem.Pickupable = false;
+        plantedSeed.worldItem.gameObject.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.FreezeAll;
+
         this.potworlditem.Pickupable = false;
         this.potworlditem.HideText();
 

@@ -1,7 +1,6 @@
 using Newtonsoft.Json;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 // Gemini: Rework my GlobalVariables so that they show up in the inspector
 public class GlobalVariables : BaseBehaviour
@@ -35,7 +34,19 @@ public class GlobalVariables : BaseBehaviour
     [Header("General")]
     public float Gravity = 9.81f;
     public string PauseMenuName = "PauseMenu";
-    public bool InUI = false;
+
+    private bool _inUI = false;
+    public bool InUI { 
+        get
+        {
+            return _inUI;
+        }
+        set
+        {
+            _inUI = value;
+            Player.MouseLock(!_inUI);
+        }
+    }
     public HashSet<GroundSeed> GroundSeeds = new();
     public GameManager? gameManager;
 
@@ -44,7 +55,6 @@ public class GlobalVariables : BaseBehaviour
     public float DefaultSpeedSkateboard = 7f;
     public float JumpHeight = 1f;
     public float CurrentSpeed = 10f;
-    public float Money = 100f;
 
     [JsonIgnore] private List<Vector3> _spawnpoints;
     [JsonIgnore] public List<Vector3> Spawnpoints { 
@@ -120,7 +130,7 @@ public class GlobalVariables : BaseBehaviour
         else
         {
             Instance = this;
-            this.DPI = PlayerPrefs.GetFloat("MouseSensitivity", 15);
+            this.DPI = PlayerPrefs.GetFloat(Enum_PlayerPrefs.MouseSensitivity.ToString(), 15);
         }
 
         if (this.SerializeSpawnpoints != null && this.SerializeSpawnpoints.Count > 0)
@@ -134,7 +144,13 @@ public class GlobalVariables : BaseBehaviour
         }
         else
         {
-            this.Spawnpoints = new() { new (242.976f, 10.63f, 256.943f), new (85f, 11.196f, -111.495f), new(202.5366f, 10.506f, 173.166f), new(-224.227f, 9.31f, 377.195f) };
+            this.Spawnpoints = new() {
+                new (242.976f, 10.63f, 256.943f),
+                new (85f, 11.196f, -111.495f),
+                new(202.5366f, 10.506f, 173.166f),
+                new(-224.227f, 9.31f, 377.195f),
+                new(423.42f, 14.71f, 0f)
+            };
         }
 
         Debug.Log("[i] GlobalVariables initialized");
@@ -153,7 +169,7 @@ public class GlobalVariables : BaseBehaviour
             Debug.LogWarning("[w] FPCamera could not be found");
 
         this.SkateboardUsed = this.SkateboardUsed ? this.SkateboardUsed : false;
-        this.FOV = PlayerPrefs.GetFloat("PlayerFOV", 90);
+        this.FOV = PlayerPrefs.GetFloat(Enum_PlayerPrefs.PlayerFOV.ToString(), 90);
 
         Serializer.Load();
     }

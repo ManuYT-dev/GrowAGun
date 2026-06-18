@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5191e8a225317ad4d980935d53f674da, type: 3}
+  m_Name: 5.56_Premium
+  m_EditorClassIdentifier: Assembly-CSharp::BulletScriptable
+  Damage: 20
+  MaxDistance: 1000
+  Speed: 300
+  ShootSound: {fileID: 11400000, guid: 458f207b901f89c46bb59664a89f3a8a, type: 2}
+  HitSound: {fileID: 0}
+  bulletID: 2
+  bulletType: 1
+  bulletPrefab: {fileID: 1086664671600574, guid: 55b21e55c1586cf49a53656ed86f92cb, type: 3}

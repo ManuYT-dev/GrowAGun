@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[RequireComponent(typeof(Rigidbody))]
 public class WorldItem : Interactable
 {
     protected bool IsOnGround
@@ -15,7 +16,7 @@ public class WorldItem : Interactable
             _IsOnGround = value;
             if (value)
             {
-                this.ShowText(this.itemOwner);
+                this.ShowText(this.ItemOwner);
             }
             else
             {
@@ -28,9 +29,10 @@ public class WorldItem : Interactable
     public bool IsEquipped { get; private set; } = false;
     public bool Pickupable = true;
     [SerializeField] protected bool _IsOnGround = true;
-    [SerializeField] private scriptableIDs _scriptableID;
+    [SerializeField] private scriptableID _scriptableID;
 
     public Action EventUpdate;
+    public Action EventDestroy;
     public Action<Entity> EventInteract;
     public Action<Transform> EventEquip;
     public Action EventUnEquip;
@@ -43,12 +45,12 @@ public class WorldItem : Interactable
         get { return _itemData; }
         private set { _itemData = value; }
     }
-    public scriptableIDs ScriptableID
+    public scriptableID ScriptableID
     {
         get { return _scriptableID; }
         private set { _scriptableID = value; }
     }
-    [SerializeField] private Entity itemOwner;
+    public Entity ItemOwner { get; private set; }
 
     public override void Start()
     {
@@ -60,13 +62,14 @@ public class WorldItem : Interactable
         );
         this.InteractionText = $"{keyboardKey} to pickup";
         // Gemini end
+        this.CreateItemData();
 
-        if (this.ItemData == null)
+        if (this.TryGetComponent(out Rigidbody rigidbody))
         {
-            if (this.ScriptableID == scriptableIDs.Null)
-                throw new Exception("No Item or ItemID defined");
-            this.ItemData = IDToClass.CreateItem(this.ScriptableID, this);
+            this.EventEquip += _ => { rigidbody.useGravity = false; rigidbody.constraints = RigidbodyConstraints.FreezeAll; };
+            this.EventDrop += () => { rigidbody.useGravity = true; rigidbody.constraints = RigidbodyConstraints.None; };
         }
+
         Debug.Log("[i] WorldItem started");
     }
 
@@ -74,6 +77,12 @@ public class WorldItem : Interactable
     {
         base.Update();
         this.EventUpdate?.Invoke();
+    }
+
+    protected override void OnDestroy()
+    {
+        base.OnDestroy();
+        this.EventDestroy?.Invoke();
     }
 
     public void Load(WorldItemSerialize worldItemSerialize)
@@ -90,15 +99,30 @@ public class WorldItem : Interactable
     public void Initialize(Item itemData)
     {
         this.ItemData = itemData;
-        this.ItemData.worldItem = this;
+        this.ItemData.worldItem = this;       
+
         Debug.Log("[i] WorldItem initialized");
+    }
+
+    public void CreateItemData()
+    {
+        if (this.ScriptableID == scriptableID.Null)
+            throw new Exception("No Item or ItemID defined");
+
+        if (this.ItemData != null)
+        {
+            Debug.LogWarning("[w] ItemData is already created can�t create again");
+            return;
+        }
+
+        this.ItemData = IDToClass.CreateItem(this.ScriptableID, this);
     }
 
     protected override void Interact(Entity interactingEntity)
     {
         if (this.Pickupable)
         {
-            this.itemOwner = interactingEntity;
+            this.ItemOwner = interactingEntity;
             this.ItemData.ItemInventory = interactingEntity.gameObject.GetComponent<Inventory>();
             this.Pickup();
 
@@ -110,7 +134,7 @@ public class WorldItem : Interactable
     public void Equip(Transform hand)
     {
         // Hand ist der Ort wo das Item sein soll/gehalten werden soll.
-        this.transform.parent = hand;
+        this.transform.SetParent(hand);
         this.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
         this.IsEquipped = true;
         this.IsOnGround = false;
@@ -130,9 +154,15 @@ public class WorldItem : Interactable
         Debug.Log("[i] WorldItem unequiped");
     }
 
-    public void Pickup()
+    private void Pickup()
     {
-        if (!IsOnGround) return;
+        if (!IsOnGround)
+            return;
+
+        if (this.gameObject.TryGetComponent(out Collider collider)){
+            collider.enabled = false;
+        }
+
         if (this.ItemData.ItemInventory != null)
         {
             this.ItemData.ItemInventory.AddItem(this.ItemData);
@@ -144,11 +174,16 @@ public class WorldItem : Interactable
 
     public void Drop()
     {
-        this.itemOwner = null;
+        this.ItemOwner = null;
         this.IsOnGround = true;
         this.IsEquipped = false;
-        this.gameObject.transform.parent = null;
+        this.gameObject.transform.SetParent(null);
         this.ItemData.ItemInventory = null;
+
+        if (this.gameObject.TryGetComponent(out Collider collider))
+        {
+            collider.enabled = true;
+        }
 
         this.EventDrop?.Invoke();
         Debug.Log("[i] WorldItem droped");

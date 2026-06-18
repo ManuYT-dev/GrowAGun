@@ -2,9 +2,11 @@ using UnityEngine;
 
 public class HostileNPC: BaseNPC
 {
+    #region Inspector Variables
     [Header("Hostile Settings")]
 
-    [SerializeField] private float sightRange = 15f;
+    [SerializeField] private float shootingRange = 15f;
+    [SerializeField] private float sightRange = 30f;
     [SerializeField] private float chaseSpeed = 12f;
     [SerializeField] private float waitUntilReturn = 5f;
     [SerializeField] private AIState currentState;
@@ -12,8 +14,11 @@ public class HostileNPC: BaseNPC
 
     [Header("Combat Settings")]
 
-    [SerializeField] private float maxSpreadDegrees = 5f;
+    [SerializeField] private float maxSpreadDegrees = 10f;
+    [SerializeField] private GameObject eyePosition;
+    #endregion
 
+    #region Runtime Variables
     private bool returningSpawn;
     private Transform player;
     private Vector3 lastKnownPlayerPosition;
@@ -32,11 +37,17 @@ public class HostileNPC: BaseNPC
             }
         }
     }
+    #endregion
 
-    protected void Start()
+    protected override void Start()
     {
+        base.Start();
+
         if (!this.Instantiated)
             this.Instantiate(this.transform.position, this.walkingPath);
+
+        // Override walking speed for hostile NPC�s
+        this.walkingSpeed = 6f;
 
         GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
         if (playerObj != null)
@@ -102,21 +113,29 @@ public class HostileNPC: BaseNPC
 
     private void CheckLos()
     {
-        // Return if player isnt set or the distance is bigger than LOS range
-        if (this.player == null || Vector3.Distance(this.transform.position, this.player.position) > this.sightRange)
+        // Return if player isnt set or the distance is bigger than LOS (Line Of Sight) range
+        float sightSquared = this.sightRange * this.sightRange; // We use * because its faster than Math.Pow()
+        if (this.player == null || (this.transform.position - this.player.position).sqrMagnitude > sightSquared) // sqrMagnitude because PCs hate roots
         {
             this.HasLOS = false;
             return;
         }
 
         Vector3 startPoint = this.transform.position + Vector3.up;
-        Vector3 endPoint = this.player.position + Vector3.up;
-        
+        Vector3 endPoint = this.player.transform.Find("Main").position;
+
         // Linecast cause we already check if he is close enough
-        if (Physics.Linecast(startPoint, endPoint, out RaycastHit hitInfo, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+        if (Physics.Linecast(startPoint, endPoint, out RaycastHit hitInfo, Physics.AllLayers, QueryTriggerInteraction.Ignore))
         {
-            this.HasLOS = hitInfo.transform.CompareTag("Player");
+            this.HasLOS =
+                hitInfo.transform.CompareTag("Player") ||
+                hitInfo.transform.root.CompareTag("Player");
+
             this.Waiting = !this.HasLOS && this.Waiting;
+        }
+        else
+        {
+            Debug.DrawLine(startPoint, endPoint, Color.yellow);
         }
     }
 
@@ -145,14 +164,17 @@ public class HostileNPC: BaseNPC
 
         if (!this.agent.pathPending && this.agent.remainingDistance <= this.agent.stoppingDistance)
         {
-            if (this.returningSpawn)
+            if (this.returningSpawn) // Reset so he repeats the route
             {
-                GlobalVariables.Instance.gameManager.StartCoroutine(this.Respawn(PrefabID.HostileNPC, 10f));
+                this.currentPathIDX = 0;
+                this.returningSpawn = false;
+                this.agent.SetDestination(this.walkingPath[currentPathIDX]);
+                this.waitingTask = GlobalVariables.Instance.gameManager.StartCoroutine(this.Wait());
                 return;
             }
 
             this.currentPathIDX++;
-            if (this.currentPathIDX == this.walkingPath.Count)
+            if (this.currentPathIDX >= this.walkingPath.Count)
             {
                 this.returningSpawn = true;
                 this.agent.SetDestination(this.respawnLocation);
@@ -172,7 +194,7 @@ public class HostileNPC: BaseNPC
 
         if (this.HasLOS)
         {
-            if (this.TargetInShootingRange(this.player.position, this.sightRange))
+            if (this.TargetInShootingRange(this.player.position, this.shootingRange))
             {
                 this.currentState = AIState.Shooting;
                 return;
@@ -194,14 +216,14 @@ public class HostileNPC: BaseNPC
                 this.currentState = AIState.Returning;
                 this.agent.speed = this.walkingSpeed;
 
-                GlobalVariables.Instance.gameManager.StartCoroutine(this.Wait());
+                GlobalVariables.Instance.gameManager.StartCoroutine(this.Wait(this.waitUntilReturn));
             }
         }
     }
 
     private void HandleShooting()
     {
-        if (!this.HasLOS || !this.TargetInShootingRange(this.player.position, this.sightRange))
+        if (!this.HasLOS || !this.TargetInShootingRange(this.player.position, this.shootingRange))
         {
             this.currentState = AIState.Chasing;
             return;
@@ -215,17 +237,18 @@ public class HostileNPC: BaseNPC
 
         if (this.CurrentItem.ItemData is Weapon weapon && weapon.ReadyToShot)
         {
-            Vector3 shootStartPos = this.transform.position + Vector3.up;
-            Vector3 targetPos = this.player.position + Vector3.up;
-
-            Vector3 shootDirection = (targetPos - shootStartPos).normalized;
-
             if (weapon.currentAmmoCount == 0)
             {
-                weapon.Reload(weapon.magazine.MaxAmmo, weapon.magazine.AmmoType);
+                BulletScriptable[] bullets = IDToBullet.GetBulletsByType(weapon.AllowedAmmoType);
+
+                if (bullets == null || bullets.Length == 0)
+                {
+                    return;
+                }
+                weapon.Reload(5000, bullets[0]);
             }
 
-            weapon.Shoot(shootStartPos, shootDirection, this.maxSpreadDegrees);
+            weapon.Shoot(this.eyePosition.transform.position, this.player.position, spread: this.maxSpreadDegrees);
         }
     }
 

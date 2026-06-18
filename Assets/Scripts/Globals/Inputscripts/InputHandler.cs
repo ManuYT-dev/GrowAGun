@@ -14,7 +14,7 @@ public static class InputHandler
     {
         InputHandler.Controls = new();
 
-        string savedRebinds = PlayerPrefs.GetString("UserKeybinds", string.Empty);
+        string savedRebinds = PlayerPrefs.GetString(Enum_PlayerPrefs.UserKeybinds.ToString(), string.Empty);
         if (!string.IsNullOrEmpty(savedRebinds))
         {
             InputHandler.Controls.asset.LoadBindingOverridesFromJson(savedRebinds);
