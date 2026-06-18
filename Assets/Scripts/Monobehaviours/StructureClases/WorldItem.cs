@@ -143,19 +143,17 @@ public class WorldItem : Interactable
     {
         this.ScriptableID = worldItemSerialize.ScriptableID;
 
-        this.transform.SetPositionAndRotation(
-            worldItemSerialize.Positon.ToVector3(),
-            worldItemSerialize.Rotation.ToQuaternion()
-            );
-
         if (worldItemSerialize.SavedItemData != null && IDToScriptable.TryGetObject(worldItemSerialize.ScriptableID, out ItemScriptable scriptable))
         {
-            this.ItemData = new(scriptable, this);
+            this.ItemData = IDToClass.CreateItem(scriptable.ScriptableID, this);
             string savedJson = JsonConvert.SerializeObject(worldItemSerialize.SavedItemData);
             JsonConvert.PopulateObject(savedJson, this.ItemData);
 
+            this.ItemData.Load(scriptable, this);
+
             worldItemSerialize.SavedItemData.Delete();
         }
+
         Debug.Log("[i] WorldItem loaded");
     }
     #endregion

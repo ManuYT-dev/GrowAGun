@@ -18,7 +18,10 @@ public class SaveDataWorldItems
 
         foreach (WorldItem worldItem in this.SceneWorldItems)
         {
-            this.SerializeWorldItems.Add(new(worldItem));
+            if (!worldItem.IsEquipped)
+            {
+                this.SerializeWorldItems.Add(new(worldItem));
+            }
         }
     }
 

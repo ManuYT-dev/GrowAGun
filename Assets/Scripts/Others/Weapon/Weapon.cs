@@ -150,6 +150,27 @@ public class Weapon : Item
         this.UpdateAimPosition();
     }
 
+    public override void Load(ItemScriptable baseData, WorldItem targetWorldItem = null)
+    {
+        base.Load(baseData, targetWorldItem);
+
+        if (baseData is WeaponScriptable weaponData)
+        {
+            this.Setup(weaponData);
+
+            if (this._chamberBulletID != BulletID.Null)
+            {
+                this.chamber = IDToBullet.GetBulletByID(this._chamberBulletID);
+            }
+
+            Debug.Log($"[i] Weapon '{this.ItemName}' specific data successfully re-linked from save.");
+        }
+        else
+        {
+            Debug.LogError("[E] Tried to load a Weapon, but the provided ItemScriptable is not a WeaponScriptable!");
+        }
+    }
+
     #region General Weapon Functions
     public void Shoot(Vector3 eyeOrigin, Vector3 endPosition)
     {

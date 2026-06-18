@@ -27,6 +27,8 @@ public class SaveDataInventory
                     continue;
                 }
 
+                item.Load(IDToScriptable.GetObject(item.ScriptableID));
+
                 item.worldItem.LoadIntoInventory(inventory.Owner);
                 inventory.TryAddHotbar(item, i, true);
             }
@@ -42,6 +44,8 @@ public class SaveDataInventory
                 {
                     continue;
                 }
+
+                item.Load(IDToScriptable.GetObject(item.ScriptableID));
 
                 item.worldItem.LoadIntoInventory(inventory.Owner);
                 inventory.TryAddMainInv(item, i);

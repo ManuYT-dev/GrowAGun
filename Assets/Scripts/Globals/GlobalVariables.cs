@@ -93,7 +93,6 @@ public class GlobalVariables : BaseBehaviour
     {
         TypeNameHandling = TypeNameHandling.Auto,
         Formatting = Formatting.Indented,
-        Converters = new List<JsonConverter> { new GlobalItemConverter() }
     };
 
     public bool SkateboardUsed

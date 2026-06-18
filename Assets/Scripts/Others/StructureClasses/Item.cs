@@ -210,8 +210,11 @@ public class Item
 
     protected virtual void OnDestroy()
     {
-        this.worldItem.EventUpdate -= this.OnUpdate;
-        this.worldItem.EventDestroy -= this.OnDestroy;
+        if (this.worldItem != null)
+        {
+            this.worldItem.EventUpdate -= this.OnUpdate;
+            this.worldItem.EventDestroy -= this.OnDestroy;
+        }
     }
 
     private void BindEvents(WorldItem targetWorldItem)
