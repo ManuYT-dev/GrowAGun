@@ -1,3 +1,4 @@
+using Newtonsoft.Json;
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -96,17 +97,6 @@ public class WorldItem : Interactable
         this.EventDestroy?.Invoke();
     }
 
-    public void Load(WorldItemSerialize worldItemSerialize)
-    {
-        this.ScriptableID = worldItemSerialize.ScriptableID;
-
-        this.transform.SetPositionAndRotation(
-            worldItemSerialize.Positon.ToVector3(),
-            worldItemSerialize.Rotation.ToQuaternion()
-            );
-        Debug.Log("[i] WorldItem loaded");
-    }
-
     public void Initialize(Item itemData)
     {
         this.ItemData = itemData;
@@ -147,6 +137,26 @@ public class WorldItem : Interactable
             rigidbody.useGravity = false;
             rigidbody.constraints = RigidbodyConstraints.FreezeAll;
         }
+    }
+
+    public void Load(WorldItemSerialize worldItemSerialize)
+    {
+        this.ScriptableID = worldItemSerialize.ScriptableID;
+
+        this.transform.SetPositionAndRotation(
+            worldItemSerialize.Positon.ToVector3(),
+            worldItemSerialize.Rotation.ToQuaternion()
+            );
+
+        if (worldItemSerialize.SavedItemData != null && IDToScriptable.TryGetObject(worldItemSerialize.ScriptableID, out ItemScriptable scriptable))
+        {
+            this.ItemData = new(scriptable, this);
+            string savedJson = JsonConvert.SerializeObject(worldItemSerialize.SavedItemData);
+            JsonConvert.PopulateObject(savedJson, this.ItemData);
+
+            worldItemSerialize.SavedItemData.Delete();
+        }
+        Debug.Log("[i] WorldItem loaded");
     }
     #endregion
 
@@ -196,7 +206,6 @@ public class WorldItem : Interactable
 
     public void Drop()
     {
-        this.ItemOwner = null;
         this.IsOnGround = true;
         this.IsEquipped = false;
         this.gameObject.transform.SetParent(null);
@@ -208,6 +217,9 @@ public class WorldItem : Interactable
         }
 
         this.EventDrop?.Invoke();
+
+        this.ItemOwner = null;
+
         Debug.Log("[i] WorldItem droped");
     }
 

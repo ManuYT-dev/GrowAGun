@@ -102,7 +102,7 @@ public class Inventory: BaseBehaviour
     }
     #endregion
 
-    #region Publics
+    #region ItemAdding
     public void AddItem(Item newItem)
     {
         if (newItem == null)
@@ -218,6 +218,49 @@ public class Inventory: BaseBehaviour
         }
     }
 
+    public bool TryAddItemAt(Item item, bool isHotbar, int slotIndex)
+    {
+        if (isHotbar)
+        {
+            return this.TryAddHotbar(item, slotIndex, true);
+        }
+        else
+        {
+            return this.TryAddMainInv(item, slotIndex);
+        }
+    }
+    private int TryStackItem(Item newItem)
+    {
+        int amountLeft = newItem.Amount;
+
+        for (int i = 0; i < this.Hotbar.Length; i++)
+        {
+            Item slot = this.Hotbar[i];
+            if (slot != null && slot.ScriptableID == newItem.ScriptableID)
+            {
+                amountLeft = slot.AddAmount(amountLeft);
+
+                if (amountLeft <= 0)
+                    return 0;
+            }
+        }
+
+        for (int i = 0; i < this.MainInventory.Length; i++)
+        {
+            Item slot = this.MainInventory[i];
+            if (slot != null && slot.ScriptableID == newItem.ScriptableID)
+            {
+                amountLeft = slot.AddAmount(amountLeft);
+
+                if (amountLeft <= 0)
+                    return 0;
+            }
+        }
+
+        return amountLeft;
+    }
+    #endregion
+
     public void SwapItems(bool IsHotbar1, int Slot1, bool IsHotbar2, int Slot2)
     {
         if (Slot1 < 0 || Slot2 < 0) return;
@@ -291,7 +334,7 @@ public class Inventory: BaseBehaviour
 
     // Remove and Drop the item from a Slot optionally also destroy its worldItem
     // Returns true if slot is empty otherwise false
-    public bool RemoveItemFromSlot(bool isHotbar, int slotIndex, bool destroyWorldItem = false)
+    public bool RemoveItemFromSlot(bool isHotbar, int slotIndex, bool destroyItem = false)
     {
         Item targetItem = isHotbar ? this.Hotbar[slotIndex] : this.MainInventory[slotIndex];
 
@@ -324,11 +367,11 @@ public class Inventory: BaseBehaviour
                 }
             }
 
-            if (destroyWorldItem)
+            if (destroyItem)
             {
                 if (targetItem.worldItem != null)
                 {
-                    Destroy(targetItem.worldItem.gameObject);
+                    targetItem.Delete();
                 }
             }
 
@@ -341,19 +384,6 @@ public class Inventory: BaseBehaviour
 
         return isEmpty;
     }
-
-    public bool TryAddItemAt(Item item, bool isHotbar, int slotIndex)
-    {
-        if (isHotbar)
-        {
-            return this.TryAddHotbar(item, slotIndex, true);
-        }
-        else
-        {
-            return this.TryAddMainInv(item, slotIndex);
-        }
-    }
-    #endregion
 
     #region Privates
     private void SpawnItemUI(Transform slotParent, Item item)
@@ -411,37 +441,6 @@ public class Inventory: BaseBehaviour
         InputHandler.Inventory.SelectSlot.performed += this.SelectSlot;
         InputHandler.Items.Drop.started += _ => this.DropCurrentItem();
         Debug.Log("[i] Keyhandler initialized");
-    }
-
-    private int TryStackItem(Item newItem)
-    {
-        int amountLeft = newItem.Amount;
-
-        for (int i = 0; i < this.Hotbar.Length; i++)
-        {
-            Item slot = this.Hotbar[i];
-            if (slot != null && slot.ScriptableID == newItem.ScriptableID)
-            {
-                amountLeft = slot.AddAmount(amountLeft);
-
-                if (amountLeft <= 0)
-                    return 0;
-            }
-        }
-
-        for (int i = 0; i < this.MainInventory.Length; i++)
-        {
-            Item slot = this.MainInventory[i];
-            if (slot != null && slot.ScriptableID == newItem.ScriptableID)
-            {
-                amountLeft = slot.AddAmount(amountLeft);
-
-                if (amountLeft <= 0)
-                    return 0;
-            }
-        }
-
-        return amountLeft;
     }
 
     // Gemini prompt: How can i procedurally generate my inventory

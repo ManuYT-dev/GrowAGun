@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 [System.Serializable]
 public class Skateboard: Item
@@ -37,6 +38,15 @@ public class Skateboard: Item
     {
         if (GlobalVariables.Instance.SkateboardUsed)      
             Movement(); 
+    }
+
+    protected override void OnDestroy()
+    {
+        base.OnDestroy();
+
+        InputHandler.Player.Move.performed -= this.Moving;
+        InputHandler.Player.Move.canceled -= this.Moving;
+        InputHandler.Items.Primary.performed -= this.LeftClick;
     }
 
     public void UnEquip()
@@ -77,9 +87,9 @@ public class Skateboard: Item
 
     public void PlayerInputsUseCases()
     {
-        InputHandler.Player.Move.performed += _ => { if (GlobalVariables.Instance.SkateboardUsed) vector2 = _.ReadValue<Vector2>(); moving = true; };
-        InputHandler.Player.Move.canceled += _ => { if (GlobalVariables.Instance.SkateboardUsed) vector2.y = 0; vector2.x = 0; moving = false; };
-        InputHandler.Items.Primary.performed += _ => { if (worldItem.IsEquipped) Use(); };
+        InputHandler.Player.Move.performed += this.Moving;
+        InputHandler.Player.Move.canceled += this.Moving;
+        InputHandler.Items.Primary.performed += this.LeftClick;
     }
 
     public void Use()
@@ -101,5 +111,27 @@ public class Skateboard: Item
             GlobalVariables.Instance.CurrentSpeed = GlobalVariables.Instance.DefaultSpeedPlayer;
             Debug.Log("[i] Skateboard unusing");
         }
+    }
+
+    private void Moving(InputAction.CallbackContext callbackContext)
+    {
+        if (GlobalVariables.Instance.SkateboardUsed && callbackContext.performed)
+        {
+            this.vector2 = callbackContext.ReadValue<Vector2>();
+            moving = true;
+        }
+
+        if (GlobalVariables.Instance.SkateboardUsed && callbackContext.canceled)
+        {
+            this.vector2.y = 0;
+            this.vector2.x = 0;
+            this.moving = false;
+        }
+    }
+
+    private void LeftClick(InputAction.CallbackContext callbackContext)
+    {
+        if (this.worldItem.IsEquipped)
+            this.Use();
     }
 }

@@ -6,6 +6,7 @@ public class WorldItemSerialize
     public scriptableID ScriptableID;
     public SerializableVector3 Positon;
     public SerializableQuaternion Rotation;
+    public Item SavedItemData;
 
     public WorldItemSerialize() { }
 
@@ -19,6 +20,7 @@ public class WorldItemSerialize
         this.ScriptableID = worldItem.ScriptableID;
         this.Positon = new(worldItem.transform.position);
         this.Rotation = new(worldItem.transform.rotation);
+        this.SavedItemData = worldItem.ItemData;
     }
 
     public void Load()

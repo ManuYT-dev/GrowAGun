@@ -12,6 +12,11 @@ public class Attachment: Item
     [JsonIgnore] public float aimDistanceZ => attachmentScriptable.aimDistanceZ;
     private Camera sightCamera;
 
+    public Attachment()
+    {
+
+    }
+
     public Attachment(AttachmentScriptable attachmentScriptable) : base(attachmentScriptable)
     {
         this.Instantiate(attachmentScriptable);

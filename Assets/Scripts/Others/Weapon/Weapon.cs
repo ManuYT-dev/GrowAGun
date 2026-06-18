@@ -1,6 +1,5 @@
 using Newtonsoft.Json;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 [System.Serializable]
@@ -11,7 +10,8 @@ public class Weapon : Item
     [JsonIgnore] [SerializeField] public LayerMask hitLayers = Physics.AllLayers; // Gemini Start: Wie kann ich nach bestimmten hitLayern filtern
     [JsonIgnore] [SerializeField] protected float shootInterval;
 
-    [JsonIgnore] [SerializeReference] public BulletScriptable chamber;
+    [JsonIgnore] [SerializeField] private BulletScriptable _chamber;
+    [JsonProperty] private BulletID _chamberBulletID = BulletID.Null;
     [JsonIgnore] [SerializeReference] private Transform muzzleLocation;
     [JsonIgnore] [SerializeReference] private Transform scopeLocation;
     [JsonIgnore] [SerializeReference] private Dictionary<AttachmentType, Attachment> _equipedAttachments = new();
@@ -37,13 +37,23 @@ public class Weapon : Item
         }
     }
 
+    [JsonIgnore] public BulletScriptable chamber
+    {
+        get => this._chamber;
+        set
+        {
+            this._chamber = value;
+            this._chamberBulletID = value != null ? value.bulletID : BulletID.Null;
+        }
+    }
+
     [JsonIgnore] public Dictionary<AttachmentType, Attachment> EquipedAttachments
     {
         get => this._equipedAttachments;
         private set => this._equipedAttachments = value;
     }
 
-    [JsonProperty] public int currentAmmoCount
+    [JsonIgnore] public int currentAmmoCount
     {
         get
         {
@@ -125,6 +135,11 @@ public class Weapon : Item
                 throw new System.Exception("Weapons ScopeLocation is null");
         }
 
+        if (this.chamber == null && this._chamberBulletID != BulletID.Null)
+        {
+            this.chamber = IDToBullet.GetBulletByID(this._chamberBulletID);
+        }
+
         this.InitializeEvents();
         Debug.Log("[i] New weapon created");
     }
@@ -149,11 +164,12 @@ public class Weapon : Item
 
         if (this.chamber == null)
         {
-           if (this.magazine == null || !this.magazine.TryTakeBullet(out this.chamber))
+            if (this.magazine == null || !this.magazine.TryTakeBullet(out BulletScriptable _scriptable))
             {
-                Debug.Log("Trying to shoot with no ammo in chamber");
+                Debug.LogWarning("Trying to shoot with no ammo in chamber");
                 return;
             }
+            this.chamber = _scriptable;
         }
 
         this.EquipedAttachments.TryGetValue(AttachmentType.Muzzle, out Attachment Muzzle);
@@ -163,9 +179,12 @@ public class Weapon : Item
 
         this.chamber.Shoot(startPosition, direction, this.hitLayers, Muzzle: Muzzle);
         this.lastShoot = Time.time;
-        this.chamber = null;
 
-        this.magazine?.TryTakeBullet(out this.chamber);
+        this.chamber = null;
+        if (this.magazine != null && this.magazine.TryTakeBullet(out BulletScriptable nextBullet))
+        {
+            this.chamber = nextBullet;
+        }
 
         if (this.HeldByPlayer)
             UIManager.Instance.UIweaponManager.UpdateTextDesigns(this);
@@ -176,24 +195,6 @@ public class Weapon : Item
 
     public void Shoot(Vector3 eyeOrigin, Vector3 endPosition, float spread)
     {
-        if (!this.worldItem.IsEquipped)
-            return;
-
-        if (!this.ReadyToShot)
-            return;
-
-        if (this.GunInWall(eyeOrigin))
-            return;
-
-        if (this.chamber == null)
-        {
-            if (this.magazine == null || !this.magazine.TryTakeBullet(out this.chamber))
-            {
-                Debug.Log("Trying to shoot with no ammo in chamber");
-                return;
-            }
-        }
-
         // Gemini start: How can i update the shoot function to now start at the muzzle and have a end position
         Vector3 directionToTarget = endPosition - this.muzzleLocation.position;
         float originalDistance = directionToTarget.magnitude;
@@ -429,14 +430,14 @@ public class Weapon : Item
         }
     }
 
-    private void Cancel()
+    private void Cancel(bool hideUI = false)
     {
         this.ZoomOut();
 
         if (this.hasSavedHipPosition && this.playerHandsContainer != null)
             this.playerHandsContainer.localPosition = this.hipFireLocalPosition;
 
-        if (this.HeldByPlayer)
+        if (this.HeldByPlayer || hideUI)
             UIManager.Instance.UIweaponManager.SetUIVisibility(false);
         
         this.playerHandsContainer = null;

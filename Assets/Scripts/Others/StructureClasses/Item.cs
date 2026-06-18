@@ -166,8 +166,43 @@ public class Item
 
         return false;
     }
+
+    public virtual void Load(ItemScriptable baseData, WorldItem targetWorldItem = null)
+    {
+        this.Initialize(baseData);
+
+        if (targetWorldItem == null)
+        {
+            this.CreateWorldObject();
+        }
+        else
+        {
+            this.BindEvents(targetWorldItem);
+        }
+
+        Debug.Log($"[i] Base item '{this.ItemName}' successfully re-linked from save.");
+    }
+
+    public virtual void Delete()
+    {
+        if (this.worldItem != null && this.worldItem.gameObject != null)
+        {
+            Object.Destroy(this.worldItem.gameObject);
+        }
+
+        if (this.UIDraggableItem != null && this.UIDraggableItem.gameObject != null)
+        {
+            Object.Destroy(this.UIDraggableItem.gameObject);
+        }
+
+        this.OnDestroy();
+        
+        this.worldItem = null;
+        this.UIDraggableItem = null;
+        this.ItemInventory = null;
+    }
     #endregion
-    
+
     protected virtual void OnUpdate()
     {
 

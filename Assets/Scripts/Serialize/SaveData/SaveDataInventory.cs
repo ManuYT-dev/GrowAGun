@@ -40,7 +40,7 @@ public class SaveDataInventory
 
                 if (item == null)
                 {
-                    return;
+                    continue;
                 }
 
                 item.worldItem.LoadIntoInventory(inventory.Owner);
