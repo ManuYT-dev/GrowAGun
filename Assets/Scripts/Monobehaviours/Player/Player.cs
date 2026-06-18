@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using System.Collections;
 using UnityEngine.EventSystems;
+using System;
 
 public class Player : Entity
 {
@@ -17,6 +18,8 @@ public class Player : Entity
     public GameObject Eyes;
 
     public Inventory inventory;
+    private bool inInv = false;
+
     private CharacterControlMovement characterControlMovement;
     private bool isShooting = false;
 
@@ -194,6 +197,36 @@ public class Player : Entity
             if (this.CurrentItem != null && this.CurrentItem.ItemData is Weapon weapon)
                 weapon.ZoomOut();
         };
+
+        InputHandler.Player.OpenInv.performed += OpenInv;
+    }
+
+    private void OpenInv(InputAction.CallbackContext context)
+    {
+        if (!inInv && !GlobalVariables.Instance.InUI)
+        {
+            InputHandler.Player.OpenInv.performed -= OpenInv;
+            InputHandler.General.MenuClose.performed += CloseInv;
+
+            GlobalVariables.Instance.InUI = true;
+            this.inInv = true;
+
+            this.inventory.MainInvUIParent.parent.gameObject.SetActive(true);
+        }       
+    }
+
+    private void CloseInv(InputAction.CallbackContext context)
+    {
+        if (inInv && GlobalVariables.Instance.InUI)
+        {
+            InputHandler.Player.OpenInv.performed += OpenInv;
+            InputHandler.General.MenuClose.performed -= CloseInv;
+
+            GlobalVariables.Instance.InUI = false;
+            this.inInv = false;
+
+            this.inventory.MainInvUIParent.parent.gameObject.SetActive(false);
+        }
     }
 
     protected override void DestroyEntity()

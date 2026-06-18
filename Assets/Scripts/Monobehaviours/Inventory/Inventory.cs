@@ -213,28 +213,31 @@ public class Inventory: BaseBehaviour
         }
     }
 
-    public void SwapItems(bool IsHotbar1, int Slot1, bool IsHotbar2, int Slot2)
+    public void SwapItems(bool IsHotbar1, int Slot1, Inventory inventory1, bool IsHotbar2, int Slot2, Inventory inventory2)
     {
         if (Slot1 < 0 || Slot2 < 0) return;
 
         // Prompt: How can i do python x = 10 if t <= 9 else 20 in c#
         // Answer: int x = t <= 9 ? 10 : 20;
 
-        Item Slot1Item = IsHotbar1 ? this.Hotbar[Slot1] : this.MainInventory[Slot1];
-        Item Slot2Item = IsHotbar2 ? this.Hotbar[Slot2] : this.MainInventory[Slot2];
+        Item Slot1Item = IsHotbar1 ? inventory1.Hotbar[Slot1] : inventory1.MainInventory[Slot1];
+        Item Slot2Item = IsHotbar2 ? inventory2.Hotbar[Slot2] : inventory2.MainInventory[Slot2];
 
         if (IsHotbar1)
-            this.Hotbar[Slot1] = Slot2Item;
+            inventory1.Hotbar[Slot1] = Slot2Item;
         else
-            this.MainInventory[Slot1] = Slot2Item;
+            inventory1.MainInventory[Slot1] = Slot2Item;
 
         if (IsHotbar2)
-            this.Hotbar[Slot2] = Slot1Item;
+            inventory2.Hotbar[Slot2] = Slot1Item;
         else
-            this.MainInventory[Slot2] = Slot1Item;
-        
-        if ((IsHotbar1 && this.currentIDX == Slot1) || (IsHotbar2 && this.currentIDX == Slot2))
-            this.EquipCurrentIDX();
+            inventory2.MainInventory[Slot2] = Slot1Item;
+
+        if (IsHotbar1 && this.currentIDX == Slot1)
+            inventory1.EquipCurrentIDX();
+        else if (IsHotbar2 && this.currentIDX == Slot2)
+            inventory2.EquipCurrentIDX();
+
         Debug.Log("[i] Swapped items");
     }
 
@@ -281,7 +284,7 @@ public class Inventory: BaseBehaviour
 
     public void MoveOrSwapItem(DropItem sourceUI, DropItem targetUI)
     {
-        this.SwapItems(sourceUI.isHotbar, sourceUI.slotIndex, targetUI.isHotbar, targetUI.slotIndex);
+        this.SwapItems(sourceUI.isHotbar, sourceUI.slotIndex, sourceUI.inventoryBackend, targetUI.isHotbar, targetUI.slotIndex, targetUI.inventoryBackend);
     }
 
     // Remove and Drop the item from a Slot optionally also destroy its worldItem
