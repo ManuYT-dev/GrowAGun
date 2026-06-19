@@ -35,7 +35,10 @@ public class Player : Entity
                 value = 0;
                 
             }
-            PlayerStatsHandler.Instance?.UpdateHP(value);
+            if (PlayerStatsHandler.Instance != null)
+            {
+                PlayerStatsHandler.Instance?.UpdateHP(value);
+            }
             _health = value;           
         }
     }
@@ -49,7 +52,10 @@ public class Player : Entity
         }
         set
         {
-            PlayerStatsHandler.Instance?.UpdateMoney(value);
+            if (PlayerStatsHandler.Instance != null)
+            {
+                PlayerStatsHandler.Instance.UpdateMoney(value);
+            }
             _money = value;
         }
     }
@@ -69,7 +75,10 @@ public class Player : Entity
                     CurrentASPStage++;
                 }
             }
-            PlayerStatsHandler.Instance?.UpdateXP(value, value - ASP);
+            if (PlayerStatsHandler.Instance != null)
+            {
+                PlayerStatsHandler.Instance?.UpdateXP(value, value - ASP);
+            }
             _asp = value;
         }
     }
