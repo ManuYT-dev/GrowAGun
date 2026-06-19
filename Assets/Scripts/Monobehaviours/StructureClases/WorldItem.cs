@@ -1,11 +1,13 @@
 using Newtonsoft.Json;
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody))]
 public class WorldItem : Interactable
 {
+    #region Variables
     [Header("State")]
     public bool IsEquipped { get; private set; } = false;
     public bool Pickupable = true;
@@ -19,6 +21,7 @@ public class WorldItem : Interactable
     public Action EventUnEquip;
     public Action EventPickup;
     public Action EventDrop;
+    #endregion
 
     #region Properties
     [SerializeReference] private Item _itemData;
@@ -216,6 +219,20 @@ public class WorldItem : Interactable
 
         this.EventDrop?.Invoke();
 
+        if (this.ItemOwner != null && this.ItemOwner.TryGetComponent(out CharacterController controller))
+        {
+            this.GetComponent<Rigidbody>().linearVelocity = controller.velocity;
+
+            Collider playerCollider = controller.GetComponent<Collider>();
+            Collider itemCollider = this.GetComponent<Collider>();
+
+            // Ignore collision temporarilie so that items don´t fling across the world
+            if (playerCollider != null && itemCollider != null)
+            {
+                StartCoroutine(this.TemporarilyIgnoreCollision(playerCollider, itemCollider));
+            }
+        }
+        
         this.ItemOwner = null;
 
         Debug.Log("[i] WorldItem droped");
@@ -231,6 +248,18 @@ public class WorldItem : Interactable
     {
         Debug.Log("[i] WorldItem enabled");
         this.gameObject.SetActive(true);
+    }
+
+    private IEnumerator TemporarilyIgnoreCollision(Collider player, Collider item)
+    {
+        Physics.IgnoreCollision(player, item, true);
+
+        yield return new WaitForSeconds(0.5f);
+
+        if (player != null && item != null)
+        {
+            Physics.IgnoreCollision(player, item, false);
+        }
     }
 
     private void Pickup(Entity pickupEntity)

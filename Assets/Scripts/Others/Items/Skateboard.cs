@@ -111,7 +111,11 @@ public class Skateboard: Item
         GlobalVariables.Instance.SkateboardUsed = !GlobalVariables.Instance.SkateboardUsed;
         if (GlobalVariables.Instance.SkateboardUsed)
         {
-            Player.ASP += 4;
+            if (this.player is Player player)
+            {
+                player.ASP += 4;
+            }
+
             this.player.TakeDamage(4);
             worldItem.Equip(foot);
             worldItem.transform.Rotate(0f, 90f, 0f);

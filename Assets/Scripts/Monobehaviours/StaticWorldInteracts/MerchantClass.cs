@@ -1,26 +1,69 @@
-using System;
 using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UI;
 
 [RequireComponent(typeof(SphereCollider))]
 
 public class MerchantClass : Interactable
 {
+    #region Variables
     [Header("MerchantClass")]
-
     public GameObject UIPage;   
     public MerchantScriptable merchantScriptable;
+
     protected int selectedSection;
     protected Sections[] buyables;
+
     private bool showingFunds = false;
     private bool changePos = true;
     private Inventory? inventory;
     private SphereCollider capsuleCollider;
+    private Player interactingPlayer;
+    #endregion
 
+    #region Unity Functions
+    public override void Start()
+    {
+        base.Start();
+
+        // copied from Item
+        string keyboardKey = InputHandler.Items.Interact.GetBindingDisplayString(
+        0,
+        "Keyboard&Mouse"
+        );
+        //
+        this.buyables = this.merchantScriptable.ItemsInSections;
+        this.InteractionText = $"press {keyboardKey} to open shop";
+
+        this.capsuleCollider = this.gameObject.GetComponent<SphereCollider>();
+        this.capsuleCollider.isTrigger = true;
+        this.capsuleCollider.radius = 4;
+    }
+
+    protected override void Update()
+    {
+        base.Update();
+        if (this.changePos)
+        {
+            GlobalVariables.Instance.gameManager.StartCoroutine(this.ChangePosition());
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        SphereCollider capsuleCollider = this.gameObject.GetComponent<SphereCollider>();
+        capsuleCollider.enabled = false;
+
+        SphereCollider[] colliders = this.gameObject.GetComponents<SphereCollider>();
+        if (2 <= colliders.Length)
+            Destroy(colliders[1]);
+
+        hideUI();
+    }
+    #endregion
+
+    #region ItemSelection
     public void SelectSection(int section)
     {
         if (section > this.buyables.Length)
@@ -43,10 +86,12 @@ public class MerchantClass : Interactable
             Debug.LogWarning("[w] Tried to select an Item thats not implemented yet");
         }
     }
+    #endregion
 
+    #region ItemBuying
     public void TryBuyItem(int itemslot)
     {
-        ItemScriptable itemScriptable = new ItemScriptable();
+        ItemScriptable itemScriptable;
         try
         {
             itemScriptable = this.buyables[this.selectedSection].Section[itemslot];
@@ -57,7 +102,13 @@ public class MerchantClass : Interactable
             return ;
         }
 
-        if (itemScriptable != null && itemScriptable.Price <= Player.Money)
+        if (this.interactingPlayer == null)
+        {
+            Debug.LogError("[e] There is no interactingPlayer selected in the merchant");
+            return;
+        }
+        
+        if (itemScriptable != null && itemScriptable.Price <= this.interactingPlayer.Money)
         {
             WorldItem selectedbuyable = Instantiate(itemScriptable.itemPrefab).GetComponent<WorldItem>();
 
@@ -65,7 +116,7 @@ public class MerchantClass : Interactable
             Item ItemData = IDToClass.CreateItem(selectedbuyable.ScriptableID, selectedbuyable);
             selectedbuyable.Initialize(ItemData);
 
-            Player.Money -= selectedbuyable.ItemData.Price;
+            this.interactingPlayer.Money -= selectedbuyable.ItemData.Price;
             this.inventory.AddItem(selectedbuyable.ItemData);
         }
         else
@@ -74,34 +125,9 @@ public class MerchantClass : Interactable
                 GlobalVariables.Instance.gameManager.StartCoroutine(this.showInsufficientFunds());
         }         
     }
+    #endregion
 
-    protected override void Update()
-    {
-        base.Update();
-        if (this.changePos)
-        {
-            GlobalVariables.Instance.gameManager.StartCoroutine(this.ChangePosition());
-        }
-    }
-
-    public override void Start()
-    {
-        base.Start();
-
-        // copied from Item
-        string keyboardKey = InputHandler.Items.Interact.GetBindingDisplayString(
-        0,
-        "Keyboard&Mouse"
-        );
-        //
-        this.buyables = this.merchantScriptable.ItemsInSections;
-        this.InteractionText = $"press {keyboardKey} to open shop";
-
-        this.capsuleCollider = this.gameObject.GetComponent<SphereCollider>();
-        this.capsuleCollider.isTrigger = true;
-        this.capsuleCollider.radius = 4;
-    }
-
+    #region Overrides
     protected override void Interact(Entity interactingEntity)
     {
         GlobalVariables.Instance.InUI = true;
@@ -110,7 +136,9 @@ public class MerchantClass : Interactable
         this.buyables = this.merchantScriptable.ItemsInSections;
         this.capsuleCollider.enabled = true;
 
-        showUI();      
+        this.interactingPlayer = interactingEntity as Player;
+
+        this.showUI();      
 
         this.gameObject.AddComponent<SphereCollider>();
         this.gameObject.GetComponents<SphereCollider>()[1].radius = 15f;
@@ -118,39 +146,43 @@ public class MerchantClass : Interactable
 
         Debug.Log("[i] Interacting with Merchant");
     }
+    #endregion
 
+    #region UI
+    private void OnClose(InputAction.CallbackContext callback)
+    {
+        this.hideUI();
+    }
+
+    private void showUI()
+    {
+        InputHandler.General.MenuClose.performed += OnClose;
+        this.UIPage.SetActive(true);
+
+        Debug.Log("[i] Showing UI");
+    }
+
+    private void hideUI()
+    {
+        InputHandler.General.MenuClose.performed -= OnClose;
+        this.UIPage.SetActive(false);
+
+        GlobalVariables.Instance.InUI = false;
+
+        Debug.Log("[i] Hiding UI");
+    }
+    #endregion
+
+    #region Enumerators
     private IEnumerator ChangePosition()
     {
         this.merchantScriptable.NewPosition();
         this.transform.localPosition = this.merchantScriptable.currentPosition;
         this.changePos = false;
 
-        yield return new WaitForSeconds(this.merchantScriptable.staytimer * 60f);      
-        
+        yield return new WaitForSeconds(this.merchantScriptable.staytimer * 60f);
+
         this.changePos = true;
-    }
-
-    private void showUI()
-    {
-        InputHandler.General.MenuClose.performed += OnClose;
-        UIPage.SetActive(true);
-
-        Debug.Log("[i] Showing UI");
-    }
-
-    private void OnClose(InputAction.CallbackContext callback)
-    {       
-        hideUI();
-    }
-
-    private void hideUI()
-    {
-        InputHandler.General.MenuClose.performed -= OnClose;
-        UIPage.SetActive(false);
-
-        GlobalVariables.Instance.InUI = false;
-
-        Debug.Log("[i] Hiding UI");
     }
 
     private IEnumerator showInsufficientFunds(float time = 3f)
@@ -187,17 +219,5 @@ public class MerchantClass : Interactable
         this.showingFunds = false;
         Debug.Log("[i] Stoped showing InsufficientFunds");
     }
-
-    private void OnTriggerExit(Collider other)
-    {
-        SphereCollider capsuleCollider = this.gameObject.GetComponent<SphereCollider>();
-        capsuleCollider.enabled = false;
-
-        SphereCollider[] colliders = this.gameObject.GetComponents<SphereCollider>();
-        if (2 <= colliders.Length)
-            Destroy(colliders[1]);
-
-        hideUI();
-    }
-
+    #endregion
 }

@@ -2,9 +2,9 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 
-
 public class PlayerStatsHandler : MonoBehaviour
 {
+    public static Player player;
     public static PlayerStatsHandler Instance;
     
     #region Data
@@ -13,7 +13,7 @@ public class PlayerStatsHandler : MonoBehaviour
     private float Money = 67;
     private float XPPopUps = 0;
     private float XPGained = 0;
-
+    
     private bool start = false;
     private bool ShowingXpBar = false;
     #endregion
@@ -36,6 +36,7 @@ public class PlayerStatsHandler : MonoBehaviour
     [SerializeField] private GameObject MoneyOverlay;
     #endregion
 
+    #region Unity Functions
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -51,14 +52,19 @@ public class PlayerStatsHandler : MonoBehaviour
     {
         this.start = true;
 
+        if (player == null)
+        {
+            player = Object.FindFirstObjectByType<Player>();
+        }
+
         this.InitStages(10);
 
         this.XPPopUps = 0;
         this.XPGained = 0;
 
-        this.Health = Player.Health;
-        this.XP = Player.ASP;
-        this.Money = Player.Money;
+        this.Health = player.Health;
+        this.XP = player.ASP;
+        this.Money = player.Money;
 
         this.UpdateHP(this.Health);
         this.UpdateXP(this.XP, 0f);
@@ -66,7 +72,24 @@ public class PlayerStatsHandler : MonoBehaviour
 
         this.start = false;
     }
+    #endregion
 
+    #region Inits
+    public void InitStages(int stages)
+    {
+        Player.ASPStages = new()
+        {
+            { 0, 0 }
+        };
+
+        for (int i = 1; i <= stages; i++)
+        {
+            Player.ASPStages.Add(i, (int)(10f * Mathf.Pow(2f, i))); // exponential calculation code  ASP(stage) =  base * multiplier^stage
+        }
+    }
+    #endregion
+
+    #region UI Updating
     public void UpdateHP(float hp)
     {
         if (!this.start)
@@ -106,7 +129,9 @@ public class PlayerStatsHandler : MonoBehaviour
             }
         }
     }
+    #endregion
 
+    #region Enumerators
     private IEnumerator showXPPopUp(float time = 0.5f, float xpgain = 0)
     {
         Debug.Log("[i] Showing xp pop up");
@@ -146,11 +171,16 @@ public class PlayerStatsHandler : MonoBehaviour
 
     private IEnumerator showXPbar(float time = 2f)
     {
+        if (player == null)
+        {
+            yield break;
+        }
+
         Debug.Log("[i] Showing xp bar");
 
         this.ShowingXpBar = true;
 
-        this.XPBar.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, this.XPBarBg.sizeDelta.x / Player.ASPStages[Player.CurrentASPStage] * this.XP);
+        this.XPBar.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, this.XPBarBg.sizeDelta.x / Player.ASPStages[player.CurrentASPStage] * this.XP);
 
         this.XPOverlay.gameObject.SetActive(true);
 
@@ -165,7 +195,7 @@ public class PlayerStatsHandler : MonoBehaviour
 
         string textRequirement = string.Empty;
 
-        if (Player.CurrentASPStage != Player.ASPStages.Count - 1 && Player.CurrentASPStage != 0) { textRequirement = $"/{Player.ASPStages[Player.CurrentASPStage]}"; }
+        if (player.CurrentASPStage != Player.ASPStages.Count - 1 && player.CurrentASPStage != 0) { textRequirement = $"/{Player.ASPStages[player.CurrentASPStage]}"; }
 
         this.XPFraction.GetComponent<TextMeshProUGUI>().text = $"{this.XP}{textRequirement}";
         this.XPGainedUI.GetComponent<TextMeshProUGUI>().text = $"+{this.XPGained}";
@@ -200,17 +230,5 @@ public class PlayerStatsHandler : MonoBehaviour
 
         Debug.Log("[i] Stoped showing xp bar");
     }
-
-    public void InitStages(int stages)
-    {
-        Player.ASPStages = new()
-        {
-            { 0, 0 }
-        };
-
-        for (int i = 1; i <= stages; i++)
-        {
-            Player.ASPStages.Add(i, (int)(10f * Mathf.Pow(2f, i))); // exponential calculation code  ASP(stage) =  base * multiplier^stage
-        }
-    }    
+    #endregion
 }

@@ -19,8 +19,6 @@ public class EntitySerialize
 
     public virtual void UpdateValues(Entity entity)
     {
-        entity.Health = this.Health;
-        entity.transform.SetPositionAndRotation(this.Position.ToVector3(), this.Rotation.ToQuaternion());
-        entity.prefabID = this.prefabID;
+        entity.Load(this);
     }
 }

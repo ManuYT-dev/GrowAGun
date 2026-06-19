@@ -4,9 +4,11 @@ using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using System.Collections;
 using UnityEngine.EventSystems;
+using Newtonsoft.Json;
 
 public class Player : Entity
 {
+    #region Variables
     [Header("Inventory UI")]
     public GameObject slotPrefab;
     public Transform hotbarUIParent;
@@ -21,30 +23,31 @@ public class Player : Entity
     private bool isShooting = false;
 
     public GameObject DeathScreen;
+    #endregion
 
-    private static float _health = 100f;
-    public static float Health { 
+    #region Properties
+    [JsonIgnore] public override float Health { 
         get
         {
-            return _health;
+            return this._health;
         }
-        private set
+        protected set
         {
             if (value < 0)
             {
                 value = 0;
-                
             }
+
             if (PlayerStatsHandler.Instance != null)
             {
                 PlayerStatsHandler.Instance?.UpdateHP(value);
             }
-            _health = value;           
+            this._health = value;           
         }
     }
 
-    private static float _money = 67f;
-    public static float Money
+    private float _money = 67f;
+    public float Money
     {
         get
         {
@@ -60,10 +63,9 @@ public class Player : Entity
         }
     }
 
-    public static int CurrentASPStage = 0;
-
-    private static float _asp = 0f;
-    public static float ASP
+    public int CurrentASPStage = 0;
+    private float _asp = 0f;
+    public float ASP
     {
         get => _asp;
         set
@@ -95,8 +97,10 @@ public class Player : Entity
             _aspStages = value;
         }
     }
+    #endregion
 
-    void Awake()
+    #region Unity Functions
+    private void Awake()
     {        
         this.inventory = this.gameObject.AddComponent<Inventory>();
         this.inventory.Instantiate(10, 30, this.slotPrefab, this.hotbarUIParent, this.mainInvUIParent, this.draggableItemPrefab, true);
@@ -106,10 +110,7 @@ public class Player : Entity
 
         this.Eyes.SetActive(false);
 
-        this.InitiateInputs();
-
-        if (StaticLoadData.LoadGame)
-            this.PlayerStatsLoad();
+        this.SubscribeInputs();
 
         this.gameObject.AddComponent<ItemInteractor>();
         
@@ -157,6 +158,15 @@ public class Player : Entity
             this.Eyes.SetActive(false);
     }
 
+    protected override void OnDestroy()
+    {
+        base.OnDestroy();
+
+        this.UnsubscribeInputs();
+    }
+    #endregion
+
+    #region Overrides
     public override void TakeDamage(float damage)
     {
         Health -= damage;
@@ -168,38 +178,20 @@ public class Player : Entity
         Debug.Log("[i] Player took damage");   
     }
 
-    private void InitiateInputs()
+    public override void Load(EntitySerialize entitySerialize)
     {
-        InputHandler.Weapons.Reload.performed += _ =>
-        {
-            if (this.CurrentItem != null && this.CurrentItem.ItemData is Weapon weapon)
-            {
-                BulletScriptable[] bullets = IDToBullet.GetBulletsByType(weapon.AllowedAmmoType);
+        base.Load(entitySerialize);
 
-                weapon.Reload(30, bullets[0]);
-            }
-        };
-
-        // Shooting
-        InputHandler.Items.Primary.started += _ =>
+        if (entitySerialize is PlayerSerialize playerSerialize)
         {
-            if (!EventSystem.current.IsPointerOverGameObject())
-                this.isShooting = true;
-        };
-        InputHandler.Items.Primary.canceled += _ => this.isShooting = false;
-
-        // Scoping
-        InputHandler.Items.Secondary.started += _ =>
+            this.CurrentASPStage = playerSerialize.CurrentASPStage;
+            this.Money = playerSerialize.Money;
+            this.ASP = playerSerialize.ASP;
+        }
+        else
         {
-            if (this.CurrentItem != null && this.CurrentItem.ItemData is Weapon weapon)
-                weapon.ZoomIn();
-        };
-
-        InputHandler.Items.Secondary.canceled += _ =>
-        {
-            if (this.CurrentItem != null && this.CurrentItem.ItemData is Weapon weapon)
-                weapon.ZoomOut();
-        };
+            Debug.LogWarning("[w] Trying to load a player without a PlayerSerialize");
+        }
     }
 
     protected override void DestroyEntity()
@@ -207,7 +199,76 @@ public class Player : Entity
         Debug.Log("[i] Player Died");
         GlobalVariables.Instance.gameManager.StartCoroutine(this.RespawnScreen());
     }
+    #endregion
 
+    #region Inputs
+    private void Reload(InputAction.CallbackContext callbackContext)
+    {
+        if (this.CurrentItem != null && this.CurrentItem.ItemData is Weapon weapon)
+        {
+            BulletScriptable[] bullets = IDToBullet.GetBulletsByType(weapon.AllowedAmmoType);
+
+            weapon.Reload(30, bullets[0]);
+        }
+    }
+
+    private void Primary(InputAction.CallbackContext callbackContext)
+    {
+        if (callbackContext.performed)
+        {
+            if (!EventSystem.current.IsPointerOverGameObject())
+                this.isShooting = true;
+        }
+
+        if (callbackContext.canceled)
+        {
+            this.isShooting = false;
+        }
+    }
+
+    private void Secondary(InputAction.CallbackContext callbackContext)
+    {
+        if (callbackContext.started)
+        {
+            if (this.CurrentItem != null && this.CurrentItem.ItemData is Weapon weapon)
+                weapon.ZoomIn();
+        }
+
+        if (callbackContext.canceled)
+        {
+            if (this.CurrentItem != null && this.CurrentItem.ItemData is Weapon weapon)
+                weapon.ZoomOut();
+        }
+    }
+
+    private void SubscribeInputs()
+    {
+        InputHandler.Weapons.Reload.performed += this.Reload;
+
+        // Shooting
+        InputHandler.Items.Primary.started += this.Primary;
+        InputHandler.Items.Primary.canceled += this.Primary;
+
+        // Scoping
+        InputHandler.Items.Secondary.started += this.Secondary;
+        InputHandler.Items.Secondary.canceled += this.Secondary;
+    }
+
+    private void UnsubscribeInputs()
+    {
+        InputHandler.Weapons.Reload.performed -= this.Reload;
+
+        // Shooting
+        InputHandler.Items.Primary.started -= this.Primary;
+        InputHandler.Items.Primary.canceled -= this.Primary;
+
+        // Scoping
+        InputHandler.Items.Secondary.started -= this.Secondary;
+        InputHandler.Items.Secondary.canceled -= this.Secondary;
+    }
+    #endregion
+
+    #region Respawning
     private IEnumerator RespawnScreen(float time = 3f)
     {
         InputHandler.Player.Jump.performed += Respawn;
@@ -251,30 +312,18 @@ public class Player : Entity
         this.gameObject.GetComponent<CharacterController>().enabled = false;
         this.gameObject.transform.position = GlobalVariables.Instance.Spawnpoints[GlobalVariables.Instance.CurrentSpawnIDX];
         this.gameObject.GetComponent<CharacterController>().enabled = true;
-        DeathScreen.gameObject.SetActive(false);
+
+        this.DeathScreen.gameObject.SetActive(false);
+
         InputHandler.Player.Jump.performed -= Respawn;
-        Health = 100f;
+        this.Health = 100f;
     }
+    #endregion
 
-    public void PlayerStatsLoad()
+    #region Publics
+    public static void MouseLock(bool lockMouse)
     {
-        ASP = PlayerPrefs.GetFloat(Enum_PlayerPrefs.ASP.ToString(), 0f);
-        Money = PlayerPrefs.GetFloat(Enum_PlayerPrefs.Money.ToString(), 67f);
-        Health = PlayerPrefs.GetFloat(Enum_PlayerPrefs.HP.ToString(), 100f);
-        CurrentASPStage = PlayerPrefs.GetInt(Enum_PlayerPrefs.CurrentASPStage.ToString(),0);
-    }
-
-    public static void PlayerStatsSave()
-    {
-        PlayerPrefs.SetFloat(Enum_PlayerPrefs.ASP.ToString(), ASP);
-        PlayerPrefs.SetFloat(Enum_PlayerPrefs.HP.ToString(), Health);
-        PlayerPrefs.SetFloat(Enum_PlayerPrefs.Money.ToString(), Money);
-        PlayerPrefs.SetFloat(Enum_PlayerPrefs.CurrentASPStage.ToString(), CurrentASPStage);
-    }
-
-    public static void MouseLock(bool y)
-    {
-        if (y)
+        if (lockMouse)
         {
             //ChatGPT
             //Prompt: chat wie kann man mouse locken in unity
@@ -288,4 +337,5 @@ public class Player : Entity
             Cursor.visible = true;
         }
     }
+    #endregion
 }
