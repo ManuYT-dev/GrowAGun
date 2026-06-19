@@ -50,6 +50,7 @@ public class Pot: Placables
     public override void Load(ItemScriptable baseData, WorldItem targetWorldItem = null)
     {
         base.Load(baseData, targetWorldItem);
+        this.Setup(baseData, this.worldItem);
 
         if (this.Placed)
         {

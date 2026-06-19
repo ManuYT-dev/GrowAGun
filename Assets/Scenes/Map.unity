@@ -50196,14 +50196,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8772923038151736969, guid: 58e42cfd2b563904894e6099d7132620, type: 3}
-      propertyPath: m_IsKinematic
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8772923038151736969, guid: 58e42cfd2b563904894e6099d7132620, type: 3}
-      propertyPath: m_CollisionDetection
-      value: 3
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -66075,14 +66067,6 @@ PrefabInstance:
     - target: {fileID: 4644883029463338709, guid: 58e42cfd2b563904894e6099d7132620, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8772923038151736969, guid: 58e42cfd2b563904894e6099d7132620, type: 3}
-      propertyPath: m_IsKinematic
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8772923038151736969, guid: 58e42cfd2b563904894e6099d7132620, type: 3}
-      propertyPath: m_CollisionDetection
-      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -88133,10 +88117,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: -8809239895306359649, guid: 7957937453d79c64f9dc9de96cca6448, type: 3}
-      propertyPath: m_CollisionDetection
-      value: 3
-      objectReference: {fileID: 0}
     - target: {fileID: 3307797266405901272, guid: 7957937453d79c64f9dc9de96cca6448, type: 3}
       propertyPath: m_Name
       value: blue_pot
@@ -91748,14 +91728,6 @@ PrefabInstance:
     - target: {fileID: 4644883029463338709, guid: 58e42cfd2b563904894e6099d7132620, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8772923038151736969, guid: 58e42cfd2b563904894e6099d7132620, type: 3}
-      propertyPath: m_IsKinematic
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8772923038151736969, guid: 58e42cfd2b563904894e6099d7132620, type: 3}
-      propertyPath: m_CollisionDetection
-      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -107750,14 +107722,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8772923038151736969, guid: 58e42cfd2b563904894e6099d7132620, type: 3}
-      propertyPath: m_IsKinematic
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8772923038151736969, guid: 58e42cfd2b563904894e6099d7132620, type: 3}
-      propertyPath: m_CollisionDetection
-      value: 3
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -110336,10 +110300,6 @@ PrefabInstance:
     - target: {fileID: 1427388032143462550, guid: 309e939e9606e0f4cb6d0af8d75d25f1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3296984119485129973, guid: 309e939e9606e0f4cb6d0af8d75d25f1, type: 3}
-      propertyPath: m_CollisionDetection
-      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7890671280084478899, guid: 309e939e9606e0f4cb6d0af8d75d25f1, type: 3}
       propertyPath: m_Name
@@ -116541,14 +116501,6 @@ PrefabInstance:
     - target: {fileID: 4644883029463338709, guid: 58e42cfd2b563904894e6099d7132620, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8772923038151736969, guid: 58e42cfd2b563904894e6099d7132620, type: 3}
-      propertyPath: m_IsKinematic
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8772923038151736969, guid: 58e42cfd2b563904894e6099d7132620, type: 3}
-      propertyPath: m_CollisionDetection
-      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -131172,14 +131124,6 @@ PrefabInstance:
     - target: {fileID: 4644883029463338709, guid: 58e42cfd2b563904894e6099d7132620, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8772923038151736969, guid: 58e42cfd2b563904894e6099d7132620, type: 3}
-      propertyPath: m_IsKinematic
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8772923038151736969, guid: 58e42cfd2b563904894e6099d7132620, type: 3}
-      propertyPath: m_CollisionDetection
-      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

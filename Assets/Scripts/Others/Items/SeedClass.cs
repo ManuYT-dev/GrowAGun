@@ -25,6 +25,7 @@ public class SeedClass: Item
         set
         {
             this.savedTimePassed = value;
+            this.sessionStartTime = Time.time;
         }
     }
 
@@ -38,6 +39,7 @@ public class SeedClass: Item
     [JsonIgnore] private float savedTimePassed = 0f;
     [JsonIgnore] private float sessionStartTime = 0f;
     [JsonIgnore] private List<Transform> children;
+    [JsonIgnore] private Coroutine growthCoroutine;
 
     #region Inits
     protected SeedClass() : base() { }
@@ -73,7 +75,9 @@ public class SeedClass: Item
         }
 
         if (this.Planted)
-            GlobalVariables.Instance.gameManager.StartCoroutine(this.GrowthTick());
+        {
+            this.StartGrowth();
+        }
     }
     #endregion
 
@@ -153,8 +157,6 @@ public class SeedClass: Item
                     Quaternion.identity);
         plantedWorldItem.transform.SetParent(this.potworlditem.transform);
 
-        GlobalVariables.Instance.gameManager.StartCoroutine(plantedSeed.GrowthTick());
-
         this.potclass.HasSeed = true;
         this.potclass.PlantedSeed = plantedSeed;
         plantedSeed.Planted = true;
@@ -166,8 +168,9 @@ public class SeedClass: Item
         this.potworlditem.HideText();
 
         InputHandler.Items.Primary.performed -= GiveToPot;
+        plantedSeed.StartGrowth();
     }
-#endregion
+    #endregion
 
     #region Harvesting/Growing
     public void Grow()
@@ -229,6 +232,15 @@ public class SeedClass: Item
             this.CurrentTimePassed = 0f;
             this.Grow();
         }
+    }
+
+    private void StartGrowth()
+    {
+        if (this.growthCoroutine != null)
+        {
+            GlobalVariables.Instance.gameManager.StopCoroutine(this.growthCoroutine);
+        }
+        this.growthCoroutine = GlobalVariables.Instance.gameManager.StartCoroutine(this.GrowthTick());
     }
     #endregion
 

@@ -197,6 +197,11 @@ public class Placables: Item
     }
     #endregion
 
+    public override void Load(ItemScriptable baseData, WorldItem targetWorldItem = null)
+    {
+        base.Load(baseData, targetWorldItem);
+        this.Setup();
+    }
     private void PrimaryPressed(InputAction.CallbackContext callbackContext)
     {
         if (this.worldItem.IsEquipped && this.Placable)
