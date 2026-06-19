@@ -18,10 +18,20 @@ public class SaveDataWorldItems
 
         foreach (WorldItem worldItem in this.SceneWorldItems)
         {
-            if (!worldItem.IsEquipped)
+            if (worldItem.IsEquipped)
             {
-                this.SerializeWorldItems.Add(new(worldItem));
+                continue;
             }
+
+            if (worldItem.ItemData is SeedClass seed)
+            {
+                if (seed.Planted)
+                {
+                    continue;
+                }
+            }
+
+            this.SerializeWorldItems.Add(new(worldItem));
         }
     }
 

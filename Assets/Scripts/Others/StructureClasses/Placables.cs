@@ -2,6 +2,7 @@ using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[System.Serializable]
 public class Placables: Item
 {
     [Header("Placeable Settings")]
@@ -174,11 +175,11 @@ public class Placables: Item
                 placedWorldItem = this.worldItem;
             }
 
-            this.PlacePot(placedWorldItem, placedPlacable, point);
+            this.PlacePlaceable(placedWorldItem, placedPlacable, point);
         }
     }
 
-    protected void PlacePot(WorldItem worldItem, Placables placables, Vector3 position)
+    protected void PlacePlaceable(WorldItem worldItem, Placables placables, Vector3 position)
     {
         worldItem.transform.SetPositionAndRotation(position, Quaternion.identity);
         worldItem.transform.localScale = this.originalscale;
@@ -190,6 +191,9 @@ public class Placables: Item
 
         worldItem.gameObject.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.FreezeAll;
         placables.Placed = true;
+
+        worldItem.Pickupable = false;
+        worldItem.HideText();
     }
     #endregion
 
