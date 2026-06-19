@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 
 public class Inventory: BaseBehaviour
 {
+    #region Variables without Properties
     [Header("Inventory Settings")]
     [SerializeField] public int HotbarSlots = 10;
     [SerializeField] public int ItemSlots = 30;
@@ -24,8 +25,10 @@ public class Inventory: BaseBehaviour
     [SerializeField] private Transform ItemLocation;
     [SerializeField] private Entity entity;
     [SerializeField] private int _currentIDX;
+    private bool Instantiated = false;
+    #endregion
 
-    // Property
+    #region Variables with Properties
     public Item[] Hotbar
     {
         get => _hotbar;
@@ -50,8 +53,7 @@ public class Inventory: BaseBehaviour
             this.EquipCurrentIDX();
         }
     }
-
-    private bool Instantiated = false;
+    #endregion    
 
     #region DefaultFunctions
     protected void Start()
@@ -78,6 +80,8 @@ public class Inventory: BaseBehaviour
         this.HotbarUIParent = hotbarParent;
         this.MainInvUIParent = mainInvParent;
         this.DraggableItemPrefab = itemPrefab;
+        this.HotbarSlots = HotbarSlots;
+        this.ItemSlots = ItemSlots;
 
         this.Hotbar = new Item[HotbarSlots];
         this.MainInventory = new Item[ItemSlots];
@@ -289,7 +293,7 @@ public class Inventory: BaseBehaviour
 
     // Remove and Drop the item from a Slot optionally also destroy its worldItem
     // Returns true if slot is empty otherwise false
-    public bool RemoveItemFromSlot(bool isHotbar, int slotIndex, bool destroyWorldItem = false)
+    public bool RemoveItemFromSlot(bool isHotbar, int slotIndex, bool destroyWorldItem = false, bool drop = true)
     {
         Item targetItem = isHotbar ? this.Hotbar[slotIndex] : this.MainInventory[slotIndex];
 
@@ -302,10 +306,10 @@ public class Inventory: BaseBehaviour
         {
             if (isHotbar)
             {
-                if (this.currentIDX == slotIndex)
-                {
-                    this.entity.DropItem();
-                }
+                if (drop)
+                    if (this.currentIDX == slotIndex)                    
+                        this.entity.DropItem();
+                    
                 this.Hotbar[slotIndex] = null;
             }
             else
@@ -451,7 +455,7 @@ public class Inventory: BaseBehaviour
             return;
         }
 
-        if (this.HotbarUIParent != null)
+        if (this.HotbarUIParent != null && this.HotbarSlots != 0)
         {
             for (int i = 0; i < this.HotbarSlots; i++)
             {

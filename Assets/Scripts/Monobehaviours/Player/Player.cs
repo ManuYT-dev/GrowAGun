@@ -201,7 +201,7 @@ public class Player : Entity
         InputHandler.Player.OpenInv.performed += OpenInv;
     }
 
-    private void OpenInv(InputAction.CallbackContext context)
+    public void OpenInv(InputAction.CallbackContext context)
     {
         if (!inInv && !GlobalVariables.Instance.InUI)
         {
@@ -215,7 +215,7 @@ public class Player : Entity
         }       
     }
 
-    private void CloseInv(InputAction.CallbackContext context)
+    public void CloseInv(InputAction.CallbackContext context)
     {
         if (inInv && GlobalVariables.Instance.InUI)
         {
