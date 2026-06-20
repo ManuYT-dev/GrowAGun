@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 
 public class Inventory: BaseBehaviour
 {
+    #region Variables without Properties
     [Header("Inventory Settings")]
     [SerializeField] public int HotbarSlots = 10;
     [SerializeField] public int ItemSlots = 30;
@@ -25,7 +26,10 @@ public class Inventory: BaseBehaviour
     [SerializeField] private Entity entity;
     [SerializeField] private int _currentIDX;
 
-    // Property
+    private bool Instantiated = false;
+    #endregion
+
+    #region Variables with Properties
     public Item[] Hotbar
     {
         get => _hotbar;
@@ -45,15 +49,17 @@ public class Inventory: BaseBehaviour
             return _currentIDX;
         }
         set
-        {   
-            _currentIDX = Mathf.Clamp(value, 0, this.Hotbar.Length - 1);
-            this.EquipCurrentIDX();
+        {
+            if (!GlobalVariables.Instance.InUI)
+            {
+                _currentIDX = Mathf.Clamp(value, 0, this.Hotbar.Length - 1);
+                this.EquipCurrentIDX();
+            }
         }
     }
+    #endregion    
 
-    private bool Instantiated = false;
-
-    #region DefaultFunctions
+    #region Base Unity Functions
     protected void Start()
     {
         if (!this.Instantiated)
@@ -71,13 +77,17 @@ public class Inventory: BaseBehaviour
         this.KeyHandler();
         Debug.Log("[i] Inventory initialized");
     }
+    #endregion
 
+    #region Init Functions
     public void Instantiate(int HotbarSlots, int ItemSlots, GameObject slotPrefab, Transform hotbarParent, Transform mainInvParent, GameObject itemPrefab, bool CreateInventoryLocation = false)
     {
         this.SlotPrefab = slotPrefab;
         this.HotbarUIParent = hotbarParent;
         this.MainInvUIParent = mainInvParent;
         this.DraggableItemPrefab = itemPrefab;
+        this.HotbarSlots = HotbarSlots;
+        this.ItemSlots = ItemSlots;
 
         this.Hotbar = new Item[HotbarSlots];
         this.MainInventory = new Item[ItemSlots];
@@ -97,7 +107,7 @@ public class Inventory: BaseBehaviour
     }
     #endregion
 
-    #region Publics
+    #region Public Functions
     public void AddItem(Item newItem)
     {
         if (newItem == null)
@@ -213,28 +223,31 @@ public class Inventory: BaseBehaviour
         }
     }
 
-    public void SwapItems(bool IsHotbar1, int Slot1, bool IsHotbar2, int Slot2)
+    public void SwapItems(bool IsHotbar1, int Slot1, Inventory inventory1, bool IsHotbar2, int Slot2, Inventory inventory2)
     {
         if (Slot1 < 0 || Slot2 < 0) return;
 
         // Prompt: How can i do python x = 10 if t <= 9 else 20 in c#
         // Answer: int x = t <= 9 ? 10 : 20;
 
-        Item Slot1Item = IsHotbar1 ? this.Hotbar[Slot1] : this.MainInventory[Slot1];
-        Item Slot2Item = IsHotbar2 ? this.Hotbar[Slot2] : this.MainInventory[Slot2];
+        Item Slot1Item = IsHotbar1 ? inventory1.Hotbar[Slot1] : inventory1.MainInventory[Slot1];
+        Item Slot2Item = IsHotbar2 ? inventory2.Hotbar[Slot2] : inventory2.MainInventory[Slot2];
 
         if (IsHotbar1)
-            this.Hotbar[Slot1] = Slot2Item;
+            inventory1.Hotbar[Slot1] = Slot2Item;
         else
-            this.MainInventory[Slot1] = Slot2Item;
+            inventory1.MainInventory[Slot1] = Slot2Item;
 
         if (IsHotbar2)
-            this.Hotbar[Slot2] = Slot1Item;
+            inventory2.Hotbar[Slot2] = Slot1Item;
         else
-            this.MainInventory[Slot2] = Slot1Item;
-        
-        if ((IsHotbar1 && this.currentIDX == Slot1) || (IsHotbar2 && this.currentIDX == Slot2))
-            this.EquipCurrentIDX();
+            inventory2.MainInventory[Slot2] = Slot1Item;
+
+        if (IsHotbar1 && this.currentIDX == Slot1)
+            inventory1.EquipCurrentIDX();
+        else if (IsHotbar2 && this.currentIDX == Slot2)
+            inventory2.EquipCurrentIDX();
+
         Debug.Log("[i] Swapped items");
     }
 
@@ -281,12 +294,12 @@ public class Inventory: BaseBehaviour
 
     public void MoveOrSwapItem(DropItem sourceUI, DropItem targetUI)
     {
-        this.SwapItems(sourceUI.isHotbar, sourceUI.slotIndex, targetUI.isHotbar, targetUI.slotIndex);
+        this.SwapItems(sourceUI.isHotbar, sourceUI.slotIndex, sourceUI.inventoryBackend, targetUI.isHotbar, targetUI.slotIndex, targetUI.inventoryBackend);
     }
 
     // Remove and Drop the item from a Slot optionally also destroy its worldItem
     // Returns true if slot is empty otherwise false
-    public bool RemoveItemFromSlot(bool isHotbar, int slotIndex, bool destroyWorldItem = false)
+    public bool RemoveItemFromSlot(bool isHotbar, int slotIndex, bool destroyWorldItem = false, bool drop = true)
     {
         Item targetItem = isHotbar ? this.Hotbar[slotIndex] : this.MainInventory[slotIndex];
 
@@ -299,10 +312,10 @@ public class Inventory: BaseBehaviour
         {
             if (isHotbar)
             {
-                if (this.currentIDX == slotIndex)
-                {
-                    this.entity.DropItem();
-                }
+                if (drop)
+                    if (this.currentIDX == slotIndex)                    
+                        this.entity.DropItem();
+                    
                 this.Hotbar[slotIndex] = null;
             }
             else
@@ -350,7 +363,7 @@ public class Inventory: BaseBehaviour
     }
     #endregion
 
-    #region Privates
+    #region Privates Functions
     private void SpawnItemUI(Transform slotParent, Item item)
     {
         if (this.DraggableItemPrefab == null) return;
@@ -448,7 +461,7 @@ public class Inventory: BaseBehaviour
             return;
         }
 
-        if (this.HotbarUIParent != null)
+        if (this.HotbarUIParent != null && this.HotbarSlots != 0)
         {
             for (int i = 0; i < this.HotbarSlots; i++)
             {

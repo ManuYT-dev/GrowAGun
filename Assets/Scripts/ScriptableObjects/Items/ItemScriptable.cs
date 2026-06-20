@@ -14,6 +14,7 @@ public class ItemScriptable : ScriptableObject
 
     [Header("Inventory Info")]
     public int maxStackSize = 1;
+    public bool sellable;
     public int Price;
     public bool isStackable = false;
     public bool canBeDropped = true;

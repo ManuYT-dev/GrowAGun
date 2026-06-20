@@ -18,24 +18,12 @@ MonoBehaviour:
   itemIcon: {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
   itemPrefab: {fileID: 856010987499954185, guid: db8f9071c48caab4cad8d9d7182cb7fc, type: 3}
   maxStackSize: 1
+  sellable: 1
   Price: 250
   isStackable: 0
   canBeDropped: 1
   fullAuto: 0
   shootInterval: 2
-  bulletDamage: 100
-  bulletTravelDistance: 1000
-  MagazineCapacity: 7
-  MagazineBullets: 1
+  bulletType: 0
   Flash: {fileID: 2716833788867710846, guid: 421e0f7ba7d0f9245b3e115e6cc3a82c, type: 3}
-  shootSound: {fileID: 11400000, guid: 662f9e4cd86fdcb46bdd5925756406a2, type: 2}
   reloadSound: {fileID: 0}
-  magazine:
-    rid: 4457634674725093601
-  references:
-    version: 2
-    RefIds:
-    - rid: 4457634674725093601
-      type: {class: Magazine, ns: , asm: Assembly-CSharp}
-      data:
-        _ammoleft: 1
