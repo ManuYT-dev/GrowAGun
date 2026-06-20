@@ -4,11 +4,16 @@ using UnityEngine;
 
 public class GroundSeed : BaseBehaviour
 {
-    public float defaultInteractionSize { get; private set; } = 2;
     public GameObject seedFlagPrefab;
+    public int spawnarea = 0;
+
     [SerializeReference] private SeedFlag seedFlag;
+
     private bool positionChanging = false;
     private bool _flagUp = false;
+
+    public float defaultInteractionSize { get; private set; } = 2;
+
     public bool FlagUp
     {
         get { return _flagUp; }
@@ -23,7 +28,7 @@ public class GroundSeed : BaseBehaviour
             }
 
             if (!value && !this.positionChanging)
-                GlobalVariables.Instance.gameManager.StartCoroutine(this.changePosition(3f));
+                GlobalVariables.Instance.gameManager.StartCoroutine(this.changePosition(150f));
         }
     }
     private Player player;
@@ -75,6 +80,7 @@ public class GroundSeed : BaseBehaviour
     private void putFlagUp()
     {
         Debug.Log("Flag put up");
+
         this.seedFlag.UpdatePosition(this.transform.position);
         this.FlagUp = true;
         this.player = null;
@@ -86,7 +92,8 @@ public class GroundSeed : BaseBehaviour
 
         this.seedFlag.Hide();
         this.Show();
-        // Später wenn wir spawn Areas haben hier die respawn funktion hinzufügen
+
+        this.transform.position = Groundseed_handler.Instance.GetRandomPosition(this.spawnarea);
 
         Debug.Log("[i] Ground seed position changed");
         this.positionChanging = false;

@@ -125,6 +125,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aedaf1c386216f14e9c3e827e1eb8a6e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GroundSeed
-  prefabID: 0
+  prefabID: 24
   seedFlagPrefab: {fileID: 6872953369321307613, guid: 971a6ba6cac87b844aad65519c8ae79f, type: 3}
+  spawnarea: 0
   seedFlag: {fileID: 0}
