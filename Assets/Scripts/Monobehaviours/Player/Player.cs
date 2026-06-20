@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using System.Collections;
 using UnityEngine.EventSystems;
+using System;
 
 public class Player : Entity
 {
@@ -17,6 +18,7 @@ public class Player : Entity
     public GameObject Eyes;
 
     public Inventory inventory;
+    public bool inInv { get; private set; } = false;
     private CharacterControlMovement characterControlMovement;
     private bool isShooting = false;
 
@@ -194,6 +196,57 @@ public class Player : Entity
             if (this.CurrentItem != null && this.CurrentItem.ItemData is Weapon weapon)
                 weapon.ZoomOut();
         };
+
+        InputHandler.Player.OpenInv.performed += OpenInv;
+    }
+
+    private void OpenInv(InputAction.CallbackContext context)
+    {
+        HandleInv(true, true);
+    }
+
+    private void CloseInv(InputAction.CallbackContext context)
+    {
+        HandleInv(false, true);
+    }
+
+    public void HandleInv(bool open, bool wasOpenedWithKey)
+    {
+        if(open && GlobalVariables.Instance.InUI && this.inInv)
+        {
+            Debug.LogWarning("Player Inventory can`t be opened if a UI is opened");
+            return;
+        }
+            
+
+        if (!open && !GlobalVariables.Instance.InUI && !this.inInv)
+        {
+            Debug.LogWarning("Player Inventory can`t be close if its not opened");
+            return;
+        }
+
+        if (open && wasOpenedWithKey)
+        {
+            InputHandler.Player.OpenInv.performed -= OpenInv;
+            InputHandler.General.MenuClose.performed += CloseInv;
+            Debug.Log("Player Inventory OpenInv removed, CloseInv added");
+        }
+        else if (!open && wasOpenedWithKey)
+        {
+            InputHandler.Player.OpenInv.performed += OpenInv;
+            InputHandler.General.MenuClose.performed -= CloseInv;
+            Debug.Log("Player Inventory OpenInv added, CloseInv removed");
+        }
+
+        GlobalVariables.Instance.InUI = open;
+        this.inInv = open;
+
+        this.inventory.MainInvUIParent.parent.gameObject.SetActive(open);
+
+        if (open)
+            Debug.Log("Player Inventory opened");
+        else
+            Debug.Log("Player Inventory closed");
     }
 
     protected override void DestroyEntity()
