@@ -18,7 +18,7 @@ MonoBehaviour:
   itemIcon: {fileID: 21300000, guid: b261804ca5062c84da8a2a4fd97e83e1, type: 3}
   itemPrefab: {fileID: 8812425615949384064, guid: bf919fb0b14cc354596a84444afcf3f4, type: 3}
   maxStackSize: 1
-  sellable: 1
+  sellable: 0
   Price: 90
   isStackable: 0
   canBeDropped: 1
