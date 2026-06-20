@@ -157,7 +157,6 @@ public class SeedClass: Item
                     Quaternion.identity);
         plantedWorldItem.transform.SetParent(this.potworlditem.transform);
 
-        this.potclass.HasSeed = true;
         this.potclass.PlantedSeed = plantedSeed;
         plantedSeed.Planted = true;
 
@@ -214,7 +213,6 @@ public class SeedClass: Item
             this.stage = 0;
 
             this.potworlditem.Pickupable = true;
-            this.potclass.HasSeed = false;
             this.potclass.PlantedSeed = null;
 
             this.worldItem.EventUpdate -= this.TryPlant;

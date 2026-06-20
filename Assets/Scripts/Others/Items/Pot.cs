@@ -1,10 +1,11 @@
+using Newtonsoft.Json;
 using UnityEngine;
 
 [System.Serializable]
 public class Pot: Placables
 {
     [Header("Pot Settings")]
-    public bool HasSeed;
+    [JsonIgnore] public bool HasSeed => this.PlantedSeed != null;
     [SerializeReference] public SeedClass PlantedSeed;
 
     #region Inits
@@ -55,8 +56,12 @@ public class Pot: Placables
         if (this.Placed)
         {
             this.PlacePlaceable(this.worldItem, this, this.worldItem.transform.position);
+
             if (this.PlantedSeed != null)
             {
+                this.worldItem.Pickupable = false;
+                this.worldItem.HideText();
+
                 this.PlantedSeed.potclass = this;
                 this.PlantedSeed.potworlditem = this.worldItem;
                 this.PlantedSeed.Load(IDToScriptable.GetObject(this.PlantedSeed.ScriptableID));

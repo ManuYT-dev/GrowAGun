@@ -327,8 +327,8 @@ public class Player : Entity
         {
             //ChatGPT
             //Prompt: chat wie kann man mouse locken in unity
-            //Cursor.lockState = CursorLockMode.Locked;
-            //Cursor.visible = false;
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
             //Ende
         }
         else

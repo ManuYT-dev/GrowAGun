@@ -168,13 +168,15 @@ public class Placables: Item
         worldItem.transform.SetPositionAndRotation(position, Quaternion.identity);
         worldItem.transform.localScale = this.originalscale;
 
+        worldItem.IsOnGround = true;
+        placables.Placed = true;
+
         worldItem.gameObject.GetComponent<MeshRenderer>().enabled = true;
         worldItem.GetComponent<MeshCollider>().enabled = true;
 
         placables.HologramObject.SetActive(false);
 
         worldItem.gameObject.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.FreezeAll;
-        placables.Placed = true;
 
         worldItem.HideText();
     }
@@ -205,7 +207,7 @@ public class Placables: Item
         InputHandler.Items.Primary.performed -= this.PrimaryPressed;
     }
     #endregion
-
+    
     private void PrimaryPressed(InputAction.CallbackContext callbackContext)
     {
         if (this.worldItem.IsEquipped && this.Placable)
