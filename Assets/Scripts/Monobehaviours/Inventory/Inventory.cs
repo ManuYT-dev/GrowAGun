@@ -55,7 +55,7 @@ public class Inventory: BaseBehaviour
     }
     #endregion    
 
-    #region DefaultFunctions
+    #region Base Unity Functions
     protected void Start()
     {
         if (!this.Instantiated)
@@ -73,7 +73,9 @@ public class Inventory: BaseBehaviour
         this.KeyHandler();
         Debug.Log("[i] Inventory initialized");
     }
+    #endregion
 
+    #region Init Functions
     public void Instantiate(int HotbarSlots, int ItemSlots, GameObject slotPrefab, Transform hotbarParent, Transform mainInvParent, GameObject itemPrefab, bool CreateInventoryLocation = false)
     {
         this.SlotPrefab = slotPrefab;
@@ -101,7 +103,7 @@ public class Inventory: BaseBehaviour
     }
     #endregion
 
-    #region Publics
+    #region Public Functions
     public void AddItem(Item newItem)
     {
         if (newItem == null)
@@ -357,7 +359,7 @@ public class Inventory: BaseBehaviour
     }
     #endregion
 
-    #region Privates
+    #region Privates Functions
     private void SpawnItemUI(Transform slotParent, Item item)
     {
         if (this.DraggableItemPrefab == null) return;

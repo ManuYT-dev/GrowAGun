@@ -19,7 +19,7 @@ public class BuyerUI : MonoBehaviour
     public GameObject draggableItemPrefab;
     public TextMeshProUGUI PriceSum;
 
-    [Header("Data")]
+    [Header("Frontend Data")]
     public bool opened = false;
     public bool updated = false;
     private int sellprice = 0;   
@@ -55,13 +55,13 @@ public class BuyerUI : MonoBehaviour
         ReturnItems(false);
         Update();
         Player.Money += sellprice;
-
         DeleteItems(this.inventoryBuyer);
     }
 
     public void ReturnItems(bool everything)
     {
         int idx = 0;
+
         foreach (Item item in this.inventoryBuyer.MainInventory)
         {
             if (item != null && everything)
@@ -74,6 +74,7 @@ public class BuyerUI : MonoBehaviour
                 this.inventoryPlayer.AddItem(item);
                 this.inventoryBuyer.RemoveItemFromSlot(false, idx, false, true);
             }
+
             idx++;
         }
     }
@@ -83,12 +84,14 @@ public class BuyerUI : MonoBehaviour
     private void DeleteItems(Inventory inventory)
     {
         int idx = 0;
+
         foreach (Item item in inventory.MainInventory)
         {
             if (item != null)
             {
                 inventory.RemoveItemFromSlot(false, idx, true, true);
             }
+
             idx++;
         }
     }
