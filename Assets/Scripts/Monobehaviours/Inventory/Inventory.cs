@@ -349,7 +349,7 @@ public class Inventory: BaseBehaviour
             {
                 if (this.currentIDX == slotIndex)
                 {
-                    this.Owner.DropItem();
+                    this.Owner.UnEquipItem();
                 }
                 this.Hotbar[slotIndex] = null;
             }

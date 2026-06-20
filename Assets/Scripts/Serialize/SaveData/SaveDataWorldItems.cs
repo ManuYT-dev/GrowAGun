@@ -23,7 +23,7 @@ public class SaveDataWorldItems
                 continue;
             }
 
-            if (worldItem.ItemData is SeedClass seed)
+            else if (worldItem.ItemData is SeedClass seed)
             {
                 if (seed.Planted)
                 {
@@ -31,7 +31,15 @@ public class SaveDataWorldItems
                 }
             }
 
-            this.SerializeWorldItems.Add(new(worldItem));
+            else if (worldItem.ItemData is Attachment attachment)
+            {
+                if (attachment.IsEquiped)
+                {
+                    continue;
+                }
+            }
+
+                this.SerializeWorldItems.Add(new(worldItem));
         }
     }
 

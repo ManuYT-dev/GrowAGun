@@ -4,14 +4,15 @@ using Newtonsoft.Json;
 [System.Serializable]
 public class Item
 {
+    #region Variables
     [Header("Item Settings")]
     public scriptableID ScriptableID;
-    public string ItemName;
+    [JsonIgnore] public string ItemName;
 
-    public int MaxStackSize;
-    public int Price;
-    public bool CanBeDropped;
-    public bool IsStackable;
+    [JsonIgnore] public int MaxStackSize;
+    [JsonIgnore] public int Price;
+    [JsonIgnore] public bool CanBeDropped;
+    [JsonIgnore] public bool IsStackable;
 
     [JsonIgnore]
     public int Amount
@@ -32,6 +33,7 @@ public class Item
 
     [JsonProperty] private int _amount = 1;
     private bool isProperlyInitialized;
+    #endregion
 
     #region Inits
     protected Item()
@@ -54,7 +56,7 @@ public class Item
         Debug.Log("[i] New item created");
     }
 
-    public void Initialize(ItemScriptable itemScriptable)
+    private void Initialize(ItemScriptable itemScriptable)
     {
         this.isProperlyInitialized = true;
         this.SetValues(itemScriptable);
@@ -80,7 +82,7 @@ public class Item
         }
         else
         {
-            Debug.LogError("[E]: The provided ItemScriptable has no Item prefab");
+            Debug.LogError($"[E]: The provided ItemScriptable \"{this.ScriptableID}\" has no Item prefab");
         }
     }
 

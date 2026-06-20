@@ -214,7 +214,7 @@ public class Player : Entity
 
     private void Primary(InputAction.CallbackContext callbackContext)
     {
-        if (callbackContext.performed)
+        if (callbackContext.started)
         {
             if (!EventSystem.current.IsPointerOverGameObject())
                 this.isShooting = true;
@@ -327,8 +327,8 @@ public class Player : Entity
         {
             //ChatGPT
             //Prompt: chat wie kann man mouse locken in unity
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
+            //Cursor.lockState = CursorLockMode.Locked;
+            //Cursor.visible = false;
             //Ende
         }
         else

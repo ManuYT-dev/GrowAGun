@@ -11,10 +11,11 @@ public class Weapon : Item
     [JsonIgnore] [SerializeField] protected float shootInterval;
 
     [JsonIgnore] [SerializeField] private BulletScriptable _chamber;
-    [JsonProperty] private BulletID _chamberBulletID = BulletID.Null;
     [JsonIgnore] [SerializeReference] private Transform muzzleLocation;
     [JsonIgnore] [SerializeReference] private Transform scopeLocation;
     [JsonIgnore] [SerializeReference] private Dictionary<AttachmentType, Attachment> _equipedAttachments = new();
+
+    [JsonProperty] private BulletID _chamberBulletID = BulletID.Null;
 
     [Header("Aiming Settings")]
     [JsonIgnore] [SerializeReference] public float aimSpeed = 10f;
@@ -47,12 +48,6 @@ public class Weapon : Item
         }
     }
 
-    [JsonIgnore] public Dictionary<AttachmentType, Attachment> EquipedAttachments
-    {
-        get => this._equipedAttachments;
-        private set => this._equipedAttachments = value;
-    }
-
     [JsonIgnore] public int currentAmmoCount
     {
         get
@@ -67,14 +62,19 @@ public class Weapon : Item
     }
 
     [JsonIgnore] public float aimDistanceZ => this.EquipedAttachments.ContainsKey(AttachmentType.Sight) ? this.EquipedAttachments[AttachmentType.Sight].aimDistanceZ : 0;
-
     [JsonIgnore] public bool fullAuto { get; private set; }
     [JsonIgnore] public bool ReadyToShot => this.lastShoot + this.effectiveShootInterval <= Time.time;
     [JsonIgnore] public bool HeldByPlayer => this.worldItem != null ? this.worldItem.ItemOwner is Player : false;
     [JsonIgnore] public int MaxAmmo => (this.magazine?.MaxAmmo ?? 0) + 1; // +1 for the chamber
     [JsonIgnore] public bool isAiming { get; private set; }
-
     [JsonIgnore] public BulletType AllowedAmmoType {get; private set;}
+
+    [JsonProperty]
+    public Dictionary<AttachmentType, Attachment> EquipedAttachments
+    {
+        get => this._equipedAttachments;
+        private set => this._equipedAttachments = value;
+    }
     #endregion
 
     #region Runtime vars
@@ -145,11 +145,7 @@ public class Weapon : Item
     }
     #endregion
 
-    protected override void OnUpdate()
-    {
-        this.UpdateAimPosition();
-    }
-
+    #region Overrides
     public override void Load(ItemScriptable baseData, WorldItem targetWorldItem = null)
     {
         base.Load(baseData, targetWorldItem);
@@ -163,6 +159,21 @@ public class Weapon : Item
                 this.chamber = IDToBullet.GetBulletByID(this._chamberBulletID);
             }
 
+            // Clear attachments because we create them new with worldItem and add them to the gun
+            List<Attachment> tempDict = new(this.EquipedAttachments.Values);
+            this.EquipedAttachments.Clear();
+
+            foreach (Attachment attachment in tempDict)
+            {
+                ItemScriptable itemScriptable = IDToScriptable.GetObject(attachment.ScriptableID);
+                attachment.Load(itemScriptable);
+
+                if (attachment.worldItem != null)
+                {
+                    this.EquipAttachment(attachment);
+                }
+            }
+
             Debug.Log($"[i] Weapon '{this.ItemName}' specific data successfully re-linked from save.");
         }
         else
@@ -170,6 +181,12 @@ public class Weapon : Item
             Debug.LogError("[E] Tried to load a Weapon, but the provided ItemScriptable is not a WeaponScriptable!");
         }
     }
+
+    protected override void OnUpdate()
+    {
+        this.UpdateAimPosition();
+    }
+    #endregion
 
     #region General Weapon Functions
     public void Shoot(Vector3 eyeOrigin, Vector3 endPosition)
@@ -288,6 +305,8 @@ public class Weapon : Item
             oldAttachment = this.UnequipAttachment(attachment.attachmentType);
         }
 
+        this.EquipedAttachments[attachment.attachmentType] = attachment;
+
         switch (attachment.attachmentType)
         {
             case AttachmentType.Sight:
@@ -305,10 +324,15 @@ public class Weapon : Item
                 break;
         }
 
+        if (attachment.worldItem.TryGetComponent(out Rigidbody rb)){
+            rb.useGravity = false;
+            rb.constraints = RigidbodyConstraints.FreezeAll;
+        }
+
         attachment.worldItem.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
         attachment.worldItem.gameObject.SetActive(true);
+        attachment.IsEquiped = true;
 
-        this.EquipedAttachments[attachment.attachmentType] = attachment;
         Debug.Log("[i] Equipped: " + attachment.ItemName);
 
         return oldAttachment;
@@ -330,7 +354,15 @@ public class Weapon : Item
         if (this.EquipedAttachments.TryGetValue(type, out Attachment attachment))
         {
             this.EquipedAttachments.Remove(type);
+
             attachment.worldItem.transform.SetParent(null);
+            attachment.IsEquiped = false;
+
+            if (attachment.worldItem.TryGetComponent(out Rigidbody rb))
+            {
+                rb.useGravity = true;
+                rb.constraints = RigidbodyConstraints.None;
+            }
 
             Debug.Log($"[i] Unequipped: {attachment.ItemName} from {type} slot");
             return attachment;

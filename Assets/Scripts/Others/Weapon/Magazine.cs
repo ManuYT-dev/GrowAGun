@@ -1,15 +1,14 @@
-using System.Linq;
+using Newtonsoft.Json;
 using UnityEngine;
 
 [System.Serializable]
 public class Magazine: Attachment
 {
-    public int MaxAmmo { get; private set; }
-    public float ReloadTimeMultiplier { get; private set; }
-    public BulletScriptable CurrentBullet { get; private set; }
-    public BulletType AllowedBulletType { get; private set; }
-
-    public int AmmoLeft { 
+    [JsonIgnore] public int MaxAmmo { get; private set; }
+    [JsonIgnore] public float ReloadTimeMultiplier { get; private set; }
+    [JsonIgnore] public BulletScriptable CurrentBullet { get; private set; }
+    [JsonIgnore] public BulletType AllowedBulletType { get; private set; }
+    [JsonIgnore] public int AmmoLeft { 
         get
         {
             return _ammoleft;
@@ -28,6 +27,7 @@ public class Magazine: Attachment
         }
     }
 
+    [JsonIgnore]
     public bool AnyAmmoLeft
     {
         get
@@ -36,6 +36,7 @@ public class Magazine: Attachment
         }
     }
 
+    [JsonIgnore]
     public bool MagazineFull
     {
         get
@@ -44,7 +45,8 @@ public class Magazine: Attachment
         }
     }
 
-    [SerializeField] private int _ammoleft;
+    [JsonProperty] [SerializeField] private int _ammoleft;
+    public Magazine(): base() { }
 
     public Magazine(MagazineScriptable magazineScriptable): base(magazineScriptable)
     {
@@ -113,4 +115,18 @@ public class Magazine: Attachment
         this.AllowedBulletType = magazineScriptable.allowedBulletType;
         Debug.Log("[i] New item created");
     }
+
+    #region Overrides
+    public override void Load(ItemScriptable baseData, WorldItem targetWorldItem = null)
+    {
+        base.Load(baseData, targetWorldItem);
+        int ammoLeft = this.AmmoLeft;
+
+        if (baseData is MagazineScriptable magazineScriptable)
+        {
+            this.Instantiate(magazineScriptable);
+            this.AmmoLeft = ammoLeft;
+        }
+    }
+    #endregion
 }
