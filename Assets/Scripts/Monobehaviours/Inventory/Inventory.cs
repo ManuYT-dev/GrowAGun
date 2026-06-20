@@ -58,6 +58,7 @@ public class Inventory: BaseBehaviour
     }
 
     public Entity Owner { get; private set; }
+    #endregion
 
     #region DefaultFunctions
     protected void Awake()
@@ -73,7 +74,6 @@ public class Inventory: BaseBehaviour
     }
     #endregion    
 
-
     #region Base Unity Functions
     protected void Start()
     {
@@ -87,7 +87,9 @@ public class Inventory: BaseBehaviour
         {
             this.ItemLocation = _;
         }
-        this.TryGetComponent(out this.entity);
+
+        this.TryGetComponent(out Entity entity);
+        this.Owner = entity;
 
         this.KeyHandler();
         Debug.Log("[i] Inventory initialized");

@@ -5,7 +5,6 @@ using UnityEngine.InputSystem;
 using System.Collections;
 using UnityEngine.EventSystems;
 using Newtonsoft.Json;
-using System;
 
 public class Player : Entity
 {
@@ -181,14 +180,12 @@ public class Player : Entity
         Debug.Log("[i] Player took damage");   
     }
 
-    private void OpenInv(InputAction.CallbackContext context)
+    protected override void DestroyEntity()
     {
-        HandleInv(true, true);
-    }
-
-    private void CloseInv(InputAction.CallbackContext context)
-    {
-        HandleInv(false, true);
+        Debug.Log("[i] Player Died");
+        Time.timeScale = 0f;
+        GlobalVariables.Instance.InUI = true;
+        GlobalVariables.Instance.gameManager.StartCoroutine(this.RespawnScreen());
     }
 
     public override void Load(EntitySerialize entitySerialize)
@@ -209,7 +206,7 @@ public class Player : Entity
 
     public void HandleInv(bool open, bool wasOpenedWithKey)
     {
-        if(open && GlobalVariables.Instance.InUI && this.inInv)
+        if (open && GlobalVariables.Instance.InUI && this.inInv)
         {
             Debug.LogWarning("Player Inventory can`t be opened if a UI is opened");
             return;
@@ -248,6 +245,16 @@ public class Player : Entity
     #endregion
 
     #region Inputs
+    private void OpenInv(InputAction.CallbackContext context)
+    {
+        this.HandleInv(true, true);
+    }
+
+    private void CloseInv(InputAction.CallbackContext context)
+    {
+        this.HandleInv(false, true);
+    }
+
     private void Reload(InputAction.CallbackContext callbackContext)
     {
         if (this.CurrentItem != null && this.CurrentItem.ItemData is Weapon weapon)
@@ -287,17 +294,27 @@ public class Player : Entity
         }
     }
 
-    protected override void DestroyEntity()
+    private void Respawn(InputAction.CallbackContext callback)
     {
-        Debug.Log("[i] Player Died");
-        Time.timeScale = 0f;
-        GlobalVariables.Instance.InUI = true;
-        GlobalVariables.Instance.gameManager.StartCoroutine(this.RespawnScreen());
+        this.gameObject.GetComponent<CharacterController>().enabled = false;
+        this.gameObject.transform.position = GlobalVariables.Instance.Spawnpoints[GlobalVariables.Instance.CurrentSpawnIDX];
+        this.gameObject.GetComponent<CharacterController>().enabled = true;
+
+        this.DeathScreen.gameObject.SetActive(false);
+
+        InputHandler.Player.Jump.performed -= Respawn;
+
+        this.inventory.UnEquipCurrentIDX();
+        this.Health = 100f;
+
+        Time.timeScale = 1f;
+        GlobalVariables.Instance.InUI = false;
     }
 
     private void SubscribeInputs()
     {
         InputHandler.Weapons.Reload.performed += this.Reload;
+        InputHandler.Player.OpenInv.performed += this.OpenInv;
 
         // Shooting
         InputHandler.Items.Primary.started += this.Primary;
@@ -306,6 +323,23 @@ public class Player : Entity
         // Scoping
         InputHandler.Items.Secondary.started += this.Secondary;
         InputHandler.Items.Secondary.canceled += this.Secondary;
+    }
+
+    private void UnsubscribeInputs()
+    {
+        InputHandler.Weapons.Reload.performed -= this.Reload;
+
+        // Inventory
+        InputHandler.Player.OpenInv.performed -= this.OpenInv;
+        InputHandler.General.MenuClose.performed -= this.CloseInv;
+
+        // Shooting
+        InputHandler.Items.Primary.started -= this.Primary;
+        InputHandler.Items.Primary.canceled -= this.Primary;
+
+        // Scoping
+        InputHandler.Items.Secondary.started -= this.Secondary;
+        InputHandler.Items.Secondary.canceled -= this.Secondary;
     }
     #endregion
 
@@ -346,36 +380,6 @@ public class Player : Entity
 
         color.a = 1f;
         text.color = color;     
-    }
-
-    private void UnsubscribeInputs()
-    {
-        InputHandler.Weapons.Reload.performed -= this.Reload;
-
-        // Shooting
-        InputHandler.Items.Primary.started -= this.Primary;
-        InputHandler.Items.Primary.canceled -= this.Primary;
-
-        // Scoping
-        InputHandler.Items.Secondary.started -= this.Secondary;
-        InputHandler.Items.Secondary.canceled -= this.Secondary;
-    }
-
-    private void Respawn(InputAction.CallbackContext callback)
-    {
-        this.gameObject.GetComponent<CharacterController>().enabled = false;
-        this.gameObject.transform.position = GlobalVariables.Instance.Spawnpoints[GlobalVariables.Instance.CurrentSpawnIDX];
-        this.gameObject.GetComponent<CharacterController>().enabled = true;
-
-        this.DeathScreen.gameObject.SetActive(false);
-
-        InputHandler.Player.Jump.performed -= Respawn;
-
-        inventory.UnEquipCurrentIDX();
-        this.Health = 100f;
-
-        Time.timeScale = 1f;
-        GlobalVariables.Instance.InUI = false;
     }
     #endregion
 
