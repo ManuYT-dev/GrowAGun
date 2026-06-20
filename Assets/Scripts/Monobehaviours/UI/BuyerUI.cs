@@ -1,13 +1,10 @@
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.InputSystem.XInput;
 
 public class BuyerUI : MonoBehaviour
 {
-
     #region Variables without Properties
-
+    
     [Header("Inventories")]
     public Inventory inventoryPlayer;
     public Inventory inventoryBuyer;    
@@ -22,7 +19,10 @@ public class BuyerUI : MonoBehaviour
     [Header("Frontend Data")]
     public bool opened = false;
     public bool updated = false;
-    private int sellprice = 0;   
+    private int sellprice = 0;
+
+    [Header("Backend Data")]
+    [HideInInspector] public Player player;
     #endregion
 
     #region Base Unity Functions
@@ -36,7 +36,7 @@ public class BuyerUI : MonoBehaviour
 
     private void Update()
     {
-        if (opened)
+        if (this.opened)
         {
             this.sellprice = 0;
             foreach (Item item in inventoryBuyer.MainInventory)
@@ -48,13 +48,14 @@ public class BuyerUI : MonoBehaviour
         }
     }
     #endregion
-
+    
     #region public Functions
     public void Sell()
     {
         this.ReturnItems(false);
-        Update();
-        Player.Money += this.sellprice;
+        this.Update();
+        
+        this.player.Money += this.sellprice;
         this.DeleteItems(this.inventoryBuyer);
 
         Debug.Log("Everything sold in Buyer");

@@ -5,9 +5,22 @@ using UnityEngine.InputSystem;
 public class Buyer : Interactable
 {
     #region Variables without properties
-    [Header("Backand Data")]
+    [Header("Backend Data")]
     private BuyerUI buyerUI;
-    private Player player;
+    private Player _player;
+    private Player player
+    {
+        get
+        {
+            return _player;
+        }
+        set
+        {
+            this._player = value;
+            if (this.buyerUI  != null)
+                this.buyerUI.player = value;
+        }
+    }
 
     private bool playerInvOpenedBeforeInteract = false;
     private bool interacted;
@@ -40,12 +53,13 @@ public class Buyer : Interactable
         {
             this.InvUIParent.gameObject.SetActive(true);
 
-            if (!interactingEntity.gameObject.TryGetComponent(out this.player))
+            if (!interactingEntity.gameObject.TryGetComponent(out Player p))
             {
                 Debug.LogError($"Player is null while interacting with Buyer! InteractingEntity: {interactingEntity.ToString()}");
                 return;
             }
 
+            this.player = p;
             this.playerInvOpenedBeforeInteract = this.player.inInv;
 
             if (!this.playerInvOpenedBeforeInteract)
@@ -87,8 +101,9 @@ public class Buyer : Interactable
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.gameObject.TryGetComponent(out this.player))
+        if (other.gameObject.TryGetComponent(out Player p))
         {
+            this.player = p;
             this.closeInv(true);
         }
     }
