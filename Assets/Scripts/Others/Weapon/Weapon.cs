@@ -326,7 +326,9 @@ public class Weapon : Item
 
         if (attachment.worldItem.TryGetComponent(out Rigidbody rb)){
             rb.useGravity = false;
-            rb.constraints = RigidbodyConstraints.FreezeAll;
+
+            rb.isKinematic = true;
+            rb.constraints = RigidbodyConstraints.None;
         }
 
         attachment.worldItem.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
@@ -361,6 +363,8 @@ public class Weapon : Item
             if (attachment.worldItem.TryGetComponent(out Rigidbody rb))
             {
                 rb.useGravity = true;
+
+                rb.isKinematic = false;
                 rb.constraints = RigidbodyConstraints.None;
             }
 

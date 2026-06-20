@@ -46,6 +46,13 @@ public class Magazine: Attachment
     }
 
     [JsonProperty] [SerializeField] private int _ammoleft;
+    [JsonProperty] private BulletID currentBulletID
+    {
+        get => this.CurrentBullet != null ? this.CurrentBullet.bulletID : BulletID.Null;
+        set => this.CurrentBullet = IDToBullet.GetBulletByID(value);
+    }
+
+    #region Inits
     public Magazine(): base() { }
 
     public Magazine(MagazineScriptable magazineScriptable): base(magazineScriptable)
@@ -58,9 +65,19 @@ public class Magazine: Attachment
         this.Instantiate(magazineScriptable);
     }
 
+    private void Instantiate(MagazineScriptable magazineScriptable)
+    {
+        this.MaxAmmo = magazineScriptable.MaxAmmo;
+        this.AmmoLeft = magazineScriptable.startingAmmo;
+        this.ReloadTimeMultiplier = magazineScriptable.reloadTimeMultiplier;
+        this.AllowedBulletType = magazineScriptable.allowedBulletType;
+        Debug.Log("[i] New item created");
+    }
+#endregion
+
     public BulletScriptable? TakeBullet()
     {
-        if (this.AnyAmmoLeft)
+        if (this.AnyAmmoLeft && this.CurrentBullet != null)
         {
             this.AmmoLeft -= 1;
             return this.CurrentBullet;
@@ -105,15 +122,6 @@ public class Magazine: Attachment
 
         this.AmmoLeft = this.MaxAmmo;
         return leftoverAmmo;
-    }
-
-    private void Instantiate(MagazineScriptable magazineScriptable)
-    {
-        this.MaxAmmo = magazineScriptable.MaxAmmo;
-        this.AmmoLeft = magazineScriptable.startingAmmo;
-        this.ReloadTimeMultiplier = magazineScriptable.reloadTimeMultiplier;
-        this.AllowedBulletType = magazineScriptable.allowedBulletType;
-        Debug.Log("[i] New item created");
     }
 
     #region Overrides
