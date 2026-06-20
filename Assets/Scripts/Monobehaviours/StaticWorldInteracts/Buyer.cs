@@ -6,6 +6,7 @@ public class Buyer : Interactable
 {
     private BuyerUI buyerUI;
     private Player player;
+    private bool playerInvOpenedBeforeInteract = false;
 
     [Header("Inventory UI")]
     public Transform InvUIParent;
@@ -28,7 +29,10 @@ public class Buyer : Interactable
         this.InvUIParent.gameObject.SetActive(true);
 
         this.player = interactingEntity as Player;
-        this.player.OpenInv(new());
+        this.playerInvOpenedBeforeInteract = this.player.inInv;
+
+        if (!this.playerInvOpenedBeforeInteract)
+            this.player.HandleInv(true, false);
 
         InputHandler.General.MenuClose.performed += close;
 
@@ -40,29 +44,33 @@ public class Buyer : Interactable
         this.buyerUI.opened = true;
     }
 
-    private void closeInv()
+    private void closeInv(bool withcollider)
     {
-        this.buyerUI.opened = false;
+        buyerUI.ReturnItems(true);
+
         this.InvUIParent.gameObject.SetActive(false);
-        player.CloseInv(new());
+        if (!this.playerInvOpenedBeforeInteract || withcollider)
+            player.HandleInv(false, playerInvOpenedBeforeInteract);
 
         InputHandler.General.MenuClose.performed -= close;
 
         SphereCollider[] colliders = this.gameObject.GetComponents<SphereCollider>();
         if (2 <= colliders.Length)
             Destroy(colliders[1]);
+
+        this.buyerUI.opened = false;
     }
 
     private void OnTriggerExit(Collider other)
     {
         if (other.gameObject.TryGetComponent(out player))
         {
-            closeInv();
+            closeInv(true);
         }
     }
 
     private void close(InputAction.CallbackContext callback)
     {
-        closeInv();
+        closeInv(false);
     }
 }

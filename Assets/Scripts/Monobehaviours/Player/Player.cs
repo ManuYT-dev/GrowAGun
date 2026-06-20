@@ -18,7 +18,7 @@ public class Player : Entity
     public GameObject Eyes;
 
     public Inventory inventory;
-    private bool inInv = false;
+    public bool inInv { get; private set; } = false;
 
     private CharacterControlMovement characterControlMovement;
     private bool isShooting = false;
@@ -201,32 +201,39 @@ public class Player : Entity
         InputHandler.Player.OpenInv.performed += OpenInv;
     }
 
-    public void OpenInv(InputAction.CallbackContext context)
+    private void OpenInv(InputAction.CallbackContext context)
     {
-        if (!inInv && !GlobalVariables.Instance.InUI)
+        HandleInv(true, true);
+    }
+
+    private void CloseInv(InputAction.CallbackContext context)
+    {
+        HandleInv(false, true);
+    }
+
+    public void HandleInv(bool open, bool wasOpenedWithKey)
+    {
+        if(open && GlobalVariables.Instance.InUI && this.inInv)
+            return;
+
+        if (!open && !GlobalVariables.Instance.InUI && !this.inInv)
+            return;
+
+        if (open && wasOpenedWithKey)
         {
             InputHandler.Player.OpenInv.performed -= OpenInv;
             InputHandler.General.MenuClose.performed += CloseInv;
-
-            GlobalVariables.Instance.InUI = true;
-            this.inInv = true;
-
-            this.inventory.MainInvUIParent.parent.gameObject.SetActive(true);
-        }       
-    }
-
-    public void CloseInv(InputAction.CallbackContext context)
-    {
-        if (inInv && GlobalVariables.Instance.InUI)
+        }
+        else if (!open && wasOpenedWithKey)
         {
             InputHandler.Player.OpenInv.performed += OpenInv;
             InputHandler.General.MenuClose.performed -= CloseInv;
-
-            GlobalVariables.Instance.InUI = false;
-            this.inInv = false;
-
-            this.inventory.MainInvUIParent.parent.gameObject.SetActive(false);
         }
+
+        GlobalVariables.Instance.InUI = open;
+        this.inInv = open;
+
+        this.inventory.MainInvUIParent.parent.gameObject.SetActive(open);
     }
 
     protected override void DestroyEntity()

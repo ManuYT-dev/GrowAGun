@@ -22,7 +22,7 @@ public class BuyerUI : MonoBehaviour
     [Header("Data")]
     public bool opened = false;
     public bool updated = false;
-    private int sellprice = 0;
+    private int sellprice = 0;   
     #endregion
 
     #region Base Unity Functions
@@ -53,6 +53,7 @@ public class BuyerUI : MonoBehaviour
     public void Sell()
     {
         ReturnItems(false);
+        Update();
         Player.Money += sellprice;
 
         DeleteItems(this.inventoryBuyer);
@@ -66,12 +67,12 @@ public class BuyerUI : MonoBehaviour
             if (item != null && everything)
             {
                 this.inventoryPlayer.AddItem(item);
-                this.inventoryBuyer.RemoveItemFromSlot(false, idx, false, false);
+                this.inventoryBuyer.RemoveItemFromSlot(false, idx, false, true);
             }
             else if (item != null && !IDToScriptable.GetObject(item.ScriptableID).sellable)
             {
                 this.inventoryPlayer.AddItem(item);
-                this.inventoryBuyer.RemoveItemFromSlot(false, idx, false, false);
+                this.inventoryBuyer.RemoveItemFromSlot(false, idx, false, true);
             }
             idx++;
         }
@@ -84,9 +85,9 @@ public class BuyerUI : MonoBehaviour
         int idx = 0;
         foreach (Item item in inventory.MainInventory)
         {
-            if (item != null && !IDToScriptable.GetObject(item.ScriptableID).sellable)
+            if (item != null)
             {
-                inventory.RemoveItemFromSlot(false, idx, false, false);
+                inventory.RemoveItemFromSlot(false, idx, true, true);
             }
             idx++;
         }
