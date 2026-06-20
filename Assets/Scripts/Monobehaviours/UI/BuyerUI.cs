@@ -38,13 +38,13 @@ public class BuyerUI : MonoBehaviour
     {
         if (opened)
         {
-            sellprice = 0;
+            this.sellprice = 0;
             foreach (Item item in inventoryBuyer.MainInventory)
             {
-                if (item != null)
-                    sellprice += item.Price;
+                if (item != null && IDToScriptable.GetObject(item.ScriptableID).sellable)
+                    this.sellprice += item.Price;
             }
-            PriceSum.text = $"${sellprice}";
+            this.PriceSum.text = $"${sellprice}";
         }
     }
     #endregion
@@ -52,10 +52,12 @@ public class BuyerUI : MonoBehaviour
     #region public Functions
     public void Sell()
     {
-        ReturnItems(false);
+        this.ReturnItems(false);
         Update();
-        Player.Money += sellprice;
-        DeleteItems(this.inventoryBuyer);
+        Player.Money += this.sellprice;
+        this.DeleteItems(this.inventoryBuyer);
+
+        Debug.Log("Everything sold in Buyer");
     }
 
     public void ReturnItems(bool everything)
@@ -77,6 +79,10 @@ public class BuyerUI : MonoBehaviour
 
             idx++;
         }
+        if (everything)
+            Debug.Log("Every item returned to player");
+        else
+            Debug.Log("Unsellable items returned to player");
     }
     #endregion
 
@@ -94,6 +100,7 @@ public class BuyerUI : MonoBehaviour
 
             idx++;
         }
+        Debug.Log($"Deleted every item in inventory: \"{inventory.ToString()}\"");
     }
     #endregion
 }

@@ -10,6 +10,7 @@ public class Buyer : Interactable
     private Player player;
 
     private bool playerInvOpenedBeforeInteract = false;
+    private bool interacted;
 
     [Header("Inventory UI")]
     public Transform InvUIParent;
@@ -27,36 +28,48 @@ public class Buyer : Interactable
         this.InteractionText = $"Press {keyboardKey} to talk to the Buyer";
 
         this.buyerUI = InvUIParent.GetComponent<BuyerUI>();
+
+        Debug.Log("Buyer started");
     }
     #endregion
 
     #region Functions for UI
     protected override void Interact(Entity interactingEntity)
     {
-        this.InvUIParent.gameObject.SetActive(true);
+        if (!this.interacted)
+        {
+            this.InvUIParent.gameObject.SetActive(true);
 
-        this.player = interactingEntity as Player;
-        this.playerInvOpenedBeforeInteract = this.player.inInv;
+            if (!interactingEntity.gameObject.TryGetComponent(out this.player))
+            {
+                Debug.LogError($"Player is null while interacting with Buyer! InteractingEntity: {interactingEntity.ToString()}");
+                return;
+            }
 
-        if (!this.playerInvOpenedBeforeInteract)
-            this.player.HandleInv(true, false);
+            this.playerInvOpenedBeforeInteract = this.player.inInv;
 
-        InputHandler.General.MenuClose.performed += close;
+            if (!this.playerInvOpenedBeforeInteract)
+                this.player.HandleInv(true, this.playerInvOpenedBeforeInteract);
 
-        this.gameObject.AddComponent<SphereCollider>();
-        this.gameObject.GetComponents<SphereCollider>()[1].radius = 15f;
-        this.gameObject.GetComponents<SphereCollider>()[1].isTrigger = true;
+            InputHandler.General.MenuClose.performed += close;
 
-        this.buyerUI.inventoryPlayer = this.player.inventory;
-        this.buyerUI.opened = true;
+            this.gameObject.AddComponent<SphereCollider>();
+            this.gameObject.GetComponents<SphereCollider>()[1].radius = 15f;
+            this.gameObject.GetComponents<SphereCollider>()[1].isTrigger = true;
+
+            this.buyerUI.inventoryPlayer = this.player.inventory;
+            this.buyerUI.opened = true;
+            this.interacted = true;
+            Debug.Log("Interacted with Buyer and opened inv");
+        }        
     }
 
     private void closeInv(bool withcollider)
     {
-        buyerUI.ReturnItems(true);
+        this.buyerUI.ReturnItems(true);
 
         if (!this.playerInvOpenedBeforeInteract || withcollider)
-            player.HandleInv(false, playerInvOpenedBeforeInteract);
+            this.player.HandleInv(false, this.playerInvOpenedBeforeInteract);
 
         this.InvUIParent.gameObject.SetActive(false);
         InputHandler.General.MenuClose.performed -= close;
@@ -67,19 +80,22 @@ public class Buyer : Interactable
             Destroy(colliders[1]);
 
         this.buyerUI.opened = false;
+        this.interacted = false;
+
+        Debug.Log("Closed Buyer Inv");
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.gameObject.TryGetComponent(out player))
+        if (other.gameObject.TryGetComponent(out this.player))
         {
-            closeInv(true);
+            this.closeInv(true);
         }
     }
 
     private void close(InputAction.CallbackContext callback)
     {
-        closeInv(false);
+        this.closeInv(false);       
     }
     #endregion
 }
