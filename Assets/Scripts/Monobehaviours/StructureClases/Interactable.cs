@@ -37,7 +37,11 @@ public class Interactable : BaseBehaviour
     // }
     {
         this.InteractionText = "Default"; // Default text
-        this.gameObject.layer = LayerMask.NameToLayer("Interactable");
+        int interactableLayer = LayerMask.NameToLayer("Interactable");
+        foreach (Transform childTransform in this.GetComponentsInChildren<Transform>(true))
+        {
+            childTransform.gameObject.layer = interactableLayer;
+        }
 
         SphereCollider? collider = this.gameObject.GetComponents<SphereCollider>()?.FirstOrDefault();
         if (collider == null)

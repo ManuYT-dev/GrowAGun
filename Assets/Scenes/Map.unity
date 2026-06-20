@@ -2837,6 +2837,10 @@ PrefabInstance:
       propertyPath: mainInvUIParent
       value: 
       objectReference: {fileID: 208217423}
+    - target: {fileID: 7099623255816603130, guid: 8a1e3161ae7a9e440a3e94ddffd6deab, type: 3}
+      propertyPath: whatToShoot.m_Bits
+      value: 39159
+      objectReference: {fileID: 0}
     - target: {fileID: 8127554266949293615, guid: 8a1e3161ae7a9e440a3e94ddffd6deab, type: 3}
       propertyPath: m_LocalPosition.x
       value: 249.666

@@ -114,7 +114,7 @@ public class SeedClass: Item
 
     public void GiveToPot(InputAction.CallbackContext callbackContext)
     {
-        bool isEmpty = this.ItemInventory.RemoveItemFromSlot(true, this.ItemInventory.currentIDX, false);
+        bool isEmpty = this.ItemInventory.RemoveItemFromSlot(true, this.ItemInventory.currentIDX, false, false);
 
         SeedClass plantedSeed = null;
         WorldItem plantedWorldItem = null;
@@ -244,6 +244,7 @@ public class SeedClass: Item
     }
     #endregion
 
+    #region Overrides
     public override void Load(ItemScriptable baseData, WorldItem targetWorldItem = null)
     {
         base.Load(baseData, targetWorldItem);
@@ -278,4 +279,5 @@ public class SeedClass: Item
         this.worldItem.EventUpdate -= this.TryPlant;
         this.worldItem.EventUpdate += this.TryPlant;
     }
+    #endregion
 }

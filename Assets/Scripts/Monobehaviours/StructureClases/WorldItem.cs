@@ -39,7 +39,7 @@ public class WorldItem : Interactable
 
     public Entity ItemOwner { get; private set; }
 
-    protected bool IsOnGround
+    public bool IsOnGround
     {
         get
         {

@@ -232,7 +232,7 @@ MonoBehaviour:
   Foot: {fileID: 1379040205055267765}
   whatToShoot:
     serializedVersion: 2
-    m_Bits: 40183
+    m_Bits: 39159
   _currentItem: {fileID: 0}
   _health: 100
   slotPrefab: {fileID: 8097750565105868674, guid: 5110d07890b36574685111e2a0e95c3d, type: 3}
@@ -242,6 +242,7 @@ MonoBehaviour:
   Eyes: {fileID: 1636525611351016792}
   inventory: {fileID: 0}
   DeathScreen: {fileID: 0}
+  CurrentASPStage: 0
 --- !u!1 &3506709386337002633
 GameObject:
   m_ObjectHideFlags: 0

@@ -764,7 +764,7 @@ MonoBehaviour:
   Foot: {fileID: 0}
   whatToShoot:
     serializedVersion: 2
-    m_Bits: 3831
+    m_Bits: 51959
   _currentItem: {fileID: 0}
   _health: 100
   walkingSpeed: 5
@@ -774,12 +774,14 @@ MonoBehaviour:
   - {x: -50, y: 0, z: 0}
   - {x: -50, y: 0, z: -50}
   itemPrefab: 11
+  shootingRange: 15
   sightRange: 15
   chaseSpeed: 12
   waitUntilReturn: 5
   currentState: 0
   enemyType: 1
   maxSpreadDegrees: 10
+  eyePosition: {fileID: 0}
 --- !u!1 &3722167750508470621
 GameObject:
   m_ObjectHideFlags: 0

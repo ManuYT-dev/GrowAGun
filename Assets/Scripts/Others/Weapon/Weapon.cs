@@ -333,6 +333,8 @@ public class Weapon : Item
 
         attachment.worldItem.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
         attachment.worldItem.gameObject.SetActive(true);
+        attachment.worldItem.IsOnGround = false;
+
         attachment.IsEquiped = true;
 
         Debug.Log("[i] Equipped: " + attachment.ItemName);

@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 [System.Serializable]
 public class Placables: Item
 {
+    #region Variables
     [Header("Placeable Settings")]
     public bool Placed;
 
@@ -17,6 +18,7 @@ public class Placables: Item
 
     [JsonIgnore] private Material redMaterial;
     [JsonIgnore] private Material greenMaterial;
+    #endregion
 
     #region Inits
     protected Placables() : base() { }
@@ -60,24 +62,6 @@ public class Placables: Item
         };
     }
     #endregion
-
-    protected override void OnUpdate()
-    {
-        if (this.worldItem.IsEquipped)
-        {
-            this.worldItem.GetComponent<MeshCollider>().enabled = false;
-            this.worldItem.transform.rotation = Quaternion.identity;
-            this.worldItem.transform.localScale = this.handScale;
-
-            this.HologramPreview();
-        }
-    }
-
-    protected override void OnDestroy()
-    {
-        base.OnDestroy();
-        InputHandler.Items.Primary.performed -= this.PrimaryPressed;
-    }
 
     #region Objects
     public void HologramPreview()
@@ -142,7 +126,7 @@ public class Placables: Item
             Placables placedPlacable = null;
             WorldItem placedWorldItem = null;
 
-            bool isEmpty = this.ItemInventory.RemoveItemFromSlot(true, this.ItemInventory.currentIDX, false);
+            bool isEmpty = this.ItemInventory.RemoveItemFromSlot(true, this.ItemInventory.currentIDX, false, false);
 
             if (!isEmpty)
             {
@@ -167,7 +151,6 @@ public class Placables: Item
                     Debug.LogError("[e] The Placable has no ItemData");
                     return;
                 }
-
             }
             else
             {
@@ -179,8 +162,9 @@ public class Placables: Item
         }
     }
 
-    protected void PlacePlaceable(WorldItem worldItem, Placables placables, Vector3 position)
+    protected void PlacePlaceable(WorldItem worldItem, Placables placables, Vector3 position, Transform Parent = null)
     {
+        worldItem.transform.SetParent(Parent);
         worldItem.transform.SetPositionAndRotation(position, Quaternion.identity);
         worldItem.transform.localScale = this.originalscale;
 
@@ -192,16 +176,36 @@ public class Placables: Item
         worldItem.gameObject.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.FreezeAll;
         placables.Placed = true;
 
-        worldItem.Pickupable = false;
         worldItem.HideText();
     }
     #endregion
 
+    #region Overrides
     public override void Load(ItemScriptable baseData, WorldItem targetWorldItem = null)
     {
         base.Load(baseData, targetWorldItem);
         this.Setup();
     }
+
+    protected override void OnUpdate()
+    {
+        if (this.worldItem.IsEquipped)
+        {
+            this.worldItem.GetComponent<MeshCollider>().enabled = false;
+            this.worldItem.transform.rotation = Quaternion.identity;
+            this.worldItem.transform.localScale = this.handScale;
+
+            this.HologramPreview();
+        }
+    }
+
+    protected override void OnDestroy()
+    {
+        base.OnDestroy();
+        InputHandler.Items.Primary.performed -= this.PrimaryPressed;
+    }
+    #endregion
+
     private void PrimaryPressed(InputAction.CallbackContext callbackContext)
     {
         if (this.worldItem.IsEquipped && this.Placable)
