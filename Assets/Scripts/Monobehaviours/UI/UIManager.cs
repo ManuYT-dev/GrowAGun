@@ -47,5 +47,4 @@ public class UIManager : MonoBehaviour
 
         UIManager.Instance.Crosshair.SetActive(show);
     }
-
 }

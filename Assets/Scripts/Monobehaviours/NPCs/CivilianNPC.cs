@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class CivilianNPC: BaseNPC
@@ -60,10 +61,13 @@ public class CivilianNPC: BaseNPC
 
         yield return new WaitForSeconds(Time);
 
-        this.GettingShot = false;
-        this.agent.speed = this.walkingSpeed;
+        if (!this.IsDestroyed())
+        {
+            this.GettingShot = false;
+            this.agent.speed = this.walkingSpeed;
 
-        Debug.Log("[i] Finished gettingShotTimer");
+            Debug.Log("[i] Finished gettingShotTimer");
+        }
     }
 
     // ------------------------

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1598552344893659778}
   - component: {fileID: 322781480375596491}
   - component: {fileID: 3050916520530544315}
+  - component: {fileID: 7203536961293530829}
   m_Layer: 2
   m_Name: Skateboard
   m_TagString: Untagged
@@ -30,7 +31,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 204.36, y: 12.3, z: 90.30715}
-  m_LocalScale: {x: 0.7, y: 1, z: 0.3}
+  m_LocalScale: {x: 0.04, y: 0.5, z: 0.1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -113,7 +114,6 @@ MonoBehaviour:
   _scriptableID: 1
   _itemData:
     rid: -2
-  itemOwner: {fileID: 0}
   references:
     version: 2
     RefIds:
@@ -146,3 +146,24 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!65 &7203536961293530829
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8132859108486822140}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 10, y: 0.1, z: 10}
+  m_Center: {x: 0, y: 0, z: 0}

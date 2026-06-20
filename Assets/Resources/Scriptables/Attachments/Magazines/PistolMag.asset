@@ -16,7 +16,7 @@ MonoBehaviour:
   itemType: 7
   itemName: 
   itemIcon: {fileID: 0}
-  itemPrefab: {fileID: 0}
+  itemPrefab: {fileID: 2329370226518880745, guid: f9757b9e96c4df14d82bf0ead0436129, type: 3}
   maxStackSize: 1
   Price: 0
   isStackable: 0
@@ -24,6 +24,7 @@ MonoBehaviour:
   Type: 2
   shootIntervalMultiplier: 1
   damageMultiplier: 1
+  aimDistanceZ: 0.5
   MaxAmmo: 30
   startingAmmo: 30
   reloadTimeMultiplier: 1

@@ -238,9 +238,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 4929304480855979412}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 800, y: -60}
   m_SizeDelta: {x: 800, y: 60}
   m_Pivot: {x: 1, y: 0}
 --- !u!222 &4523689566329901410
@@ -550,7 +550,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4559623835735877706
 RectTransform:
   m_ObjectHideFlags: 0
@@ -651,17 +651,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStatsHandler
   UIPlayerStats: {fileID: 4549755544437650249}
-  xpPrefab: {fileID: 5491305190826139681, guid: 2774bc14892aa2e41ac7784625951369, type: 3}
-  xpOverlay: {fileID: 1618751160939836770}
-  healthbarBg: {fileID: 4929304480855979412}
-  healthbar: {fileID: 8494088723568265435}
-  xpBarBg: {fileID: 1896500722374378530}
-  xpBar: {fileID: 4517536652538056963}
-  popUpBox: {fileID: 9103856688080739386}
-  hpTextObj: {fileID: 5433296608445790643}
-  xpGainedUI: {fileID: 3931081625181396357}
-  xpFraction: {fileID: 9209073186714108942}
-  moneyOverlay: {fileID: 4966566296404635042}
+  XPPrefab: {fileID: 5491305190826139681, guid: 2774bc14892aa2e41ac7784625951369, type: 3}
+  XPOverlay: {fileID: 1618751160939836770}
+  HealthBarBg: {fileID: 4929304480855979412}
+  HealthBar: {fileID: 8494088723568265435}
+  XPBarBg: {fileID: 1896500722374378530}
+  XPBar: {fileID: 4517536652538056963}
+  PopUpBox: {fileID: 9103856688080739386}
+  HealthTextObj: {fileID: 5433296608445790643}
+  XPGainedUI: {fileID: 3931081625181396357}
+  XPFraction: {fileID: 9209073186714108942}
+  MoneyOverlay: {fileID: 4966566296404635042}
 --- !u!1 &4599989818533734149
 GameObject:
   m_ObjectHideFlags: 0

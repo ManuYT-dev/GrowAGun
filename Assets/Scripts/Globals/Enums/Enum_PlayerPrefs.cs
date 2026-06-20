@@ -5,13 +5,6 @@ using Newtonsoft.Json.Converters;
 
 public enum Enum_PlayerPrefs
 {
-    # region PlayerData
-    Money,
-    ASP,
-    HP,
-    CurrentASPStage,
-    # endregion
-
     # region PlayerSettings
     PlayerFOV,
     MouseSensitivity,

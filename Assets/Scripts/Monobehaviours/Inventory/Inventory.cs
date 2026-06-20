@@ -23,7 +23,6 @@ public class Inventory: BaseBehaviour
     [SerializeReference] private Item[] _hotbar;
     [SerializeReference] private Item[] _mainInventory;
     [SerializeField] private Transform ItemLocation;
-    [SerializeField] private Entity entity;
     [SerializeField] private int _currentIDX;
 
     private bool Instantiated = false;
@@ -57,7 +56,23 @@ public class Inventory: BaseBehaviour
             }
         }
     }
+
+    public Entity Owner { get; private set; }
+
+    #region DefaultFunctions
+    protected void Awake()
+    {
+        Transform _ = this.transform.Find("Inventory");
+        if (_ != null)
+        {
+            this.ItemLocation = _;
+        }
+
+        this.TryGetComponent(out Entity entity);
+        this.Owner = entity;
+    }
     #endregion    
+
 
     #region Base Unity Functions
     protected void Start()
@@ -107,7 +122,7 @@ public class Inventory: BaseBehaviour
     }
     #endregion
 
-    #region Public Functions
+    #region ItemAdding
     public void AddItem(Item newItem)
     {
         if (newItem == null)
@@ -223,6 +238,50 @@ public class Inventory: BaseBehaviour
         }
     }
 
+    public bool TryAddItemAt(Item item, bool isHotbar, int slotIndex)
+    {
+        if (isHotbar)
+        {
+            return this.TryAddHotbar(item, slotIndex, true);
+        }
+        else
+        {
+            return this.TryAddMainInv(item, slotIndex);
+        }
+    }
+
+    private int TryStackItem(Item newItem)
+    {
+        int amountLeft = newItem.Amount;
+
+        for (int i = 0; i < this.Hotbar.Length; i++)
+        {
+            Item slot = this.Hotbar[i];
+            if (slot != null && slot.ScriptableID == newItem.ScriptableID)
+            {
+                amountLeft = slot.AddAmount(amountLeft);
+
+                if (amountLeft <= 0)
+                    return 0;
+            }
+        }
+
+        for (int i = 0; i < this.MainInventory.Length; i++)
+        {
+            Item slot = this.MainInventory[i];
+            if (slot != null && slot.ScriptableID == newItem.ScriptableID)
+            {
+                amountLeft = slot.AddAmount(amountLeft);
+
+                if (amountLeft <= 0)
+                    return 0;
+            }
+        }
+
+        return amountLeft;
+    }
+    #endregion
+
     public void SwapItems(bool IsHotbar1, int Slot1, Inventory inventory1, bool IsHotbar2, int Slot2, Inventory inventory2)
     {
         if (Slot1 < 0 || Slot2 < 0) return;
@@ -266,14 +325,14 @@ public class Inventory: BaseBehaviour
 
     public void UnEquipCurrentIDX()
     {
-        WorldItem CurItem = this.entity.CurrentItem;
+        WorldItem CurItem = this.Owner.CurrentItem;
         if (CurItem != null)
         {
             if (this.ItemLocation != null)
                 CurItem.transform.parent = this.ItemLocation;
             else
                 CurItem.transform.parent = null;
-            this.entity.UnEquipItem();
+            this.Owner.UnEquipItem();
             Debug.Log("[i] Unequiping Item");
         }
     }
@@ -283,7 +342,7 @@ public class Inventory: BaseBehaviour
         if (this.currentIDX == -1)
             return;
 
-        this.entity.DropItem();
+        this.Owner.DropItem();
         this.Hotbar[this.currentIDX] = null;
 
         foreach (Transform child in this.HotbarUISlots[this.currentIDX].transform)
@@ -299,7 +358,7 @@ public class Inventory: BaseBehaviour
 
     // Remove and Drop the item from a Slot optionally also destroy its worldItem
     // Returns true if slot is empty otherwise false
-    public bool RemoveItemFromSlot(bool isHotbar, int slotIndex, bool destroyWorldItem = false, bool drop = true)
+    public bool RemoveItemFromSlot(bool isHotbar, int slotIndex, bool destroyItem = false, bool hideItem = true)
     {
         Item targetItem = isHotbar ? this.Hotbar[slotIndex] : this.MainInventory[slotIndex];
 
@@ -312,10 +371,10 @@ public class Inventory: BaseBehaviour
         {
             if (isHotbar)
             {
-                if (drop)
-                    if (this.currentIDX == slotIndex)                    
-                        this.entity.DropItem();
-                    
+                if (this.currentIDX == slotIndex)
+                {
+                    this.Owner.UnEquipItem();
+                }
                 this.Hotbar[slotIndex] = null;
             }
             else
@@ -332,11 +391,16 @@ public class Inventory: BaseBehaviour
                 }
             }
 
-            if (destroyWorldItem)
+            if (targetItem.worldItem != null)
+            {
+                targetItem.worldItem.gameObject.SetActive(!hideItem);
+            }
+
+            if (destroyItem)
             {
                 if (targetItem.worldItem != null)
                 {
-                    Destroy(targetItem.worldItem.gameObject);
+                    targetItem.Delete();
                 }
             }
 
@@ -349,19 +413,6 @@ public class Inventory: BaseBehaviour
 
         return isEmpty;
     }
-
-    public bool TryAddItemAt(Item item, bool isHotbar, int slotIndex)
-    {
-        if (isHotbar)
-        {
-            return this.TryAddHotbar(item, slotIndex, true);
-        }
-        else
-        {
-            return this.TryAddMainInv(item, slotIndex);
-        }
-    }
-    #endregion
 
     #region Privates Functions
     private void SpawnItemUI(Transform slotParent, Item item)
@@ -419,37 +470,6 @@ public class Inventory: BaseBehaviour
         InputHandler.Inventory.SelectSlot.performed += this.SelectSlot;
         InputHandler.Items.Drop.started += _ => this.DropCurrentItem();
         Debug.Log("[i] Keyhandler initialized");
-    }
-
-    private int TryStackItem(Item newItem)
-    {
-        int amountLeft = newItem.Amount;
-
-        for (int i = 0; i < this.Hotbar.Length; i++)
-        {
-            Item slot = this.Hotbar[i];
-            if (slot != null && slot.ScriptableID == newItem.ScriptableID)
-            {
-                amountLeft = slot.AddAmount(amountLeft);
-
-                if (amountLeft <= 0)
-                    return 0;
-            }
-        }
-
-        for (int i = 0; i < this.MainInventory.Length; i++)
-        {
-            Item slot = this.MainInventory[i];
-            if (slot != null && slot.ScriptableID == newItem.ScriptableID)
-            {
-                amountLeft = slot.AddAmount(amountLeft);
-
-                if (amountLeft <= 0)
-                    return 0;
-            }
-        }
-
-        return amountLeft;
     }
 
     // Gemini prompt: How can i procedurally generate my inventory

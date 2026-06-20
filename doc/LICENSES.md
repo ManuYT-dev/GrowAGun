@@ -32,6 +32,9 @@
 * LowlyPoly (Grass Textures)
 * YughuesFreeSandMaterials
 
+**CC Attribution:**
+* [LowPoly Golf Flag](https://sketchfab.com/3d-models/golf-flag-low-poly-bb7168d8202a4783b3c58e299bb4eb4f)
+
 ## Audio & Sound Effects
 
 * **[Snake's Authentic Gun Sounds](https://f8studios.itch.io/snakes-authentic-gun-sounds)**

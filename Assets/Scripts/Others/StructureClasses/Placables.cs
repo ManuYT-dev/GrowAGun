@@ -1,13 +1,15 @@
 using Newtonsoft.Json;
 using UnityEngine;
-using UnityEngine.ProBuilder.Shapes;
+using UnityEngine.InputSystem;
 
+[System.Serializable]
 public class Placables: Item
 {
+    #region Variables
+    [Header("Placeable Settings")]
     public bool Placed;
 
-    protected bool placable;
-
+    [JsonIgnore] protected bool Placable;
     [JsonIgnore] protected LayerMask placeableAreas;
     [JsonIgnore] protected LayerMask ignoreMask;
     [JsonIgnore] protected GameObject HologramObject;
@@ -16,7 +18,9 @@ public class Placables: Item
 
     [JsonIgnore] private Material redMaterial;
     [JsonIgnore] private Material greenMaterial;
-    
+    #endregion
+
+    #region Inits
     protected Placables() : base() { }
 
     public Placables(ItemScriptable itemScriptable) : base(itemScriptable)
@@ -31,10 +35,7 @@ public class Placables: Item
 
     private void Setup()
     {
-        InputHandler.Items.Primary.performed += _ => {
-            if (this.worldItem.IsEquipped && this.placable)
-                this.PlaceObject();
-        };
+        InputHandler.Items.Primary.performed += this.PrimaryPressed;
 
         // ChatGPT: nein wie erstelle ich ein Material im code
         this.redMaterial = new Material(Shader.Find("Universal Render Pipeline/Lit"));
@@ -60,25 +61,9 @@ public class Placables: Item
             this.worldItem.transform.localScale = this.handScale;
         };
     }
+    #endregion
 
-    protected override void OnUpdate()
-    {
-        if (this.worldItem.IsEquipped)
-        {
-            this.worldItem.GetComponent<MeshCollider>().enabled = false;
-            this.worldItem.transform.rotation = Quaternion.identity;
-            this.worldItem.transform.localScale = this.handScale;
-
-            HologramPreview();
-        }
-            
-    }
-
-    protected override void OnDestroy()
-    {
-        base.OnDestroy();
-    }
-
+    #region Objects
     public void HologramPreview()
     {
         // ChatGPT: ja aber ich meine wenn es den Layer Mask nicht hittet aber trotzdem ein Gameobject hitte4t
@@ -105,13 +90,13 @@ public class Placables: Item
             // ChatGPT Ende
             if (isInMask)
             {
-                placable = true;
+                this.Placable = true;
                 this.HologramObject.gameObject.GetComponent<MeshRenderer>().materials[0].color = this.greenMaterial.color;
                 this.HologramObject.gameObject.GetComponent<MeshRenderer>().materials[1].color = this.greenMaterial.color;
             }
             else
-            {               
-                placable = false;
+            {
+                this.Placable = false;
                 this.HologramObject.gameObject.GetComponent<MeshRenderer>().materials[0].color = this.redMaterial.color;
                 this.HologramObject.gameObject.GetComponent<MeshRenderer>().materials[1].color = this.redMaterial.color;
             }
@@ -126,7 +111,7 @@ public class Placables: Item
         }           
     }
     
-    public void PlaceObject()
+    public void TryPlaceObject()
     {
         Vector3 screenCenter = new Vector3(Screen.width / 2f, Screen.height / 2f, 0f);
         Ray ray = GlobalVariables.Instance.CurrentCamera.ScreenPointToRay(screenCenter);
@@ -141,11 +126,11 @@ public class Placables: Item
             Placables placedPlacable = null;
             WorldItem placedWorldItem = null;
 
-            bool isEmpty = this.ItemInventory.RemoveItemFromSlot(true, this.ItemInventory.currentIDX, false);
+            bool isEmpty = this.ItemInventory.RemoveItemFromSlot(true, this.ItemInventory.currentIDX, false, false);
 
             if (!isEmpty)
             {
-                GameObject placeable = Object.Instantiate(this.ItemPrefab);
+                GameObject placeable = Object.Instantiate(this.ItemPrefab, point, Quaternion.identity);
                 placedWorldItem = placeable.GetComponent<WorldItem>();
 
                 if (placedWorldItem == null)
@@ -166,24 +151,66 @@ public class Placables: Item
                     Debug.LogError("[e] The Placable has no ItemData");
                     return;
                 }
-
             }
             else
             {
                 placedPlacable = this;
                 placedWorldItem = this.worldItem;
             }
-            
-            placedWorldItem.transform.SetPositionAndRotation(point, Quaternion.identity);
-            placedWorldItem.transform.localScale = this.originalscale;
 
-            placedWorldItem.gameObject.GetComponent<MeshRenderer>().enabled = true;
-            placedWorldItem.GetComponent<MeshCollider>().enabled = true;
-
-            placedPlacable.HologramObject.SetActive(false);
-
-            placedWorldItem.gameObject.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.FreezeAll;
-            placedPlacable.Placed = true;
+            this.PlacePlaceable(placedWorldItem, placedPlacable, point);
         }
+    }
+
+    protected void PlacePlaceable(WorldItem worldItem, Placables placables, Vector3 position, Transform Parent = null)
+    {
+        worldItem.transform.SetParent(Parent);
+        worldItem.transform.SetPositionAndRotation(position, Quaternion.identity);
+        worldItem.transform.localScale = this.originalscale;
+
+        worldItem.IsOnGround = true;
+        placables.Placed = true;
+
+        worldItem.gameObject.GetComponent<MeshRenderer>().enabled = true;
+        worldItem.GetComponent<MeshCollider>().enabled = true;
+
+        placables.HologramObject.SetActive(false);
+
+        worldItem.gameObject.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.FreezeAll;
+
+        worldItem.HideText();
+    }
+    #endregion
+
+    #region Overrides
+    public override void Load(ItemScriptable baseData, WorldItem targetWorldItem = null)
+    {
+        base.Load(baseData, targetWorldItem);
+        this.Setup();
+    }
+
+    protected override void OnUpdate()
+    {
+        if (this.worldItem.IsEquipped)
+        {
+            this.worldItem.GetComponent<MeshCollider>().enabled = false;
+            this.worldItem.transform.rotation = Quaternion.identity;
+            this.worldItem.transform.localScale = this.handScale;
+
+            this.HologramPreview();
+        }
+    }
+
+    protected override void OnDestroy()
+    {
+        base.OnDestroy();
+        InputHandler.Items.Primary.performed -= this.PrimaryPressed;
+    }
+    #endregion
+    
+    private void PrimaryPressed(InputAction.CallbackContext callbackContext)
+    {
+        if (this.worldItem.IsEquipped && this.Placable)
+            this.TryPlaceObject();
     }
 }

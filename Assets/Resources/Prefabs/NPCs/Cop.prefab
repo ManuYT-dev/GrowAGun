@@ -576,7 +576,7 @@ MonoBehaviour:
   Foot: {fileID: 0}
   whatToShoot:
     serializedVersion: 2
-    m_Bits: 3831
+    m_Bits: 51959
   _currentItem: {fileID: 0}
   _health: 100
   walkingSpeed: 5

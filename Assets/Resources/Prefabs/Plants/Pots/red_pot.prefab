@@ -115,7 +115,6 @@ MonoBehaviour:
   _scriptableID: 4
   _itemData:
     rid: -2
-  itemOwner: {fileID: 0}
   references:
     version: 2
     RefIds:

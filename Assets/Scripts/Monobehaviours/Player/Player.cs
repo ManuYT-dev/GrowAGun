@@ -4,10 +4,12 @@ using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using System.Collections;
 using UnityEngine.EventSystems;
+using Newtonsoft.Json;
 using System;
 
 public class Player : Entity
 {
+    #region Variables
     [Header("Inventory UI")]
     public GameObject slotPrefab;
     public Transform hotbarUIParent;
@@ -23,27 +25,31 @@ public class Player : Entity
     private bool isShooting = false;
 
     public GameObject DeathScreen;
+    #endregion
 
-    private static float _health = 100f;
-    public static float Health { 
+    #region Properties
+    [JsonIgnore] public override float Health { 
         get
         {
-            return _health;
+            return this._health;
         }
-        private set
+        protected set
         {
             if (value < 0)
             {
                 value = 0;
-                
             }
-            PlayerStatsHandler.Instance.UpdateHP(value);
-            _health = value;           
+
+            if (PlayerStatsHandler.Instance != null)
+            {
+                PlayerStatsHandler.Instance?.UpdateHP(value);
+            }
+            this._health = value;           
         }
     }
 
-    private static float _money = 67f;
-    public static float Money
+    private float _money = 67f;
+    public float Money
     {
         get
         {
@@ -51,31 +57,35 @@ public class Player : Entity
         }
         set
         {
-            PlayerStatsHandler.Instance.UpdateMoney(value);
+            if (PlayerStatsHandler.Instance != null)
+            {
+                PlayerStatsHandler.Instance.UpdateMoney(value);
+            }
             _money = value;
         }
     }
 
-    private static float _asp = 0f;
-    public static float ASP
+    public int CurrentASPStage = 0;
+    private float _asp = 0f;
+    public float ASP
     {
         get => _asp;
         set
         {
-            float asp = _asp;
-            if (ASPStages.Count != CurrentASPStage + 1)
+            if (ASPStages != null && ASPStages.Count != CurrentASPStage + 1)
             {
                 if (value >= ASPStages[CurrentASPStage])
                 {
                     CurrentASPStage++;
                 }
             }
-            PlayerStatsHandler.Instance.UpdateXP(value, value - asp);
+            if (PlayerStatsHandler.Instance != null)
+            {
+                PlayerStatsHandler.Instance?.UpdateXP(value, value - ASP);
+            }
             _asp = value;
         }
     }
-
-    public static int CurrentASPStage = 0;
 
     private static Dictionary<int, int> _aspStages;
 
@@ -90,9 +100,10 @@ public class Player : Entity
             _aspStages = value;
         }
     }
-    
+    #endregion
 
-    void Awake()
+    #region Unity Functions
+    private void Awake()
     {        
         this.inventory = this.gameObject.AddComponent<Inventory>();
         this.inventory.Instantiate(10, 30, this.slotPrefab, this.hotbarUIParent, this.mainInvUIParent, this.draggableItemPrefab, true);
@@ -102,10 +113,7 @@ public class Player : Entity
 
         this.Eyes.SetActive(false);
 
-        this.InitiateInputs();
-
-        if (StaticLoadData.LoadGame)
-            this.PlayerStatsLoad();
+        this.SubscribeInputs();
 
         this.gameObject.AddComponent<ItemInteractor>();
         
@@ -153,6 +161,15 @@ public class Player : Entity
             this.Eyes.SetActive(false);
     }
 
+    protected override void OnDestroy()
+    {
+        base.OnDestroy();
+
+        this.UnsubscribeInputs();
+    }
+    #endregion
+
+    #region Overrides
     public override void TakeDamage(float damage)
     {
         Health -= damage;
@@ -164,42 +181,6 @@ public class Player : Entity
         Debug.Log("[i] Player took damage");   
     }
 
-    private void InitiateInputs()
-    {
-        InputHandler.Weapons.Reload.performed += _ =>
-        {
-            if (this.CurrentItem != null && this.CurrentItem.ItemData is Weapon weapon)
-            {
-                BulletScriptable[] bullets = IDToBullet.GetBulletsByType(weapon.AllowedAmmoType);
-
-                weapon.Reload(30, bullets[0]);
-            }
-        };
-
-        // Shooting
-        InputHandler.Items.Primary.started += _ =>
-        {
-            if (!EventSystem.current.IsPointerOverGameObject() && !GlobalVariables.Instance.InUI)
-                this.isShooting = true;
-        };
-        InputHandler.Items.Primary.canceled += _ => this.isShooting = false;
-
-        // Scoping
-        InputHandler.Items.Secondary.started += _ =>
-        {
-            if (this.CurrentItem != null && this.CurrentItem.ItemData is Weapon weapon && !GlobalVariables.Instance.InUI)
-                weapon.ZoomIn();
-        };
-
-        InputHandler.Items.Secondary.canceled += _ =>
-        {
-            if (this.CurrentItem != null && this.CurrentItem.ItemData is Weapon weapon)
-                weapon.ZoomOut();
-        };
-
-        InputHandler.Player.OpenInv.performed += OpenInv;
-    }
-
     private void OpenInv(InputAction.CallbackContext context)
     {
         HandleInv(true, true);
@@ -208,6 +189,22 @@ public class Player : Entity
     private void CloseInv(InputAction.CallbackContext context)
     {
         HandleInv(false, true);
+    }
+
+    public override void Load(EntitySerialize entitySerialize)
+    {
+        base.Load(entitySerialize);
+
+        if (entitySerialize is PlayerSerialize playerSerialize)
+        {
+            this.CurrentASPStage = playerSerialize.CurrentASPStage;
+            this.Money = playerSerialize.Money;
+            this.ASP = playerSerialize.ASP;
+        }
+        else
+        {
+            Debug.LogWarning("[w] Trying to load a player without a PlayerSerialize");
+        }
     }
 
     public void HandleInv(bool open, bool wasOpenedWithKey)
@@ -248,6 +245,47 @@ public class Player : Entity
         else
             Debug.Log("Player Inventory closed");
     }
+    #endregion
+
+    #region Inputs
+    private void Reload(InputAction.CallbackContext callbackContext)
+    {
+        if (this.CurrentItem != null && this.CurrentItem.ItemData is Weapon weapon)
+        {
+            BulletScriptable[] bullets = IDToBullet.GetBulletsByType(weapon.AllowedAmmoType);
+
+            weapon.Reload(30, bullets[0]);
+        }
+    }
+
+    private void Primary(InputAction.CallbackContext callbackContext)
+    {
+        if (callbackContext.started)
+        {
+            if (!EventSystem.current.IsPointerOverGameObject())
+                this.isShooting = true;
+        }
+
+        if (callbackContext.canceled)
+        {
+            this.isShooting = false;
+        }
+    }
+
+    private void Secondary(InputAction.CallbackContext callbackContext)
+    {
+        if (callbackContext.started)
+        {
+            if (this.CurrentItem != null && this.CurrentItem.ItemData is Weapon weapon)
+                weapon.ZoomIn();
+        }
+
+        if (callbackContext.canceled)
+        {
+            if (this.CurrentItem != null && this.CurrentItem.ItemData is Weapon weapon)
+                weapon.ZoomOut();
+        }
+    }
 
     protected override void DestroyEntity()
     {
@@ -257,6 +295,21 @@ public class Player : Entity
         GlobalVariables.Instance.gameManager.StartCoroutine(this.RespawnScreen());
     }
 
+    private void SubscribeInputs()
+    {
+        InputHandler.Weapons.Reload.performed += this.Reload;
+
+        // Shooting
+        InputHandler.Items.Primary.started += this.Primary;
+        InputHandler.Items.Primary.canceled += this.Primary;
+
+        // Scoping
+        InputHandler.Items.Secondary.started += this.Secondary;
+        InputHandler.Items.Secondary.canceled += this.Secondary;
+    }
+    #endregion
+
+    #region Respawning
     private IEnumerator RespawnScreen(float time = 3f)
     {
         InputHandler.Player.Jump.performed += Respawn;
@@ -295,41 +348,41 @@ public class Player : Entity
         text.color = color;     
     }
 
+    private void UnsubscribeInputs()
+    {
+        InputHandler.Weapons.Reload.performed -= this.Reload;
+
+        // Shooting
+        InputHandler.Items.Primary.started -= this.Primary;
+        InputHandler.Items.Primary.canceled -= this.Primary;
+
+        // Scoping
+        InputHandler.Items.Secondary.started -= this.Secondary;
+        InputHandler.Items.Secondary.canceled -= this.Secondary;
+    }
+
     private void Respawn(InputAction.CallbackContext callback)
     {
         this.gameObject.GetComponent<CharacterController>().enabled = false;
         this.gameObject.transform.position = GlobalVariables.Instance.Spawnpoints[GlobalVariables.Instance.CurrentSpawnIDX];
         this.gameObject.GetComponent<CharacterController>().enabled = true;
-        DeathScreen.gameObject.SetActive(false);
+
+        this.DeathScreen.gameObject.SetActive(false);
 
         InputHandler.Player.Jump.performed -= Respawn;
 
         inventory.UnEquipCurrentIDX();
-        Health = 100f;
+        this.Health = 100f;
 
         Time.timeScale = 1f;
         GlobalVariables.Instance.InUI = false;
     }
+    #endregion
 
-    public void PlayerStatsLoad()
+    #region Publics
+    public static void MouseLock(bool lockMouse)
     {
-        ASP = PlayerPrefs.GetFloat(Enum_PlayerPrefs.ASP.ToString(), 0f);
-        Money = PlayerPrefs.GetFloat(Enum_PlayerPrefs.Money.ToString(), 67f);
-        Health = PlayerPrefs.GetFloat(Enum_PlayerPrefs.HP.ToString(), 100f);
-        CurrentASPStage = PlayerPrefs.GetInt(Enum_PlayerPrefs.CurrentASPStage.ToString(),0);
-    }
-
-    public static void PlayerStatsSave()
-    {
-        PlayerPrefs.SetFloat(Enum_PlayerPrefs.ASP.ToString(), ASP);
-        PlayerPrefs.SetFloat(Enum_PlayerPrefs.HP.ToString(), Health);
-        PlayerPrefs.SetFloat(Enum_PlayerPrefs.Money.ToString(), Money);
-        PlayerPrefs.SetFloat(Enum_PlayerPrefs.CurrentASPStage.ToString(), CurrentASPStage);
-    }
-
-    public static void MouseLock(bool y)
-    {
-        if (y)
+        if (lockMouse)
         {
             //ChatGPT
             //Prompt: chat wie kann man mouse locken in unity
@@ -343,4 +396,5 @@ public class Player : Entity
             Cursor.visible = true;
         }
     }
+    #endregion
 }

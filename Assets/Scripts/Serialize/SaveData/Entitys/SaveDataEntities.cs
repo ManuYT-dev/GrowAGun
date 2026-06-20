@@ -11,26 +11,22 @@ public class SaveDataEntities
     public void GatherSceneEntities()
     {
         this.SerializeEntities.Clear();
-        foreach (Entity entity in Object.FindObjectsByType<Entity>(FindObjectsSortMode.None))
+        foreach (Player entity in Object.FindObjectsByType<Player>(FindObjectsSortMode.None))
         {
             if (entity is Player player)
             {
                 this.SerializeEntities.Add(new PlayerSerialize(player));
-            }
-            else
-            {
-                this.SerializeEntities.Add(new EntitySerialize(entity));
             }
         }
     }
 
     public void Load()
     {
-        foreach (Entity existingEntity in Object.FindObjectsByType<Entity>(FindObjectsSortMode.None))
+        foreach (Player existingEntity in Object.FindObjectsByType<Player>(FindObjectsSortMode.None))
         {
             if (existingEntity is Player)
                 continue;
-            Object.Destroy(existingEntity.gameObject);
+            //Object.Destroy(existingEntity.gameObject);
         }
 
         Player livePlayer = Object.FindAnyObjectByType<Player>();
@@ -43,15 +39,15 @@ public class SaveDataEntities
                 continue;
             }
 
-            GameObject prefabTemplate = IDToPrefab.GetPrefab(entityData.prefabID);
+            //GameObject prefabTemplate = IDToPrefab.GetPrefab(entityData.prefabID);
 
-            if (prefabTemplate != null)
-            {
-                GameObject newInstance = Object.Instantiate(prefabTemplate);
-                Entity entityComponent = newInstance.GetComponent<Entity>();
+            //if (prefabTemplate != null)
+            //{
+            //    GameObject newInstance = Object.Instantiate(prefabTemplate);
+            //    Entity entityComponent = newInstance.GetComponent<Entity>();
 
-                entityData.UpdateValues(entityComponent);
-            }
+            //    entityData.UpdateValues(entityComponent);
+            //}
         }
 
         Debug.Log("[i] World loaded. Existing player updated, volatile entities re-spawned.");

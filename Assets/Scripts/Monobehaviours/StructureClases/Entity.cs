@@ -1,12 +1,18 @@
+using Newtonsoft.Json;
 using UnityEngine;
 
 public class Entity : BaseBehaviour
 {
+    #region Variables
+    [Header("Entity Values")]
     [SerializeField] public Transform Hand;
     [SerializeField] public Transform Foot;
-    [SerializeField] private LayerMask whatToShoot;
 
+    [SerializeField] private LayerMask whatToShoot;
     [SerializeReference] private WorldItem _currentItem;
+    #endregion
+
+    #region Properties
     public WorldItem CurrentItem
     {
         get => this._currentItem;
@@ -26,24 +32,22 @@ public class Entity : BaseBehaviour
         }
     }
 
-    [SerializeField] private float _health;
-    public virtual float Health
+    [JsonProperty] [SerializeField] protected float _health;
+    [JsonIgnore] public virtual float Health
     {
-        get { return _health; }
-        set { _health = value; }
+        get => _health;
+        protected set => _health = value;
     }
+    #endregion
 
-    public virtual void TakeDamage(float damage)
+    #region Unity Functions
+    protected virtual void OnDestroy()
     {
-        this.Health -= damage;
-
-        if (this.Health <= 0)
-        {
-            this.DestroyEntity();
-        }
-        Debug.Log("[i] Entity took damage");
+        this.DropItem();
     }
+    #endregion
 
+    #region Item Handling
     public void HoldItem(WorldItem newItem)
     {
         this.CurrentItem = newItem;
@@ -70,14 +74,31 @@ public class Entity : BaseBehaviour
             Debug.Log("[i] Droping item");
         }
     }
+    #endregion
 
-    protected virtual void OnDestroy()
+    #region Virtuals
+    public virtual void TakeDamage(float damage)
     {
-        this.DropItem();
+        this.Health -= damage;
+
+        if (this.Health <= 0)
+        {
+            this.DestroyEntity();
+        }
+        Debug.Log("[i] Entity took damage");
+    }
+
+    public virtual void Load(EntitySerialize entitySerialize)
+    {
+        this.Health = entitySerialize.Health;
+        this.prefabID = entitySerialize.prefabID;
+
+        this.transform.SetPositionAndRotation(entitySerialize.Position.ToVector3(), entitySerialize.Rotation.ToQuaternion());
     }
 
     protected virtual void DestroyEntity()
     {
         Destroy(this.gameObject);
     }
+    #endregion
 }

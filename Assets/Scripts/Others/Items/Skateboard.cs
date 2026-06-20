@@ -1,17 +1,21 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 [System.Serializable]
 public class Skateboard: Item
 {
-    [SerializeField] float default_acceleration = 6f;
-    [SerializeField] float max_speed = 25f;
+    #region Variables
+    [SerializeField] private float defaultAcceleration = 6f;
+    [SerializeField] private float maxSpeed = 25f;
+    private bool moving;
     private Entity player;
+    private Vector2 vector2;
     private Transform foot;
     private Transform hand;
-    private bool moving;
-    private Vector2 vector2;
+    #endregion
 
+    #region Inits
     protected Skateboard() : base() {}
  
     public Skateboard(ItemScriptable itemScriptable) : base(itemScriptable)
@@ -26,7 +30,8 @@ public class Skateboard: Item
 
     private void Setup()
     {
-        PlayerInputsUseCases();
+        this.PlayerInputsUseCases();
+
 
         this.player = GameObject.FindWithTag("Player")?.GetComponent<Entity>();
         this.foot = player.Foot;
@@ -44,11 +49,28 @@ public class Skateboard: Item
             this.worldItem.UnEquip();
         }
     }
+    #endregion
+
+    public override void Load(ItemScriptable baseData, WorldItem targetWorldItem = null)
+    {
+        base.Load(baseData, targetWorldItem);
+
+        this.Setup();
+    }
 
     protected override void OnUpdate()
     {
         if (GlobalVariables.Instance.SkateboardUsed)
             this.Movement(); 
+    }
+
+    protected override void OnDestroy()
+    {
+        base.OnDestroy();
+
+        InputHandler.Player.Move.performed -= this.Moving;
+        InputHandler.Player.Move.canceled -= this.Moving;
+        InputHandler.Items.Primary.performed -= this.LeftClick;
     }
 
     public void UnEquip()
@@ -68,38 +90,43 @@ public class Skateboard: Item
         {
             if (vector2.y > 0)
             {
-                GlobalVariables.Instance.CurrentSpeed += default_acceleration * Time.deltaTime;
+                GlobalVariables.Instance.CurrentSpeed += defaultAcceleration * Time.deltaTime;
             }
             else if (vector2.y < 0)
             {
-                GlobalVariables.Instance.CurrentSpeed -= default_acceleration * Time.deltaTime;
+                GlobalVariables.Instance.CurrentSpeed -= defaultAcceleration * Time.deltaTime;
             }
             else if (vector2.y == 0)
             {
                 GlobalVariables.Instance.CurrentSpeed -= 2f * Time.deltaTime;
             }
-            GlobalVariables.Instance.CurrentSpeed = Math.Clamp(GlobalVariables.Instance.CurrentSpeed, 0, this.max_speed);
+            GlobalVariables.Instance.CurrentSpeed = Math.Clamp(GlobalVariables.Instance.CurrentSpeed, 0, this.maxSpeed);
         }
         else if (vector2.y == 0)
         {
             GlobalVariables.Instance.CurrentSpeed -= 2f * Time.deltaTime;
         }
-        GlobalVariables.Instance.CurrentSpeed = Math.Clamp(GlobalVariables.Instance.CurrentSpeed, 0, this.max_speed);
+        GlobalVariables.Instance.CurrentSpeed = Math.Clamp(GlobalVariables.Instance.CurrentSpeed, 0, this.maxSpeed);
     }
 
+    #region Inputs
     public void PlayerInputsUseCases()
     {
-        InputHandler.Player.Move.performed += _ => { if (GlobalVariables.Instance.SkateboardUsed && !GlobalVariables.Instance.InUI) vector2 = _.ReadValue<Vector2>(); moving = true; };
-        InputHandler.Player.Move.canceled += _ => { if (GlobalVariables.Instance.SkateboardUsed && !GlobalVariables.Instance.InUI) vector2.y = 0; vector2.x = 0; moving = false; };
-        InputHandler.Items.Primary.performed += _ => { if (worldItem.IsEquipped && !GlobalVariables.Instance.InUI) Use(); };
+        InputHandler.Player.Move.performed += this.Moving;
+        InputHandler.Player.Move.canceled += this.Moving;
+        InputHandler.Items.Primary.performed += this.LeftClick;
     }
 
-    public void Use()
+    private void Use()
     {
         GlobalVariables.Instance.SkateboardUsed = !GlobalVariables.Instance.SkateboardUsed;
         if (GlobalVariables.Instance.SkateboardUsed)
         {
-            Player.ASP += 4;
+            if (this.player is Player player)
+            {
+                player.ASP += 4;
+            }
+
             this.player.TakeDamage(4);
             this.worldItem.Equip(foot);
             this.worldItem.transform.Rotate(0f, 90f, 0f);
@@ -114,4 +141,27 @@ public class Skateboard: Item
             Debug.Log("[i] Skateboard unusing");
         }
     }
+
+    private void Moving(InputAction.CallbackContext callbackContext)
+    {
+        if (GlobalVariables.Instance.SkateboardUsed && callbackContext.performed && !GlobalVariables.Instance.InUI)
+        {
+            this.vector2 = callbackContext.ReadValue<Vector2>();
+            moving = true;
+        }
+
+        if (GlobalVariables.Instance.SkateboardUsed && callbackContext.canceled && !GlobalVariables.Instance.InUI)
+        {
+            this.vector2.y = 0;
+            this.vector2.x = 0;
+            this.moving = false;
+        }
+    }
+
+    private void LeftClick(InputAction.CallbackContext callbackContext)
+    {
+        if (this.worldItem.IsEquipped && !GlobalVariables.Instance.InUI)
+            this.Use();
+    }
+    #endregion
 }

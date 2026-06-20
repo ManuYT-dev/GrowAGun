@@ -1,15 +1,14 @@
-using System.Linq;
+using Newtonsoft.Json;
 using UnityEngine;
 
 [System.Serializable]
 public class Magazine: Attachment
 {
-    public int MaxAmmo { get; private set; }
-    public float ReloadTimeMultiplier { get; private set; }
-    public BulletScriptable CurrentBullet { get; private set; }
-    public BulletType AllowedBulletType { get; private set; }
-
-    public int AmmoLeft { 
+    [JsonIgnore] public int MaxAmmo { get; private set; }
+    [JsonIgnore] public float ReloadTimeMultiplier { get; private set; }
+    [JsonIgnore] public BulletScriptable CurrentBullet { get; private set; }
+    [JsonIgnore] public BulletType AllowedBulletType { get; private set; }
+    [JsonIgnore] public int AmmoLeft { 
         get
         {
             return _ammoleft;
@@ -28,6 +27,7 @@ public class Magazine: Attachment
         }
     }
 
+    [JsonIgnore]
     public bool AnyAmmoLeft
     {
         get
@@ -36,6 +36,7 @@ public class Magazine: Attachment
         }
     }
 
+    [JsonIgnore]
     public bool MagazineFull
     {
         get
@@ -44,7 +45,15 @@ public class Magazine: Attachment
         }
     }
 
-    [SerializeField] private int _ammoleft;
+    [JsonProperty] [SerializeField] private int _ammoleft;
+    [JsonProperty] private BulletID currentBulletID
+    {
+        get => this.CurrentBullet != null ? this.CurrentBullet.bulletID : BulletID.Null;
+        set => this.CurrentBullet = IDToBullet.GetBulletByID(value);
+    }
+
+    #region Inits
+    public Magazine(): base() { }
 
     public Magazine(MagazineScriptable magazineScriptable): base(magazineScriptable)
     {
@@ -56,9 +65,19 @@ public class Magazine: Attachment
         this.Instantiate(magazineScriptable);
     }
 
+    private void Instantiate(MagazineScriptable magazineScriptable)
+    {
+        this.MaxAmmo = magazineScriptable.MaxAmmo;
+        this.AmmoLeft = magazineScriptable.startingAmmo;
+        this.ReloadTimeMultiplier = magazineScriptable.reloadTimeMultiplier;
+        this.AllowedBulletType = magazineScriptable.allowedBulletType;
+        Debug.Log("[i] New item created");
+    }
+#endregion
+
     public BulletScriptable? TakeBullet()
     {
-        if (this.AnyAmmoLeft)
+        if (this.AnyAmmoLeft && this.CurrentBullet != null)
         {
             this.AmmoLeft -= 1;
             return this.CurrentBullet;
@@ -105,12 +124,17 @@ public class Magazine: Attachment
         return leftoverAmmo;
     }
 
-    private void Instantiate(MagazineScriptable magazineScriptable)
+    #region Overrides
+    public override void Load(ItemScriptable baseData, WorldItem targetWorldItem = null)
     {
-        this.MaxAmmo = magazineScriptable.MaxAmmo;
-        this.AmmoLeft = magazineScriptable.startingAmmo;
-        this.ReloadTimeMultiplier = magazineScriptable.reloadTimeMultiplier;
-        this.AllowedBulletType = magazineScriptable.allowedBulletType;
-        Debug.Log("[i] New item created");
+        base.Load(baseData, targetWorldItem);
+        int ammoLeft = this.AmmoLeft;
+
+        if (baseData is MagazineScriptable magazineScriptable)
+        {
+            this.Instantiate(magazineScriptable);
+            this.AmmoLeft = ammoLeft;
+        }
     }
+    #endregion
 }

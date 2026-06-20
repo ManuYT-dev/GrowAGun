@@ -1,6 +1,5 @@
 using Newtonsoft.Json;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 [System.Serializable]
@@ -11,10 +10,12 @@ public class Weapon : Item
     [JsonIgnore] [SerializeField] public LayerMask hitLayers = Physics.AllLayers; // Gemini Start: Wie kann ich nach bestimmten hitLayern filtern
     [JsonIgnore] [SerializeField] protected float shootInterval;
 
-    [JsonIgnore] [SerializeReference] public BulletScriptable chamber;
+    [JsonIgnore] [SerializeField] private BulletScriptable _chamber;
     [JsonIgnore] [SerializeReference] private Transform muzzleLocation;
     [JsonIgnore] [SerializeReference] private Transform scopeLocation;
     [JsonIgnore] [SerializeReference] private Dictionary<AttachmentType, Attachment> _equipedAttachments = new();
+
+    [JsonProperty] private BulletID _chamberBulletID = BulletID.Null;
 
     [Header("Aiming Settings")]
     [JsonIgnore] [SerializeReference] public float aimSpeed = 10f;
@@ -37,13 +38,17 @@ public class Weapon : Item
         }
     }
 
-    [JsonIgnore] public Dictionary<AttachmentType, Attachment> EquipedAttachments
+    [JsonIgnore] public BulletScriptable chamber
     {
-        get => this._equipedAttachments;
-        private set => this._equipedAttachments = value;
+        get => this._chamber;
+        set
+        {
+            this._chamber = value;
+            this._chamberBulletID = value != null ? value.bulletID : BulletID.Null;
+        }
     }
 
-    [JsonProperty] public int currentAmmoCount
+    [JsonIgnore] public int currentAmmoCount
     {
         get
         {
@@ -57,14 +62,19 @@ public class Weapon : Item
     }
 
     [JsonIgnore] public float aimDistanceZ => this.EquipedAttachments.ContainsKey(AttachmentType.Sight) ? this.EquipedAttachments[AttachmentType.Sight].aimDistanceZ : 0;
-
     [JsonIgnore] public bool fullAuto { get; private set; }
     [JsonIgnore] public bool ReadyToShot => this.lastShoot + this.effectiveShootInterval <= Time.time;
     [JsonIgnore] public bool HeldByPlayer => this.worldItem != null ? this.worldItem.ItemOwner is Player : false;
     [JsonIgnore] public int MaxAmmo => (this.magazine?.MaxAmmo ?? 0) + 1; // +1 for the chamber
     [JsonIgnore] public bool isAiming { get; private set; }
-
     [JsonIgnore] public BulletType AllowedAmmoType {get; private set;}
+
+    [JsonProperty]
+    public Dictionary<AttachmentType, Attachment> EquipedAttachments
+    {
+        get => this._equipedAttachments;
+        private set => this._equipedAttachments = value;
+    }
     #endregion
 
     #region Runtime vars
@@ -125,15 +135,58 @@ public class Weapon : Item
                 throw new System.Exception("Weapons ScopeLocation is null");
         }
 
+        if (this.chamber == null && this._chamberBulletID != BulletID.Null)
+        {
+            this.chamber = IDToBullet.GetBulletByID(this._chamberBulletID);
+        }
+
         this.InitializeEvents();
         Debug.Log("[i] New weapon created");
     }
     #endregion
 
+    #region Overrides
+    public override void Load(ItemScriptable baseData, WorldItem targetWorldItem = null)
+    {
+        base.Load(baseData, targetWorldItem);
+
+        if (baseData is WeaponScriptable weaponData)
+        {
+            this.Setup(weaponData);
+
+            if (this._chamberBulletID != BulletID.Null)
+            {
+                this.chamber = IDToBullet.GetBulletByID(this._chamberBulletID);
+            }
+
+            // Clear attachments because we create them new with worldItem and add them to the gun
+            List<Attachment> tempDict = new(this.EquipedAttachments.Values);
+            this.EquipedAttachments.Clear();
+
+            foreach (Attachment attachment in tempDict)
+            {
+                ItemScriptable itemScriptable = IDToScriptable.GetObject(attachment.ScriptableID);
+                attachment.Load(itemScriptable);
+
+                if (attachment.worldItem != null)
+                {
+                    this.EquipAttachment(attachment);
+                }
+            }
+
+            Debug.Log($"[i] Weapon '{this.ItemName}' specific data successfully re-linked from save.");
+        }
+        else
+        {
+            Debug.LogError("[E] Tried to load a Weapon, but the provided ItemScriptable is not a WeaponScriptable!");
+        }
+    }
+
     protected override void OnUpdate()
     {
         this.UpdateAimPosition();
     }
+    #endregion
 
     #region General Weapon Functions
     public void Shoot(Vector3 eyeOrigin, Vector3 endPosition)
@@ -149,11 +202,12 @@ public class Weapon : Item
 
         if (this.chamber == null)
         {
-           if (this.magazine == null || !this.magazine.TryTakeBullet(out this.chamber))
+            if (this.magazine == null || !this.magazine.TryTakeBullet(out BulletScriptable _scriptable))
             {
-                Debug.Log("Trying to shoot with no ammo in chamber");
+                Debug.LogWarning("Trying to shoot with no ammo in chamber");
                 return;
             }
+            this.chamber = _scriptable;
         }
 
         this.EquipedAttachments.TryGetValue(AttachmentType.Muzzle, out Attachment Muzzle);
@@ -163,9 +217,12 @@ public class Weapon : Item
 
         this.chamber.Shoot(startPosition, direction, this.hitLayers, Muzzle: Muzzle);
         this.lastShoot = Time.time;
-        this.chamber = null;
 
-        this.magazine?.TryTakeBullet(out this.chamber);
+        this.chamber = null;
+        if (this.magazine != null && this.magazine.TryTakeBullet(out BulletScriptable nextBullet))
+        {
+            this.chamber = nextBullet;
+        }
 
         if (this.HeldByPlayer)
             UIManager.Instance.UIweaponManager.UpdateTextDesigns(this);
@@ -176,24 +233,6 @@ public class Weapon : Item
 
     public void Shoot(Vector3 eyeOrigin, Vector3 endPosition, float spread)
     {
-        if (!this.worldItem.IsEquipped)
-            return;
-
-        if (!this.ReadyToShot)
-            return;
-
-        if (this.GunInWall(eyeOrigin))
-            return;
-
-        if (this.chamber == null)
-        {
-            if (this.magazine == null || !this.magazine.TryTakeBullet(out this.chamber))
-            {
-                Debug.Log("Trying to shoot with no ammo in chamber");
-                return;
-            }
-        }
-
         // Gemini start: How can i update the shoot function to now start at the muzzle and have a end position
         Vector3 directionToTarget = endPosition - this.muzzleLocation.position;
         float originalDistance = directionToTarget.magnitude;
@@ -266,6 +305,8 @@ public class Weapon : Item
             oldAttachment = this.UnequipAttachment(attachment.attachmentType);
         }
 
+        this.EquipedAttachments[attachment.attachmentType] = attachment;
+
         switch (attachment.attachmentType)
         {
             case AttachmentType.Sight:
@@ -283,10 +324,19 @@ public class Weapon : Item
                 break;
         }
 
+        if (attachment.worldItem.TryGetComponent(out Rigidbody rb)){
+            rb.useGravity = false;
+
+            rb.isKinematic = true;
+            rb.constraints = RigidbodyConstraints.None;
+        }
+
         attachment.worldItem.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
         attachment.worldItem.gameObject.SetActive(true);
+        attachment.worldItem.IsOnGround = false;
 
-        this.EquipedAttachments[attachment.attachmentType] = attachment;
+        attachment.IsEquiped = true;
+
         Debug.Log("[i] Equipped: " + attachment.ItemName);
 
         return oldAttachment;
@@ -308,7 +358,17 @@ public class Weapon : Item
         if (this.EquipedAttachments.TryGetValue(type, out Attachment attachment))
         {
             this.EquipedAttachments.Remove(type);
+
             attachment.worldItem.transform.SetParent(null);
+            attachment.IsEquiped = false;
+
+            if (attachment.worldItem.TryGetComponent(out Rigidbody rb))
+            {
+                rb.useGravity = true;
+
+                rb.isKinematic = false;
+                rb.constraints = RigidbodyConstraints.None;
+            }
 
             Debug.Log($"[i] Unequipped: {attachment.ItemName} from {type} slot");
             return attachment;
@@ -429,14 +489,14 @@ public class Weapon : Item
         }
     }
 
-    private void Cancel()
+    private void Cancel(bool hideUI = false)
     {
         this.ZoomOut();
 
         if (this.hasSavedHipPosition && this.playerHandsContainer != null)
             this.playerHandsContainer.localPosition = this.hipFireLocalPosition;
 
-        if (this.HeldByPlayer)
+        if (this.HeldByPlayer || hideUI)
             UIManager.Instance.UIweaponManager.SetUIVisibility(false);
         
         this.playerHandsContainer = null;
