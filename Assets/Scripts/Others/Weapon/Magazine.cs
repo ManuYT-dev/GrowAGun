@@ -77,11 +77,17 @@ public class Magazine: Attachment
 
     public BulletScriptable? TakeBullet()
     {
-        if (this.AnyAmmoLeft && this.CurrentBullet != null)
+        if (this.CurrentBullet == null)
+        {
+            Debug.LogWarning("[w] CurrentBullet isn´t set in the magazine");
+            return null;
+        }
+
+        if (this.AnyAmmoLeft)
         {
             this.AmmoLeft -= 1;
             return this.CurrentBullet;
-        } 
+        }
         return null; 
     }
     

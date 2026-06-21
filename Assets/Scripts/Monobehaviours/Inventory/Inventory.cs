@@ -63,12 +63,6 @@ public class Inventory: BaseBehaviour
     #region DefaultFunctions
     protected void Awake()
     {
-        Transform _ = this.transform.Find("Inventory");
-        if (_ != null)
-        {
-            this.ItemLocation = _;
-        }
-
         this.TryGetComponent(out Entity entity);
         this.Owner = entity;
     }
@@ -86,6 +80,7 @@ public class Inventory: BaseBehaviour
         if (_ != null)
         {
             this.ItemLocation = _;
+            this.ItemLocation.gameObject.SetActive(false);
         }
 
         this.TryGetComponent(out Entity entity);

@@ -174,6 +174,12 @@ public class Interactable : BaseBehaviour
         text.text = this.InteractionText;
         text.fontSize = 20;
         text.alignment = TextAlignmentOptions.Center;
+        
+        this.canvasObj.layer = LayerMask.NameToLayer("Interaction Text");
+        foreach (Transform childTransform in this.canvasObj.GetComponentsInChildren<Transform>(true))
+        {
+            childTransform.gameObject.layer = this.canvasObj.layer;
+        }
 
         this.canvasObj.SetActive(false);
         Debug.Log("[i] UI created");

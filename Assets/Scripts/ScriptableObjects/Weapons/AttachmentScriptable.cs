@@ -12,4 +12,5 @@ public class AttachmentScriptable : ItemScriptable
 
     [Header("Data for Scopes")]
     public float aimDistanceZ = 0.5f;
+    public float scopeFOV = -1f;
 }

@@ -18,7 +18,9 @@ public class Weapon : Item
     [JsonProperty] private BulletID _chamberBulletID = BulletID.Null;
 
     [Header("Aiming Settings")]
-    [JsonIgnore] [SerializeReference] public float aimSpeed = 10f;
+    [JsonIgnore] [SerializeReference] public float aimDuration = 1f;
+    [JsonIgnore] [SerializeField] public float defaultIronSightDistanceZ = 0.35f;
+    private float defaultFOV = PlayerPrefs.GetFloat(Enum_PlayerPrefs.PlayerFOV.ToString(), 90);
     #endregion
 
     #region Properties
@@ -62,6 +64,7 @@ public class Weapon : Item
     }
 
     [JsonIgnore] public float aimDistanceZ => this.EquipedAttachments.ContainsKey(AttachmentType.Sight) ? this.EquipedAttachments[AttachmentType.Sight].aimDistanceZ : 0;
+    [JsonIgnore] public float scopeFOV => this.EquipedAttachments.ContainsKey(AttachmentType.Sight) ? this.EquipedAttachments[AttachmentType.Sight].scopeFOV : -1;
     [JsonIgnore] public bool fullAuto { get; private set; }
     [JsonIgnore] public bool ReadyToShot => this.lastShoot + this.effectiveShootInterval <= Time.time;
     [JsonIgnore] public bool HeldByPlayer => this.worldItem != null ? this.worldItem.ItemOwner is Player : false;
@@ -184,7 +187,10 @@ public class Weapon : Item
 
     protected override void OnUpdate()
     {
-        this.UpdateAimPosition();
+        if (this.HeldByPlayer)
+        {
+            this.UpdateAimPosition();
+        }
     }
     #endregion
 
@@ -200,15 +206,7 @@ public class Weapon : Item
         if (this.GunInWall(eyeOrigin))
             return;
 
-        if (this.chamber == null)
-        {
-            if (this.magazine == null || !this.magazine.TryTakeBullet(out BulletScriptable _scriptable))
-            {
-                Debug.LogWarning("Trying to shoot with no ammo in chamber");
-                return;
-            }
-            this.chamber = _scriptable;
-        }
+        this.LoadChamber();
 
         this.EquipedAttachments.TryGetValue(AttachmentType.Muzzle, out Attachment Muzzle);
 
@@ -219,10 +217,7 @@ public class Weapon : Item
         this.lastShoot = Time.time;
 
         this.chamber = null;
-        if (this.magazine != null && this.magazine.TryTakeBullet(out BulletScriptable nextBullet))
-        {
-            this.chamber = nextBullet;
-        }
+        this.LoadChamber();
 
         if (this.HeldByPlayer)
             UIManager.Instance.UIweaponManager.UpdateTextDesigns(this);
@@ -267,6 +262,19 @@ public class Weapon : Item
         this.magazine?.Refill(ammoCount, bulletType);
         if (this.HeldByPlayer)
             UIManager.Instance.UIweaponManager.UpdateTextDesigns(this);
+    }
+
+    public void LoadChamber()
+    {
+        if (this.chamber == null)
+        {
+            if (this.magazine == null || !this.magazine.TryTakeBullet(out BulletScriptable _scriptable))
+            {
+                Debug.LogWarning("Trying to load with no ammo left");
+                return;
+            }
+            this.chamber = _scriptable;
+        }
     }
 
     private bool GunInWall(Vector3 eyeOrigin)
@@ -380,15 +388,18 @@ public class Weapon : Item
 
     public void ZoomIn()
     {
-        this.isAiming = true;
+        if (!this.HeldByPlayer)
+            return;
 
-        if (this.HeldByPlayer)
-            UIManager.ShowCrosshair(false);
+        this.isAiming = true;
+        UIManager.ShowCrosshair(false);
 
         if (this.hipFireLocalPosition == Vector3.zero && this.playerHandsContainer != null)
         {
             this.hipFireLocalPosition = this.playerHandsContainer.localPosition;
         }
+
+        this.defaultFOV = PlayerPrefs.GetFloat(Enum_PlayerPrefs.PlayerFOV.ToString(), 90f);
 
         if (this.EquipedAttachments == null)
             return;
@@ -400,10 +411,11 @@ public class Weapon : Item
     
     public void ZoomOut()
     {
-        this.isAiming = false;
+        if (!this.HeldByPlayer)
+            return;
 
-        if (this.HeldByPlayer)
-            UIManager.ShowCrosshair(true);
+        this.isAiming = false;
+        UIManager.ShowCrosshair(true);
         
         if (this.EquipedAttachments == null)
             return;
@@ -429,6 +441,7 @@ public class Weapon : Item
         }
 
         Vector3 targetLocalPosition = this.hipFireLocalPosition;
+        float targetFOV = this.defaultFOV;
 
         if (this.isAiming)
         {
@@ -444,6 +457,7 @@ public class Weapon : Item
             Vector3 targetHandsWorldPos = this.playerHandsContainer.position + worldOffset;
 
             targetLocalPosition = cameraTransform.InverseTransformPoint(targetHandsWorldPos);
+            targetFOV = this.scopeFOV != -1 ? this.scopeFOV : this.defaultFOV;
         }
 
         // Lerp is goated it is fast at first but gets slower overtime the 3 value is a percantage
@@ -451,8 +465,16 @@ public class Weapon : Item
         this.playerHandsContainer.localPosition = Vector3.Lerp(
             this.playerHandsContainer.localPosition,
             targetLocalPosition,
-            Time.deltaTime * this.aimSpeed
+            Time.deltaTime / (this.aimDuration * 0.1f)
         );
+        
+        float Value = Mathf.Lerp(
+            GlobalVariables.Instance.CurrentCamera.fieldOfView,
+            targetFOV,
+            Time.deltaTime / (this.aimDuration * 0.1f)
+        );
+        Debug.Log($"{GlobalVariables.Instance.CurrentCamera.fieldOfView}, {Value}");
+        GlobalVariables.Instance.CurrentCamera.fieldOfView = Value;
     }
     // Gemini end
     private void InitializeEvents()
@@ -491,12 +513,20 @@ public class Weapon : Item
 
     private void Cancel(bool hideUI = false)
     {
+        if (!this.HeldByPlayer)
+            return;
+
         this.ZoomOut();
 
         if (this.hasSavedHipPosition && this.playerHandsContainer != null)
             this.playerHandsContainer.localPosition = this.hipFireLocalPosition;
 
-        if (this.HeldByPlayer || hideUI)
+        if (GlobalVariables.Instance != null && GlobalVariables.Instance.CurrentCamera != null)
+        {
+            GlobalVariables.Instance.CurrentCamera.fieldOfView = this.defaultFOV;
+        }
+
+        if (hideUI)
             UIManager.Instance.UIweaponManager.SetUIVisibility(false);
         
         this.playerHandsContainer = null;

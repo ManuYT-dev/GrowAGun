@@ -132,8 +132,13 @@ public class Player : Entity
         if (GlobalVariables.Instance == null || GlobalVariables.Instance.InUI)
             return;
 
-        if (this.isShooting && this.CurrentItem != null && this.CurrentItem.ItemData is Weapon weapon && weapon.chamber != null)
+        if (this.isShooting && this.CurrentItem != null && this.CurrentItem.ItemData is Weapon weapon)
         {
+            weapon.LoadChamber();
+
+            if (weapon.chamber == null)
+                return;
+
             Vector3 sceenCenter = new(0.5f, 0.5f, 0);
             Ray aimRay = GlobalVariables.Instance.CurrentCamera.ViewportPointToRay(sceenCenter);
 

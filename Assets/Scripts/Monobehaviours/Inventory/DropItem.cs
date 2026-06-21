@@ -73,7 +73,8 @@ public class DropItem : BaseBehaviour, IDropHandler
                             // Clear the slot
                             draggingItem.sourceSlot.inventoryBackend.RemoveItemFromSlot(
                                 draggingItem.sourceSlot.isHotbar,
-                                draggingItem.sourceSlot.slotIndex
+                                draggingItem.sourceSlot.slotIndex,
+                                hideItem: false
                             );
 
                             // Put old weapon attachment in slot
@@ -91,7 +92,8 @@ public class DropItem : BaseBehaviour, IDropHandler
                         {
                             draggingItem.sourceSlot.inventoryBackend.RemoveItemFromSlot(
                                 draggingItem.sourceSlot.isHotbar,
-                                draggingItem.sourceSlot.slotIndex
+                                draggingItem.sourceSlot.slotIndex,
+                                hideItem: false
                             );
                         }
                     }
