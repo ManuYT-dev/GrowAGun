@@ -25,24 +25,15 @@ public class Groundseed_handler : MonoBehaviour
 
     public void Initialize()
     {
-        this.Ground = LayerMask.NameToLayer("Ground");
-
         foreach (Transform spawnareas in this.transform)
         {
-            int i = 0;
+            Vector3 point1 = new();
+            Vector3 point2 = new();
 
-            foreach (Transform point in spawnareas)
-            {
-                Vector3 point1 = new();
-                Vector3 point2 = new();
+            point1 = spawnareas.GetChild(0).position;
+            point2 = spawnareas.GetChild(1).position;
 
-                if (i == 0)
-                    point1 = point.position;
-                else
-                    point2 = point.position;
-
-                this.SpawnAreas.Add(new(point1, point2));                    
-            }
+            this.SpawnAreas.Add(new(point1, point2));                
         }
 
         int idx = 0;
@@ -52,7 +43,7 @@ public class Groundseed_handler : MonoBehaviour
             for (int i = 0; i < 5; ++i)
             {
                 GameObject groundseed = IDToPrefab.GetPrefab(PrefabID.Ground_Seed);
-                Object.Instantiate(groundseed);
+                groundseed = Object.Instantiate(groundseed);
 
                 groundseed.GetComponent<GroundSeed>().spawnarea = idx;
             }
@@ -68,22 +59,33 @@ public class Groundseed_handler : MonoBehaviour
             Spawnarea_Seed area = this.SpawnAreas[spawnarea];
             Vector3 point = PositionCalculation(area);
 
-            if (!Physics.CheckSphere(point, 0.5f, ~this.Ground))
-                return point;
-        }      
+            if (!Physics.CheckSphere(point, 0.1f, ~this.Ground))
+            return point;
+        } 
     }
     private Vector3 PositionCalculation(Spawnarea_Seed area)
     {
-        Vector3 distance = area.Point2 - area.Point1;
-        Vector3 point = new Vector3(Random.Range(0, distance.x), distance.y + 10f, Random.Range(0, distance.z)) + area.Point1;
+        // ChatGPT Prompt: Somehow the X and Z positions are also being calculated incorrectly.
+        // Start:
+        float startx = Mathf.Min(area.Point1.x, area.Point2.x);
+        float endx = Mathf.Max(area.Point1.x, area.Point2.x);
 
-        if (Physics.Raycast(new(point, Vector3.down),out RaycastHit hitInfo, 100f, this.Ground, QueryTriggerInteraction.Ignore))
+        float startz = Mathf.Min(area.Point1.z, area.Point2.z);
+        float endz = Mathf.Max(area.Point1.z, area.Point2.z);
+
+        float starty = Mathf.Max(area.Point1.y, area.Point2.y) + 10f;
+        // End
+
+        Vector3 rayStart = new Vector3(Random.Range(startx, endx), starty, Random.Range(startz, endz));
+
+        if (Physics.Raycast(rayStart, Vector3.down, out RaycastHit hitInfo, 100f, Ground, QueryTriggerInteraction.Ignore))
         {
-            point = hitInfo.point;
-            return point;
-        }        
+            Debug.Log($"Ray hit: {hitInfo.collider.name}, point: {hitInfo.point}");
+            return hitInfo.point;
+        }
 
-        return point;
+        Debug.LogWarning($"Raycast hat keinen Ground getroffen. RayStart war: {rayStart}");
+        return rayStart;
     } 
 }
 
