@@ -1,8 +1,5 @@
 using System.Collections.Generic;
-using UnityEditor.PackageManager;
 using UnityEngine;
-using UnityEngine.AI;
-using UnityEngine.InputSystem.iOS;
 
 public class Groundseed_handler : MonoBehaviour
 {
@@ -19,7 +16,6 @@ public class Groundseed_handler : MonoBehaviour
         else
             Instance = this;
         
-
         Initialize();
     }
 
@@ -27,13 +23,7 @@ public class Groundseed_handler : MonoBehaviour
     {
         foreach (Transform spawnareas in this.transform)
         {
-            Vector3 point1 = new();
-            Vector3 point2 = new();
-
-            point1 = spawnareas.GetChild(0).position;
-            point2 = spawnareas.GetChild(1).position;
-
-            this.SpawnAreas.Add(new(point1, point2));                
+            this.SpawnAreas.Add(new(spawnareas.GetChild(0).position, spawnareas.GetChild(1).position));                
         }
 
         int idx = 0;
@@ -63,6 +53,7 @@ public class Groundseed_handler : MonoBehaviour
             return point;
         } 
     }
+
     private Vector3 PositionCalculation(Spawnarea_Seed area)
     {
         // ChatGPT Prompt: Somehow the X and Z positions are also being calculated incorrectly.
@@ -89,7 +80,7 @@ public class Groundseed_handler : MonoBehaviour
     } 
 }
 
-public class Spawnarea_Seed
+public struct Spawnarea_Seed
 {
     public Vector3 Point1;
     public Vector3 Point2;
