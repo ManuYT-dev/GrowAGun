@@ -8,11 +8,18 @@ public class GlobalVariables : BaseBehaviour
     public static GlobalVariables Instance { get; private set; }
 
     [Header("General")]
-    [JsonIgnore][SerializeReference] private float _dpi;
-    [JsonIgnore] public float DPI
+    [JsonIgnore][SerializeReference] private float _basedpi;
+    [JsonIgnore] public float BaseDPI
     {
-        get => _dpi;
-        set => _dpi = value;
+        get => _basedpi;
+        set => _basedpi = value;
+    }
+    [JsonIgnore][SerializeReference] private float _scopedpi;
+    [JsonIgnore]
+    public float ScopeDPI
+    {
+        get => _scopedpi;
+        set => _scopedpi = value;
     }
 
     [JsonIgnore] private float _fov;
@@ -88,6 +95,7 @@ public class GlobalVariables : BaseBehaviour
 
     [Header("Items")]
     [SerializeField] private bool skateboardUsed;
+    [SerializeField] public bool scoopingGun;
 
     public JsonSerializerSettings Settings { get; private set; } = new()
     {
@@ -129,7 +137,8 @@ public class GlobalVariables : BaseBehaviour
         else
         {
             Instance = this;
-            this.DPI = PlayerPrefs.GetFloat(Enum_PlayerPrefs.MouseSensitivity.ToString(), 15);
+            this.BaseDPI = PlayerPrefs.GetFloat(Enum_PlayerPrefs.MouseSensitivity.ToString(), 15);
+            this.ScopeDPI = PlayerPrefs.GetFloat(Enum_PlayerPrefs.ScopeSensitivity.ToString(), 10);
         }
 
         if (this.SerializeSpawnpoints != null && this.SerializeSpawnpoints.Count > 0)

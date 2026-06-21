@@ -391,6 +391,9 @@ public class Weapon : Item
         if (!this.HeldByPlayer)
             return;
 
+        if (GlobalVariables.Instance != null)
+            GlobalVariables.Instance.scoopingGun = true;
+
         this.isAiming = true;
         UIManager.ShowCrosshair(false);
 
@@ -413,6 +416,9 @@ public class Weapon : Item
     {
         if (!this.HeldByPlayer)
             return;
+
+        if (GlobalVariables.Instance != null)
+            GlobalVariables.Instance.scoopingGun = false;
 
         this.isAiming = false;
         UIManager.ShowCrosshair(true);

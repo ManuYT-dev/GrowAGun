@@ -69,6 +69,7 @@ public class MasterSettingsManager : MonoBehaviour
     private List<string> ignoredPlayerActions { get; } = new() { "Look", };
 
     private float pendingFOV;
+    private float pendingScopeSens;
     private float pendingSens;
     private float pendingGeneral;
     private float pendingMusic;
@@ -160,6 +161,63 @@ public class MasterSettingsManager : MonoBehaviour
     // ==========================================
     // 2. GENERAL SETTINGS LOGIC
     // ==========================================
+    private void GenerateSlider(string rowName, string labelText, float min, float max, float currentValue, Action<float> onValueChanged, bool wholeNumbers = true)
+    {
+        GameObject sliderRow = Instantiate(this.sliderRowPrefab, this.ContentContainer);
+        sliderRow.name = rowName;
+        sliderRow.GetComponentInChildren<TextMeshProUGUI>().text = labelText;
+
+        Slider slider = sliderRow.GetComponentInChildren<Slider>();
+        TextMeshProUGUI valueText = slider.transform.parent.Find("ValueText").GetComponent<TextMeshProUGUI>();
+
+        slider.minValue = min;
+        slider.maxValue = max;
+        slider.wholeNumbers = wholeNumbers;
+        slider.value = currentValue;
+
+        valueText.text = currentValue.ToString();
+
+        slider.onValueChanged.AddListener((float val) => {
+            onValueChanged?.Invoke(val);
+            valueText.text = val.ToString();
+        });
+    }
+
+    private void GenerateToggle(string rowName, string labelText, bool currentValue, Action<bool> onValueChanged)
+    {
+        GameObject toggleRow = Instantiate(this.toggleRowPrefab, this.ContentContainer);
+        toggleRow.name = rowName;
+        toggleRow.GetComponentInChildren<TextMeshProUGUI>().text = labelText;
+
+        Toggle toggle = toggleRow.GetComponentInChildren<Toggle>();
+        Image toggleBg = toggle.transform.Find("Background").GetComponent<Image>();
+
+        toggle.isOn = currentValue;
+        toggleBg.color = currentValue ? Color.green : Color.red;
+
+        toggle.onValueChanged.AddListener((bool isFs) => {
+            onValueChanged?.Invoke(isFs);
+            toggleBg.color = isFs ? Color.green : Color.red;
+        });
+    }
+
+    private void GenerateDropdown(string rowName, string labelText, List<string> options, int currentIndex, Action<int> onValueChanged)
+    {
+        GameObject resRow = Instantiate(this.dropdownRowPrefab, this.ContentContainer);
+        resRow.name = rowName;
+        resRow.GetComponentInChildren<TextMeshProUGUI>().text = labelText;
+
+        TMP_Dropdown dropdown = resRow.GetComponentInChildren<TMP_Dropdown>();
+        dropdown.ClearOptions();
+        dropdown.AddOptions(options);
+        dropdown.value = currentIndex;
+        dropdown.RefreshShownValue();
+
+        dropdown.onValueChanged.AddListener((int index) => {
+            onValueChanged?.Invoke(index);
+        });
+    }
+
     private void GenerateGeneralSettings()
     {
         foreach (Transform child in this.ContentContainer)
@@ -168,168 +226,35 @@ public class MasterSettingsManager : MonoBehaviour
         Instantiate(this.headerPrefab, this.ContentContainer).GetComponent<TextMeshProUGUI>().text = "GENERAL";
 
         this.pendingFOV = PlayerPrefs.GetFloat(Enum_PlayerPrefs.PlayerFOV.ToString(), 90f);
+        this.pendingScopeSens = PlayerPrefs.GetFloat(Enum_PlayerPrefs.ScopeSensitivity.ToString(), 30f);
         this.pendingSens = PlayerPrefs.GetFloat(Enum_PlayerPrefs.MouseSensitivity.ToString(), 30f);
         this.pendingGeneral = PlayerPrefs.GetFloat(Enum_PlayerPrefs.General_Volume.ToString(), 100f);
         this.pendingMusic = PlayerPrefs.GetFloat(Enum_PlayerPrefs.Music_Volume.ToString(), 100f);
         this.pendingSFX = PlayerPrefs.GetFloat(Enum_PlayerPrefs.SFX_Volume.ToString(), 100f);
         this.pendingFullscreen = Screen.fullScreen;
 
-        // FOV
-        GameObject fovRow = Instantiate(this.sliderRowPrefab, this.ContentContainer);
-        fovRow.name = "Row_FOV";
-        fovRow.GetComponentInChildren<TextMeshProUGUI>().text = "Field of View";
+        this.GenerateSlider("Row_FOV", "Field of View", 30f, 120f, this.pendingFOV, (val) => this.pendingFOV = val);
+        this.GenerateSlider("Row_ScopeSensitivity", "Scope Sensitivity", 1f, 100f, this.pendingScopeSens, (val) => this.pendingScopeSens = val);
+        this.GenerateSlider("Row_BaseSensitivity", "Mouse Sensitivity", 1f, 100f, this.pendingSens, (val) => this.pendingSens = val);
 
-        Slider fovSlider = fovRow.GetComponentInChildren<Slider>();
-
-        // Find the text object we just created
-        TextMeshProUGUI fovValueText = fovSlider.transform.parent.Find("ValueText").GetComponent<TextMeshProUGUI>();
-
-        fovSlider.minValue = 30f;
-        fovSlider.maxValue = 120f;
-        fovSlider.wholeNumbers = true;
-        fovSlider.value = this.pendingFOV;
-
-        // Set the text when the menu opens
-        fovValueText.text = this.pendingFOV.ToString();
-
-        fovSlider.onValueChanged.AddListener((float val) => {
-            this.pendingFOV = val;
-            fovValueText.text = val.ToString();
-        });
-
-        // SENSITIVITY (Do the exact same thing)
-        GameObject sensRow = Instantiate(this.sliderRowPrefab, this.ContentContainer);
-        sensRow.name = "Row_Sensitivity";
-        sensRow.GetComponentInChildren<TextMeshProUGUI>().text = "Mouse Sensitivity";
-
-        Slider sensSlider = sensRow.GetComponentInChildren<Slider>();
-        TextMeshProUGUI sensValueText = sensSlider.transform.parent.Find("ValueText").GetComponent<TextMeshProUGUI>();
-
-        sensSlider.minValue = 1f;
-        sensSlider.maxValue = 100f;
-        sensSlider.wholeNumbers = true;
-        sensSlider.value = this.pendingSens;
-
-        // Set initial text
-        sensValueText.text = this.pendingSens.ToString();
-
-        sensSlider.onValueChanged.AddListener((float val) => {
-            this.pendingSens = val;
-            // Update live text
-            sensValueText.text = val.ToString();
-        });
-
-        // FULLSCREEN
-        GameObject fsRow = Instantiate(this.toggleRowPrefab, this.ContentContainer);
-        fsRow.name = "Row_Fullscreen";
-        fsRow.GetComponentInChildren<TextMeshProUGUI>().text = "Fullscreen";
-        Toggle fsToggle = fsRow.GetComponentInChildren<Toggle>();
-
-        Image toggleBg = fsToggle.transform.Find("Background").GetComponent<Image>();
-
-        fsToggle.isOn = this.pendingFullscreen;
-
-        toggleBg.color = this.pendingFullscreen ? Color.green : Color.red;
-
-        fsToggle.onValueChanged.AddListener((bool isFs) => {
-            this.pendingFullscreen = isFs;
-            toggleBg.color = isFs ? Color.green : Color.red;
-        });
-
-        // RESOLUTION
-        GameObject resRow = Instantiate(this.dropdownRowPrefab, this.ContentContainer);
-        resRow.name = "Row_Resolution";
-        resRow.GetComponentInChildren<TextMeshProUGUI>().text = "Resolution";
-        TMP_Dropdown resDropdown = resRow.GetComponentInChildren<TMP_Dropdown>();
-        resDropdown.ClearOptions();
+        this.GenerateToggle("Row_Fullscreen", "Fullscreen", this.pendingFullscreen, (val) => this.pendingFullscreen = val);
 
         List<string> options = new();
-
-        // Find a fallback index just in case it's their very first time playing
         int fallbackIndex = 0;
 
         for (int i = 0; i < this.availableResolutions.Length; i++)
         {
             options.Add($"{this.availableResolutions[i].x} x {this.availableResolutions[i].y}");
             if (this.availableResolutions[i].x == Screen.width && this.availableResolutions[i].y == Screen.height)
-            {
                 fallbackIndex = i;
-            }
         }
 
-        // --- THE FIX: Load exactly what they saved last time ---
         this.pendingResIndex = PlayerPrefs.GetInt(Enum_PlayerPrefs.ResolutionIndex.ToString(), fallbackIndex);
+        this.GenerateDropdown("Row_Resolution", "Resolution", options, this.pendingResIndex, (val) => this.pendingResIndex = val);
 
-        resDropdown.AddOptions(options);
-        resDropdown.value = this.pendingResIndex;
-        resDropdown.RefreshShownValue();
-        resDropdown.onValueChanged.AddListener((int index) => {
-            this.pendingResIndex = index;
-        });
-
-        // ==========================================
-        // AUDIO SETTINGS 
-        // ==========================================
-
-        // General
-        GameObject generalVolumeRow = Instantiate(this.sliderRowPrefab, this.ContentContainer);
-        generalVolumeRow.name = "General_Volume";
-        generalVolumeRow.GetComponentInChildren<TextMeshProUGUI>().text = "General Volume";
-
-        Slider generalVolumeSlider = generalVolumeRow.GetComponentInChildren<Slider>();
-        TextMeshProUGUI generalVolumeValueText = generalVolumeSlider.transform.parent.Find("ValueText").GetComponent<TextMeshProUGUI>();
-
-        generalVolumeSlider.minValue = 0f;
-        generalVolumeSlider.maxValue = 100f;
-        generalVolumeSlider.wholeNumbers = true;
-        generalVolumeSlider.value = this.pendingGeneral;
-
-        generalVolumeValueText.text = this.pendingGeneral.ToString();
-
-        generalVolumeSlider.onValueChanged.AddListener((float val) => {
-            this.pendingGeneral = val;
-            generalVolumeValueText.text = val.ToString();
-        });
-
-        // Music
-        GameObject musicVolumeRow = Instantiate(this.sliderRowPrefab, this.ContentContainer);
-        musicVolumeRow.name = "Music_Volume";
-        musicVolumeRow.GetComponentInChildren<TextMeshProUGUI>().text = "Music Volume";
-
-        Slider musicVolumeSlider = musicVolumeRow.GetComponentInChildren<Slider>();
-        TextMeshProUGUI musicVolumeValueText = musicVolumeSlider.transform.parent.Find("ValueText").GetComponent<TextMeshProUGUI>();
-
-        musicVolumeSlider.minValue = 0f;
-        musicVolumeSlider.maxValue = 100f;
-        musicVolumeSlider.wholeNumbers = true;
-        musicVolumeSlider.value = this.pendingMusic;
-
-        musicVolumeValueText.text = this.pendingMusic.ToString();
-
-        musicVolumeSlider.onValueChanged.AddListener((float val) => {
-            this.pendingMusic = val;
-            musicVolumeValueText.text = val.ToString();
-        });
-
-        // SFX
-        GameObject sfxVolumeRow = Instantiate(this.sliderRowPrefab, this.ContentContainer);
-        sfxVolumeRow.name = "SFX_Volume";
-        sfxVolumeRow.GetComponentInChildren<TextMeshProUGUI>().text = "SFX Volume";
-
-        Slider sfxVolumeSlider = sfxVolumeRow.GetComponentInChildren<Slider>();
-        TextMeshProUGUI sfxVolumeValueText = sfxVolumeSlider.transform.parent.Find("ValueText").GetComponent<TextMeshProUGUI>();
-
-        sfxVolumeSlider.minValue = 0f;
-        sfxVolumeSlider.maxValue = 100f;
-        sfxVolumeSlider.wholeNumbers = true;
-        sfxVolumeSlider.value = this.pendingSFX;
-
-        sfxVolumeValueText.text = this.pendingSFX.ToString();
-
-        sfxVolumeSlider.onValueChanged.AddListener((float val) => {
-            this.pendingSFX = val;
-            sfxVolumeValueText.text = val.ToString();
-        });
+        this.GenerateSlider("General_Volume", "General Volume", 0f, 100f, this.pendingGeneral, (val) => this.pendingGeneral = val);
+        this.GenerateSlider("Music_Volume", "Music Volume", 0f, 100f, this.pendingMusic, (val) => this.pendingMusic = val);
+        this.GenerateSlider("SFX_Volume", "SFX Volume", 0f, 100f, this.pendingSFX, (val) => this.pendingSFX = val);
     }
 
     // ==========================================
@@ -432,12 +357,14 @@ public class MasterSettingsManager : MonoBehaviour
         if (GlobalVariables.Instance != null)
         {
             GlobalVariables.Instance.FOV = this.pendingFOV;
-            GlobalVariables.Instance.DPI = this.pendingSens;
+            GlobalVariables.Instance.BaseDPI = this.pendingSens;
+            GlobalVariables.Instance.ScopeDPI = this.pendingScopeSens;
         }
 
         Screen.SetResolution(selectedRes.x, selectedRes.y, mode);
 
         PlayerPrefs.SetFloat(Enum_PlayerPrefs.PlayerFOV.ToString(), this.pendingFOV);
+        PlayerPrefs.SetFloat(Enum_PlayerPrefs.ScopeSensitivity.ToString(), this.pendingScopeSens);
         PlayerPrefs.SetFloat(Enum_PlayerPrefs.MouseSensitivity.ToString(), this.pendingSens);
         PlayerPrefs.SetFloat(Enum_PlayerPrefs.General_Volume.ToString(), this.pendingGeneral);
         PlayerPrefs.SetFloat(Enum_PlayerPrefs.Music_Volume.ToString(), this.pendingMusic);
