@@ -245,23 +245,34 @@ public class Weapon : Item
         this.Shoot(eyeOrigin, newEndPosition);
     }
 
-    public void Reload(int ammoCount, BulletScriptable bulletType)
+    public int Reload(int availableAmmo, BulletScriptable bulletType)
     {
-        if (ammoCount <= 0)
-            return;
+        if (availableAmmo <= 0)
+            return 0;
 
         if (bulletType.bulletType != this.AllowedAmmoType)
         {
             Debug.LogWarning("[w] Trying to reload the wrong ammo type");
-            return;
-        }   
+            return availableAmmo;
+        }
 
-        this.chamber = bulletType;
-        ammoCount--;
+        int ammoToGiveBack = availableAmmo;
 
-        this.magazine?.Refill(ammoCount, bulletType);
+        if (this.chamber == null && ammoToGiveBack > 0)
+        {
+            this.chamber = bulletType;
+            ammoToGiveBack--;
+        }
+
+        if (this.magazine != null && ammoToGiveBack > 0)
+        {
+            ammoToGiveBack = this.magazine.Refill(ammoToGiveBack, bulletType);
+        }
+
         if (this.HeldByPlayer)
             UIManager.Instance.UIweaponManager.UpdateTextDesigns(this);
+
+        return ammoToGiveBack;
     }
 
     public void LoadChamber()

@@ -7,53 +7,11 @@ public class GlobalVariables : BaseBehaviour
 {
     public static GlobalVariables Instance { get; private set; }
 
-    [Header("General")]
-    [JsonIgnore][SerializeReference] private float _basedpi;
-    [JsonIgnore] public float BaseDPI
-    {
-        get => _basedpi;
-        set => _basedpi = value;
-    }
-    [JsonIgnore][SerializeReference] private float _scopedpi;
-    [JsonIgnore]
-    public float ScopeDPI
-    {
-        get => _scopedpi;
-        set => _scopedpi = value;
-    }
-
-    [JsonIgnore] private float _fov;
-    [JsonIgnore] public float FOV
-    {
-        get => _fov;
-        set
-        {
-            _fov = Mathf.Clamp(value, 30, 120);
-
-            if (this.TPCamera != null)
-                this.TPCamera.fieldOfView = _fov;
-
-            if (this.FPCamera != null)
-                this.FPCamera.fieldOfView = _fov;
-        }
-    }
-
+    #region Variables
     [Header("General")]
     public float Gravity = 9.81f;
     public string PauseMenuName = "PauseMenu";
 
-    private bool _inUI = false;
-    public bool InUI { 
-        get
-        {
-            return _inUI;
-        }
-        set
-        {
-            _inUI = value;
-            Player.MouseLock(!_inUI);
-        }
-    }
     public HashSet<GroundSeed> GroundSeeds = new();
     public GameManager? gameManager;
 
@@ -61,31 +19,7 @@ public class GlobalVariables : BaseBehaviour
     public float DefaultSpeedPlayer = 5f;
     public float DefaultSpeedSkateboard = 7f;
     public float JumpHeight = 1f;
-    public float CurrentSpeed = 10f;
-
-    [JsonIgnore] private List<Vector3> _spawnpoints;
-    [JsonIgnore] public List<Vector3> Spawnpoints { 
-        get
-        {
-            return _spawnpoints;
-        }
-        set
-        {
-            _spawnpoints = value;
-
-            if (this.SerializeSpawnpoints != null)
-                this.SerializeSpawnpoints.Clear();
-            else
-                this.SerializeSpawnpoints = new List<SerializableVector3>();
-
-            foreach (Vector3 vector3 in _spawnpoints)
-            {
-                this.SerializeSpawnpoints.Add(new(vector3));
-            }
-        }
-    } 
     [HideInInspector] public List<SerializableVector3> SerializeSpawnpoints;
-    public int CurrentSpawnIDX = 0;
 
     [Header("Cameras")]
     public Camera TPCamera;
@@ -94,15 +28,14 @@ public class GlobalVariables : BaseBehaviour
     public Camera CurrentCamera;
 
     [Header("Items")]
-    [SerializeField] private bool skateboardUsed;
     [SerializeField] public bool scoopingGun;
+    #endregion
 
-    public JsonSerializerSettings Settings { get; private set; } = new()
-    {
-        TypeNameHandling = TypeNameHandling.Auto,
-        Formatting = Formatting.Indented,
-    };
+    #region Serialize Variables
+    public float CurrentSpeed = 10f;
+    public int CurrentSpawnIDX = 0;
 
+    private bool skateboardUsed;
     public bool SkateboardUsed
     {
         get
@@ -128,18 +61,100 @@ public class GlobalVariables : BaseBehaviour
         }
     }
 
+    public Dictionary<BulletType, AmmoStack[]> AmmoReserves;
+    public Dictionary<BulletType, int> SelectedAmmoIndices { get; private set; }
+    #endregion
+
+    #region Properties
+    private bool _inUI = false;
+    public bool InUI
+    {
+        get
+        {
+            return _inUI;
+        }
+        set
+        {
+            _inUI = value;
+            Player.MouseLock(!_inUI);
+        }
+    }
+
+    private float _basedpi;
+    public float BaseDPI
+    {
+        get => _basedpi;
+        set => _basedpi = value;
+    }
+
+    private float _scopedpi;
+    public float ScopeDPI
+    {
+        get => _scopedpi;
+        set => _scopedpi = value;
+    }
+
+    private float _fov;
+    public float FOV
+    {
+        get => _fov;
+        set
+        {
+            _fov = Mathf.Clamp(value, 30, 120);
+
+            if (this.TPCamera != null)
+                this.TPCamera.fieldOfView = _fov;
+
+            if (this.FPCamera != null)
+                this.FPCamera.fieldOfView = _fov;
+        }
+    }
+
+    private List<Vector3> _spawnpoints;
+    public List<Vector3> Spawnpoints
+    {
+        get
+        {
+            return _spawnpoints;
+        }
+        set
+        {
+            _spawnpoints = value;
+
+            if (this.SerializeSpawnpoints != null)
+                this.SerializeSpawnpoints.Clear();
+            else
+                this.SerializeSpawnpoints = new List<SerializableVector3>();
+
+            foreach (Vector3 vector3 in _spawnpoints)
+            {
+                this.SerializeSpawnpoints.Add(new(vector3));
+            }
+        }
+    }
+
+    public JsonSerializerSettings Settings { get; private set; } = new()
+    {
+        TypeNameHandling = TypeNameHandling.Auto,
+        Formatting = Formatting.Indented,
+    };
+    #endregion
+
+    #region Unity Functions
     private void Awake()
     {
         if (Instance != null && Instance != this)
         {
             Destroy(this);
+            return;
         }
         else
         {
             Instance = this;
-            this.BaseDPI = PlayerPrefs.GetFloat(Enum_PlayerPrefs.MouseSensitivity.ToString(), 15);
-            this.ScopeDPI = PlayerPrefs.GetFloat(Enum_PlayerPrefs.ScopeSensitivity.ToString(), 10);
         }
+
+        this.BaseDPI = PlayerPrefs.GetFloat(Enum_PlayerPrefs.MouseSensitivity.ToString(), 15);
+        this.ScopeDPI = PlayerPrefs.GetFloat(Enum_PlayerPrefs.ScopeSensitivity.ToString(), 10);
 
         if (this.SerializeSpawnpoints != null && this.SerializeSpawnpoints.Count > 0)
         {
@@ -179,6 +194,70 @@ public class GlobalVariables : BaseBehaviour
         this.SkateboardUsed = this.SkateboardUsed ? this.SkateboardUsed : false;
         this.FOV = PlayerPrefs.GetFloat(Enum_PlayerPrefs.PlayerFOV.ToString(), 90);
 
+        this.InitializeAmmo();
+
         Serializer.Load();
     }
+    #endregion
+
+    #region Public Functions
+    public void SetAmmoIndex(BulletType type, int targetIndex)
+    {
+        if (this.AmmoReserves != null && this.AmmoReserves.TryGetValue(type, out AmmoStack[] stacks))
+        {
+            int maxIndex = Mathf.Max(0, stacks.Length - 1);
+            int safeIndex = Mathf.Clamp(targetIndex, 0, maxIndex);
+            this.SelectedAmmoIndices[type] = safeIndex;
+        }
+        else
+        {
+            this.SelectedAmmoIndices[type] = 0;
+        }
+    }
+
+    public void Load(GlobalVariablesSerialize globalVariablesSerialize)
+    {
+        this.CurrentSpeed = globalVariablesSerialize.CurrentSpeed;
+        this.SkateboardUsed = globalVariablesSerialize.SkateboardUsed;
+        this.CurrentSpawnIDX = globalVariablesSerialize.currentSpawnpoint;
+        this.AmmoReserves = globalVariablesSerialize.AmmoReserves;
+        this.SelectedAmmoIndices = globalVariablesSerialize.SelectedAmmoIndices;
+    }
+    #endregion
+
+    #region Private Functions
+    private void InitializeAmmo()
+    {
+        if (this.AmmoReserves == null)
+        {
+            // Gemini how to iterate over a enum:
+            // foreach (BulletType type in System.Enum.GetValues(typeof(BulletType)))
+            // Gemini end
+            this.AmmoReserves = new();
+            this.SelectedAmmoIndices = new();
+
+            foreach (BulletType type in System.Enum.GetValues(typeof(BulletType)))
+            {
+                if (type == BulletType.Null)
+                    continue;
+
+                if (!IDToBullet.TryGetBulletsByType(type, out BulletScriptable[] bullets))
+                {
+                    Debug.LogWarning($"[w] No BulletScriptables exist for type {type}");
+                    continue;
+                }
+
+                AmmoStack[] ammoStacks = new AmmoStack[bullets.Length];
+                for (int i = 0; i < bullets.Length; i++)
+                {
+                    ammoStacks[i] = new AmmoStack(0, bullets[i].bulletID);
+                }
+
+                this.AmmoReserves[type] = ammoStacks;
+                this.SelectedAmmoIndices[type] = 0;
+
+            }
+        }
+    }
+    #endregion
 }

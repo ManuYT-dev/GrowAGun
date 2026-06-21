@@ -26,4 +26,4 @@ MonoBehaviour:
   shootIntervalMultiplier: 1
   damageMultiplier: 1
   aimDistanceZ: 0.6
-  scopeFOV: 30
+  scopeFOV: 40

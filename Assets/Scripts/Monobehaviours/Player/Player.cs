@@ -105,7 +105,7 @@ public class Player : Entity
     private void Awake()
     {        
         this.inventory = this.gameObject.AddComponent<Inventory>();
-        this.inventory.Instantiate(10, 30, this.slotPrefab, this.hotbarUIParent, this.mainInvUIParent, this.draggableItemPrefab, true);
+        this.inventory.Instantiate(10, 36, this.slotPrefab, this.hotbarUIParent, this.mainInvUIParent, this.draggableItemPrefab, true);
 
         this.characterControlMovement = this.gameObject.AddComponent<CharacterControlMovement>();
         this.characterControlMovement.Instantiate(true);
@@ -253,6 +253,7 @@ public class Player : Entity
     private void OpenInv(InputAction.CallbackContext context)
     {
         this.HandleInv(true, true);
+        AmmoSidebarManager.Instance?.RefreshAmmoSidebar();
     }
 
     private void CloseInv(InputAction.CallbackContext context)
@@ -262,11 +263,39 @@ public class Player : Entity
 
     private void Reload(InputAction.CallbackContext callbackContext)
     {
+        if (!callbackContext.performed)
+            return;
+
         if (this.CurrentItem != null && this.CurrentItem.ItemData is Weapon weapon)
         {
-            BulletScriptable[] bullets = IDToBullet.GetBulletsByType(weapon.AllowedAmmoType);
+            if (GlobalVariables.Instance.AmmoReserves.TryGetValue(weapon.AllowedAmmoType, out AmmoStack[] allowedBullets))
+            {
+                int selectedSlot = GlobalVariables.Instance.SelectedAmmoIndices[weapon.AllowedAmmoType];
+                AmmoStack ammoStack = allowedBullets[selectedSlot];
 
-            weapon.Reload(30, bullets[0]);
+                if (ammoStack.Bullets <= 0)
+                {
+                    int idx = 0;
+                    foreach (AmmoStack stack in allowedBullets)
+                    {
+                        if (0 < stack.Bullets)
+                        {
+                            ammoStack = stack;
+                            GlobalVariables.Instance.SelectedAmmoIndices[weapon.AllowedAmmoType] = idx;
+
+                            selectedSlot = idx;
+                            break;
+                        }
+                        idx++;
+                    }
+                }
+
+                if (ammoStack.Bullets > 0)
+                {
+                    int leftoverAmmo = weapon.Reload(ammoStack.Bullets, ammoStack.bulletScriptable);
+                    allowedBullets[selectedSlot] = new(leftoverAmmo, ammoStack.bulletID);
+                }
+            }
         }
     }
 

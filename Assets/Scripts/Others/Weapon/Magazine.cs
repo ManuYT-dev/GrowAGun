@@ -88,6 +88,8 @@ public class Magazine: Attachment
             this.AmmoLeft -= 1;
             return this.CurrentBullet;
         }
+
+        this.CurrentBullet = null;
         return null; 
     }
     
@@ -116,18 +118,23 @@ public class Magazine: Attachment
             return ammoAmount;
         }
 
-        Debug.Log("[i] Ammo reloaded");
         this.CurrentBullet = ammoType;
-        int leftoverAmmo = (this.AmmoLeft + ammoAmount) - this.MaxAmmo; // if it is negative more ammo is trying to be reloaded than possible        this.CurrentBullet = ammoType;
+        int spaceLeft = this.MaxAmmo - this.AmmoLeft;
 
-        if (leftoverAmmo <= 0)
+        if (ammoAmount >= spaceLeft)
+        {
+            this.AmmoLeft = this.MaxAmmo;
+            int leftoverAmmo = ammoAmount - spaceLeft;
+
+            Debug.Log($"[i] Mag full. Leftover: {leftoverAmmo}");
+            return leftoverAmmo;
+        }
+        else
         {
             this.AmmoLeft += ammoAmount;
+            Debug.Log($"[i] Mag partially filled. Leftover: 0");
             return 0;
         }
-
-        this.AmmoLeft = this.MaxAmmo;
-        return leftoverAmmo;
     }
 
     #region Overrides
