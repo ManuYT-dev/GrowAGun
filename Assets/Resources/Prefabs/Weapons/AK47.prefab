@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 205847466782728423}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.764, z: 0.258}
+  m_LocalPosition: {x: 0, y: 0.8, z: -0.463}
   m_LocalScale: {x: 5, y: 5, z: 5}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -84,15 +84,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 33269b2b610f4c245a712795c1927939, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 186.57024
+      value: 243.55191
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 33269b2b610f4c245a712795c1927939, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.065
+      value: 10.226
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 33269b2b610f4c245a712795c1927939, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 135.77573
+      value: 249.78122
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 33269b2b610f4c245a712795c1927939, type: 3}
       propertyPath: m_LocalRotation.w
@@ -174,13 +174,13 @@ MonoBehaviour:
   prefabID: 21
   textHeightOffset: 1
   defaultInteractionSize: 2
+  OptionalCollider: {fileID: 0}
   ToggleInteraction: 0
   Pickupable: 1
   _IsOnGround: 1
   _scriptableID: 16
   _itemData:
     rid: -2
-  itemOwner: {fileID: 0}
   references:
     version: 2
     RefIds:

@@ -34,5 +34,5 @@ public enum PrefabID
     AWP_Gun,
 
     Magazine,
-    Silencer
+    MuzzleBoost
 }

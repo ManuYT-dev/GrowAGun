@@ -1,4 +1,3 @@
-using TMPro;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "WeaponScriptable", menuName = "Inventory/WeaponScriptable")]
@@ -10,4 +9,8 @@ public class WeaponScriptable : ItemScriptable
     public BulletType bulletType = BulletType.Null;
     public GameObject Flash;
     public AudioDataScriptable reloadSound;
+
+    public float aimDuration = 1f;
+    public float defaultIronSightDistanceZ = 0.6f;
+    public float defaultIronSightFOV = 60f;
 }

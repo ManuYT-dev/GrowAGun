@@ -19,13 +19,12 @@ public class Weapon : Item
 
     [Header("Aiming Settings")]
     [JsonIgnore] [SerializeReference] public float aimDuration = 1f;
-    [JsonIgnore] [SerializeField] public float defaultIronSightDistanceZ = 0.35f;
-    private float defaultFOV = PlayerPrefs.GetFloat(Enum_PlayerPrefs.PlayerFOV.ToString(), 90);
+    [JsonIgnore] [SerializeField] public float defaultIronSightDistanceZ = 0.6f;
+    [JsonIgnore] [SerializeField] public float defaultIronSightFOV = 60f;
     #endregion
 
     #region Properties
-    [JsonIgnore]
-    public float effectiveShootInterval
+    [JsonIgnore] public float effectiveShootInterval
     {
         get
         {
@@ -63,8 +62,8 @@ public class Weapon : Item
         }
     }
 
-    [JsonIgnore] public float aimDistanceZ => this.EquipedAttachments.ContainsKey(AttachmentType.Sight) ? this.EquipedAttachments[AttachmentType.Sight].aimDistanceZ : 0;
-    [JsonIgnore] public float scopeFOV => this.EquipedAttachments.ContainsKey(AttachmentType.Sight) ? this.EquipedAttachments[AttachmentType.Sight].scopeFOV : -1;
+    [JsonIgnore] public float aimDistanceZ => this.EquipedAttachments.ContainsKey(AttachmentType.Sight) ? this.EquipedAttachments[AttachmentType.Sight].aimDistanceZ : this.defaultIronSightDistanceZ;
+    [JsonIgnore] public float scopeFOV => this.EquipedAttachments.ContainsKey(AttachmentType.Sight) ? this.EquipedAttachments[AttachmentType.Sight].scopeFOV : this.defaultIronSightFOV;
     [JsonIgnore] public bool fullAuto { get; private set; }
     [JsonIgnore] public bool ReadyToShot => this.lastShoot + this.effectiveShootInterval <= Time.time;
     [JsonIgnore] public bool HeldByPlayer => this.worldItem != null ? this.worldItem.ItemOwner is Player : false;
@@ -83,7 +82,8 @@ public class Weapon : Item
     #region Runtime vars
     [JsonIgnore] private bool hasSavedHipPosition = false;
     [JsonIgnore] private float lastShoot = float.MinValue;
-    
+    [JsonIgnore] private float defaultFOV = PlayerPrefs.GetFloat(Enum_PlayerPrefs.PlayerFOV.ToString(), 90);
+
     [JsonIgnore] private Vector3 hipFireLocalPosition = Vector3.zero;
 
     [JsonIgnore] private Transform playerHandsContainer;
@@ -112,11 +112,14 @@ public class Weapon : Item
 
         if (this.weaponScriptable != null)
         {
-            this.fullAuto = this.weaponScriptable.fullAuto;
-            this.shootInterval = this.weaponScriptable.shootInterval;
-            this.Flash = this.weaponScriptable.Flash;
-            this.AllowedAmmoType = this.weaponScriptable.bulletType;
-        }
+            this.fullAuto                   = this.weaponScriptable.fullAuto;
+            this.shootInterval              = this.weaponScriptable.shootInterval;
+            this.Flash                      = this.weaponScriptable.Flash;
+            this.AllowedAmmoType            = this.weaponScriptable.bulletType;
+            this.aimDuration                = this.weaponScriptable.aimDuration;
+            this.defaultIronSightDistanceZ  = this.weaponScriptable.defaultIronSightDistanceZ;
+            this.defaultIronSightFOV        = this.weaponScriptable.defaultIronSightFOV;
+}
         else
         {
             Debug.LogWarning("[w] WeaponScriptable is null");
@@ -474,7 +477,7 @@ public class Weapon : Item
             Vector3 targetHandsWorldPos = this.playerHandsContainer.position + worldOffset;
 
             targetLocalPosition = cameraTransform.InverseTransformPoint(targetHandsWorldPos);
-            targetFOV = this.scopeFOV != -1 ? this.scopeFOV : this.defaultFOV;
+            targetFOV = this.scopeFOV;
         }
 
         // Lerp is goated it is fast at first but gets slower overtime the 3 value is a percantage
@@ -557,7 +560,7 @@ public class Weapon : Item
         {
             MeshRenderer[] allRenderers = sight.worldItem.transform.GetComponentsInChildren<MeshRenderer>(true);
 
-            foreach (MeshRenderer renderer in allRenderers)
+            foreach (MeshRenderer renderer in allRenderers) 
             {
                 string objName = renderer.gameObject.name.ToLower();
 

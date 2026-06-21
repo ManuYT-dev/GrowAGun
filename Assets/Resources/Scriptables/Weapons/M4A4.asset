@@ -24,6 +24,9 @@ MonoBehaviour:
   canBeDropped: 1
   fullAuto: 1
   shootInterval: 0.12
-  bulletType: 0
+  bulletType: 1
   Flash: {fileID: 2716833788867710846, guid: 421e0f7ba7d0f9245b3e115e6cc3a82c, type: 3}
   reloadSound: {fileID: 0}
+  aimDuration: 1
+  defaultIronSightDistanceZ: 0.6
+  defaultIronSightFOV: 40

@@ -28,8 +28,8 @@ Transform:
   m_GameObject: {fileID: 3239745090085548022}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.4506, z: -0.198}
-  m_LocalScale: {x: 0.1, y: 0.1, z: 0.5}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.05, y: 0.05, z: 0.25}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7839710821391966213}
@@ -140,8 +140,8 @@ Transform:
   m_GameObject: {fileID: 7463604778929570687}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.1, y: 1, z: 0.1}
+  m_LocalPosition: {x: 0, y: -0.2241, z: 0.1009}
+  m_LocalScale: {x: 0.05, y: 0.5, z: 0.05}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7839710821391966213}
@@ -252,8 +252,8 @@ Transform:
   m_GameObject: {fileID: 8284904422714210633}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.505, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.1, z: 0.5}
+  m_LocalPosition: {x: 0, y: -0.488, z: 0.095}
+  m_LocalScale: {x: 0.25, y: 0.05, z: 0.25}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7839710821391966213}
@@ -387,13 +387,13 @@ MonoBehaviour:
   prefabID: 8
   textHeightOffset: 1
   defaultInteractionSize: 2.5
+  OptionalCollider: {fileID: 0}
   ToggleInteraction: 0
   Pickupable: 1
   _IsOnGround: 1
   _scriptableID: 2
   _itemData:
     rid: -2
-  itemOwner: {fileID: 0}
   references:
     version: 2
     RefIds:

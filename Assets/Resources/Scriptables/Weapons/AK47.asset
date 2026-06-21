@@ -27,3 +27,6 @@ MonoBehaviour:
   bulletType: 1
   Flash: {fileID: 2716833788867710846, guid: 421e0f7ba7d0f9245b3e115e6cc3a82c, type: 3}
   reloadSound: {fileID: 11400000, guid: 458f207b901f89c46bb59664a89f3a8a, type: 2}
+  aimDuration: 1
+  defaultIronSightDistanceZ: 0.71
+  defaultIronSightFOV: 35
