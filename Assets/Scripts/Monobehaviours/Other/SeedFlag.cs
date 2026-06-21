@@ -39,7 +39,7 @@ public class SeedFlag : Interactable
 
     public void UpdatePosition(Vector3 position)
     {
-        this.transform.position = position;
+        this.transform.position = position + new Vector3 (0f, 0.3f, 0f);
     }
 
     public void Hide()

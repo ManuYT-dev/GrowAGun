@@ -34,5 +34,7 @@ public enum PrefabID
     AWP_Gun,
 
     Magazine,
-    Silencer
+    Silencer,
+    
+    Ground_Seed
 }
