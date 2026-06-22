@@ -8,19 +8,15 @@ public class Weapon : Item
     #region Inspector Set Parameters
     [Header("Weapon Settings")]
     [JsonIgnore] [SerializeField] public LayerMask hitLayers = Physics.AllLayers; // Gemini Start: Wie kann ich nach bestimmten hitLayern filtern
-    [JsonIgnore] [SerializeField] protected float shootInterval;
+    [JsonIgnore] [SerializeField] private float shootInterval;
 
     [JsonIgnore] [SerializeField] private BulletScriptable _chamber;
     [JsonIgnore] [SerializeReference] private Transform muzzleLocation;
     [JsonIgnore] [SerializeReference] private Transform scopeLocation;
+    [JsonIgnore] [SerializeReference] private Transform IronSightLocation;
     [JsonIgnore] [SerializeReference] private Dictionary<AttachmentType, Attachment> _equipedAttachments = new();
 
     [JsonProperty] private BulletID _chamberBulletID = BulletID.Null;
-
-    [Header("Aiming Settings")]
-    [JsonIgnore] [SerializeReference] public float aimDuration = 1f;
-    [JsonIgnore] [SerializeField] public float defaultIronSightDistanceZ = 0.6f;
-    [JsonIgnore] [SerializeField] public float defaultIronSightFOV = 60f;
     #endregion
 
     #region Properties
@@ -62,14 +58,14 @@ public class Weapon : Item
         }
     }
 
-    [JsonIgnore] public float aimDistanceZ => this.EquipedAttachments.ContainsKey(AttachmentType.Sight) ? this.EquipedAttachments[AttachmentType.Sight].aimDistanceZ : this.defaultIronSightDistanceZ;
-    [JsonIgnore] public float scopeFOV => this.EquipedAttachments.ContainsKey(AttachmentType.Sight) ? this.EquipedAttachments[AttachmentType.Sight].scopeFOV : this.defaultIronSightFOV;
-    [JsonIgnore] public bool fullAuto { get; private set; }
+    [JsonIgnore] public float aimDistanceZ => this.EquipedAttachments.ContainsKey(AttachmentType.Sight) ? this.EquipedAttachments[AttachmentType.Sight].aimDistanceZ : this.weaponScriptable.defaultIronSightDistanceZ;
+    [JsonIgnore] public float scopeFOV => this.EquipedAttachments.ContainsKey(AttachmentType.Sight) ? this.EquipedAttachments[AttachmentType.Sight].scopeFOV : this.weaponScriptable.defaultIronSightFOV;
+    [JsonIgnore] public bool fullAuto => this.weaponScriptable.fullAuto;
     [JsonIgnore] public bool ReadyToShot => this.lastShoot + this.effectiveShootInterval <= Time.time;
     [JsonIgnore] public bool HeldByPlayer => this.worldItem != null ? this.worldItem.ItemOwner is Player : false;
     [JsonIgnore] public int MaxAmmo => (this.magazine?.MaxAmmo ?? 0) + 1; // +1 for the chamber
     [JsonIgnore] public bool isAiming { get; private set; }
-    [JsonIgnore] public BulletType AllowedAmmoType {get; private set;}
+    [JsonIgnore] public BulletType AllowedAmmoType => this.weaponScriptable.bulletType;
 
     [JsonProperty]
     public Dictionary<AttachmentType, Attachment> EquipedAttachments
@@ -83,6 +79,7 @@ public class Weapon : Item
     [JsonIgnore] private bool hasSavedHipPosition = false;
     [JsonIgnore] private float lastShoot = float.MinValue;
     [JsonIgnore] private float defaultFOV = PlayerPrefs.GetFloat(Enum_PlayerPrefs.PlayerFOV.ToString(), 90);
+    [JsonIgnore] private float lastSoundPlayed = 0;
 
     [JsonIgnore] private Vector3 hipFireLocalPosition = Vector3.zero;
 
@@ -112,19 +109,15 @@ public class Weapon : Item
 
         if (this.weaponScriptable != null)
         {
-            this.fullAuto                   = this.weaponScriptable.fullAuto;
             this.shootInterval              = this.weaponScriptable.shootInterval;
             this.Flash                      = this.weaponScriptable.Flash;
-            this.AllowedAmmoType            = this.weaponScriptable.bulletType;
-            this.aimDuration                = this.weaponScriptable.aimDuration;
-            this.defaultIronSightDistanceZ  = this.weaponScriptable.defaultIronSightDistanceZ;
-            this.defaultIronSightFOV        = this.weaponScriptable.defaultIronSightFOV;
 }
         else
         {
             Debug.LogWarning("[w] WeaponScriptable is null");
         }
 
+        #region Get transforms
         if (this.muzzleLocation == null)
         {
             this.muzzleLocation = this.worldItem.transform.Find("MuzzleLocation");
@@ -140,6 +133,15 @@ public class Weapon : Item
             if (this.scopeLocation == null)
                 throw new System.Exception("Weapons ScopeLocation is null");
         }
+
+        if (this.IronSightLocation == null)
+        {
+            this.IronSightLocation = this.worldItem.transform.Find("IronSightLocation");
+
+            if (this.IronSightLocation == null)
+                this.IronSightLocation = this.scopeLocation;
+        }
+        #endregion
 
         if (this.chamber == null && this._chamberBulletID != BulletID.Null)
         {
@@ -198,6 +200,20 @@ public class Weapon : Item
     #endregion
 
     #region General Weapon Functions
+    public void PlayMagEmptySound()
+    {
+        if (this.chamber == null && (this.lastSoundPlayed + this.effectiveShootInterval <= Time.time))
+        {
+            if (this.weaponScriptable.emptyMagazineReload != null)
+            {
+                AudioManager.instance?.PlaySound(this.weaponScriptable.emptyMagazineReload);
+            }
+
+            this.lastSoundPlayed = Time.time;
+            return;
+        }
+    }
+
     public void Shoot(Vector3 eyeOrigin, Vector3 endPosition)
     {
         if (!this.worldItem.IsEquipped)
@@ -210,6 +226,10 @@ public class Weapon : Item
             return;
 
         this.LoadChamber();
+        this.PlayMagEmptySound();
+
+        if (this.chamber == null)
+            return;
 
         this.EquipedAttachments.TryGetValue(AttachmentType.Muzzle, out Attachment Muzzle);
 
@@ -253,7 +273,7 @@ public class Weapon : Item
         if (availableAmmo <= 0)
             return 0;
 
-        if (bulletType.bulletType != this.AllowedAmmoType)
+        if (bulletType.bulletType != this.weaponScriptable.bulletType)
         {
             Debug.LogWarning("[w] Trying to reload the wrong ammo type");
             return availableAmmo;
@@ -399,104 +419,7 @@ public class Weapon : Item
         Debug.LogWarning($"[w] Tried to unequip {type}, but nothing was there.");
         return null;
     }
-
-    public void ZoomIn()
-    {
-        if (!this.HeldByPlayer)
-            return;
-
-        if (GlobalVariables.Instance != null)
-            GlobalVariables.Instance.scoopingGun = true;
-
-        this.isAiming = true;
-        UIManager.ShowCrosshair(false);
-
-        if (this.hipFireLocalPosition == Vector3.zero && this.playerHandsContainer != null)
-        {
-            this.hipFireLocalPosition = this.playerHandsContainer.localPosition;
-        }
-
-        this.defaultFOV = PlayerPrefs.GetFloat(Enum_PlayerPrefs.PlayerFOV.ToString(), 90f);
-
-        if (this.EquipedAttachments == null)
-            return;
-        if (!this.EquipedAttachments.TryGetValue(AttachmentType.Sight, out Attachment sight))
-            return;
-
-        sight.SetActiveCamera(true);
-    }
     
-    public void ZoomOut()
-    {
-        if (!this.HeldByPlayer)
-            return;
-
-        if (GlobalVariables.Instance != null)
-            GlobalVariables.Instance.scoopingGun = false;
-
-        this.isAiming = false;
-        UIManager.ShowCrosshair(true);
-        
-        if (this.EquipedAttachments == null)
-            return;
-
-        if (this.EquipedAttachments.TryGetValue(AttachmentType.Sight, out Attachment sight))
-            sight.SetActiveCamera(false);
-    }
-
-    // Gemini start: How can i make the gun scope in with a nice effect
-    public void UpdateAimPosition()
-    {
-        if (this.worldItem == null || !this.worldItem.IsEquipped || this.playerHandsContainer == null)
-            return;
-
-        Transform cameraTransform = this.playerHandsContainer.parent;
-        if (cameraTransform == null)
-            return;
-
-        if (!this.hasSavedHipPosition)
-        {
-            this.hipFireLocalPosition = this.playerHandsContainer.localPosition;
-            this.hasSavedHipPosition = true;
-        }
-
-        Vector3 targetLocalPosition = this.hipFireLocalPosition;
-        float targetFOV = this.defaultFOV;
-
-        if (this.isAiming)
-        {
-            Vector3 activeAimPointWorld = this.scopeLocation.position;
-
-            if (this.cachedScopeGlass != null)
-            {
-                activeAimPointWorld = this.cachedScopeGlass.bounds.center;
-            }
-
-            Vector3 targetScopeWorldPos = cameraTransform.TransformPoint(new Vector3(0, 0, this.aimDistanceZ));
-            Vector3 worldOffset = targetScopeWorldPos - activeAimPointWorld;
-            Vector3 targetHandsWorldPos = this.playerHandsContainer.position + worldOffset;
-
-            targetLocalPosition = cameraTransform.InverseTransformPoint(targetHandsWorldPos);
-            targetFOV = this.scopeFOV;
-        }
-
-        // Lerp is goated it is fast at first but gets slower overtime the 3 value is a percantage
-        // value 1 = (0, 0, 0) value 2 = (8, 8, 8) value3 = 0.5 (50%) solution =  (4, 4, 4)
-        this.playerHandsContainer.localPosition = Vector3.Lerp(
-            this.playerHandsContainer.localPosition,
-            targetLocalPosition,
-            Time.deltaTime / (this.aimDuration * 0.1f)
-        );
-        
-        float Value = Mathf.Lerp(
-            GlobalVariables.Instance.CurrentCamera.fieldOfView,
-            targetFOV,
-            Time.deltaTime / (this.aimDuration * 0.1f)
-        );
-        Debug.Log($"{GlobalVariables.Instance.CurrentCamera.fieldOfView}, {Value}");
-        GlobalVariables.Instance.CurrentCamera.fieldOfView = Value;
-    }
-    // Gemini end
     private void InitializeEvents()
     {
         if (this.worldItem != null)
@@ -552,6 +475,7 @@ public class Weapon : Item
         this.playerHandsContainer = null;
     }
 
+    // Gemini: Get the lens
     private void FindAndCacheScopeGlass()
     {
         this.cachedScopeGlass = null;
@@ -573,5 +497,104 @@ public class Weapon : Item
         }
     }
     // Gemini end
+    #endregion
+
+    #region Zooming
+    public void ZoomIn()
+    {
+        if (!this.HeldByPlayer)
+            return;
+
+        if (GlobalVariables.Instance != null)
+            GlobalVariables.Instance.scoopingGun = true;
+
+        this.isAiming = true;
+        UIManager.ShowCrosshair(false);
+
+        if (this.hipFireLocalPosition == Vector3.zero && this.playerHandsContainer != null)
+        {
+            this.hipFireLocalPosition = this.playerHandsContainer.localPosition;
+        }
+
+        this.defaultFOV = PlayerPrefs.GetFloat(Enum_PlayerPrefs.PlayerFOV.ToString(), 90f);
+
+        if (this.EquipedAttachments == null)
+            return;
+
+        if (!this.EquipedAttachments.TryGetValue(AttachmentType.Sight, out Attachment sight))
+            return;
+
+        sight.SetActiveCamera(true);
+    }
+
+    public void ZoomOut()
+    {
+        if (!this.HeldByPlayer)
+            return;
+
+        if (GlobalVariables.Instance != null)
+            GlobalVariables.Instance.scoopingGun = false;
+
+        this.isAiming = false;
+        UIManager.ShowCrosshair(true);
+
+        if (this.EquipedAttachments == null)
+            return;
+
+        if (this.EquipedAttachments.TryGetValue(AttachmentType.Sight, out Attachment sight))
+            sight.SetActiveCamera(false);
+    }
+
+    // Gemini start: How can i make the gun scope in with a nice effect
+    public void UpdateAimPosition()
+    {
+        if (this.worldItem == null || !this.worldItem.IsEquipped || this.playerHandsContainer == null)
+            return;
+
+        Transform cameraTransform = this.playerHandsContainer.parent;
+        if (cameraTransform == null)
+            return;
+
+        if (!this.hasSavedHipPosition)
+        {
+            this.hipFireLocalPosition = this.playerHandsContainer.localPosition;
+            this.hasSavedHipPosition = true;
+        }
+
+        Vector3 targetLocalPosition = this.hipFireLocalPosition;
+        float targetFOV = this.defaultFOV;
+
+        if (this.isAiming)
+        {
+            Vector3 activeAimPointWorld = this.scopeLocation.position;
+
+            activeAimPointWorld = this.cachedScopeGlass != null ? 
+                    this.cachedScopeGlass.bounds.center : this.IronSightLocation.position;
+
+            Vector3 targetScopeWorldPos = cameraTransform.TransformPoint(new Vector3(0, 0, this.aimDistanceZ));
+            Vector3 worldOffset = targetScopeWorldPos - activeAimPointWorld;
+            Vector3 targetHandsWorldPos = this.playerHandsContainer.position + worldOffset;
+
+            targetLocalPosition = cameraTransform.InverseTransformPoint(targetHandsWorldPos);
+            targetFOV = this.scopeFOV;
+        }
+
+        // Lerp is goated it is fast at first but gets slower overtime the 3 value is a percantage
+        // value 1 = (0, 0, 0) value 2 = (8, 8, 8) value3 = 0.5 (50%) solution =  (4, 4, 4)
+        this.playerHandsContainer.localPosition = Vector3.Lerp(
+            this.playerHandsContainer.localPosition,
+            targetLocalPosition,
+            Time.deltaTime / (this.weaponScriptable.aimDuration * 0.1f)
+        );
+
+        float Value = Mathf.Lerp(
+            GlobalVariables.Instance.CurrentCamera.fieldOfView,
+            targetFOV,
+            Time.deltaTime / (this.weaponScriptable.aimDuration * 0.1f)
+        );
+        
+        GlobalVariables.Instance.CurrentCamera.fieldOfView = Value;
+        // Gemini end
+    }
     #endregion
 }

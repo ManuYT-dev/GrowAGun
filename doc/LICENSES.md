@@ -39,9 +39,9 @@
 ## Audio & Sound Effects
 
 * **[Snake's Authentic Gun Sounds](https://f8studios.itch.io/snakes-authentic-gun-sounds)**
-  * Creator: f8studios
+  * Creator: Snake
 * **[Snake's Second Authentic Gun Sounds Pack](https://f8studios.itch.io/snakes-second-authentic-gun-sounds-pack)**
-  * Creator: f8studios
+  * Creator: Snake
 
 ## User Interface (UI)
 

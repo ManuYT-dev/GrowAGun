@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5191e8a225317ad4d980935d53f674da, type: 3}
   m_Name: 5.56_Normal
   m_EditorClassIdentifier: Assembly-CSharp::BulletScriptable
-  Damage: 10
+  Damage: 15
   MaxDistance: 1000
-  Speed: 250
+  Speed: 200
   ShootSound: {fileID: 11400000, guid: 458f207b901f89c46bb59664a89f3a8a, type: 2}
   HitSound: {fileID: 0}
   bulletID: 1

@@ -6,5 +6,6 @@ public enum BulletType
 {
     Null,
     Bullet_5x56,
-    Bullet_9mm
+    Bullet_9mm,
+    Bullet_308
 }

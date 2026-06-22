@@ -137,7 +137,14 @@ public class Player : Entity
             weapon.LoadChamber();
 
             if (weapon.chamber == null)
+            {
+                weapon.PlayMagEmptySound(); // Force shoot with no ammo in chamber so the sound for emptymag plays
+
+                if (!weapon.fullAuto)
+                    this.isShooting = false;
+
                 return;
+            }
 
             Vector3 sceenCenter = new(0.5f, 0.5f, 0);
             Ray aimRay = GlobalVariables.Instance.CurrentCamera.ViewportPointToRay(sceenCenter);
