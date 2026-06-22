@@ -25,6 +25,7 @@ public class GlobalVariables : BaseBehaviour
     [Header("Cameras")]
     public Camera TPCamera;
     public Camera FPCamera;
+    public Camera ItemCamera;
     public Camera ScopeCamera;
     public Camera CurrentCamera;
 
@@ -190,6 +191,11 @@ public class GlobalVariables : BaseBehaviour
             this.FPCamera = GameObject.FindGameObjectWithTag("FPC").GetComponent<Camera>();
         else
             Debug.LogWarning("[w] FPCamera could not be found");
+
+        if (this.FPCamera != null)
+        {
+            this.ItemCamera = this.FPCamera.transform.Find("ItemCamera").GetComponent<Camera>();
+        }
 
         this.SkateboardUsed = this.SkateboardUsed ? this.SkateboardUsed : false;
         this.FOV = PlayerPrefs.GetFloat(Enum_PlayerPrefs.PlayerFOV.ToString(), 90);

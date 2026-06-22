@@ -538,6 +538,7 @@ public class Weapon : Item
         );
         
         GlobalVariables.Instance.CurrentCamera.fieldOfView = Value;
+        GlobalVariables.Instance.ItemCamera.fieldOfView = Value;
         // Gemini end
     }
     #endregion
@@ -590,6 +591,7 @@ public class Weapon : Item
         if (GlobalVariables.Instance != null && GlobalVariables.Instance.CurrentCamera != null)
         {
             GlobalVariables.Instance.CurrentCamera.fieldOfView = this.defaultFOV;
+            GlobalVariables.Instance.ItemCamera.fieldOfView = this.defaultFOV;
         }
 
         if (hideUI && UIManager.Instance != null)
