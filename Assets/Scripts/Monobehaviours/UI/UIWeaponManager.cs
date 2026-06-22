@@ -37,7 +37,7 @@ public class UIWeaponManager : MonoBehaviour
 
     public void SetUIVisibility(bool showUI)
     {
-        if (this.gameObject == null)
+        if (this.gameObject == null) 
             return;
 
         this.gameObject.SetActive(showUI);

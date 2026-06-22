@@ -16,8 +16,9 @@ public class GlobalVariables : BaseBehaviour
     public GameManager? gameManager;
 
     [Header("Player")]
-    public float DefaultSpeedPlayer = 5f;
-    public float DefaultSpeedSkateboard = 7f;
+    public float DefaultSpeedPlayer = 8f;
+    public float DefaultSpeedSkateboard = 10f;
+    public float CurrentSpeed = 8f;
     public float JumpHeight = 1f;
     [HideInInspector] public List<SerializableVector3> SerializeSpawnpoints;
 
@@ -32,7 +33,6 @@ public class GlobalVariables : BaseBehaviour
     #endregion
 
     #region Serialize Variables
-    public float CurrentSpeed = 10f;
     public int CurrentSpawnIDX = 0;
 
     private bool skateboardUsed;
