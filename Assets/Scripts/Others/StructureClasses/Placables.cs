@@ -126,7 +126,7 @@ public class Placables: Item
             Placables placedPlacable = null;
             WorldItem placedWorldItem = null;
 
-            bool isEmpty = this.ItemInventory.RemoveItemFromSlot(true, this.ItemInventory.currentIDX, false, false);
+            bool isEmpty = this.ItemInventory.RemoveItemFromSlot(true, this.ItemInventory.currentIDX, false);
 
             if (!isEmpty)
             {

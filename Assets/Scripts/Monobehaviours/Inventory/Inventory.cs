@@ -355,7 +355,7 @@ public class Inventory: BaseBehaviour
 
     // Remove and Drop the item from a Slot optionally also destroy its worldItem
     // Returns true if slot is empty otherwise false
-    public bool RemoveItemFromSlot(bool isHotbar, int slotIndex, bool destroyItem = false, bool hideItem = true)
+    public bool RemoveItemFromSlot(bool isHotbar, int slotIndex, bool destroyItem = false)
     {
         Item targetItem = isHotbar ? this.Hotbar[slotIndex] : this.MainInventory[slotIndex];
 
@@ -386,11 +386,6 @@ public class Inventory: BaseBehaviour
                 {
                     Destroy(child.gameObject);
                 }
-            }
-
-            if (targetItem.worldItem != null)
-            {
-                targetItem.worldItem.gameObject.SetActive(!hideItem);
             }
 
             if (destroyItem)

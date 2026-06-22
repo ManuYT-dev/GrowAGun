@@ -348,6 +348,7 @@ public class Weapon : Item
         }
 
         this.EquipedAttachments[attachment.attachmentType] = attachment;
+        bool shouldBeVisible = true;
 
         switch (attachment.attachmentType)
         {
@@ -359,8 +360,13 @@ public class Weapon : Item
             case AttachmentType.Muzzle:
                 attachment.worldItem.transform.SetParent(this.muzzleLocation);
                 break;
+
             case AttachmentType.Magazine:
                 this.magazine = attachment.worldItem.ItemData is Magazine mag ? mag : null;
+                attachment.worldItem.transform.SetParent(this.worldItem.transform);
+
+                shouldBeVisible = false;
+
                 if (this.HeldByPlayer)
                     UIManager.Instance.UIweaponManager.UpdateTextDesigns(this);
                 break;
@@ -374,7 +380,7 @@ public class Weapon : Item
         }
 
         attachment.worldItem.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
-        attachment.worldItem.gameObject.SetActive(true);
+        attachment.worldItem.gameObject.SetActive(shouldBeVisible);
         attachment.worldItem.IsOnGround = false;
 
         attachment.IsEquiped = true;
@@ -404,6 +410,8 @@ public class Weapon : Item
 
             attachment.worldItem.transform.SetParent(null);
             attachment.IsEquiped = false;
+
+            attachment.worldItem.gameObject.SetActive(true);
 
             if (attachment.worldItem.TryGetComponent(out Rigidbody rb))
             {
@@ -584,8 +592,8 @@ public class Weapon : Item
             GlobalVariables.Instance.CurrentCamera.fieldOfView = this.defaultFOV;
         }
 
-        if (hideUI)
-            UIManager.Instance.UIweaponManager.SetUIVisibility(false);
+        if (hideUI && UIManager.Instance != null)
+            UIManager.Instance.UIweaponManager?.SetUIVisibility(false);
 
         this.playerHandsContainer = null;
     }

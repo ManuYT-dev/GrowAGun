@@ -65,8 +65,7 @@ public class AttachmentSlot: MonoBehaviour, IDropHandler
             {
                 draggingItem.sourceSlot.inventoryBackend.RemoveItemFromSlot(
                     draggingItem.sourceSlot.isHotbar,
-                    draggingItem.sourceSlot.slotIndex,
-                    hideItem: false
+                    draggingItem.sourceSlot.slotIndex
                 );
             }
         }
