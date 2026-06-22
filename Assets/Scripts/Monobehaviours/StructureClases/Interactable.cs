@@ -51,9 +51,9 @@ public class Interactable : BaseBehaviour
             {
                 SphereCollider newSphere = this.gameObject.AddComponent<SphereCollider>();
 
-                newSphere.isTrigger = true;
                 newSphere.radius = this.defaultInteractionSize;
                 newSphere.center = Vector3.zero;
+                newSphere.isTrigger = true;
 
                 this.OptionalCollider = newSphere;
             }

@@ -378,6 +378,7 @@ public class Weapon : Item
         attachment.worldItem.IsOnGround = false;
 
         attachment.IsEquiped = true;
+        this.UpdateAttachmentPanel();
 
         Debug.Log("[i] Equipped: " + attachment.ItemName);
 
@@ -412,6 +413,8 @@ public class Weapon : Item
                 rb.constraints = RigidbodyConstraints.None;
             }
 
+            this.UpdateAttachmentPanel();
+
             Debug.Log($"[i] Unequipped: {attachment.ItemName} from {type} slot");
             return attachment;
         }
@@ -419,84 +422,17 @@ public class Weapon : Item
         Debug.LogWarning($"[w] Tried to unequip {type}, but nothing was there.");
         return null;
     }
-    
-    private void InitializeEvents()
+
+    private void UpdateAttachmentPanel()
     {
-        if (this.worldItem != null)
+        if (WeaponInfoPanel.Instance == null || WeaponInfoPanel.Instance.currentWeapon != this)
         {
-            this.worldItem.EventEquip += _ =>
-            {
-                this.playerHandsContainer = _;
-
-                foreach (KeyValuePair<AttachmentType, Attachment> keyValuePairs in this.EquipedAttachments)
-                {
-                    try
-                    {
-                        if (keyValuePairs.Value == null || keyValuePairs.Value.worldItem == null)
-                            continue;
-                        keyValuePairs.Value.worldItem.gameObject.SetActive(true);
-                    }
-                    catch
-                    {
-                        Debug.LogError("[e] Error while trying to activate a attachment");
-                    }
-                }
-
-                if (this.HeldByPlayer)
-                {
-                    UIManager.Instance.UIweaponManager.UpdateTextDesigns(this);
-                    UIManager.Instance.UIweaponManager.SetUIVisibility(true);
-                }
-            };
-
-            this.worldItem.EventUnEquip += () => Cancel();
-            this.worldItem.EventDrop += () => Cancel();
-        }
-    }
-
-    private void Cancel(bool hideUI = false)
-    {
-        if (!this.HeldByPlayer)
+            Debug.Log("[i] Current weapon isnt the InfoPanel weapon. Returning");
             return;
-
-        this.ZoomOut();
-
-        if (this.hasSavedHipPosition && this.playerHandsContainer != null)
-            this.playerHandsContainer.localPosition = this.hipFireLocalPosition;
-
-        if (GlobalVariables.Instance != null && GlobalVariables.Instance.CurrentCamera != null)
-        {
-            GlobalVariables.Instance.CurrentCamera.fieldOfView = this.defaultFOV;
         }
 
-        if (hideUI)
-            UIManager.Instance.UIweaponManager.SetUIVisibility(false);
-        
-        this.playerHandsContainer = null;
+        WeaponInfoPanel.Instance.DisplayInfo(this);
     }
-
-    // Gemini: Get the lens
-    private void FindAndCacheScopeGlass()
-    {
-        this.cachedScopeGlass = null;
-
-        if (this.EquipedAttachments != null && this.EquipedAttachments.TryGetValue(AttachmentType.Sight, out Attachment sight))
-        {
-            MeshRenderer[] allRenderers = sight.worldItem.transform.GetComponentsInChildren<MeshRenderer>(true);
-
-            foreach (MeshRenderer renderer in allRenderers) 
-            {
-                string objName = renderer.gameObject.name.ToLower();
-
-                if (objName.Contains("lens") || objName.Contains("glass") || objName.Contains("reticle"))
-                {
-                    this.cachedScopeGlass = renderer;
-                    break;
-                }
-            }
-        }
-    }
-    // Gemini end
     #endregion
 
     #region Zooming
@@ -596,5 +532,85 @@ public class Weapon : Item
         GlobalVariables.Instance.CurrentCamera.fieldOfView = Value;
         // Gemini end
     }
+    #endregion
+
+    #region Privates
+    private void InitializeEvents()
+    {
+        if (this.worldItem != null)
+        {
+            this.worldItem.EventEquip += _ =>
+            {
+                this.playerHandsContainer = _;
+
+                foreach (KeyValuePair<AttachmentType, Attachment> keyValuePairs in this.EquipedAttachments)
+                {
+                    try
+                    {
+                        if (keyValuePairs.Value == null || keyValuePairs.Value.worldItem == null)
+                            continue;
+                        keyValuePairs.Value.worldItem.gameObject.SetActive(true);
+                    }
+                    catch
+                    {
+                        Debug.LogError("[e] Error while trying to activate a attachment");
+                    }
+                }
+
+                if (this.HeldByPlayer)
+                {
+                    UIManager.Instance.UIweaponManager.UpdateTextDesigns(this);
+                    UIManager.Instance.UIweaponManager.SetUIVisibility(true);
+                }
+            };
+
+            this.worldItem.EventUnEquip += () => Cancel(true);
+            this.worldItem.EventDrop += () => Cancel(true);
+        }
+    }
+
+    private void Cancel(bool hideUI = false)
+    {
+        if (!this.HeldByPlayer)
+            return;
+
+        this.ZoomOut();
+
+        if (this.hasSavedHipPosition && this.playerHandsContainer != null)
+            this.playerHandsContainer.localPosition = this.hipFireLocalPosition;
+
+        if (GlobalVariables.Instance != null && GlobalVariables.Instance.CurrentCamera != null)
+        {
+            GlobalVariables.Instance.CurrentCamera.fieldOfView = this.defaultFOV;
+        }
+
+        if (hideUI)
+            UIManager.Instance.UIweaponManager.SetUIVisibility(false);
+
+        this.playerHandsContainer = null;
+    }
+
+    // Gemini: Get the lens
+    private void FindAndCacheScopeGlass()
+    {
+        this.cachedScopeGlass = null;
+
+        if (this.EquipedAttachments != null && this.EquipedAttachments.TryGetValue(AttachmentType.Sight, out Attachment sight))
+        {
+            MeshRenderer[] allRenderers = sight.worldItem.transform.GetComponentsInChildren<MeshRenderer>(true);
+
+            foreach (MeshRenderer renderer in allRenderers)
+            {
+                string objName = renderer.gameObject.name.ToLower();
+
+                if (objName.Contains("lens") || objName.Contains("glass") || objName.Contains("reticle"))
+                {
+                    this.cachedScopeGlass = renderer;
+                    break;
+                }
+            }
+        }
+    }
+    // Gemini end
     #endregion
 }

@@ -36,10 +36,16 @@ public class WeaponInfoPanel : MonoBehaviour
     {
         this.panelContainer.SetActive(true);
 
-        this.weaponNameText.text = weapon.ItemName;
+        this.weaponNameText.text = $"Weapon: {weapon.ItemName}";
+        this.ammoStatsText.text = $"Ammo: {weapon.currentAmmoCount}/{weapon.MaxAmmo} {(weapon.chamber != null ? weapon.chamber.bulletID : weapon.AllowedAmmoType)}";
         this.currentWeapon = weapon;
 
         this.UpdateVisualSlots(weapon);
+    }
+
+    public void HideInfo()
+    {
+        this.panelContainer.SetActive(false);
     }
 
     private void UpdateVisualSlots(Weapon weapon)
@@ -68,6 +74,9 @@ public class WeaponInfoPanel : MonoBehaviour
     {
         foreach (Transform child in slotTransform)
         {
+            if (child.name.ToLower().Contains("text"))
+                continue;
+
             Destroy(child.gameObject);
         }
     }

@@ -265,6 +265,7 @@ public class Player : Entity
 
     private void CloseInv(InputAction.CallbackContext context)
     {
+        WeaponInfoPanel.Instance?.HideInfo();
         this.HandleInv(false, true);
     }
 

@@ -48,7 +48,7 @@ public class ItemInteractor : BaseBehaviour
         if (Physics.Raycast(ray, out RaycastHit hit, this.interactRange, this.interactableLayer))
         {
             //Debug.Log("Found item");
-            Interactable hitItem = hit.collider.GetComponent<Interactable>();
+            Interactable hitItem = hit.collider.GetComponentInParent<Interactable>();
             this.CurrentItem = hitItem;
         }
         else
