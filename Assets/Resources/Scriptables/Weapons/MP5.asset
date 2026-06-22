@@ -15,7 +15,7 @@ MonoBehaviour:
   ScriptableID: 15
   itemType: 1
   itemName: MP5
-  itemIcon: {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
+  itemIcon: {fileID: 21300000, guid: 26b3a316231967f4b97ef434fc7c921a, type: 3}
   itemPrefab: {fileID: 7167649385588900955, guid: 2cdc1c7114058954798b8d869b2a7b8e, type: 3}
   maxStackSize: 1
   sellable: 1

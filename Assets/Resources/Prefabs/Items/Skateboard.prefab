@@ -108,6 +108,7 @@ MonoBehaviour:
   prefabID: 3
   textHeightOffset: 1
   defaultInteractionSize: 2
+  OptionalCollider: {fileID: 0}
   ToggleInteraction: 0
   Pickupable: 1
   _IsOnGround: 1

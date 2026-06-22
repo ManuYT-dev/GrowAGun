@@ -15,7 +15,7 @@ MonoBehaviour:
   ScriptableID: 17
   itemType: 1
   itemName: M4A4
-  itemIcon: {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
+  itemIcon: {fileID: 21300000, guid: 33a3580bcba519344bcc2232fd280342, type: 3}
   itemPrefab: {fileID: 5350955723367009329, guid: f18126030b40de5448991489208a79d5, type: 3}
   maxStackSize: 1
   sellable: 1
