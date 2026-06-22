@@ -187,8 +187,8 @@ MonoBehaviour:
     m_FadeDuration: 0.1
   m_SpriteState:
     m_HighlightedSprite: {fileID: 2109601529, guid: a7d2acd7a87b13b499747fddf5bf0916, type: 3}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 2109601529, guid: a7d2acd7a87b13b499747fddf5bf0916, type: 3}
+    m_SelectedSprite: {fileID: 2109601529, guid: a7d2acd7a87b13b499747fddf5bf0916, type: 3}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -319,8 +319,8 @@ MonoBehaviour:
     m_FadeDuration: 0.1
   m_SpriteState:
     m_HighlightedSprite: {fileID: 1159310105, guid: a7d2acd7a87b13b499747fddf5bf0916, type: 3}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 1159310105, guid: a7d2acd7a87b13b499747fddf5bf0916, type: 3}
+    m_SelectedSprite: {fileID: 1159310105, guid: a7d2acd7a87b13b499747fddf5bf0916, type: 3}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -451,8 +451,8 @@ MonoBehaviour:
     m_FadeDuration: 0.1
   m_SpriteState:
     m_HighlightedSprite: {fileID: 1613440007, guid: a7d2acd7a87b13b499747fddf5bf0916, type: 3}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 1613440007, guid: a7d2acd7a87b13b499747fddf5bf0916, type: 3}
+    m_SelectedSprite: {fileID: 1613440007, guid: a7d2acd7a87b13b499747fddf5bf0916, type: 3}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -647,8 +647,8 @@ MonoBehaviour:
     m_FadeDuration: 0.1
   m_SpriteState:
     m_HighlightedSprite: {fileID: 21300000, guid: 52e96c20739ab1947ad92fc8fbe2ef0c, type: 3}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 21300000, guid: 52e96c20739ab1947ad92fc8fbe2ef0c, type: 3}
+    m_SelectedSprite: {fileID: 21300000, guid: 52e96c20739ab1947ad92fc8fbe2ef0c, type: 3}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal

@@ -8,8 +8,8 @@ public class GlobalVariablesSerialize
 
     public GlobalVariablesSerialize()
     {
-        this.CurrentSpeed = GlobalVariables.Instance.CurrentSpeed;
-        this.SkateboardUsed = GlobalVariables.Instance.SkateboardUsed;
+        //this.CurrentSpeed = GlobalVariables.Instance.CurrentSpeed;
+        //this.SkateboardUsed = GlobalVariables.Instance.SkateboardUsed;
     }
 
     public void UpdateValues()

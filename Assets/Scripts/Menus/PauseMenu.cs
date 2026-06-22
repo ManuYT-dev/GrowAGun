@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 
 public class PauseMenu: BaseBehaviour
@@ -22,6 +23,10 @@ public class PauseMenu: BaseBehaviour
 
     public void Save()
     {
+        //ChatGPT Prompt: nein schau es bleibt jetzt rot wenn ich es einmal clicke bis ich nichts anderes erklären
+        //Start
+        EventSystem.current.SetSelectedGameObject(null);
+        //Ende
         Serializer.Save();
         Debug.Log("[i] Saving");
     }
