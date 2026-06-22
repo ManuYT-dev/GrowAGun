@@ -16,7 +16,7 @@ MonoBehaviour:
   MaxDistance: 1000
   Speed: 100
   ShootSound: {fileID: 11400000, guid: eef041ac4a64a8f43b90c8eec98e4949, type: 2}
-  HitSound: {fileID: 0}
+  HitSound: {fileID: 11400000, guid: 95b9351147af7514580392d8f881b256, type: 2}
   bulletID: 3
   bulletType: 2
   bulletPrefab: {fileID: 1086664671600574, guid: 55b21e55c1586cf49a53656ed86f92cb, type: 3}

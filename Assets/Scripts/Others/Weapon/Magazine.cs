@@ -71,6 +71,21 @@ public class Magazine: Attachment
         this.AmmoLeft = magazineScriptable.startingAmmo;
         this.ReloadTimeMultiplier = magazineScriptable.reloadTimeMultiplier;
         this.AllowedBulletType = magazineScriptable.allowedBulletType;
+
+        if (this.AmmoLeft > 0 && this.CurrentBullet == null)
+        {
+            BulletScriptable[] allowedBullets = IDToBullet.GetBulletsByType(this.AllowedBulletType);
+
+            if (allowedBullets != null && allowedBullets.Length > 0)
+            {
+                this.CurrentBullet = allowedBullets[0];
+            }
+            else
+            {
+                Debug.LogWarning($"[w] Magazine spawned with ammo, but no bullets found for AllowedBulletType: {this.AllowedBulletType}");
+            }
+        }
+
         Debug.Log("[i] New item created");
     }
 #endregion

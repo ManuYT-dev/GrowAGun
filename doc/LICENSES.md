@@ -24,6 +24,10 @@
 * Low Poly Guns
 * Low Poly Optic Pack 1
 
+**CC Attribution**
+* [Low-Poly AR-15 magazines](https://sketchfab.com/3d-models/low-poly-ar-15-magazines-72b06590aa4b4b6ab324dc7e0c11b884)
+  * notcplkerry
+
 ## Textures & Materials
 
 **Standard Unity Asset Store EULA:**
@@ -43,6 +47,9 @@
 * **[Snake's Second Authentic Gun Sounds Pack](https://f8studios.itch.io/snakes-second-authentic-gun-sounds-pack)**
   * Creator: Snake
 
+**CC Attribution:**
+* [Hitmarker Sound Effect](https://freesound.org/people/aruscio28/sounds/322640/)
+  * aruscio28
 ## User Interface (UI)
 
 * **[Menu UI Buttons](https://nectanebo.itch.io/menu-buttons)**

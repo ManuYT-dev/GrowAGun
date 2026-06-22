@@ -17,7 +17,7 @@ public class GlobalVariablesSerialize
         this.AmmoReserves = GlobalVariables.Instance.AmmoReserves;
         this.SelectedAmmoIndices = GlobalVariables.Instance.SelectedAmmoIndices;
     }
-
+    
     public void UpdateValues()
     {
         GlobalVariables.Instance.Load(this);
