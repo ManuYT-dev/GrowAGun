@@ -114,7 +114,7 @@ public class SeedClass: Item
 
     public void GiveToPot(InputAction.CallbackContext callbackContext)
     {
-        bool isEmpty = this.ItemInventory.RemoveItemFromSlot(true, this.ItemInventory.currentIDX, false, false);
+        bool isEmpty = this.ItemInventory.RemoveItemFromSlot(true, this.ItemInventory.currentIDX, false);
 
         SeedClass plantedSeed = null;
         WorldItem plantedWorldItem = null;

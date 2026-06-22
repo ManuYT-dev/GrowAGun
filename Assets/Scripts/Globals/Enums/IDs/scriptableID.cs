@@ -33,10 +33,13 @@ public enum scriptableID
     AWP_Gun,
     
     [Header("Attachments")]
-    Silencer,
+    MuzzleBoost,
     Optic_A,
     Optic_B,
     Optic_C,
     PistolMag,
+    MP5Mag,
     RifleMag,
+    DeagleMag,
+    DrumMag,
 }

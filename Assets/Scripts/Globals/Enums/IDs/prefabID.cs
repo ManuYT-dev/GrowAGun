@@ -33,8 +33,12 @@ public enum PrefabID
     M4A4_Gun,
     AWP_Gun,
 
-    Magazine,
-    Silencer,
-    
+    RifleMagazine,
+    PistolMagazine,
+    DeagleMagazine,
+    MP5Magazine,
+    DrumMag,
+
+    MuzzleBoost,
     Ground_Seed
 }

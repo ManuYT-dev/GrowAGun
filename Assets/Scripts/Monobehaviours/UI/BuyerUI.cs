@@ -70,12 +70,12 @@ public class BuyerUI : MonoBehaviour
             if (item != null && everything)
             {
                 this.inventoryPlayer.AddItem(item);
-                this.inventoryBuyer.RemoveItemFromSlot(false, idx, false, true);
+                this.inventoryBuyer.RemoveItemFromSlot(false, idx, false);
             }
             else if (item != null && !IDToScriptable.GetObject(item.ScriptableID).sellable)
             {
                 this.inventoryPlayer.AddItem(item);
-                this.inventoryBuyer.RemoveItemFromSlot(false, idx, false, true);
+                this.inventoryBuyer.RemoveItemFromSlot(false, idx, false);
             }
 
             idx++;
@@ -96,7 +96,7 @@ public class BuyerUI : MonoBehaviour
         {
             if (item != null)
             {
-                inventory.RemoveItemFromSlot(false, idx, true, true);
+                inventory.RemoveItemFromSlot(false, idx, true);
             }
 
             idx++;

@@ -1,2 +1,16 @@
 fileFormatVersion: 2
 guid: 1e0c1122cfae1324697d14cf967b92e3
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - itemIcon: {instanceID: 0}
+  - itemPrefab: {instanceID: 0}
+  - Flash: {fileID: 2716833788867710846, guid: 421e0f7ba7d0f9245b3e115e6cc3a82c, type: 3}
+  - reloadSound: {instanceID: 0}
+  - emptyMagazineReload: {fileID: 11400000, guid: 6b7bf435a95997743a8fe89816859218, type: 2}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

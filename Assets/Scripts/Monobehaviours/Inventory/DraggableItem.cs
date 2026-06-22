@@ -38,6 +38,7 @@ public class DraggableItem : BaseBehaviour, IBeginDragHandler, IDragHandler, IEn
     {
         Debug.Log("[i] Stoped draging inventory item");
         this.transform.SetParent(this.parentAfterDrag);
+        this.transform.localPosition = Vector3.zero;
         this.image.raycastTarget = true;
     }
 
@@ -53,7 +54,7 @@ public class DraggableItem : BaseBehaviour, IBeginDragHandler, IDragHandler, IEn
             if (this.itemReference.ItemInventory != null && currentSlot != null && currentSlot.isHotbar)
                 this.itemReference.ItemInventory.currentIDX =  currentSlot.slotIndex;
 
-            if (this.itemReference is Weapon weaponData)
+            if (this.itemReference is Weapon weaponData && GlobalVariables.Instance != null && GlobalVariables.Instance.InUI)
             {
                 Debug.Log("[i] Clicked on a weapon!");
                 WeaponInfoPanel.Instance.DisplayInfo(weaponData);

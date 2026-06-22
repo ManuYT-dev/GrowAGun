@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86639048404216f4e92f6ca96385e254, type: 3}
+  m_Name: DrumMagAR
+  m_EditorClassIdentifier: Assembly-CSharp::MagazineScriptable
+  ScriptableID: 27
+  itemType: 7
+  itemName: Drum Magazine
+  itemIcon: {fileID: 21300000, guid: 138c18b2e0d70a9448599e439a6f9ea7, type: 3}
+  itemPrefab: {fileID: 2638247824122660796, guid: d2e9130dcd1d2b9479101f002f086561, type: 3}
+  maxStackSize: 1
+  sellable: 0
+  Price: 0
+  isStackable: 0
+  canBeDropped: 1
+  Type: 2
+  shootIntervalMultiplier: 1
+  damageMultiplier: 1
+  aimDistanceZ: 0.5
+  scopeFOV: -1
+  MaxAmmo: 50
+  startingAmmo: 50
+  reloadTimeMultiplier: 1.5
+  allowedBulletType: 1

@@ -7,6 +7,7 @@ public enum Enum_PlayerPrefs
 {
     # region PlayerSettings
     PlayerFOV,
+    ScopeSensitivity,
     MouseSensitivity,
     UserKeybinds,
     ResolutionIndex,

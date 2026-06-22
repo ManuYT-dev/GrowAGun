@@ -10,6 +10,8 @@ public class UIWeaponManager : MonoBehaviour
 
     public void UpdateTextDesigns(Weapon activeWeapon)
     {
+        this.SetUIVisibility(true);
+
         if (this.TextGunName != null)
             this.TextGunName.text = activeWeapon.ItemName;
 
@@ -35,6 +37,9 @@ public class UIWeaponManager : MonoBehaviour
 
     public void SetUIVisibility(bool showUI)
     {
+        if (this.gameObject == null)
+            return;
+
         this.gameObject.SetActive(showUI);
     }
 }

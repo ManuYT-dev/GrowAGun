@@ -81,17 +81,24 @@ public class CharacterControlMovement : BaseBehaviour
         this.CharacterController.Move(move*Time.deltaTime);
     }
 
-    public void Lookaround(Vector2 lookInput)
+    public void LookAround(Vector2 lookInput)
     {
         if (!GlobalVariables.Instance.SkateboardUsed && !GlobalVariables.Instance.InUI)
         {
-            float mouseX = lookInput.x * GlobalVariables.Instance.DPI * Time.deltaTime;
-            float mouseY = lookInput.y * GlobalVariables.Instance.DPI * Time.deltaTime;
+            float currentDPI = GlobalVariables.Instance.BaseDPI / 100f;
+
+            if (GlobalVariables.Instance != null && GlobalVariables.Instance.scoopingGun)
+            {
+                currentDPI *= (GlobalVariables.Instance.ScopeDPI / 100);
+            }
+
+            float mouseX = lookInput.x * currentDPI;
+            float mouseY = lookInput.y * currentDPI;
 
             this.xRotation -= mouseY;
-            this.xRotation = Mathf.Clamp(xRotation, -80f, 80f);
-            GlobalVariables.Instance.CurrentCamera.transform.localRotation = Quaternion.Euler(this.xRotation, 0f, 0f);
+            this.xRotation = Mathf.Clamp(this.xRotation, -80f, 80f);
 
+            GlobalVariables.Instance.CurrentCamera.transform.localRotation = Quaternion.Euler(this.xRotation, 0f, 0f);
             this.CharacterController.transform.Rotate(0f, mouseX, 0f);
         }
         else
@@ -114,7 +121,7 @@ public class CharacterControlMovement : BaseBehaviour
 
         Debug.Log("[i] Initiating Inputs");
     }
-    private void Look(InputAction.CallbackContext context) => this.Lookaround(context.ReadValue<Vector2>());
+    private void Look(InputAction.CallbackContext context) => this.LookAround(context.ReadValue<Vector2>());
     private void Movement(InputAction.CallbackContext context) => this.moveInput = context.ReadValue<Vector2>();
     private void Jump(InputAction.CallbackContext _)
     {

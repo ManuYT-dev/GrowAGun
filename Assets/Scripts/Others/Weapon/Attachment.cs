@@ -8,11 +8,12 @@ public class Attachment: Item
     [JsonIgnore] public bool IsEquiped = false;
     [JsonIgnore] public AttachmentScriptable attachmentScriptable;
 
-    [JsonIgnore] public AttachmentType attachmentType => attachmentScriptable.Type;
-    [JsonIgnore] public float shootIntervalMultiplier => attachmentScriptable.shootIntervalMultiplier;
-    [JsonIgnore] public float damageMultiplier => attachmentScriptable.damageMultiplier;
-    [JsonIgnore] public float aimDistanceZ => attachmentScriptable.aimDistanceZ;
-    [JsonIgnore] private Camera sightCamera;
+    [JsonIgnore] public AttachmentType attachmentType => this.attachmentScriptable.Type;
+    [JsonIgnore] public float shootIntervalMultiplier => this.attachmentScriptable.shootIntervalMultiplier;
+    [JsonIgnore] public float damageMultiplier => this.attachmentScriptable.damageMultiplier;
+    [JsonIgnore] public float aimDistanceZ => this.attachmentScriptable.aimDistanceZ;
+    [JsonIgnore] public float scopeFOV => this.attachmentScriptable.scopeFOV;
+    [JsonIgnore] private SightBehavior sightBehaviour;
 
     public Attachment()
     {
@@ -35,15 +36,15 @@ public class Attachment: Item
 
         if (this.worldItem != null && this.worldItem.transform != null)
         {
-            this.sightCamera = this.worldItem.transform.GetComponentInChildren<Camera>();
+            this.sightBehaviour = this.worldItem.transform.GetComponentInChildren<SightBehavior>();
         }
     }
 
     public void SetActiveCamera(bool active)
     {
-        if (this.sightCamera != null)
+        if (this.sightBehaviour != null)
         {
-            this.sightCamera.enabled = active;
+            this.sightBehaviour.ToggleScope(active);
         }
     }
 

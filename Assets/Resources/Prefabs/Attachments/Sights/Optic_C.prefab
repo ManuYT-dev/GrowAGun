@@ -288,8 +288,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a23810bf17ff22c42a2e68a6be2f5841, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SightBehavior
-  scopeCamera: {fileID: 3749849215290633875}
   glassRenderer: {fileID: 8018258588403211913}
+  scopeCamera: {fileID: 3749849215290633875}
+  inactiveMaterial: {fileID: 2100000, guid: 1a019dc6a6216ff47a7d8286dcd0486f, type: 2}
+  activeMaterial: {fileID: 2100000, guid: 3dd0d31aece4a1746834e3dfa724acb9, type: 2}
 --- !u!114 &1015104153534065070
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -305,13 +307,13 @@ MonoBehaviour:
   prefabID: 0
   textHeightOffset: 1
   defaultInteractionSize: 2
+  OptionalCollider: {fileID: 4055882519424636330}
   ToggleInteraction: 0
   Pickupable: 1
   _IsOnGround: 1
   _scriptableID: 22
   _itemData:
     rid: -2
-  itemOwner: {fileID: 0}
   references:
     version: 2
     RefIds:
@@ -439,7 +441,7 @@ Camera:
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 57335
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0

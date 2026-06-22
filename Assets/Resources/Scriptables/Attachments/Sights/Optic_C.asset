@@ -18,6 +18,7 @@ MonoBehaviour:
   itemIcon: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
   itemPrefab: {fileID: 3632593669459366095, guid: 1c0c590e70809e4439912d4416506e26, type: 3}
   maxStackSize: 1
+  sellable: 0
   Price: 0
   isStackable: 0
   canBeDropped: 1
@@ -25,3 +26,4 @@ MonoBehaviour:
   shootIntervalMultiplier: 1
   damageMultiplier: 1
   aimDistanceZ: 0.6
+  scopeFOV: 40
