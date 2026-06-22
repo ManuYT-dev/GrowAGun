@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 using System.Collections;
 using UnityEngine.EventSystems;
 using Newtonsoft.Json;
+using System.Xml.Serialization;
 
 public class Player : Entity
 {
@@ -441,6 +442,10 @@ public class Player : Entity
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }
+    }
+    public void UpdateHP(float ammount)
+    {
+        this.Health = ammount;
     }
     #endregion
 }
