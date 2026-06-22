@@ -76,7 +76,7 @@ MonoBehaviour:
   prefabID: 27
   textHeightOffset: 1
   defaultInteractionSize: 2
-  OptionalCollider: {fileID: 3939084554816951380}
+  OptionalCollider: {fileID: 5007707778145410390}
   ToggleInteraction: 0
   Pickupable: 1
   _IsOnGround: 1
@@ -99,7 +99,7 @@ GameObject:
   - component: {fileID: 2927733680562622441}
   - component: {fileID: 6839011309067969379}
   - component: {fileID: 2941131021997503328}
-  - component: {fileID: 3939084554816951380}
+  - component: {fileID: 5007707778145410390}
   m_Layer: 0
   m_Name: magazine_STANAG_30rnd
   m_TagString: Untagged
@@ -181,8 +181,8 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &3939084554816951380
-MeshCollider:
+--- !u!65 &5007707778145410390
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -199,10 +199,9 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -3593690461533176866, guid: 133faf09f5083ff498166ef47a9a5598, type: 3}
+  serializedVersion: 3
+  m_Size: {x: 0.024679393, y: 0.08113182, z: 0.17411907}
+  m_Center: {x: 0.0005814438, y: 0.011831079, z: -0.030126212}
 --- !u!1 &8831848079224264706
 GameObject:
   m_ObjectHideFlags: 0

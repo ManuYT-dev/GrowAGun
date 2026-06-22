@@ -118,7 +118,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0.02}
-  m_LocalScale: {x: 0.001, y: 0.001, z: 0.001}
+  m_LocalScale: {x: 0.001, y: 0.001, z: 0.01}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2041448808448896270}
@@ -194,7 +194,7 @@ GameObject:
   - component: {fileID: 9172958850248520374}
   - component: {fileID: 1015104153534065070}
   - component: {fileID: 7983187395574253480}
-  - component: {fileID: 4055882519424636330}
+  - component: {fileID: 363913809506406439}
   m_Layer: 2
   m_Name: Optic_C
   m_TagString: Untagged
@@ -307,7 +307,7 @@ MonoBehaviour:
   prefabID: 0
   textHeightOffset: 1
   defaultInteractionSize: 2
-  OptionalCollider: {fileID: 4055882519424636330}
+  OptionalCollider: {fileID: 363913809506406439}
   ToggleInteraction: 0
   Pickupable: 1
   _IsOnGround: 1
@@ -346,8 +346,8 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!64 &4055882519424636330
-MeshCollider:
+--- !u!65 &363913809506406439
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -364,10 +364,9 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 8569351586093713087, guid: fcd1f4eb6b617d84d9900ee02492bdff, type: 3}
+  serializedVersion: 3
+  m_Size: {x: 0.0644548, y: 0.10174898, z: 0.20197913}
+  m_Center: {x: -0.0000000037252903, y: 0.047124695, z: -0.005308468}
 --- !u!1 &9176271869229053763
 GameObject:
   m_ObjectHideFlags: 0
@@ -435,7 +434,7 @@ Camera:
     height: 1
   near clip plane: 0.01
   far clip plane: 1000
-  field of view: 40
+  field of view: 30
   orthographic: 0
   orthographic size: 5
   m_Depth: 0

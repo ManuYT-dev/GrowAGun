@@ -62,7 +62,7 @@ public class Weapon : Item
     [JsonIgnore] public float scopeFOV => this.EquipedAttachments.ContainsKey(AttachmentType.Sight) ? this.EquipedAttachments[AttachmentType.Sight].scopeFOV : this.weaponScriptable.defaultIronSightFOV;
     [JsonIgnore] public bool fullAuto => this.weaponScriptable.fullAuto;
     [JsonIgnore] public bool ReadyToShot => this.lastShoot + this.effectiveShootInterval <= Time.time;
-    [JsonIgnore] public bool HeldByPlayer => this.worldItem != null ? this.worldItem.ItemOwner is Player : false;
+    [JsonIgnore] public bool HeldByPlayer => this.worldItem != null && this.worldItem.ItemOwner is Player player && player.CurrentItem?.ItemData == this;
     [JsonIgnore] public int MaxAmmo => (this.magazine?.MaxAmmo ?? 0) + 1; // +1 for the chamber
     [JsonIgnore] public bool isAiming { get; private set; }
     [JsonIgnore] public BulletType AllowedAmmoType => this.weaponScriptable.bulletType;
@@ -372,6 +372,13 @@ public class Weapon : Item
                 break;
         }
 
+        if (this.HeldByPlayer && this.worldItem != null && this.worldItem.gameObject != null)
+        {
+            int currentWeaponLayer = this.worldItem.gameObject.layer;
+            Entity.SetLayerRecursively(this.worldItem.gameObject, currentWeaponLayer);
+        }
+
+
         if (attachment.worldItem.TryGetComponent(out Rigidbody rb)){
             rb.useGravity = false;
 
@@ -400,7 +407,7 @@ public class Weapon : Item
                 break;
 
             case AttachmentType.Sight:
-                this.FindAndCacheScopeGlass();
+                this.cachedScopeGlass = null;
                 break;
         }
 

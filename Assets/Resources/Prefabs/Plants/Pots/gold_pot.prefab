@@ -12,8 +12,8 @@ GameObject:
   - component: {fileID: 2573041093127484043}
   - component: {fileID: 4013376952232365523}
   - component: {fileID: -3978147854559846394}
-  - component: {fileID: 5511918483443453644}
   - component: {fileID: 3296984119485129973}
+  - component: {fileID: 2236741550426702641}
   m_Layer: 14
   m_Name: gold_pot
   m_TagString: Pot
@@ -109,6 +109,7 @@ MonoBehaviour:
   prefabID: 4
   textHeightOffset: 1
   defaultInteractionSize: 0.1
+  OptionalCollider: {fileID: 2236741550426702641}
   ToggleInteraction: 0
   Pickupable: 1
   _IsOnGround: 1
@@ -120,28 +121,6 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
---- !u!64 &5511918483443453644
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7890671280084478899}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -4530102470037191035, guid: d9ce33715b97a564287e7c44e60b2704, type: 3}
 --- !u!54 &3296984119485129973
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -169,3 +148,24 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 3
+--- !u!65 &2236741550426702641
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7890671280084478899}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.023599999, y: 0.0166, z: 0.023599999}
+  m_Center: {x: 0, y: 0.0083, z: 0}

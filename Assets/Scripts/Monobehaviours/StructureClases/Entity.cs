@@ -62,14 +62,7 @@ public class Entity : BaseBehaviour
        {
             this.CurrentItem.Equip(this.Hand);
             int layerIndex = (int)Mathf.Log(this.heldItemLayer.value, 2); // Layer will goofy 32 Bit value und heldItemLayer ist 2^x also log2(x) = layer
-
-            if (layerIndex < 0 || 31 < layerIndex)
-            {
-                Debug.LogWarning("[e] The layer for the camera is in a wrong format");
-                return;
-            }
-
-            this.SetLayerRecursively(this.CurrentItem.gameObject, layerIndex);
+            Entity.SetLayerRecursively(this.CurrentItem.gameObject, layerIndex);
        }
 
         Debug.Log("[i] Holding item");
@@ -84,14 +77,7 @@ public class Entity : BaseBehaviour
             if (this is Player)
             {
                 int layerIndex = (int)Mathf.Log(this.interactableLayer.value, 2);
-
-                if (layerIndex < 0 || 31 < layerIndex)
-                {
-                    Debug.LogWarning("[e] The layer for the camera is in a wrong format");
-                    return;
-                }
-
-                this.SetLayerRecursively(this.CurrentItem.gameObject, layerIndex);
+                Entity.SetLayerRecursively(this.CurrentItem.gameObject, layerIndex);
             }
 
             this.CurrentItem = null;
@@ -106,14 +92,7 @@ public class Entity : BaseBehaviour
             if (this is Player)
             {
                 int layerIndex = (int)Mathf.Log(this.interactableLayer.value, 2);
-
-                if (layerIndex < 0 || 31 < layerIndex)
-                {
-                    Debug.LogWarning("[e] The layer for the camera is in a wrong format");
-                    return;
-                }
-
-                this.SetLayerRecursively(this.CurrentItem.gameObject, layerIndex);
+                Entity.SetLayerRecursively(this.CurrentItem.gameObject, layerIndex);
             }
             this.CurrentItem.Drop();
             this.CurrentItem = null;
@@ -123,10 +102,21 @@ public class Entity : BaseBehaviour
     #endregion
 
     #region Helper Functions
-    private void SetLayerRecursively(GameObject obj, LayerMask newLayer)
+    public static void SetLayerRecursively(GameObject obj, LayerMask newLayer)
     {
         if (obj == null)
             return;
+
+        if (newLayer < 0 || 31 < newLayer)
+        {
+            Debug.LogWarning("[e] The layer to set recursive is in a wrong format");
+            return;
+        }
+
+        if (obj.name.ToLower() == "ReticleQuad".ToLower())
+        {
+            return;
+        }
 
         obj.layer = newLayer;
 
@@ -134,7 +124,7 @@ public class Entity : BaseBehaviour
         {
             if (child != null)
             {
-                this.SetLayerRecursively(child.gameObject, newLayer);
+                Entity.SetLayerRecursively(child.gameObject, newLayer);
             }
         }
     }

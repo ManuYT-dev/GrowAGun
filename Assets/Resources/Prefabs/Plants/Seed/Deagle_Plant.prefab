@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1188726341694026315}
   - component: {fileID: 8246861252626459562}
   - component: {fileID: 4254962285604239098}
+  - component: {fileID: 3608281964411335595}
   m_Layer: 0
   m_Name: Deagle_Plant
   m_TagString: Untagged
@@ -51,6 +52,7 @@ MonoBehaviour:
   prefabID: 13
   textHeightOffset: 1
   defaultInteractionSize: 2
+  OptionalCollider: {fileID: 3608281964411335595}
   ToggleInteraction: 0
   Pickupable: 1
   _IsOnGround: 1
@@ -89,6 +91,27 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!65 &3608281964411335595
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6071887171081903404}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.15, y: 0.1, z: 0.2}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &5445139247237704574
 PrefabInstance:
   m_ObjectHideFlags: 0

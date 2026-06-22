@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 692069438238737026}
   - component: {fileID: 3801031694383724436}
   - component: {fileID: 3437128077376023904}
-  - component: {fileID: 1575311392498317906}
+  - component: {fileID: 4325116548189013237}
   m_Layer: 0
   m_Name: muzzle_boost_lowpoly_fixed
   m_TagString: Untagged
@@ -94,8 +94,8 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &1575311392498317906
-MeshCollider:
+--- !u!65 &4325116548189013237
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -112,10 +112,9 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 5403437511261062950, guid: 8db0aa45cba2ce44295e7c57ac9b9f82, type: 3}
+  serializedVersion: 3
+  m_Size: {x: 0.28260005, y: 0.1216, z: 0.10630002}
+  m_Center: {x: 0, y: 0.002799997, z: 0.00090000243}
 --- !u!1 &7623519289328674235
 GameObject:
   m_ObjectHideFlags: 0
@@ -192,7 +191,7 @@ MonoBehaviour:
   prefabID: 29
   textHeightOffset: 1
   defaultInteractionSize: 2
-  OptionalCollider: {fileID: 1575311392498317906}
+  OptionalCollider: {fileID: 4325116548189013237}
   ToggleInteraction: 0
   Pickupable: 1
   _IsOnGround: 1
