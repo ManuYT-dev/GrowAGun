@@ -363,14 +363,16 @@ public class Weapon : Item
 
             case AttachmentType.Magazine:
                 this.magazine = attachment.worldItem.ItemData is Magazine mag ? mag : null;
-                attachment.worldItem.transform.SetParent(this.worldItem.transform);
 
+                attachment.worldItem.transform.SetParent(this.worldItem.transform);
                 shouldBeVisible = false;
 
                 if (this.HeldByPlayer)
                     UIManager.Instance.UIweaponManager.UpdateTextDesigns(this);
                 break;
         }
+
+        attachment.worldItem.transform.localScale = Vector3.one; // Hardcoded because all attachments have default (1, 1, 1) scale
 
         if (this.HeldByPlayer && this.worldItem != null && this.worldItem.gameObject != null)
         {
@@ -416,8 +418,8 @@ public class Weapon : Item
             this.EquipedAttachments.Remove(type);
 
             attachment.worldItem.transform.SetParent(null);
+            attachment.worldItem.transform.localScale = Vector3.one;
             attachment.IsEquiped = false;
-
             attachment.worldItem.gameObject.SetActive(true);
 
             if (attachment.worldItem.TryGetComponent(out Rigidbody rb))
