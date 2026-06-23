@@ -15,7 +15,7 @@ MonoBehaviour:
   ScriptableID: 12
   itemType: 6
   itemName: SeedAWP
-  itemIcon: {fileID: 21300000, guid: cdbde3a198e76e841995732ae74ef8e6, type: 3}
+  itemIcon: {fileID: 21300000, guid: c7d3d8bdefc145142a036e9aa922d58e, type: 3}
   itemPrefab: {fileID: 6667811166865949221, guid: bdb4cdfa76cf1644391564fb3eadd996, type: 3}
   maxStackSize: 64
   sellable: 0

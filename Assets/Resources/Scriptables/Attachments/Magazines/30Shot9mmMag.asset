@@ -15,7 +15,7 @@ MonoBehaviour:
   ScriptableID: 24
   itemType: 7
   itemName: 30 Shot 9mm
-  itemIcon: {fileID: 21300000, guid: 138c18b2e0d70a9448599e439a6f9ea7, type: 3}
+  itemIcon: {fileID: 21300000, guid: 5a79ba4450eae204784996f391ada470, type: 3}
   itemPrefab: {fileID: 3278771982057142653, guid: 2a0a7757cf162cc469462ef923032245, type: 3}
   maxStackSize: 1
   sellable: 0

@@ -15,7 +15,7 @@ MonoBehaviour:
   ScriptableID: 9
   itemType: 6
   itemName: SeedMP5
-  itemIcon: {fileID: 21300000, guid: cdbde3a198e76e841995732ae74ef8e6, type: 3}
+  itemIcon: {fileID: 21300000, guid: d6b488e564f7bde40821c7dccf074fa9, type: 3}
   itemPrefab: {fileID: 8119622027584600479, guid: cc0668cef0229074cac3ba7196877206, type: 3}
   maxStackSize: 64
   sellable: 0

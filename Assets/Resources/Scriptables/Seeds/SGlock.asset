@@ -15,7 +15,7 @@ MonoBehaviour:
   ScriptableID: 7
   itemType: 6
   itemName: SeedGLOCK
-  itemIcon: {fileID: 21300000, guid: cdbde3a198e76e841995732ae74ef8e6, type: 3}
+  itemIcon: {fileID: 21300000, guid: 1a2352577d406a64ba87c6c6c26a23a6, type: 3}
   itemPrefab: {fileID: 8047424069071419286, guid: 3ee7a9d2cc01eb94eabfe92262b718fa, type: 3}
   maxStackSize: 64
   sellable: 0
