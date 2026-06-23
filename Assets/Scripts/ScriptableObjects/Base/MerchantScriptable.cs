@@ -22,7 +22,7 @@ public class MerchantScriptable : ScriptableObject
     }
 
     public Vector3 currentPosition { get; private set; }
-    [SerializeField] private bool stationary;
+    public bool stationary;
     [SerializeField] private List<Vector3> positions = new();
     public float staytimer;
     public bool ASPLock;

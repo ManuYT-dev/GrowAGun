@@ -19,9 +19,9 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 9a5a090ec0bc7c148976268094e2375c, type: 2}
   - Section:
     - {fileID: 11400000, guid: 33bb47f0a43f04c48babbcd99a9eeca5, type: 2}
-  - Section: []
   _xpRequirements: 000000000000000000000000
   stationary: 1
   positions:
   - {x: -42.27, y: 11.271, z: 1353.71}
   staytimer: 100000000
+  ASPLock: 0

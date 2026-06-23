@@ -260,8 +260,11 @@ public class Player : Entity
     #region Inputs
     private void OpenInv(InputAction.CallbackContext context)
     {
-        this.HandleInv(true, true);
-        AmmoSidebarManager.Instance?.RefreshAmmoSidebar();
+        if (!GlobalVariables.Instance.InPauseMenu)
+        {
+            this.HandleInv(true, true);
+            AmmoSidebarManager.Instance?.RefreshAmmoSidebar();
+        }        
     }
 
     private void CloseInv(InputAction.CallbackContext context)

@@ -62,6 +62,8 @@ public class GlobalVariables : BaseBehaviour
         }
     }
 
+    public bool InPauseMenu = false;
+
     public Dictionary<BulletType, AmmoStack[]> AmmoReserves;
     public Dictionary<BulletType, int> SelectedAmmoIndices { get; private set; }
     #endregion

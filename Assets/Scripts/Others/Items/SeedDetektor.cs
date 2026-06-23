@@ -57,6 +57,12 @@ public class SeedDetektor: Item
         this.worldItem.EventDrop += () => this.seedDetektorScriptable.SetUIVisibility(false);
     }
 
+    public override void Load(ItemScriptable baseData, WorldItem targetWorldItem = null)
+    {
+        base.Load(baseData, targetWorldItem);
+        this.Setup(baseData);
+    }
+
     protected override void OnUpdate()
     {
         base.OnUpdate();

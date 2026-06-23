@@ -44,7 +44,7 @@ public class MerchantClass : Interactable
     protected override void Update()
     {
         base.Update();
-        if (this.changePos)
+        if (!this.merchantScriptable.stationary)
         {
             GlobalVariables.Instance.gameManager.StartCoroutine(this.ChangePosition());
         }

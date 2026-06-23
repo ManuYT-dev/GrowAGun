@@ -5,14 +5,20 @@
 - [Name: GrowAGun](#name-growagun)
   - [Table of Contents](#table-of-contents)
   - [Introduction](#introduction)
+  - [Software Requirements](#software-requirements)
   - [Game Explanation](#game-explanation)
+  - [User Manual \& Controls](#user-manual--controls)
+  - [Architecture \& Functional Blocks](#architecture--functional-blocks)
+  - [Detailed Implementation Description](#detailed-implementation-description)
+  - [Problems \& Solutions During Development](#problems--solutions-during-development)
+  - [Testing Description (Quality Assurance)](#testing-description-quality-assurance)
   - [Gameplay Flow](#gameplay-flow)
   - [Ideas](#ideas)
     - [Must have:](#must-have)
     - [Nice to have:](#nice-to-have)
-  - [Task Distribution](#task-distribution)
+  - [Task Distribution:](#task-distribution)
   - [Project Tracking](#project-tracking)
-  - [Sketches](#sketches)
+  - [Sketches:](#sketches)
 
 <br>
 
@@ -146,11 +152,11 @@ When you start the game, you enter the Main Menu, where you can press Play, Sett
 
 The background story of why the player chooses this lifestyle is that they were kicked out of the HTL (Higher Technical Institute) because of alcohol.
 
-Upon clicking "New Game," the player spawns with a Seed Detector and receives a popup or an intro quest. The Seed Detector is used to locate low-tier seeds hidden throughout the environment. To plant them, the player must visit the Hardware Store to buy pots, navigate to their run-down free house in the forest, and place the pots using a dynamic layer-mask hologram preview.
+Upon clicking "New Game," the player spawns with a Seed Detector and receives a popup or an intro quest. The Seed Detector is used to locate low-tier seeds hidden throughout the two forests. To get higher tier seeds he needs to talk to the dealer, who spawns at 1 of 6 different locations and get a higher ASP stage. To plant them, the player must visit the Hardware Store to buy pots, navigate to their run-down free house in the forest, and place the pots using a dynamic layer-mask hologram preview.
 
-Once the seeds are planted, they grow until a weapon is ready to harvest. The player can equip the weapon (utilizing a universal TAB-key inventory system) or head to the Dockyard to sell their stock to the Buyer for money and ASP.
+Once the seeds are planted, they grow until a weapon spawns. The player can equip the weapon (utilizing a universal TAB-key inventory system) or head to the Seller at the jewelery store to sell their stock to the Buyer for money and ASP. If the player wants to buy a magazine or bullets he needs to go behind the gas station, where two sellers are waiting for him.
 
-Throughout this loop, the player must evade hostile police forces patrolling the map. If the player is killed, a death screen appears, and they will respawn at their designated bed. The player can save their game state—including their inventory, weapon attachments, and placed world objects—via the Pause Menu at any time.
+Throughout this loop, the player must evade hostile police forces patrolling the map. For crossing the map faster the player gets a skateboard at the start of the game. If the player gets hurt, he can buy heal at the hospital. If the player is killed, a death screen appears, and they will respawn at their designated bed. The player can save their game state—including their inventory, weapon attachments, and placed world objects—via the Pause Menu at any time.
 
 <div style="page-break-after: always;"></div>
 
