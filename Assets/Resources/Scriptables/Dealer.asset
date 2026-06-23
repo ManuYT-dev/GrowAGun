@@ -22,6 +22,7 @@ MonoBehaviour:
   - Section:
     - {fileID: 11400000, guid: 78a83354ead79b54281daf70fe672906, type: 2}
     - {fileID: 11400000, guid: e84ec1392f56cac4091866492f879fb6, type: 2}
+  _xpRequirements: 000000000100000002000000
   stationary: 0
   positions:
   - {x: -267.86, y: 10.95, z: 1316.33}

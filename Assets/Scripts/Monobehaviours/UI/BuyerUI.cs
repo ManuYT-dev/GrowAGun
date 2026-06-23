@@ -97,6 +97,7 @@ public class BuyerUI : MonoBehaviour
             if (item != null)
             {
                 inventory.RemoveItemFromSlot(false, idx, true);
+                this.player.ASP += 1;
             }
 
             idx++;
