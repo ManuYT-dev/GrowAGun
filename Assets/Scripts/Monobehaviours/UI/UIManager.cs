@@ -26,7 +26,7 @@ public class UIManager : MonoBehaviour
             Debug.LogError("[e] UiWeaponObjPrefab component wasn´t added to the UI");
         }
 
-        Instantiate(this.UIPlayerStatsPrefab, this.transform);
+        Instantiate(this.UIPlayerStatsPrefab, this.transform).transform.SetAsFirstSibling();
 
         Debug.Log("[i] UIMananger initialized");
     }

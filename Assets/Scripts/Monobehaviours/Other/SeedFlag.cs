@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class SeedFlag : Interactable
 {
@@ -22,6 +23,12 @@ public class SeedFlag : Interactable
         base.Start();
         if (!this.initialized)
             throw new System.Exception("SeedFlag wasn´t initialized");
+
+        string keyboardKey = InputHandler.Items.Interact.GetBindingDisplayString(
+        0,
+        "Keyboard&Mouse"
+        );
+        this.InteractionText = $"{keyboardKey} to pickup";
     }
 
     protected override void Interact(Entity interactingEntity)

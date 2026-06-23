@@ -19,7 +19,7 @@ MonoBehaviour:
   itemPrefab: {fileID: 3307797266405901272, guid: 7957937453d79c64f9dc9de96cca6448, type: 3}
   maxStackSize: 64
   sellable: 0
-  Price: 100
+  Price: 20
   isStackable: 1
   canBeDropped: 1
   mask:
