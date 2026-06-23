@@ -3,6 +3,9 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "BulletScriptable", menuName = "Weapon/BulletScriptable")]
 public class BulletScriptable : ScriptableObject
 {
+    public int GainPerBatch = 0;
+    public float Price = 0f; 
+
     public float Damage = 10f;
     public float MaxDistance = 1000f;
     public float Speed = 150f;
