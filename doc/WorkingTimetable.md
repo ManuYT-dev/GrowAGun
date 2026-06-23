@@ -242,5 +242,49 @@ Problems: The NPCs at first through errors because they weren't perfectly on the
 * **Peter:** Distributed physics and gravity systems globally to pots and all `WorldItems`, while fixing camera clipping bugs.
 
 ### June 12, 2026
-* **Manuel:** Built dynamic UI components that change color based on ammunition levels, and finalized the Weapon UI updating logic.
-* **Peter:** Armed the map's Hostile NPCs with MP5 weapons and successfully fixed their tracking logic so they could target the playe, but they still don't do any damage.
+- **Manuel:** Built dynamic UI components that change color based on ammunition levels, and finalized the Weapon UI updating logic. Added extensive documentation and map assets, including modifying the map floor and adding a small island. Finished the `EnemysToMap` feature, successfully getting enemies to function.
+- **Peter:** Armed the map's Hostile NPCs with MP5s and fixed their tracking logic so they could target the player (though they still don't do damage). Finished the Glock prefab for the cops and added assets for special ops. Started building UIs, created a PlayerPrefs Enum, created a UML diagram, and updated the timetable with ongoing problems.
+
+### June 13, 2026
+- **Manuel:** Completed the base functionality for the `VisualShoots` feature, making bullets visually exit the muzzle. Deleted recurring redundant files.
+
+### June 14, 2026
+- **Manuel:** Fully finished the `VisualShoots` feature and implemented initial scoping features.
+- **Peter:** Built out the Player Stats UI, including Health, Money, and an XP progress bar. Added a system for XP popups (e.g., using the skateboard grants 4 XP). Fixed UI scaling bugs and removed PlayerPrefs from getters and setters to prepare for future saving implementations.
+
+### June 15, 2026
+- **Manuel:** Implemented item stacking, though pots currently still need to be placed one at a time.
+- **Peter:** Merged the finished `UIPlayer` stats feature into the main branch.
+
+### June 16, 2026
+- **Manuel:** Enabled the placement of multiple world objects and fixed frontend UI scaling and interactions.
+- **Peter:** Re-added the hinge system to doors to prevent pivot issues from breaking them. Implemented Mouselock via GlobalVariables and improved NPC pathing, specifically splitting paths in the skyscraper area.
+
+### June 17, 2026
+- **Manuel:** Successfully implemented saving logic for the player and their inventory. Fixed a bug allowing pots to be properly placed without randomly disappearing. Merged features including `InventoryStacks` and `MouseLock_BetterNPCPaths`.
+
+### June 18, 2026
+- **Manuel:** Got inventory and weapon serialization functioning, meaning WorldItems and weapon data now save properly. Implemented mechanics to place pots, preparing for seed stage tracking.
+- **Peter:** Swapped the inventory button for a TAB keybind and created a universal item switch system that works across different inventories. Fixed bugs where skateboard slots could be switched while skating, made items unequip upon respawn, and froze time upon death. Resolved a bug where a seed's text incorrectly stayed active instead of the pot's.
+- **Problems:** Peter noted extreme frustration with Manuel hardcoding the ground seed to one specific position instead of writing a dynamic area spawn script, effectively rendering the feature useless without a rework.
+
+### June 19, 2026
+- **Manuel:** Made seed stages save and function, fixing a growth bug that skipped stages and an issue preventing pots from spawning in a loaded inventory. Replaced PlayerPrefs with standard serialization for player values (like cash) and added a flag prefab.
+- **Peter:** Commits to PC.
+
+### June 20, 2026
+- **Manuel:** Completed the `SaveSystem` rework. Fixed attachment saving (though a minor double-shoot reload bug remains). Resolved pot interaction bugs, including wrong parenting, pickup issues, and the player hitting themselves.
+- **Peter:** Created the Buyer NPC and associated UI, enabling weapons to be sold. Added debugging and fixed interaction bugs so closing the UI re-enables interaction. Cleaned up scripts by organizing them with regions.
+- **Problems:** A logic bug in the Buyer system deletes the buyer's money while still granting it to the player when selling items.
+
+### June 21, 2026
+- **Manuel:** Improved scopes by adding an FOV property and a scoping sensitivity toggle that correctly ignores `deltaTime`. Implemented a strict ammunition limit so the player no longer has infinite ammo. Integrated new, functioning weapons with improved audio design.
+- **Peter:** Finished Groundseeds, making them spawn dynamically on the ground, detect properly, and drop Glocks instead of AKs while preventing them from spawning inside trees or bushes. Built the UI and classes for Storage, making it placeable (though currently using the wrong hologram).
+
+### June 22, 2026
+- **Manuel:** Finalized functionality for new weapons and magazines. Fixed sprinting, adjusted skateboard speeds, and resolved GroundSeed bugs. Prevented item/attachment clipping through walls and optimized Weapon UI visibility to only show when equipped.
+- **Peter:** Made the Storage prefab fully functional (allowing items to be put in and taken out) and enabled opening chests. Storage correctly saves in the current session, though not yet in the main game save. Fixed healthbar visuals, adjusted item slot sizes, and fixed Pause Menu button redness. Added extensive sprites and mesh colliders, finished the `Medic` feature, and fixed the HardwareStore.
+
+### June 23, 2026
+- **Manuel:** Finished the `GeneralFixesAndReworks` branch. Fixed entities so they correctly spawn with functioning weapons, resolved the menu bullet bug, and cleared scope layering issues.
+- **Peter:** Finished the `Bullet Seller` feature. Added all remaining sprites, leaving only bug fixes to be done.
