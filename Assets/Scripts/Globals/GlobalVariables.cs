@@ -16,14 +16,16 @@ public class GlobalVariables : BaseBehaviour
     public GameManager? gameManager;
 
     [Header("Player")]
-    public float DefaultSpeedPlayer = 5f;
-    public float DefaultSpeedSkateboard = 7f;
+    public float DefaultSpeedPlayer = 8f;
+    public float DefaultSpeedSkateboard = 10f;
+    public float CurrentSpeed = 8f;
     public float JumpHeight = 1f;
     [HideInInspector] public List<SerializableVector3> SerializeSpawnpoints;
 
     [Header("Cameras")]
     public Camera TPCamera;
     public Camera FPCamera;
+    public Camera ItemCamera;
     public Camera ScopeCamera;
     public Camera CurrentCamera;
 
@@ -32,7 +34,6 @@ public class GlobalVariables : BaseBehaviour
     #endregion
 
     #region Serialize Variables
-    public float CurrentSpeed = 10f;
     public int CurrentSpawnIDX = 0;
 
     private bool skateboardUsed;
@@ -190,6 +191,11 @@ public class GlobalVariables : BaseBehaviour
             this.FPCamera = GameObject.FindGameObjectWithTag("FPC").GetComponent<Camera>();
         else
             Debug.LogWarning("[w] FPCamera could not be found");
+
+        if (this.FPCamera != null)
+        {
+            this.ItemCamera = this.FPCamera.transform.Find("ItemCamera").GetComponent<Camera>();
+        }
 
         this.SkateboardUsed = this.SkateboardUsed ? this.SkateboardUsed : false;
         this.FOV = PlayerPrefs.GetFloat(Enum_PlayerPrefs.PlayerFOV.ToString(), 90);

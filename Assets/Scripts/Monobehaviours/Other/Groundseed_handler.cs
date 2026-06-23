@@ -9,14 +9,14 @@ public class Groundseed_handler : MonoBehaviour
 
     public List<Spawnarea_Seed> SpawnAreas = new();
 
-    private void Start()
+    private void Awake()
     {
         if (Instance != null && Instance != this)        
             Destroy(this);
         else
             Instance = this;
         
-        Initialize();
+        this.Initialize();
     }
 
     public void Initialize()

@@ -6,8 +6,8 @@ using UnityEngine.InputSystem;
 public class Skateboard: Item
 {
     #region Variables
-    [SerializeField] private float defaultAcceleration = 6f;
-    [SerializeField] private float maxSpeed = 25f;
+    [SerializeField] private float defaultAcceleration = 3f;
+    [SerializeField] private float maxSpeed = 17f;
     private bool moving;
     private Entity player;
     private Vector2 vector2;
@@ -51,6 +51,7 @@ public class Skateboard: Item
     }
     #endregion
 
+    #region Overrides
     public override void Load(ItemScriptable baseData, WorldItem targetWorldItem = null)
     {
         base.Load(baseData, targetWorldItem);
@@ -72,12 +73,13 @@ public class Skateboard: Item
         InputHandler.Player.Move.canceled -= this.Moving;
         InputHandler.Items.Primary.performed -= this.LeftClick;
     }
+    #endregion
 
     public void UnEquip()
     {
         if (GlobalVariables.Instance.SkateboardUsed)
         {
-            this.worldItem.transform.Rotate(0f, -90f, 0f);
+            this.worldItem.transform.localRotation = Quaternion.identity;
             GlobalVariables.Instance.CurrentCamera = GlobalVariables.Instance.CurrentCamera;
             GlobalVariables.Instance.SkateboardUsed = false;
         }
@@ -86,23 +88,23 @@ public class Skateboard: Item
 
     private void Movement()
     {
-        if (moving)
+        if (this.moving)
         {
-            if (vector2.y > 0)
+            if (this.vector2.y > 0)
             {
                 GlobalVariables.Instance.CurrentSpeed += defaultAcceleration * Time.deltaTime;
             }
-            else if (vector2.y < 0)
+            else if (this.vector2.y < 0)
             {
                 GlobalVariables.Instance.CurrentSpeed -= defaultAcceleration * Time.deltaTime;
             }
-            else if (vector2.y == 0)
+            else if (this.vector2.y == 0)
             {
                 GlobalVariables.Instance.CurrentSpeed -= 2f * Time.deltaTime;
             }
             GlobalVariables.Instance.CurrentSpeed = Math.Clamp(GlobalVariables.Instance.CurrentSpeed, 0, this.maxSpeed);
         }
-        else if (vector2.y == 0)
+        else if (this.vector2.y == 0)
         {
             GlobalVariables.Instance.CurrentSpeed -= 2f * Time.deltaTime;
         }
@@ -122,21 +124,17 @@ public class Skateboard: Item
         GlobalVariables.Instance.SkateboardUsed = !GlobalVariables.Instance.SkateboardUsed;
         if (GlobalVariables.Instance.SkateboardUsed)
         {
-            if (this.player is Player player)
-            {
-                player.ASP += 4;
-            }
+            this.worldItem.Equip(this.foot);
+            this.worldItem.transform.localRotation = Quaternion.identity;
 
-            this.player.TakeDamage(4);
-            this.worldItem.Equip(foot);
-            this.worldItem.transform.Rotate(0f, 90f, 0f);
             GlobalVariables.Instance.CurrentSpeed = GlobalVariables.Instance.DefaultSpeedPlayer;
             Debug.Log("[i] Skateboard using");
         }
         else
         {
-            this.worldItem.transform.Rotate(0f, -90f, 0f);
-            this.worldItem.Equip(hand);
+            this.worldItem.transform.localRotation = Quaternion.identity;
+            this.worldItem.Equip(this.hand);
+
             GlobalVariables.Instance.CurrentSpeed = GlobalVariables.Instance.DefaultSpeedPlayer;
             Debug.Log("[i] Skateboard unusing");
         }
@@ -147,7 +145,7 @@ public class Skateboard: Item
         if (GlobalVariables.Instance.SkateboardUsed && callbackContext.performed && !GlobalVariables.Instance.InUI)
         {
             this.vector2 = callbackContext.ReadValue<Vector2>();
-            moving = true;
+            this.moving = true;
         }
 
         if (GlobalVariables.Instance.SkateboardUsed && callbackContext.canceled && !GlobalVariables.Instance.InUI)

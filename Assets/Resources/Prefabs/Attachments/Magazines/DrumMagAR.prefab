@@ -76,7 +76,7 @@ MonoBehaviour:
   prefabID: 28
   textHeightOffset: 1
   defaultInteractionSize: 2
-  OptionalCollider: {fileID: 3261605508466478919}
+  OptionalCollider: {fileID: 405797939663460452}
   ToggleInteraction: 0
   Pickupable: 1
   _IsOnGround: 1
@@ -99,7 +99,7 @@ GameObject:
   - component: {fileID: 3383920437063106176}
   - component: {fileID: 586356057404794268}
   - component: {fileID: 6892591728479269474}
-  - component: {fileID: 3261605508466478919}
+  - component: {fileID: 405797939663460452}
   m_Layer: 0
   m_Name: Magpul_PMAG_D60
   m_TagString: Untagged
@@ -180,8 +180,8 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &3261605508466478919
-MeshCollider:
+--- !u!65 &405797939663460452
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -198,7 +198,6 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -6730011027705998818, guid: 133faf09f5083ff498166ef47a9a5598, type: 3}
+  serializedVersion: 3
+  m_Size: {x: 0.09755896, y: 0.11075656, z: 0.1760209}
+  m_Center: {x: 0.000006787479, y: 0.037501972, z: -0.08431081}

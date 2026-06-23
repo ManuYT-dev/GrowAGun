@@ -10,6 +10,10 @@ public class Entity : BaseBehaviour
 
     [SerializeField] private LayerMask whatToShoot;
     [SerializeReference] private WorldItem _currentItem;
+
+    [Header("Layer Settings")]
+    [SerializeField] private LayerMask heldItemLayer;
+    [SerializeField] private LayerMask interactableLayer;
     #endregion
 
     #region Properties
@@ -53,25 +57,76 @@ public class Entity : BaseBehaviour
         this.CurrentItem = newItem;
         if (this.CurrentItem == null)
             return;
-       
+
         this.CurrentItem.Equip(this.Hand);
+
+        if (this is Player)
+        {
+            int layerIndex = (int)Mathf.Log(this.heldItemLayer.value, 2); // Layer will goofy 32 Bit value und heldItemLayer ist 2^x also log2(x) = layer
+            Entity.SetLayerRecursively(this.CurrentItem.gameObject, layerIndex);
+        }
+
         Debug.Log("[i] Holding item");
     }
 
     public void UnEquipItem()
     {
-        this.CurrentItem.UnEquip();
-        this.CurrentItem = null;
-        Debug.Log("[i] Unequiping item");
+        if (this.CurrentItem != null)
+        {
+            this.CurrentItem.UnEquip();
+
+            if (this is Player)
+            {
+                int layerIndex = (int)Mathf.Log(this.interactableLayer.value, 2);
+                Entity.SetLayerRecursively(this.CurrentItem.gameObject, layerIndex);
+            }
+
+            this.CurrentItem = null;
+            Debug.Log("[i] Unequiping item");
+        }
     }
 
     public void DropItem()
     {
         if (this.CurrentItem != null)
         {
+            if (this is Player)
+            {
+                int layerIndex = (int)Mathf.Log(this.interactableLayer.value, 2);
+                Entity.SetLayerRecursively(this.CurrentItem.gameObject, layerIndex);
+            }
             this.CurrentItem.Drop();
             this.CurrentItem = null;
             Debug.Log("[i] Droping item");
+        }
+    }
+    #endregion
+
+    #region Helper Functions
+    public static void SetLayerRecursively(GameObject obj, LayerMask newLayer)
+    {
+        if (obj == null)
+            return;
+
+        if (newLayer < 0 || 31 < newLayer)
+        {
+            Debug.LogWarning("[e] The layer to set recursive is in a wrong format");
+            return;
+        }
+
+        if (obj.name.ToLower() == "ReticleQuad".ToLower())
+        {
+            return;
+        }
+
+        obj.layer = newLayer;
+
+        foreach (Transform child in obj.transform)
+        {
+            if (child != null)
+            {
+                Entity.SetLayerRecursively(child.gameObject, newLayer);
+            }
         }
     }
     #endregion

@@ -18,11 +18,12 @@ MonoBehaviour:
   itemIcon: {fileID: 21300000, guid: cdbde3a198e76e841995732ae74ef8e6, type: 3}
   itemPrefab: {fileID: 8047424069071419286, guid: 3ee7a9d2cc01eb94eabfe92262b718fa, type: 3}
   maxStackSize: 64
-  Price: 30
+  sellable: 0
+  Price: 15
   isStackable: 1
   canBeDropped: 1
   Weapon: {fileID: 4434876057063977721, guid: 25ee045a7912a494b80ab20b082655b6, type: 3}
-  Growthtime: 60
+  Growthtime: 120
   Color32:
     serializedVersion: 2
     rgba: 4279045400

@@ -12,14 +12,14 @@ using UnityEngine.AI;
 public class BaseNPC: Entity
 {
     [Header("NPC Values")]
-
     [SerializeField] protected float walkingSpeed = 6f;
-    [SerializeField] protected int currentPathIDX = 0;
     [SerializeField] protected Vector3 respawnLocation;
     [SerializeField] protected List<Vector3> walkingPath;
+    [Tooltip("The ID for the item that the entity spawns with")]
     [SerializeField] public PrefabID itemPrefab; // Item the entity spawns with
 
     // Static values
+    protected int currentPathIDX = 0;
     protected bool Despawning;
     protected bool Instantiated;
     protected bool _waiting;
@@ -86,7 +86,7 @@ public class BaseNPC: Entity
 
             if (!item.TryGetComponent(out WorldItem _))
             {
-                Debug.LogWarning($"[w] Object with PrefabID \"{this.prefabID}\" has no WorldItem component");
+                Debug.Log($"[w] Object with PrefabID \"{this.prefabID}\" has no held item");
                 return;
             }
 

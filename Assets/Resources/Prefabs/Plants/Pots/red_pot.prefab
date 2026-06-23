@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5795839237160257642}
   - component: {fileID: 6052653759738649617}
   - component: {fileID: 8772923038151736969}
-  - component: {fileID: 4219507718905918993}
+  - component: {fileID: 8620887088713919612}
   m_Layer: 14
   m_Name: red_pot
   m_TagString: Pot
@@ -109,6 +109,7 @@ MonoBehaviour:
   prefabID: 5
   textHeightOffset: 1
   defaultInteractionSize: 0.1
+  OptionalCollider: {fileID: 8620887088713919612}
   ToggleInteraction: 0
   Pickupable: 1
   _IsOnGround: 1
@@ -147,8 +148,8 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 3
---- !u!64 &4219507718905918993
-MeshCollider:
+--- !u!65 &8620887088713919612
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -165,7 +166,6 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -4530102470037191035, guid: d9ce33715b97a564287e7c44e60b2704, type: 3}
+  serializedVersion: 3
+  m_Size: {x: 0.023599999, y: 0.0166, z: 0.023599999}
+  m_Center: {x: 0, y: 0.0083, z: 0}

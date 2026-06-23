@@ -40,5 +40,6 @@ public enum PrefabID
     DrumMag,
 
     MuzzleBoost,
-    Ground_Seed
+    Ground_Seed,
+    Optic_C,
 }

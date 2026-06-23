@@ -157,7 +157,7 @@ public class Placables: Item
                 placedPlacable = this;
                 placedWorldItem = this.worldItem;
             }
-
+            
             this.PlacePlaceable(placedWorldItem, placedPlacable, point);
         }
     }
@@ -171,6 +171,7 @@ public class Placables: Item
         worldItem.IsOnGround = true;
         placables.Placed = true;
 
+        worldItem.gameObject.SetActive(true);
         worldItem.gameObject.GetComponent<MeshRenderer>().enabled = true;
         worldItem.GetComponent<MeshCollider>().enabled = true;
 

@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1327474129218566570}
   - component: {fileID: 5008300577578325439}
+  - component: {fileID: 1535381493007449445}
   m_Layer: 0
   m_Name: SeedFlag
   m_TagString: Untagged
@@ -49,9 +50,31 @@ MonoBehaviour:
   prefabID: 0
   textHeightOffset: 1
   defaultInteractionSize: 2
+  OptionalCollider: {fileID: 1535381493007449445}
   ToggleInteraction: 0
   groundSeed: {fileID: 0}
   seedPrefab: {fileID: 1033768419160372159, guid: 036e69f5e7a57bf45b4b2f14b12aaa30, type: 3}
+--- !u!65 &1535381493007449445
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 53998177859268636}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.4, y: 1, z: 0.4}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1075875501487232960
 GameObject:
   m_ObjectHideFlags: 0

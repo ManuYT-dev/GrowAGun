@@ -982,11 +982,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 152535190243332559, guid: 9b3fd9282ddd761408fb6d65611c0c04, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0.0007259179
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 152535190243332559, guid: 9b3fd9282ddd761408fb6d65611c0c04, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0.00039599568
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 896153756371866516, guid: 9b3fd9282ddd761408fb6d65611c0c04, type: 3}
       propertyPath: m_AnchorMax.x
@@ -999,6 +999,10 @@ PrefabInstance:
     - target: {fileID: 896153756371866516, guid: 9b3fd9282ddd761408fb6d65611c0c04, type: 3}
       propertyPath: m_SizeDelta.x
       value: -17
+      objectReference: {fileID: 0}
+    - target: {fileID: 5987759434352155531, guid: 9b3fd9282ddd761408fb6d65611c0c04, type: 3}
+      propertyPath: m_Direction
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6911271391934847015, guid: 9b3fd9282ddd761408fb6d65611c0c04, type: 3}
       propertyPath: m_Pivot.x
@@ -1080,13 +1084,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7266562524164770059, guid: 9b3fd9282ddd761408fb6d65611c0c04, type: 3}
+      propertyPath: m_Pivot.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7266562524164770059, guid: 9b3fd9282ddd761408fb6d65611c0c04, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 7266562524164770059, guid: 9b3fd9282ddd761408fb6d65611c0c04, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7313805346948672245, guid: 9b3fd9282ddd761408fb6d65611c0c04, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7313805346948672245, guid: 9b3fd9282ddd761408fb6d65611c0c04, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7677651997306459103, guid: 9b3fd9282ddd761408fb6d65611c0c04, type: 3}
       propertyPath: m_Name

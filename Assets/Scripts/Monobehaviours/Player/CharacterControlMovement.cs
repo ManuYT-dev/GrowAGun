@@ -5,17 +5,16 @@ using UnityEngine.InputSystem;
 public class CharacterControlMovement : BaseBehaviour
 {
     private float fallspeed;
-    [SerializeField] private float cur_speed;
     private float xRotation = 0f;
     private Vector2 moveInput;
     private CharacterController CharacterController;
 
+    #region Inits
     void Start()
     {
         GlobalVariables.Instance.CurrentCamera = GlobalVariables.Instance.FPCamera;
         if (!TryGetComponent(out this.CharacterController))
             throw new Exception("Player has no CharacterController"); 
-        this.cur_speed = GlobalVariables.Instance.CurrentSpeed;
         this.AddKeybinds();
     }
 
@@ -31,11 +30,11 @@ public class CharacterControlMovement : BaseBehaviour
             this.CharacterController = this.gameObject.AddComponent<CharacterController>();
         }
     }
+    #endregion
 
     //Beide Movements in einem, weil isGrounded machht Fehler beim berechnen wenn zweilmal pro Frame bewegt wird.
     private void Movement()
     {
-        this.cur_speed = GlobalVariables.Instance.CurrentSpeed;
         if (this.CharacterController.isGrounded)
         {
             if (this.fallspeed <= 0)
@@ -75,7 +74,7 @@ public class CharacterControlMovement : BaseBehaviour
         Vector3 move = move_f + move_r;
 
         move.Normalize();
-        move *= this.cur_speed;
+        move *= GlobalVariables.Instance.CurrentSpeed;
         move.y = this.fallspeed;
 
         this.CharacterController.Move(move*Time.deltaTime);
@@ -106,42 +105,52 @@ public class CharacterControlMovement : BaseBehaviour
                 GlobalVariables.Instance.CurrentCamera.transform.localRotation = Quaternion.Euler(10f, 0f, 0f);         
     }
 
-    // KEYBINDS
+    #region Controls
     private void AddKeybinds()
     {
         InputHandler.Player.Look.performed += this.Look;
         InputHandler.Player.Look.canceled += this.Look;
+
         InputHandler.Player.Move.performed += this.Movement;
         InputHandler.Player.Move.canceled += this.Movement;
+
         InputHandler.Player.Jump.performed += this.Jump;
+
         InputHandler.Player.Crouch.performed += this.Crouch;
         InputHandler.Player.Crouch.canceled += this.Crouch;
+
         InputHandler.Player.Sprint.performed += this.Sprint;
         InputHandler.Player.Sprint.canceled += this.Sprint;
 
         Debug.Log("[i] Initiating Inputs");
     }
+
     private void Look(InputAction.CallbackContext context) => this.LookAround(context.ReadValue<Vector2>());
+
     private void Movement(InputAction.CallbackContext context) => this.moveInput = context.ReadValue<Vector2>();
+
+    private void Sprint(InputAction.CallbackContext context)
+    {
+        if (GlobalVariables.Instance != null && GlobalVariables.Instance.SkateboardUsed)
+        {
+            return;
+        }
+
+        if (context.performed)
+        {
+            GlobalVariables.Instance.CurrentSpeed = GlobalVariables.Instance.DefaultSpeedPlayer * 1.4f;
+        }
+        else if (context.canceled)
+        {
+            GlobalVariables.Instance.CurrentSpeed = GlobalVariables.Instance.DefaultSpeedPlayer;
+        }
+    }
+
     private void Jump(InputAction.CallbackContext _)
     {
         if (this.CharacterController.isGrounded)
         {
             this.fallspeed = Mathf.Sqrt(GlobalVariables.Instance.JumpHeight * 2f * GlobalVariables.Instance.Gravity);
-        }
-    }
-
-    private void Sprint(InputAction.CallbackContext context)
-    {
-        if (context.performed)
-        {
-            this.cur_speed = GlobalVariables.Instance.CurrentSpeed * 1.4f;
-            GlobalVariables.Instance.CurrentCamera.fieldOfView = PlayerPrefs.GetFloat(Enum_PlayerPrefs.PlayerFOV.ToString(), 90) * 1.1f;
-        }
-        else
-        {
-            this.cur_speed = GlobalVariables.Instance.CurrentSpeed;
-            GlobalVariables.Instance.CurrentCamera.fieldOfView = PlayerPrefs.GetFloat(Enum_PlayerPrefs.PlayerFOV.ToString(), 90);
         }
     }
 
@@ -169,4 +178,5 @@ public class CharacterControlMovement : BaseBehaviour
             this.CharacterController.height = 2f;
         }
     }
+    #endregion
 }

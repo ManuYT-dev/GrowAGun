@@ -766,6 +766,12 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 51959
   _currentItem: {fileID: 0}
+  heldItemLayer:
+    serializedVersion: 2
+    m_Bits: 1024
+  interactableLayer:
+    serializedVersion: 2
+    m_Bits: 1024
   _health: 100
   walkingSpeed: 5
   currentPathIDX: 0

@@ -39,6 +39,12 @@ public class Interactable : BaseBehaviour
     {
         this.InteractionText = "Default"; // Default text
         int interactableLayer = LayerMask.NameToLayer("Interactable");
+
+        if (LayerMask.NameToLayer("HeldItem") == this.gameObject.layer)
+        {
+            interactableLayer = this.gameObject.layer;
+        }
+
         foreach (Transform childTransform in this.GetComponentsInChildren<Transform>(true))
         {
             childTransform.gameObject.layer = interactableLayer;
