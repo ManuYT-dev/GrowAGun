@@ -24,7 +24,6 @@ public class Buyer : Interactable
 
     private bool playerInvOpenedBeforeInteract = false;
     private bool interacted;
-
     [Header("Inventory UI")]
     public Transform InvUIParent;
     #endregion

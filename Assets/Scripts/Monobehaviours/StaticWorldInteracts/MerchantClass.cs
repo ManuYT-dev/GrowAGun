@@ -66,9 +66,15 @@ public class MerchantClass : Interactable
     #region ItemSelection
     public void SelectSection(int section)
     {
+
         if (section > this.buyables.Length)
         {
             Debug.LogWarning("[w] Selected a Section that doesn't exist.");
+            return;
+        }
+        else if (this.merchantScriptable.XpRequirents[section] > this.interactingPlayer.CurrentASPStage)
+        {
+            Debug.Log("[i] Selected a Section that which needs more asp to unlock.");
             return;
         }
 
@@ -132,11 +138,35 @@ public class MerchantClass : Interactable
     {
         GlobalVariables.Instance.InUI = true;
 
+        this.interactingPlayer = interactingEntity as Player;
+
         this.inventory = interactingEntity.gameObject.GetComponent<Inventory>();
         this.buyables = this.merchantScriptable.ItemsInSections;
         this.capsuleCollider.enabled = true;
+        if (this.merchantScriptable.ASPLock)
+        {
+            if (this.interactingPlayer.CurrentASPStage < this.merchantScriptable.XpRequirents[1])
+            {
+                this.UIPage.transform.Find("T2").gameObject.SetActive(false);
+                this.UIPage.transform.Find("T2REQ").gameObject.SetActive(true);
+            }
+            else
+            {
+                this.UIPage.transform.Find("T2").gameObject.SetActive(true);
+                this.UIPage.transform.Find("T2REQ").gameObject.SetActive(false);
+            }
 
-        this.interactingPlayer = interactingEntity as Player;
+            if (this.interactingPlayer.CurrentASPStage < this.merchantScriptable.XpRequirents[2])
+            {
+                this.UIPage.transform.Find("T3").gameObject.SetActive(false);
+                this.UIPage.transform.Find("T3REQ").gameObject.SetActive(true);
+            }
+            else
+            {
+                this.UIPage.transform.Find("T3").gameObject.SetActive(true);
+                this.UIPage.transform.Find("T3REQ").gameObject.SetActive(false);
+            }
+        }        
 
         this.showUI();      
 

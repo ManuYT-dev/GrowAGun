@@ -7,6 +7,7 @@ using UnityEngine;
 public class MerchantScriptable : ScriptableObject
 {
     [SerializeField] private Sections[] _ItemsInSections;
+    [SerializeField] private int[] _xpRequirements;
 
     public Sections[] ItemsInSections
     {
@@ -14,10 +15,17 @@ public class MerchantScriptable : ScriptableObject
         set => _ItemsInSections = value;
     }
 
+    public int[] XpRequirents
+    {
+        get => _xpRequirements;
+        set => _xpRequirements = value;
+    }
+
     public Vector3 currentPosition { get; private set; }
     [SerializeField] private bool stationary;
     [SerializeField] private List<Vector3> positions = new();
     public float staytimer;
+    public bool ASPLock;
 
     public void NewPosition()
     { 
