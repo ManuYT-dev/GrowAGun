@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 9128932547789988724}
   - component: {fileID: 6442821673231379791}
   - component: {fileID: 6717044870212659689}
+  - component: {fileID: 4863783976685161829}
   m_Layer: 8
   m_Name: MerchantTest
   m_TagString: Untagged
@@ -130,5 +131,28 @@ MonoBehaviour:
   prefabID: 0
   textHeightOffset: 1
   defaultInteractionSize: 2
+  OptionalCollider: {fileID: 6442821673231379791}
   ToggleInteraction: 0
   UIPage: {fileID: 0}
+  merchantScriptable: {fileID: 0}
+--- !u!135 &4863783976685161829
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3595249652958839905}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.5
+  m_Center: {x: 0, y: 0, z: 0}

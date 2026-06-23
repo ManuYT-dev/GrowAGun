@@ -58,12 +58,13 @@ public class Entity : BaseBehaviour
         if (this.CurrentItem == null)
             return;
 
-       if (this is Player)
-       {
-            this.CurrentItem.Equip(this.Hand);
+        this.CurrentItem.Equip(this.Hand);
+
+        if (this is Player)
+        {
             int layerIndex = (int)Mathf.Log(this.heldItemLayer.value, 2); // Layer will goofy 32 Bit value und heldItemLayer ist 2^x also log2(x) = layer
             Entity.SetLayerRecursively(this.CurrentItem.gameObject, layerIndex);
-       }
+        }
 
         Debug.Log("[i] Holding item");
     }

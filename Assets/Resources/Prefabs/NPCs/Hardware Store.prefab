@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8645206883045811845}
   - component: {fileID: 3974183201789803280}
   - component: {fileID: 7443955413868850528}
+  - component: {fileID: 455810926349328313}
   m_Layer: 0
   m_Name: Hardware Store
   m_TagString: Untagged
@@ -130,6 +131,28 @@ MonoBehaviour:
   prefabID: 0
   textHeightOffset: 1
   defaultInteractionSize: 2
+  OptionalCollider: {fileID: 3974183201789803280}
   ToggleInteraction: 0
   UIPage: {fileID: 4549755544437650249, guid: 84098ddef0cd21a43b5275b7733be0ae, type: 3}
   merchantScriptable: {fileID: 11400000, guid: 093ed8494acede44488b71302015d4e2, type: 2}
+--- !u!135 &455810926349328313
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 603992395381256875}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.5
+  m_Center: {x: 0, y: 0, z: 0}
