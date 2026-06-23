@@ -34,7 +34,7 @@ public class MerchantClass : Interactable
         );
         //
         this.buyables = this.merchantScriptable.ItemsInSections;
-        this.InteractionText = $"press {keyboardKey} to open shop";
+        this.InteractionText = $"{keyboardKey} to open shop";
 
         this.capsuleCollider = this.gameObject.GetComponent<SphereCollider>();
         this.capsuleCollider.isTrigger = true;

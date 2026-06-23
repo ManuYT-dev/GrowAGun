@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "20\u20AC"
+  m_text: 10B = $20
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -131,7 +131,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: -247.15683, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -202,7 +202,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 30*$30
+  m_text: 30B = $22
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -445,10 +445,10 @@ RectTransform:
   - {fileID: 186150182328320356}
   m_Father: {fileID: 6405077488132107575}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 150, y: -332.5}
+  m_SizeDelta: {x: 300, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3064857611933378842
 CanvasRenderer:
@@ -532,14 +532,14 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7443955413868850528, guid: 02e844ed5d7af0f40876d58dd7c6ff31, type: 3}
-        m_TargetAssemblyTypeName: MerchantClass, Assembly-CSharp
-        m_MethodName: SelectItem
+      - m_Target: {fileID: 5693590078833671918}
+        m_TargetAssemblyTypeName: AmmoSellerUI, Assembly-CSharp
+        m_MethodName: SelectIndex
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 3
+          m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -563,7 +563,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &6405077488132107575
 RectTransform:
   m_ObjectHideFlags: 0
@@ -630,7 +630,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 0
+  m_PresetInfoIsWorld: 1
 --- !u!114 &6650417527598354604
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -843,10 +843,10 @@ RectTransform:
   - {fileID: 8067201522870541271}
   m_Father: {fileID: 4576406172602683671}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 100, y: -227}
+  m_SizeDelta: {x: 300, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &287546415782815813
 CanvasRenderer:
@@ -942,7 +942,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1007609955375583363}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
@@ -954,7 +954,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 8325366040849233761}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
@@ -966,8 +966,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 7443955413868850528, guid: 02e844ed5d7af0f40876d58dd7c6ff31, type: 3}
-        m_TargetAssemblyTypeName: MerchantClass, Assembly-CSharp
+      - m_Target: {fileID: 5693590078833671918}
+        m_TargetAssemblyTypeName: AmmoSellerUI, Assembly-CSharp
         m_MethodName: SelectSection
         m_Mode: 3
         m_Arguments:
@@ -1043,7 +1043,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 30*$20
+  m_text: 30B = $15
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1236,14 +1236,14 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7443955413868850528, guid: 02e844ed5d7af0f40876d58dd7c6ff31, type: 3}
-        m_TargetAssemblyTypeName: MerchantClass, Assembly-CSharp
-        m_MethodName: SelectItem
+      - m_Target: {fileID: 5693590078833671918}
+        m_TargetAssemblyTypeName: AmmoSellerUI, Assembly-CSharp
+        m_MethodName: SelectIndex
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 3
+          m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -1313,7 +1313,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "20\u20AC"
+  m_text: "30B = 30\u20AC"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1379,7 +1379,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: -250.17078, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -1404,7 +1404,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &3269365789524790817
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1471,7 +1471,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 1
+  m_PresetInfoIsWorld: 0
 --- !u!114 &4850749437204495536
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1547,10 +1547,10 @@ RectTransform:
   - {fileID: 31177632934623383}
   m_Father: {fileID: 4576406172602683671}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 100, y: -547}
+  m_SizeDelta: {x: 300, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3574961378153406766
 CanvasRenderer:
@@ -1646,7 +1646,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1007609955375583363}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
@@ -1658,7 +1658,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 8325366040849233761}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
@@ -1670,8 +1670,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 7443955413868850528, guid: 02e844ed5d7af0f40876d58dd7c6ff31, type: 3}
-        m_TargetAssemblyTypeName: MerchantClass, Assembly-CSharp
+      - m_Target: {fileID: 5693590078833671918}
+        m_TargetAssemblyTypeName: AmmoSellerUI, Assembly-CSharp
         m_MethodName: SelectSection
         m_Mode: 3
         m_Arguments:
@@ -1680,7 +1680,7 @@ MonoBehaviour:
           m_IntArgument: 2
           m_FloatArgument: 0
           m_StringArgument: 
-          m_BoolArgument: 1
+          m_BoolArgument: 0
         m_CallState: 2
 --- !u!1 &4752113479822878006
 GameObject:
@@ -1791,10 +1791,10 @@ RectTransform:
   - {fileID: 209427558394819422}
   m_Father: {fileID: 6405077488132107575}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 150, y: -672.5}
+  m_SizeDelta: {x: 300, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3074835276142442275
 CanvasRenderer:
@@ -1878,9 +1878,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7443955413868850528, guid: 02e844ed5d7af0f40876d58dd7c6ff31, type: 3}
-        m_TargetAssemblyTypeName: MerchantClass, Assembly-CSharp
-        m_MethodName: SelectItem
+      - m_Target: {fileID: 5693590078833671918}
+        m_TargetAssemblyTypeName: AmmoSellerUI, Assembly-CSharp
+        m_MethodName: SelectIndex
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2011,14 +2011,14 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7443955413868850528, guid: 02e844ed5d7af0f40876d58dd7c6ff31, type: 3}
-        m_TargetAssemblyTypeName: MerchantClass, Assembly-CSharp
-        m_MethodName: SelectItem
+      - m_Target: {fileID: 5693590078833671918}
+        m_TargetAssemblyTypeName: AmmoSellerUI, Assembly-CSharp
+        m_MethodName: SelectIndex
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 3
+          m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -2144,9 +2144,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7443955413868850528, guid: 02e844ed5d7af0f40876d58dd7c6ff31, type: 3}
-        m_TargetAssemblyTypeName: MerchantClass, Assembly-CSharp
-        m_MethodName: SelectItem
+      - m_Target: {fileID: 5693590078833671918}
+        m_TargetAssemblyTypeName: AmmoSellerUI, Assembly-CSharp
+        m_MethodName: SelectIndex
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2168,15 +2168,15 @@ GameObject:
   - component: {fileID: 3126372685797031004}
   - component: {fileID: 6386208449675894271}
   - component: {fileID: 5350560275343694537}
-  - component: {fileID: 2730150561349825070}
   - component: {fileID: 3505558596005510538}
+  - component: {fileID: 5693590078833671918}
   m_Layer: 5
   m_Name: BullerStoreUI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &6323687291767461240
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2247,7 +2247,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 0
+  m_PresetInfoIsWorld: 1
 --- !u!114 &5350560275343694537
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2265,25 +2265,6 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!114 &2730150561349825070
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6315932485894180475}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f24b020720ca78f49b466a78cef65543, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MerchantClass
-  prefabID: 0
-  textHeightOffset: 1
-  defaultInteractionSize: 0.5
-  OptionalCollider: {fileID: 0}
-  ToggleInteraction: 0
-  UIPage: {fileID: 0}
-  merchantScriptable: {fileID: 0}
 --- !u!135 &3505558596005510538
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -2305,6 +2286,29 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &5693590078833671918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6315932485894180475}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b3f75e6f8dbcd04bada66060ba836f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AmmoSellerUI
+  bullets:
+  - Bulletsection:
+    - {fileID: 11400000, guid: 60556d98cd699b44a8ba24c6ba4670d5, type: 2}
+    - {fileID: 11400000, guid: 3f35ea39cb158a444957b1c0e6492e97, type: 2}
+  - Bulletsection:
+    - {fileID: 11400000, guid: 3195415bfe6e94845ad76438ebcc0e22, type: 2}
+    - {fileID: 11400000, guid: 722b08f62f8d9ae459618da68f52cc57, type: 2}
+  - Bulletsection:
+    - {fileID: 11400000, guid: cc486f0a081158f4a8e29edbe28138d5, type: 2}
+    - {fileID: 11400000, guid: e0cff97b4e802504593809f62d6d1a7d, type: 2}
+  Player: {fileID: 0}
 --- !u!1 &6414376908668349361
 GameObject:
   m_ObjectHideFlags: 0
@@ -2426,9 +2430,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7443955413868850528, guid: 02e844ed5d7af0f40876d58dd7c6ff31, type: 3}
-        m_TargetAssemblyTypeName: MerchantClass, Assembly-CSharp
-        m_MethodName: SelectItem
+      - m_Target: {fileID: 5693590078833671918}
+        m_TargetAssemblyTypeName: AmmoSellerUI, Assembly-CSharp
+        m_MethodName: SelectIndex
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2472,10 +2476,10 @@ RectTransform:
   - {fileID: 8402852846711898939}
   m_Father: {fileID: 4576406172602683671}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 100, y: 93}
+  m_SizeDelta: {x: 300, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1109962965029585267
 CanvasRenderer:
@@ -2571,7 +2575,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1007609955375583363}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
@@ -2583,7 +2587,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 8325366040849233761}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
@@ -2595,8 +2599,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 7443955413868850528, guid: 02e844ed5d7af0f40876d58dd7c6ff31, type: 3}
-        m_TargetAssemblyTypeName: MerchantClass, Assembly-CSharp
+      - m_Target: {fileID: 5693590078833671918}
+        m_TargetAssemblyTypeName: AmmoSellerUI, Assembly-CSharp
         m_MethodName: SelectSection
         m_Mode: 3
         m_Arguments:
@@ -2809,7 +2813,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "20\u20AC"
+  m_text: "30B = 40\u20AC"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2875,7 +2879,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: -239.90088, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -3137,7 +3141,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "20\u20AC"
+  m_text: 10B = $30
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -3203,7 +3207,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: -253.16553, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0

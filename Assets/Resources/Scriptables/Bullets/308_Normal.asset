@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5191e8a225317ad4d980935d53f674da, type: 3}
   m_Name: 308_Normal
   m_EditorClassIdentifier: Assembly-CSharp::BulletScriptable
+  Price: 20
+  GainPerBatch: 10
   Damage: 25
   MaxDistance: 1000
   Speed: 225
