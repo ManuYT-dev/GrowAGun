@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 86639048404216f4e92f6ca96385e254, type: 3}
-  m_Name: magazine9mmMag
+  m_Name: 12Shot9mmMag
   m_EditorClassIdentifier: Assembly-CSharp::MagazineScriptable
   ScriptableID: 23
   itemType: 7
   itemName: Pistol Magazine
-  itemIcon: {fileID: 21300000, guid: 138c18b2e0d70a9448599e439a6f9ea7, type: 3}
+  itemIcon: {fileID: 21300000, guid: 32524cd7a8153e94ea8cc27ab64b5dcb, type: 3}
   itemPrefab: {fileID: 6209397019285841905, guid: 6516ca016c6162d44b0cb6eb7aad1bbc, type: 3}
   maxStackSize: 1
   sellable: 0

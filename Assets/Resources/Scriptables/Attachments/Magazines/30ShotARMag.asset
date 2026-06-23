@@ -15,7 +15,7 @@ MonoBehaviour:
   ScriptableID: 25
   itemType: 7
   itemName: 30 Shot 5.56
-  itemIcon: {fileID: 21300000, guid: 138c18b2e0d70a9448599e439a6f9ea7, type: 3}
+  itemIcon: {fileID: 21300000, guid: 51f802b1dc4a2b443848ba85a1a35d38, type: 3}
   itemPrefab: {fileID: 3278771982057142653, guid: 2a0a7757cf162cc469462ef923032245, type: 3}
   maxStackSize: 1
   sellable: 0

@@ -15,7 +15,7 @@ MonoBehaviour:
   ScriptableID: 22
   itemType: 5
   itemName: Optic_C
-  itemIcon: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  itemIcon: {fileID: 21300000, guid: 061791fad95aaa64786459352f36327c, type: 3}
   itemPrefab: {fileID: 3632593669459366095, guid: 1c0c590e70809e4439912d4416506e26, type: 3}
   maxStackSize: 1
   sellable: 0

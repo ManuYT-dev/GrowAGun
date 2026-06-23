@@ -15,7 +15,7 @@ MonoBehaviour:
   ScriptableID: 19
   itemType: 5
   itemName: MuzzleBoost
-  itemIcon: {fileID: 21300000, guid: 8f9908db49759514c8eaebba70c2b41b, type: 3}
+  itemIcon: {fileID: 21300000, guid: e99e997f5ac6368448cc75b641e9e711, type: 3}
   itemPrefab: {fileID: 7623519289328674235, guid: 35c0272ebac21e94a8ebc603b400020b, type: 3}
   maxStackSize: 1
   sellable: 0
