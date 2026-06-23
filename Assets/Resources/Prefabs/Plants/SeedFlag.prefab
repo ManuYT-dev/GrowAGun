@@ -53,7 +53,7 @@ MonoBehaviour:
   OptionalCollider: {fileID: 1535381493007449445}
   ToggleInteraction: 0
   groundSeed: {fileID: 0}
-  seedPrefab: {fileID: 1033768419160372159, guid: 036e69f5e7a57bf45b4b2f14b12aaa30, type: 3}
+  seedPrefab: {fileID: 8047424069071419286, guid: 3ee7a9d2cc01eb94eabfe92262b718fa, type: 3}
 --- !u!65 &1535381493007449445
 BoxCollider:
   m_ObjectHideFlags: 0

@@ -14,6 +14,7 @@
 * russian_buildings
 * SimplePoly City - Low Poly Assets
 * SkateBoard
+* Skyden_Games/Low Poly Environment
 
 **Creative Commons CC0 1.0 (Public Domain):**
 * Kyle Fuji (Furniture & Infrastructure Assets)

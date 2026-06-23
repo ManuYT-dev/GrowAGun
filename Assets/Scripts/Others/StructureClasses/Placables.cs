@@ -83,7 +83,7 @@ public class Placables: Item
             GameObject hitObject = hit.collider.gameObject;
 
             this.HologramObject.transform.rotation = Quaternion.identity;
-            this.HologramObject.transform.localScale = Vector3.one;
+            this.HologramObject.transform.localScale = new(0.6f,0.6f,0.6f);
 
             bool isInMask = (placeableAreas.value & (1 << hitObject.layer)) != 0;
 

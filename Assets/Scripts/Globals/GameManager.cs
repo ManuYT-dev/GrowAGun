@@ -18,6 +18,7 @@ public class GameManager : BaseBehaviour
             SceneManager.LoadSceneAsync(GlobalVariables.Instance.PauseMenuName, LoadSceneMode.Additive);
             Time.timeScale = 0f;
             GlobalVariables.Instance.InUI = true;
+            GlobalVariables.Instance.InPauseMenu = true;
         }
     }
 }

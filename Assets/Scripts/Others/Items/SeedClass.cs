@@ -163,6 +163,7 @@ public class SeedClass: Item
         plantedSeed.worldItem.Pickupable = false;
         plantedSeed.worldItem.HideText();
         plantedSeed.worldItem.gameObject.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.FreezeAll;
+        plantedSeed.worldItem.gameObject.SetActive(true);
 
         this.potworlditem.Pickupable = false;
         this.potworlditem.HideText();
