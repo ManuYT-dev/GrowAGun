@@ -2825,6 +2825,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 2552250443762680486, guid: 8a1e3161ae7a9e440a3e94ddffd6deab, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2552250443762680486, guid: 8a1e3161ae7a9e440a3e94ddffd6deab, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.6
+      objectReference: {fileID: 0}
     - target: {fileID: 7099623255816603130, guid: 8a1e3161ae7a9e440a3e94ddffd6deab, type: 3}
       propertyPath: DeathScreen
       value: 
@@ -89795,6 +89803,10 @@ PrefabInstance:
     - target: {fileID: 2638247824122660796, guid: d2e9130dcd1d2b9479101f002f086561, type: 3}
       propertyPath: m_Name
       value: DrumMagAR
+      objectReference: {fileID: 0}
+    - target: {fileID: 3383920437063106176, guid: d2e9130dcd1d2b9479101f002f086561, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

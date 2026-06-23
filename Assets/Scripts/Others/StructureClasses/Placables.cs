@@ -48,7 +48,7 @@ public class Placables: Item
         this.worldItem.EventDrop += () => 
         { 
             this.worldItem.GetComponent<MeshRenderer>().enabled = true;
-            this.worldItem.GetComponent<MeshCollider>().enabled = true;
+            this.worldItem.GetComponent<Collider>().enabled = true;
             this.HologramObject.SetActive(false);
             this.worldItem.transform.localScale = this.originalscale;         
         };
@@ -173,7 +173,7 @@ public class Placables: Item
 
         worldItem.gameObject.SetActive(true);
         worldItem.gameObject.GetComponent<MeshRenderer>().enabled = true;
-        worldItem.GetComponent<MeshCollider>().enabled = true;
+        worldItem.GetComponent<Collider>().enabled = true;
 
         placables.HologramObject.SetActive(false);
 
@@ -194,7 +194,7 @@ public class Placables: Item
     {
         if (this.worldItem.IsEquipped)
         {
-            this.worldItem.GetComponent<MeshCollider>().enabled = false;
+            this.worldItem.GetComponent<Collider>().enabled = false;
             this.worldItem.transform.rotation = Quaternion.identity;
             this.worldItem.transform.localScale = this.handScale;
 
