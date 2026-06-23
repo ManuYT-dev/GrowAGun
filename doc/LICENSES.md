@@ -67,6 +67,7 @@ The following assets were generated with the assistance of ChatGPT:
 
 **Gemini (Google)**
 * Code assistance, debugging, and this licenses file.
+* All the item sprites in the inventory
 
 ---
 
