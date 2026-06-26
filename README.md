@@ -1,6 +1,7 @@
 # GrowAGun
 
 A low-poly weapon cultivation and management game built with Unity. 
+Created by [ManuYT](https://github.com/ManuYT-dev) and [ITZZysn](https://github.com/ITzZysn).
 
 ## Overview
 GrowAGun is a game project centered around discovering, growing, and utilizing various weapons. Developed in C#, it blends stylized visuals with custom UI systems to create an engaging progression loop. 
